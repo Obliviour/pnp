@@ -1,0 +1,12 @@
+import Lake
+open Lake DSL
+
+package «pnp_lab_lean» where
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩,
+    ⟨`relaxedAutoImplicit, false⟩
+  ]
+
+@[default_target]
+lean_lib «PnpLab» where
+  roots := #[`PnpLab.Basic, `PnpLab.Audit]

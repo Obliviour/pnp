@@ -1,0 +1,70 @@
+# Immutable Raw Sources Manifest (Layer 1 of the LLM Wiki)
+# Agents READ files listed here and NEVER modify them.
+
+sources:
+  - id: handoff-google-doc
+    title: "3-SAT & P vs. NP Exploration — Antigravity Migration Handoff"
+    kind: local_document
+    path: raw/handoff_google_doc.md
+    origin: "https://docs.google.com/document/d/1fGprj-1xxgiyRV3Z5Wepfl-Fy6u3uchrIFvDKz75kac/edit"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: karpathy-llm-wiki
+    title: "LLM Wiki — A pattern for building personal knowledge bases using LLMs"
+    author: "Andrej Karpathy"
+    kind: external_reference
+    url: "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+    published: "2026-04-04"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: anthropic-eth-2026
+    title: "A 2^o(n) Time Algorithm for 3-SAT (Paper & Lean 4 Formalization)"
+    author: "Claude (Anthropic)"
+    kind: external_reference
+    url: "https://github.com/anthropics/formal-math/blob/main/eth/README.md"
+    published: "2026-10-27"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: openai-eth-2026
+    title: "The Exponential Time Hypothesis is False (Paper & Lean 4 Scope #378)"
+    author: "OpenAI Internal Research Model"
+    kind: external_reference
+    url: "https://github.com/openai/math/blob/main/lean/docs/378.md"
+    published: "2026-10-26"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: aesat-ijcai-2026
+    title: "Bridging LLMs and SAT Solving: Automated Evolution of High-Performance Heuristics (AESAT / AE-Kissat-MAB)"
+    kind: external_reference
+    url: "https://ijcai.org/proceedings/2026/257"
+    published: "2026"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: satlution-arxiv-2025
+    title: "Autonomous Code Evolution Meets NP-Completeness (SATLUTION)"
+    kind: external_reference
+    url: "https://arxiv.org/abs/2509.07367"
+    published: "2025-09-09"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: impagliazzo-paturi-2001
+    title: "On the Complexity of k-SAT"
+    author: "Russell Impagliazzo, Ramamohan Paturi"
+    kind: external_reference
+    venue: "J. Comput. Syst. Sci. 62(2), 367-375"
+    published: "2001"
+    ingested_on: "2026-11-23"
+    status: ingested
+
+  - id: cook-1971-karp-1972
+    title: "The Complexity of Theorem-Proving Procedures (Cook 1971) & Reducibility Among Combinatorial Problems (Karp 1972)"
+    kind: external_reference
+    published: "1971-1972"
+    ingested_on: "2026-11-23"
+    status: ingested

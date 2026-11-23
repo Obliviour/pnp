@@ -1,0 +1,240 @@
+{
+  "generated_at": "2026-11-23T09:23:58.735105+00:00",
+  "scaling_3sat": [
+    {
+      "n": 8,
+      "clauses": 34,
+      "matmul_ms": 0.57,
+      "matmul_mem_mb": 0.051,
+      "matmul_status": "OK",
+      "dpll_ms": 0.152,
+      "dpll_nodes": 4,
+      "verdict": "SAT"
+    },
+    {
+      "n": 12,
+      "clauses": 51,
+      "matmul_ms": 1.783,
+      "matmul_mem_mb": 1.177,
+      "matmul_status": "OK",
+      "dpll_ms": 0.278,
+      "dpll_nodes": 5,
+      "verdict": "SAT"
+    },
+    {
+      "n": 16,
+      "clauses": 68,
+      "matmul_ms": 105.913,
+      "matmul_mem_mb": 25.008,
+      "matmul_status": "OK",
+      "dpll_ms": 1.179,
+      "dpll_nodes": 18,
+      "verdict": "SAT"
+    },
+    {
+      "n": 18,
+      "clauses": 77,
+      "matmul_ms": 506.524,
+      "matmul_mem_mb": 113.011,
+      "matmul_status": "OK",
+      "dpll_ms": 4.523,
+      "dpll_nodes": 75,
+      "verdict": "UNSAT"
+    },
+    {
+      "n": 20,
+      "clauses": 85,
+      "matmul_ms": null,
+      "matmul_mem_mb": 340.0,
+      "matmul_status": "OOM_WALL",
+      "dpll_ms": 0.512,
+      "dpll_nodes": 7,
+      "verdict": "SAT"
+    },
+    {
+      "n": 25,
+      "clauses": 106,
+      "matmul_ms": null,
+      "matmul_mem_mb": 13568.0,
+      "matmul_status": "OOM_WALL",
+      "dpll_ms": 2.68,
+      "dpll_nodes": 28,
+      "verdict": "SAT"
+    },
+    {
+      "n": 30,
+      "clauses": 128,
+      "matmul_ms": null,
+      "matmul_mem_mb": 524288.0,
+      "matmul_status": "OOM_WALL",
+      "dpll_ms": 2.246,
+      "dpll_nodes": 23,
+      "verdict": "SAT"
+    },
+    {
+      "n": 35,
+      "clauses": 149,
+      "matmul_ms": null,
+      "matmul_mem_mb": 19529728.0,
+      "matmul_status": "OOM_WALL",
+      "dpll_ms": 37.914,
+      "dpll_nodes": 245,
+      "verdict": "UNSAT"
+    },
+    {
+      "n": 40,
+      "clauses": 170,
+      "matmul_ms": null,
+      "matmul_mem_mb": 713031680.0,
+      "matmul_status": "OOM_WALL",
+      "dpll_ms": 46.374,
+      "dpll_nodes": 207,
+      "verdict": "UNSAT"
+    },
+    {
+      "n": 45,
+      "clauses": 192,
+      "matmul_ms": null,
+      "matmul_mem_mb": 25769803776.0,
+      "matmul_status": "OOM_WALL",
+      "dpll_ms": 98.79,
+      "dpll_nodes": 473,
+      "verdict": "UNSAT"
+    }
+  ],
+  "phase_transition": [
+    {
+      "alpha": 2.5,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 100.0,
+      "median_nodes": 14,
+      "mean_ms": 0.706
+    },
+    {
+      "alpha": 3.0,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 100.0,
+      "median_nodes": 15,
+      "mean_ms": 1.203
+    },
+    {
+      "alpha": 3.5,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 92.0,
+      "median_nodes": 15,
+      "mean_ms": 2.378
+    },
+    {
+      "alpha": 3.8,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 92.0,
+      "median_nodes": 23,
+      "mean_ms": 2.694
+    },
+    {
+      "alpha": 4.0,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 80.0,
+      "median_nodes": 20,
+      "mean_ms": 3.501
+    },
+    {
+      "alpha": 4.15,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 76.0,
+      "median_nodes": 30,
+      "mean_ms": 3.289
+    },
+    {
+      "alpha": 4.26,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 68.0,
+      "median_nodes": 39,
+      "mean_ms": 4.025
+    },
+    {
+      "alpha": 4.4,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 64.0,
+      "median_nodes": 56,
+      "mean_ms": 4.61
+    },
+    {
+      "alpha": 4.6,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 44.0,
+      "median_nodes": 53,
+      "mean_ms": 4.289
+    },
+    {
+      "alpha": 5.0,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 20.0,
+      "median_nodes": 43,
+      "mean_ms": 4.805
+    },
+    {
+      "alpha": 5.5,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 12.0,
+      "median_nodes": 37,
+      "mean_ms": 4.12
+    },
+    {
+      "alpha": 6.0,
+      "n_vars": 24,
+      "seeds": 25,
+      "sat_pct": 0.0,
+      "median_nodes": 37,
+      "mean_ms": 3.934
+    }
+  ],
+  "p_side_control": [
+    {
+      "n": 20,
+      "two_sat_ms": 0.089,
+      "two_sat_verdict": "SAT",
+      "xor_sat_ms": 0.063,
+      "xor_sat_verdict": "SAT"
+    },
+    {
+      "n": 50,
+      "two_sat_ms": 0.199,
+      "two_sat_verdict": "SAT",
+      "xor_sat_ms": 0.274,
+      "xor_sat_verdict": "SAT"
+    },
+    {
+      "n": 100,
+      "two_sat_ms": 0.315,
+      "two_sat_verdict": "SAT",
+      "xor_sat_ms": 1.09,
+      "xor_sat_verdict": "SAT"
+    },
+    {
+      "n": 250,
+      "two_sat_ms": 1.015,
+      "two_sat_verdict": "SAT",
+      "xor_sat_ms": 5.929,
+      "xor_sat_verdict": "SAT"
+    },
+    {
+      "n": 500,
+      "two_sat_ms": 2.218,
+      "two_sat_verdict": "SAT",
+      "xor_sat_ms": 25.676,
+      "xor_sat_verdict": "SAT"
+    }
+  ]
+}

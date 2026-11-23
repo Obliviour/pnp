@@ -1,0 +1,365 @@
+# Question-Driven Inquiry Knowledge Graph for P vs. NP Research Lab (`pnp-lab`)
+# Nodes = Concepts, Mechanisms, Barriers, Solvers, Proofs, or Open Frontiers.
+# Edges = Driving Questions that led from one node to another, plus what we learned.
+
+version: 1
+updated: "2026-11-23"
+
+nodes:
+  - id: p-vs-np-root
+    label: "P vs. NP (Main Area)"
+    area: p-vs-np
+    kind: root
+    depth: deep
+    summary: "Does every problem whose solution can be verified in polynomial time (NP) also have a polynomial-time solver (P)?"
+    key_takeaway: "All six case studies probe a specific boundary on this map: P vs. NP-Complete, horizontal reductions, #P counting, NP-Hard outside NP, and subexponential 2^o(n)."
+    wiki_page: "wiki/overview/p-vs-np-map.md"
+    x: 0.50
+    y: 0.08
+
+  - id: sat3-switches
+    label: "3-SAT: Switches & Padlocks"
+    area: cs01-3sat
+    kind: concept
+    depth: deep
+    summary: "n binary switches and m 3-literal OR padlocks in series. Checking a key is O(m); finding one faces 2^n states."
+    key_takeaway: "Canonical NP-Complete anchor (Cook-Levin 1971): crack 3-SAT in polynomial time and P = NP."
+    wiki_page: "wiki/case-studies/cs01-3sat.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/verifier.py"
+    x: 0.42
+    y: 0.24
+
+  - id: cliff-2sat
+    label: "2-SAT Implication Graph (P)"
+    area: cs02-tractable-twins
+    kind: solver
+    depth: deep
+    summary: "Every 2-clause (a OR b) becomes forced chains (~a -> b, ~b -> a), decided in O(n+m) via Strongly Connected Components."
+    key_takeaway: "Benchmarked at n=500 in 2.22 ms. No conditional branching = linear time."
+    wiki_page: "wiki/case-studies/cs02-tractable-twins.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/two_sat.py"
+    x: 0.14
+    y: 0.24
+
+  - id: xor-gf2
+    label: "3-XOR-SAT & GF(2) Linearity (P)"
+    area: cs02-tractable-twins
+    kind: solver
+    depth: deep
+    summary: "Replacing inclusive OR with XOR parity enables O(n^3) Gaussian elimination over GF(2)."
+    key_takeaway: "Benchmarked at n=500 in 25.68 ms. Inclusive OR creates non-linear products (xy, xz, yz, xyz) that shatter row reduction."
+    wiki_page: "wiki/case-studies/cs02-tractable-twins.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py"
+    x: 0.14
+    y: 0.44
+
+  - id: graph-3coloring
+    label: "Graph 3-Coloring Reduction"
+    area: cs03-graph-coloring
+    kind: mechanism
+    depth: deep
+    summary: "2-Coloring is O(V+E) BFS, while 3-Coloring compiles mechanically into 3-SAT with 3|V| vars and 4|V|+3|E| clauses."
+    key_takeaway: "Verified on K3 (SAT), K4 (UNSAT), and C5 (SAT). Proves cross-domain NP-Completeness."
+    wiki_page: "wiki/case-studies/cs03-graph-coloring-reduction.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/generator.py"
+    x: 0.16
+    y: 0.66
+
+  - id: phase-transition
+    label: "Phase Transition (alpha ~= 4.26)"
+    area: cs01-3sat
+    kind: mechanism
+    depth: deep
+    summary: "Random 3-SAT transitions sharply from ~100% SAT (alpha < 4.0) to ~100% UNSAT (alpha > 4.5) right around alpha = m/n ~= 4.26."
+    key_takeaway: "Measured at n=24 (25 seeds/alpha): SAT drops 100% -> 68% -> 0% while median DPLL nodes peak at 56.0 around alpha=4.40."
+    wiki_page: "wiki/case-studies/cs01-3sat.md"
+    code_ref: "benchmarks/run_scaling.py"
+    x: 0.34
+    y: 0.44
+
+  - id: sparse-column-lock
+    label: "Sparse Matrix & Column-Lock"
+    area: cs01-3sat
+    kind: concept
+    depth: medium
+    summary: "Viewing 3-SAT as an m x n sparse matrix (+1/-1/0) frames solving as pathfinding where no column can be locked +1 and -1 simultaneously."
+    key_takeaway: "Bridges combinatorial logic to linear-algebra and pathfinding intuitions."
+    wiki_page: "wiki/overview/exploration-history.md"
+    x: 0.56
+    y: 0.36
+
+  - id: self-attention-analogy
+    label: "Self-Attention & KV-Cache Analogy"
+    area: cs01-3sat
+    kind: concept
+    depth: medium
+    summary: "Transformer self-attention dynamically pairs clauses in O(m^2) to eliminate search-path amnesia."
+    key_takeaway: "Attention improves heuristic correlation across clauses, but O(m^2) cannot erase 2^n branch multiplicity."
+    wiki_page: "wiki/overview/exploration-history.md"
+    x: 0.72
+    y: 0.34
+
+  - id: linear-matmul
+    label: "All-Lines Linear Matmul (A @ B = C)"
+    area: cs01-3sat
+    kind: solver
+    depth: deep
+    summary: "Evaluates every possible assignment simultaneously via A_(m x 2n) @ B_(2n x 2^n) = C_(m x 2^n), keeping columns where all m rows >= 1."
+    key_takeaway: "Exact parallel evaluation verified across 50 seeds (n=4..14), giving ground-truth parity and exact #3-SAT counts for small n."
+    wiki_page: "wiki/overview/exploration-history.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/matmul.py"
+    x: 0.60
+    y: 0.54
+
+  - id: ram-oom-wall
+    label: "O(2^n) RAM Explosion Wall"
+    area: cs01-3sat
+    kind: barrier
+    depth: deep
+    summary: "Materializing all 2^n columns of B and C causes memory to double per variable: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45."
+    key_takeaway: "Linearizing SAT into a single dense GEMM trades exponential time for an even harsher exponential RAM wall."
+    wiki_page: "wiki/case-studies/cs01-3sat.md"
+    code_ref: "data/benchmark_results.json"
+    x: 0.76
+    y: 0.54
+
+  - id: sharding-limit
+    label: "Distributed Sharding (log2 K Limit)"
+    area: cs01-3sat
+    kind: barrier
+    depth: medium
+    summary: "Partitioning the 2^n search tree across K GPUs (Cube-and-Conquer) shaves at most log2(K) variables off the exponent."
+    key_takeaway: "1,000,000 parallel workers reduce effective scale by only ~20 variables—hardware scaling cannot defeat 2^n."
+    wiki_page: "wiki/overview/exploration-history.md"
+    x: 0.88
+    y: 0.44
+
+  - id: dpll-backtracking
+    label: "DPLL Backtracking + Unit Prop."
+    area: cs01-3sat
+    kind: solver
+    depth: deep
+    summary: "Depth-first search in O(n) stack space that immediately forces unit clauses and prunes dead subtrees."
+    key_takeaway: "Solves n=45 at alpha=4.26 in 98.79 ms (473 nodes) where Matmul would need ~25 PB RAM."
+    wiki_page: "wiki/case-studies/cs01-3sat.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/dpll.py"
+    x: 0.42
+    y: 0.68
+
+  - id: cdcl-frontier
+    label: "CDCL, 1-UIP & AI Solvers (AESAT)"
+    area: cs01-3sat
+    kind: open_frontier
+    depth: frontier
+    summary: "Conflict-Driven Clause Learning (2-watched literals, 1-UIP backjumping, VSIDS) plus 2025-2026 LLM-evolved solvers (AESAT, SATLUTION)."
+    key_takeaway: "Milestone 2 target: solve n=100 at alpha=4.26 in < 2.0s. Still bounded by Resolution lower bounds in worst case."
+    wiki_page: "wiki/research/sat-literature-survey.md"
+    x: 0.36
+    y: 0.86
+
+  - id: tensor-sharp3sat
+    label: "#3-SAT & Tensor-Network Contraction"
+    area: cs04-sharp-3sat
+    kind: open_frontier
+    depth: medium
+    summary: "Representing clauses as 2x2x2 local tensors and contracting them smartly instead of materializing all 2^n Matmul columns."
+    key_takeaway: "Milestone 3 target (n <= 30 under 500 MB RAM). Directly connects linear algebra to #P-Complete counting and Oct 2026 ETH proofs."
+    wiki_page: "wiki/case-studies/cs04-sharp-3sat-tensors.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/matmul.py"
+    x: 0.62
+    y: 0.74
+
+  - id: low-rank-open
+    label: "Open: Low-Rank / Structured GPU SAT"
+    area: cs01-3sat
+    kind: open_frontier
+    depth: frontier
+    summary: "Can low-rank decompositions, sparse block contractions, or hybrid XOR-linear extraction speed up structured real-world 3-SAT?"
+    key_takeaway: "Unexplored research branch emerging directly from All-Lines Matmul & GF(2) linearity."
+    wiki_page: "wiki/case-studies/cs04-sharp-3sat-tensors.md"
+    x: 0.82
+    y: 0.70
+
+  - id: np-hard-outside-np
+    label: "NP-Hard Beyond NP (TQBF, Halting)"
+    area: cs05-np-hard-beyond-np
+    kind: concept
+    depth: medium
+    summary: "Problems at least as hard as NP-Complete that have NO polynomial-time verifier (TSP-Opt, TQBF in PSPACE, Halting Undecidable)."
+    key_takeaway: "Anchors the outer ceiling of NP: NP-Hard != NP-Complete, and undecidable NP-Hard problems can never be in P."
+    wiki_page: "wiki/case-studies/cs05-np-hard-beyond-np.md"
+    x: 0.86
+    y: 0.16
+
+  - id: eth-lean-2026
+    label: "Oct 2026 ETH Refutation & Lean 4 Audit"
+    area: cs06-eth-lean-frontier
+    kind: formal_proof
+    depth: deep
+    summary: "Concurrent OpenAI (#378) and Anthropic (MainResults.lean) claims proving #3-SAT in 2^o(n) via SWAP-singlet tensor recursion, checked in Lean 4."
+    key_takeaway: "Disputed / peer review pending. Crossover > 2^(10^9) vars; refuting ETH does not imply P = NP. Drives our PnpLab Lean 4 testbed."
+    wiki_page: "wiki/case-studies/cs06-eth-lean-frontier.md"
+    code_ref: "lean/PnpLab/Basic.lean"
+    x: 0.68
+    y: 0.90
+
+edges:
+  - id: q-root-to-3sat
+    from: p-vs-np-root
+    to: sat3-switches
+    question: "What is the cleanest concrete testbed where solving one problem in poly-time settles P vs. NP?"
+    answer_summary: "3-SAT (Cook-Levin): switches & 3-contact padlocks with an O(m) verifier."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-root-to-nphard
+    from: p-vs-np-root
+    to: np-hard-outside-np
+    question: "Which hard problems can NEVER be defined as P because they don't even sit inside NP?"
+    answer_summary: "NP-Hard problems lacking O(poly(n)) verifiers: Optimal TSP, TQBF (PSPACE), and the undecidable Halting Problem."
+    status: answered
+    discovered_in: session-2026-11-23
+
+  - id: q-3sat-to-2sat
+    from: sat3-switches
+    to: cliff-2sat
+    question: "Why does dropping from 3 literals per padlock to 2 suddenly collapse exponential search into linear time?"
+    answer_summary: "2-SAT clauses become forced implications (~a -> b) solvable by Tarjan/Kosaraju SCC in O(n+m) with zero branching."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-3sat-to-xor
+    from: sat3-switches
+    to: xor-gf2
+    question: "What if we keep 3 variables per clause, but replace OR with XOR parity?"
+    answer_summary: "3-XOR-SAT becomes linear algebra over GF(2) (O(n^3) Gaussian elimination); OR fails because of non-linear terms xy, xz, yz, xyz."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-3sat-to-3col
+    from: sat3-switches
+    to: graph-3coloring
+    question: "How does a non-Boolean problem like Graph 3-Coloring reduce mechanically to 3-SAT?"
+    answer_summary: "Encode 3|V| color switches + at-least-one, at-most-one, and edge-conflict clauses (4|V|+3|E| total)."
+    status: answered
+    discovered_in: session-2026-11-23
+
+  - id: q-3sat-to-phase
+    from: sat3-switches
+    to: phase-transition
+    question: "Are all random 3-SAT formulas equally hard, or is there a sharp difficulty spike?"
+    answer_summary: "Difficulty spikes sharply around alpha = m/n ~= 4.26 where SAT probability plunges from ~100% to ~0%."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-3sat-to-sparse
+    from: sat3-switches
+    to: sparse-column-lock
+    question: "Can we view 3-SAT as sparse matrix pathfinding rather than logic syntax?"
+    answer_summary: "Yes: an m x n matrix (+1/-1/0) with a Column-Lock rule forbidding simultaneous +1 and -1 in any variable column."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-3sat-to-attention
+    from: sat3-switches
+    to: self-attention-analogy
+    question: "Could Transformer self-attention / KV caches link distant clauses and cure backtracking path amnesia?"
+    answer_summary: "Attention correlates clause pairs in O(m^2), helping heuristics, but cannot bypass the 2^n state explosion."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-sparse-to-matmul
+    from: sparse-column-lock
+    to: linear-matmul
+    question: "Can we test ALL 2^n switch settings at once using a single linear matrix multiplication?"
+    answer_summary: "Yes! A_(m x 2n) @ B_(2n x 2^n) = C_(m x 2^n) evaluates every assignment in one GEMM; valid columns have all entries >= 1."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-attention-to-matmul
+    from: self-attention-analogy
+    to: linear-matmul
+    question: "If we flatten all parallel attention/search lines into one dense matrix, what exact matrix equation do we get?"
+    answer_summary: "We get All-Lines Matmul C = A @ B, exposing immediately where the exponential dimension hides (2^n columns of B)."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-matmul-to-oom
+    from: linear-matmul
+    to: ram-oom-wall
+    question: "What breaks when we scale All-Lines Linear Matmul past n = 18..20?"
+    answer_summary: "Matrix B and C require O(m * 2^n) RAM: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45 — an insurmountable memory wall."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-matmul-to-sharding
+    from: linear-matmul
+    to: sharding-limit
+    question: "What if we shard those 2^n Matmul columns across 1,000,000 GPUs in parallel?"
+    answer_summary: "K workers shave only log2(K) variables: 10^6 GPUs buy only ~20 variables before hitting the exact same exponential wall."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-matmul-to-dpll
+    from: linear-matmul
+    to: dpll-backtracking
+    question: "Instead of materializing all 2^n lines in RAM, what happens if we explore one branch at a time and force unit clauses?"
+    answer_summary: "DPLL backtracking uses O(n) stack space and solves n=45 at alpha=4.26 in 98.79 ms (473 nodes) vs. 25 PB for Matmul."
+    status: answered
+    discovered_in: handoff-google-doc
+
+  - id: q-matmul-to-tensors
+    from: linear-matmul
+    to: tensor-sharp3sat
+    question: "Can we keep the linear-algebra / matrix viewpoint without building B_(2n x 2^n) by contracting small local tensors instead?"
+    answer_summary: "Yes — each clause is a 2x2x2 tensor; smart contraction order compresses the state space for exact #3-SAT (Milestone 3)."
+    status: partial
+    discovered_in: handoff-google-doc
+
+  - id: q-matmul-to-lowrank
+    from: linear-matmul
+    to: low-rank-open
+    question: "Within structured linear-algebraic SAT, can low-rank / sparse block factorization or XOR-subsystem extraction beat brute force on real benchmarks?"
+    answer_summary: "Open research thread: combine GF(2) linear extraction with low-rank tensor compression on structured instances."
+    status: open
+    discovered_in: session-2026-11-23
+
+  - id: q-phase-to-dpll
+    from: phase-transition
+    to: dpll-backtracking
+    question: "How does DPLL node count behave right across the alpha ~= 4.26 cliff?"
+    answer_summary: "Measured at n=24: median nodes triple from 15 (alpha=3.0) to 56 (alpha=4.40), then fall to 37 in Easy-UNSAT (alpha=6.0)."
+    status: answered
+    discovered_in: session-2026-11-23
+
+  - id: q-dpll-to-cdcl
+    from: dpll-backtracking
+    to: cdcl-frontier
+    question: "Why does basic DPLL stall past n ~ 60, and how do CDCL (1-UIP, VSIDS) & LLM-evolved solvers (AESAT/SATLUTION) scale further?"
+    answer_summary: "Learning conflict clauses prunes repeated dead subtrees; Milestone 2 will implement CDCL for n=100 at alpha=4.26 in < 2s."
+    status: partial
+    discovered_in: handoff-google-doc
+
+  - id: q-tensors-to-eth
+    from: tensor-sharp3sat
+    to: eth-lean-2026
+    question: "How did the Oct 2026 OpenAI & Anthropic Lean 4 proofs use tensor-network contraction to claim a 2^o(n) #3-SAT algorithm?"
+    answer_summary: "Grid SWAP = I - 2*singlet low-rank decomposition yields e(9K^16) <= 0.9*e(K) + O(1/K), driving the exponent to o(n) asymptotically."
+    status: partial
+    discovered_in: session-2026-11-23
+
+  - id: q-eth-to-root
+    from: eth-lean-2026
+    to: p-vs-np-root
+    question: "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or break practical cryptography?"
+    answer_summary: "No — 2^o(n) is still super-polynomial (not P), crossover exceeds 2^(10^9) variables, and independent academic review is still ongoing."
+    status: answered
+    discovered_in: session-2026-11-23
+
+  - id: q-xor-to-lowrank
+    from: xor-gf2
+    to: low-rank-open
+    question: "Can we detect hidden GF(2) XOR-linear islands inside mixed 3-SAT formulas and solve those layers in O(n^3)?"
+    answer_summary: "Open Milestone 4 hybrid idea: extract parity subsystems before handing non-linear clauses to CDCL / tensor contraction."
+    status: open
+    discovered_in: handoff-google-doc
