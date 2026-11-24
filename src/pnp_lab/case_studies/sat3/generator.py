@@ -108,3 +108,28 @@ def reduce_3coloring_to_3sat(n_vertices: int, edges: List[Edge]) -> Tuple[CNF, i
             clauses.append((-var_id(u, c), -var_id(v, c), -var_id(v, c)))
 
     return clauses, 3 * n_vertices
+
+
+def generate_banded_3sat(
+    n_vars: int,
+    bandwidth: int = 8,
+    ratio: float = 3.2,
+    seed: int = 42,
+) -> CNF:
+    """Generate a structured 3-SAT formula where each clause stays inside a local variable window.
+
+    Models hardware circuits, grids, and spatial constraints with bounded treewidth <= bandwidth,
+    highlighting when Tensor-Network Contraction (#3-SAT) beats All-Lines Matmul by orders of magnitude.
+    """
+    if n_vars < 3 or bandwidth < 3:
+        raise ValueError("generate_banded_3sat requires n_vars >= 3 and bandwidth >= 3")
+    bw = min(bandwidth, n_vars)
+    rng = random.Random(seed)
+    n_clauses = int(round(n_vars * ratio))
+    clauses: CNF = []
+    for _ in range(n_clauses):
+        start = rng.randint(1, n_vars - bw + 1)
+        vars_in_clause = rng.sample(range(start, start + bw), 3)
+        clause: Clause = tuple(v if rng.random() < 0.5 else -v for v in vars_in_clause)
+        clauses.append(clause)
+    return clauses

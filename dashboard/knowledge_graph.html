@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Question-Driven Inquiry Knowledge Graph</title>
+  <title>P vs. NP — Inquiry Knowledge Graph (v2 · 25 Nodes · 31 Questions)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -18,25 +18,30 @@
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph</span>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+          <span>Inquiry Knowledge Graph v2</span>
           <span>•</span>
-          <span>Source: wiki/graph/knowledge_graph.yaml</span>
+          <span>25 Nodes · 31 Driving Questions</span>
+          <span>•</span>
+          <span>M2 CDCL · M3 Tensor #3-SAT · Lean 4.14.0 LIVE</span>
         </div>
-        <h1 class="text-xl font-bold mt-0.5">P vs. NP Knowledge Graph — Concepts as Nodes, Questions as Connections</h1>
+        <h1 class="text-xl font-bold mt-0.5">P vs. NP Knowledge Graph — Concepts, Builds &amp; Next Frontiers</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-          Click any <strong>node</strong> to see what questions led us there and what questions branched out. Click any <strong>edge or ? badge</strong> to read the driving question &amp; answer. Drag nodes to rearrange.
+          Extended with our Reddit &amp; 2026 3-SAT paper study plus our live builds. Click any <strong>node</strong> or <strong>? edge</strong> to trace how ideas connect and see what to explore next.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <button onclick="focusNode('linear-matmul')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:opacity-90">
-          Focus: Linear Matmul Trail
+        <button onclick="showOpenFrontiers()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--background)] text-[var(--error)] hover:opacity-90">
+          Show Open Frontiers (Next)
+        </button>
+        <button onclick="focusNode('cdcl-frontier')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:opacity-90">
+          Focus: CDCL (M2)
         </button>
         <button onclick="toggleComposer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
-          + Add Question / Node
+          + Add Question
         </button>
-        <button onclick="resetLayout()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          Reset Layout
+        <button onclick="resetAll()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          Reset
         </button>
       </div>
     </header>
@@ -46,76 +51,73 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (17 nodes)</option>
-          <option value="p-vs-np">Main: P vs. NP</option>
-          <option value="cs01-3sat">CS-01: 3-SAT &amp; Linear Matmul</option>
+          <option value="all">All Areas (24 nodes)</option>
+          <option value="p-vs-np">Main: P vs. NP &amp; VP vs. VNP</option>
+          <option value="cs01-3sat">CS-01: 3-SAT, Matmul, CDCL, 1-RSB</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
-          <option value="cs03-graph-coloring">CS-03: Graph 3-Coloring</option>
-          <option value="cs04-sharp-3sat">CS-04: #3-SAT &amp; Tensors</option>
+          <option value="cs03-graph-coloring">CS-03: 3-Coloring &amp; DRAT Encodings</option>
+          <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors &amp; FTNMP</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: ETH &amp; Lean 4</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 &amp; ETH Frontier</option>
         </select>
 
-        <span class="font-semibold text-[var(--muted-foreground)] ml-2">Questions:</span>
+        <span class="font-semibold text-[var(--muted-foreground)] ml-1">Questions:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Statuses</option>
-          <option value="answered">Answered Only</option>
+          <option value="all">All Statuses (29)</option>
+          <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
-          <option value="open">Open Frontiers Only</option>
+          <option value="open">Open Frontiers Only (Next)</option>
         </select>
 
-        <input id="search-input" type="text" placeholder="Search concepts or questions (e.g. matrix, XOR, ETH)..."
+        <input id="search-input" type="text" placeholder="Search (e.g. CDCL, tensor, parity, DRAT, Lean, VP)..."
           oninput="renderAll()"
-          class="ml-1 w-60 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+          class="ml-1 w-64 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]" />
       </div>
 
-      <!-- Legend -->
       <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)] font-mono">
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--success)"></span>Answered Q</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning)"></span>Partial Q</span>
-        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--error)"></span>Open Frontier Q</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--success)"></span>Answered / Built</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning)"></span>Partial</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--error)"></span>Open Frontier</span>
       </div>
     </div>
 
-    <!-- Main Workspace: Graph Canvas + Inquiry Inspector -->
+    <!-- Main Workspace: SVG Graph + Inspector -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-
-      <!-- Interactive SVG Graph -->
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">17 nodes · 20 question edges</span>
-          <span>Tip: click a <span class="font-mono font-bold text-[var(--foreground)]">?</span> on any arrow to inspect the exact question</span>
+          <span id="graph-stats" class="font-mono">24 nodes · 29 question edges</span>
+          <span>Dashed nodes = Open Research Frontiers to explore next · Drag any node</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
-          <svg id="graph-svg" viewBox="0 0 980 650" class="w-full h-[560px] block"></svg>
+          <svg id="graph-svg" viewBox="0 0 1040 690" class="w-full h-[590px] block"></svg>
         </div>
       </div>
 
-      <!-- Right Side Inspector Panel -->
-      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-h-[590px] flex flex-col justify-between">
+      <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-h-[620px] flex flex-col justify-between">
         <div id="inspector-content" class="space-y-4"></div>
 
-        <!-- Quick Jump Pills -->
         <div class="pt-3 border-t border-[var(--border)] space-y-1.5">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Quick Jump to Key Hubs:</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Quick Jump (New Builds &amp; Key Trails):</div>
           <div class="flex flex-wrap gap-1.5 text-xs">
-            <button onclick="focusNode('p-vs-np-root')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">P vs. NP</button>
-            <button onclick="focusNode('sat3-switches')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">3-SAT</button>
             <button onclick="focusNode('linear-matmul')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">Linear Matmul</button>
-            <button onclick="focusNode('dpll-backtracking')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">DPLL</button>
-            <button onclick="focusNode('tensor-sharp3sat')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">#3-SAT Tensors</button>
-            <button onclick="focusNode('eth-lean-2026')" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">ETH / Lean 4</button>
+            <button onclick="focusNode('cdcl-frontier')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">M2: CDCL</button>
+            <button onclick="focusNode('tensor-sharp3sat')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">M3: Tensor #3-SAT</button>
+            <button onclick="focusNode('lean-resolution-phase2')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 Phase 2</button>
+            <button onclick="focusNode('cdcl-parity-er')" class="px-2 py-1 rounded border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">CDCL(⊕) &amp; ER</button>
+            <button onclick="focusNode('clustering-1rsb-sp')" class="px-2 py-1 rounded border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">1-RSB / SP</button>
+            <button onclick="focusNode('drat-encoding-design')" class="px-2 py-1 rounded border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">DRAT Encodings</button>
+            <button onclick="focusNode('vp-vs-vnp')" class="px-2 py-1 rounded border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">VP vs. VNP</button>
           </div>
         </div>
       </aside>
     </div>
 
-    <!-- Optional Live Composer Drawer -->
+    <!-- Live Composer Drawer -->
     <section id="composer-panel" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 space-y-3">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-sm font-bold">Add a New Question &amp; Concept Node (Live Preview + YAML Export)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Branch a new inquiry trail off any existing node and copy the validated YAML block into `wiki/graph/knowledge_graph.yaml`.</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Branch a new inquiry trail off any node and copy the YAML snippet into `wiki/graph/knowledge_graph.yaml`.</p>
         </div>
         <button onclick="toggleComposer()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-2 py-1">Close ✕</button>
       </div>
@@ -127,19 +129,19 @@
           </label>
           <label class="block">
             <span class="text-[var(--muted-foreground)]">Driving Question (must end with ?)</span>
-            <input id="new-question" type="text" placeholder="e.g., Can quantum amplitude amplification beat 2^(n/2) on 3-SAT?"
+            <input id="new-question" type="text" placeholder="e.g., How does WalkSAT local search behave near alpha = 4.2?"
               class="mt-1 w-full bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5 text-[var(--foreground)]" />
           </label>
           <div class="grid grid-cols-2 gap-2">
             <label class="block">
               <span class="text-[var(--muted-foreground)]">New Target Node Label</span>
-              <input id="new-label" type="text" placeholder="e.g., Grover Quantum Search"
+              <input id="new-label" type="text" placeholder="e.g., WalkSAT Local Search"
                 class="mt-1 w-full bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5 text-[var(--foreground)]" />
             </label>
             <label class="block">
               <span class="text-[var(--muted-foreground)]">Question Status</span>
               <select id="new-status" class="mt-1 w-full bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1.5 text-[var(--foreground)]">
-                <option value="open">open (Frontier to explore)</option>
+                <option value="open">open (Frontier)</option>
                 <option value="partial">partial (In progress)</option>
                 <option value="answered">answered (Explored)</option>
               </select>
@@ -167,91 +169,132 @@
   </div>
 
   <script>
+    const W = 1040, H = 690;
     const INITIAL_NODES = [
       { id: "p-vs-np-root", label: "P vs. NP (Main Area)", area: "p-vs-np", kind: "root", depth: "deep",
         summary: "Does every problem whose solution can be verified in polynomial time (NP) also have a polynomial-time solver (P)?",
         takeaway: "All six case studies probe one exact boundary on this map: P vs. NP-Complete, Karp reductions, #P counting, NP-Hard beyond NP, and 2^o(n).",
-        wiki: "wiki/overview/p-vs-np-map.md", code: null, x: 490, y: 52 },
+        wiki: "wiki/overview/p-vs-np-map.md", code: null, x: 495, y: 46 },
 
       { id: "sat3-switches", label: "3-SAT: Switches & Padlocks", area: "cs01-3sat", kind: "concept", depth: "deep",
         summary: "n binary switches and m 3-literal OR padlocks in series. Checking a key takes O(m); finding one faces 2^n states.",
         takeaway: "Canonical NP-Complete anchor (Cook-Levin 1971): crack 3-SAT in polynomial time and P = NP.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "src/pnp_lab/case_studies/sat3/verifier.py", x: 420, y: 158 },
+        wiki: "wiki/case-studies/cs01-3sat.md", code: "src/pnp_lab/case_studies/sat3/verifier.py", x: 435, y: 145 },
 
       { id: "cliff-2sat", label: "2-SAT Implication Graph (P)", area: "cs02-tractable-twins", kind: "solver", depth: "deep",
         summary: "Every 2-clause (a ∨ b) becomes forced chains (¬a → b, ¬b → a), decided in O(n+m) via Strongly Connected Components.",
-        takeaway: "Benchmarked at n=500 in 2.22 ms. No conditional branching = linear time.",
-        wiki: "wiki/case-studies/cs02-tractable-twins.md", code: "src/pnp_lab/case_studies/sat3/solvers/two_sat.py", x: 135, y: 158 },
+        takeaway: "Benchmarked at n=500 in 2.26 ms. No conditional branching = linear time.",
+        wiki: "wiki/case-studies/cs02-tractable-twins.md", code: "src/pnp_lab/case_studies/sat3/solvers/two_sat.py", x: 135, y: 132 },
 
       { id: "xor-gf2", label: "3-XOR-SAT & GF(2) Linearity", area: "cs02-tractable-twins", kind: "solver", depth: "deep",
         summary: "Replacing inclusive OR with XOR parity enables O(n³) Gaussian elimination over GF(2).",
-        takeaway: "Benchmarked at n=500 in 25.68 ms. Inclusive OR introduces non-linear terms (xy, xz, yz, xyz) that shatter row reduction.",
-        wiki: "wiki/case-studies/cs02-tractable-twins.md", code: "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py", x: 135, y: 285 },
+        takeaway: "Benchmarked at n=500 in 27.69 ms. Inclusive OR creates non-linear terms (xy, xz, yz, xyz) that shatter row reduction.",
+        wiki: "wiki/case-studies/cs02-tractable-twins.md", code: "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py", x: 135, y: 248 },
 
       { id: "graph-3coloring", label: "Graph 3-Coloring Reduction", area: "cs03-graph-coloring", kind: "mechanism", depth: "deep",
         summary: "2-Coloring is O(V+E) BFS, while 3-Coloring compiles mechanically into 3-SAT with 3|V| vars and 4|V|+3|E| clauses.",
-        takeaway: "Verified on K3 (SAT), K4 (UNSAT), and C5 (SAT). Demonstrates horizontal NP-Complete equivalence.",
-        wiki: "wiki/case-studies/cs03-graph-coloring-reduction.md", code: "src/pnp_lab/case_studies/sat3/generator.py", x: 150, y: 425 },
+        takeaway: "Verified on K3 (SAT), K4 (UNSAT), and C5 (SAT). Proves cross-domain NP-Completeness.",
+        wiki: "wiki/case-studies/cs03-graph-coloring-reduction.md", code: "src/pnp_lab/case_studies/sat3/generator.py", x: 120, y: 372 },
 
       { id: "phase-transition", label: "Phase Transition (α ≈ 4.26)", area: "cs01-3sat", kind: "mechanism", depth: "deep",
         summary: "Random 3-SAT transitions sharply from ~100% SAT (α < 4.0) to ~100% UNSAT (α > 4.5) right around α = m/n ≈ 4.26.",
         takeaway: "Measured at n=24 (25 seeds/α): SAT drops 100% → 68% → 0% while median DPLL nodes peak at 56.0 around α=4.40.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "benchmarks/run_scaling.py", x: 330, y: 290 },
+        wiki: "wiki/case-studies/cs01-3sat.md", code: "benchmarks/run_scaling.py", x: 315, y: 250 },
+
+      { id: "clustering-1rsb-sp", label: "1-RSB Clustering & Survey Prop.", area: "cs01-3sat", kind: "open_frontier", depth: "medium",
+        summary: "Statistical physics shows solutions shatter into disconnected clusters around α_d ≈ 3.92 before α_c ≈ 4.26; Survey Propagation solves N=10^5 random 3-SAT.",
+        takeaway: "Open exploration: visualize frozen backbone clusters and compare message-passing SP against CDCL near α = 4.2.",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 255, y: 345 },
 
       { id: "sparse-column-lock", label: "Sparse Matrix & Column-Lock", area: "cs01-3sat", kind: "concept", depth: "medium",
         summary: "Viewing 3-SAT as an m×n sparse matrix (+1/-1/0) frames solving as pathfinding where no column can lock +1 and -1 simultaneously.",
-        takeaway: "Bridges combinatorial Boolean logic directly to matrix algebra and pathfinding intuitions.",
-        wiki: "wiki/overview/exploration-history.md", code: null, x: 560, y: 235 },
+        takeaway: "Bridges combinatorial logic to linear-algebra and pathfinding intuitions.",
+        wiki: "wiki/overview/exploration-history.md", code: null, x: 575, y: 208 },
 
       { id: "self-attention-analogy", label: "Self-Attention & KV-Cache", area: "cs01-3sat", kind: "concept", depth: "medium",
-        summary: "Transformer self-attention dynamically pairs clauses in O(m²) to eliminate historical search-path amnesia.",
-        takeaway: "Attention improves heuristic clause correlation, but O(m²) cannot eliminate 2^n combinatorial branch multiplicity.",
-        wiki: "wiki/overview/exploration-history.md", code: null, x: 740, y: 218 },
+        summary: "Transformer self-attention dynamically pairs clauses in O(m²) to eliminate search-path amnesia.",
+        takeaway: "Attention improves heuristic clause correlation, but O(m²) cannot erase 2^n branch multiplicity.",
+        wiki: "wiki/overview/exploration-history.md", code: null, x: 755, y: 195 },
 
       { id: "linear-matmul", label: "All-Lines Linear Matmul (A@B=C)", area: "cs01-3sat", kind: "solver", depth: "deep",
         summary: "Evaluates every possible assignment simultaneously via A_(m×2n) @ B_(2n×2^n) = C_(m×2^n), keeping columns where all m rows ≥ 1.",
-        takeaway: "Exact parallel evaluation verified across 50 seeds (n=4..14); provides ground-truth parity and exact #3-SAT counts for small n.",
-        wiki: "wiki/overview/exploration-history.md", code: "src/pnp_lab/case_studies/sat3/solvers/matmul.py", x: 600, y: 355 },
+        takeaway: "Exact parallel evaluation verified across 50 seeds (n=4..14), giving ground-truth parity and exact #3-SAT counts for small n.",
+        wiki: "wiki/overview/exploration-history.md", code: "src/pnp_lab/case_studies/sat3/solvers/matmul.py", x: 620, y: 312 },
 
       { id: "ram-oom-wall", label: "O(2^n) RAM Explosion Wall", area: "cs01-3sat", kind: "barrier", depth: "deep",
         summary: "Materializing all 2^n columns of B and C doubles memory per variable: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45.",
         takeaway: "Linearizing SAT into one dense GEMM trades exponential time for an even harsher exponential RAM wall.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "data/benchmark_results.json", x: 845, y: 360 },
+        wiki: "wiki/case-studies/cs01-3sat.md", code: "data/benchmark_results.json", x: 845, y: 306 },
 
       { id: "sharding-limit", label: "Sharding Limit (log₂ K Wall)", area: "cs01-3sat", kind: "barrier", depth: "medium",
-        summary: "Partitioning the 2^n search tree across K parallel GPUs (Cube-and-Conquer) shaves at most log₂(K) variables off the exponent.",
+        summary: "Partitioning the 2^n search tree across K GPUs (Cube-and-Conquer) shaves at most log₂(K) variables off the exponent.",
         takeaway: "1,000,000 GPUs reduce effective scale by only ~20 variables—hardware parallelism cannot defeat 2^n.",
-        wiki: "wiki/overview/exploration-history.md", code: null, x: 865, y: 270 },
+        wiki: "wiki/overview/exploration-history.md", code: null, x: 915, y: 235 },
 
-      { id: "dpll-backtracking", label: "DPLL Backtracking + Unit Prop", area: "cs01-3sat", kind: "solver", depth: "deep",
+      { id: "dpll-backtracking", label: "DPLL Backtracking + Unit Prop.", area: "cs01-3sat", kind: "solver", depth: "deep",
         summary: "Depth-first search in O(n) stack space that immediately forces unit clauses and prunes dead subtrees.",
-        takeaway: "Solves n=45 at α=4.26 in 98.79 ms (473 nodes) where Linear Matmul would need ~25 PB RAM.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "src/pnp_lab/case_studies/sat3/solvers/dpll.py", x: 390, y: 445 },
+        takeaway: "Solves n=45 at α=4.26 in 105.17 ms (473 nodes) where Matmul would need ~25 PB RAM.",
+        wiki: "wiki/case-studies/cs01-3sat.md", code: "src/pnp_lab/case_studies/sat3/solvers/dpll.py", x: 420, y: 390 },
 
-      { id: "cdcl-frontier", label: "CDCL, 1-UIP & AI Solvers (AESAT)", area: "cs01-3sat", kind: "open_frontier", depth: "frontier",
-        summary: "Conflict-Driven Clause Learning (2-watched literals, 1-UIP backjumping, VSIDS) + 2025-2026 LLM-evolved solvers (AESAT, SATLUTION).",
-        takeaway: "Milestone 2 target: solve n=100 at α=4.26 in < 2.0s. Still bounded by Resolution lower bounds in worst case.",
-        wiki: "wiki/research/sat-literature-survey.md", code: null, x: 315, y: 565 },
+      { id: "cdcl-frontier", label: "M2: CDCL (2-WL, 1-UIP, VSIDS)", area: "cs01-3sat", kind: "solver", depth: "deep",
+        summary: "Milestone 2 BUILT & VERIFIED: Conflict-Driven Clause Learning with 2-watched literals, 1-UIP learning, backjumping, VSIDS, phase saving, and Luby restarts.",
+        takeaway: "Measured: solves n=100 at α=4.26 in 43.50 ms (288 conflicts, 287 learned clauses) and 100% parity across 50 seeds!",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: "src/pnp_lab/case_studies/sat3/solvers/cdcl.py", x: 365, y: 502 },
 
-      { id: "tensor-sharp3sat", label: "#3-SAT Tensor Contraction", area: "cs04-sharp-3sat", kind: "open_frontier", depth: "medium",
-        summary: "Representing clauses as 2×2×2 local tensors and contracting them smartly instead of materializing all 2^n Matmul columns.",
-        takeaway: "Milestone 3 target (n ≤ 30 under 500 MB RAM). Connects linear algebra directly to #P-Complete counting and Oct 2026 ETH proofs.",
-        wiki: "wiki/case-studies/cs04-sharp-3sat-tensors.md", code: "src/pnp_lab/case_studies/sat3/solvers/matmul.py", x: 605, y: 485 },
+      { id: "cdcl-parity-er", label: "CDCL(⊕) & Extended Resolution", area: "cs01-3sat", kind: "open_frontier", depth: "frontier",
+        summary: "2026 breakthroughs (CDCL(⊕) arXiv:2605.15002; SAT 2026 gate factoring; LMCS 2026 ERCL) break pure Resolution's exponential lower bounds by adding F₂ parity & auxiliary variables.",
+        takeaway: "Directly fuses our CS-01 (CDCL) and CS-02 (3-XOR-SAT GF(2)) into a stronger proof system.",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 140, y: 500 },
+
+      { id: "drat-encoding-design", label: "DRAT Proof-Guided Encodings", area: "cs03-graph-coloring", kind: "open_frontier", depth: "frontier",
+        summary: "Oct 2026 AWS/Freiburg/Oxford study analyzed DRAT proof traces to spot bottleneck variables and redesign CNF encodings for up to 64× speedup.",
+        takeaway: "Open next step: emit RUP/DRAT traces from cdcl.py and verify them directly with our Lean 4 Resolution kernel!",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 185, y: 615 },
+
+      { id: "ai-guided-sat", label: "AI-Guided CDCL vs. Direct LLMs", area: "cs01-3sat", kind: "concept", depth: "medium",
+        summary: "2026 studies show direct LLM SAT prompting fails on UNSAT (arXiv:2605.28602), while LLM-evolved heuristics (AESAT, SATLUTION) and GNN/RL branching (SAT-ACT) set records.",
+        takeaway: "Use AI to evolve symbolic solver code & branching heuristics, never as an unverified direct SAT oracle.",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 430, y: 625 },
+
+      { id: "tensor-sharp3sat", label: "M3: #3-SAT Tensor Contraction", area: "cs04-sharp-3sat", kind: "solver", depth: "deep",
+        summary: "Milestone 3 BUILT & VERIFIED: local 2×2×2 clause tensors contracted in greedy min-rank variable elimination order for exact #3-SAT model counting.",
+        takeaway: "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 19.04 ms using 0.007 MB RAM vs. ~524 TB for Matmul; 30/30 exact parity!",
+        wiki: "wiki/case-studies/cs04-sharp-3sat-tensors.md", code: "src/pnp_lab/case_studies/sat3/solvers/tensor_counter.py", x: 645, y: 432 },
+
+      { id: "ftnmp-hybrid", label: "FTNMP: Tensor + Message Passing", area: "cs04-sharp-3sat", kind: "open_frontier", depth: "frontier",
+        summary: "Phys. Rev. E (2024) pinches short factor-graph loops into exact local tensors while passing Belief Propagation messages across long loops.",
+        takeaway: "Solves the high-treewidth RAM ceiling of exact tensor contraction on large random 3-SAT graphs.",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 895, y: 418 },
 
       { id: "low-rank-open", label: "Open: Low-Rank / Structured SAT", area: "cs01-3sat", kind: "open_frontier", depth: "frontier",
-        summary: "Can low-rank decompositions, sparse block contractions, or hybrid XOR-linear extraction accelerate structured real-world 3-SAT?",
+        summary: "Can low-rank decompositions, sparse block contractions, or hybrid XOR-linear extraction speed up structured real-world 3-SAT?",
         takeaway: "Unexplored research branch emerging directly from All-Lines Matmul & GF(2) linearity.",
-        wiki: "wiki/case-studies/cs04-sharp-3sat-tensors.md", code: null, x: 830, y: 470 },
+        wiki: "wiki/case-studies/cs04-sharp-3sat-tensors.md", code: null, x: 880, y: 525 },
 
       { id: "np-hard-outside-np", label: "NP-Hard Beyond NP (TQBF/Halting)", area: "cs05-np-hard-beyond-np", kind: "concept", depth: "medium",
         summary: "Problems at least as hard as NP-Complete with NO polynomial-time verifier (TSP-Opt, TQBF in PSPACE, Halting Undecidable).",
         takeaway: "Anchors the outer ceiling of NP: NP-Hard ≠ NP-Complete, and undecidable NP-Hard problems can never be in P.",
-        wiki: "wiki/case-studies/cs05-np-hard-beyond-np.md", code: null, x: 840, y: 98 },
+        wiki: "wiki/case-studies/cs05-np-hard-beyond-np.md", code: null, x: 870, y: 92 },
+
+      { id: "vp-vs-vnp", label: "Algebraic VP ≠ VNP (Nov 2026 Claims)", area: "p-vs-np", kind: "formal_proof", depth: "medium",
+        summary: "Nov 23, 2026: Anthropic (70p, 73k Lean lines, > m^(c*(log m)^(1/3)) + border VPBar) & OpenAI (30p, 440k Lean lines) claimed proofs of Valiant's 1979 VP ≠ VNP over every field; human audit pending.",
+        takeaway: "Algebraic twin of P vs. NP (Determinant in VP vs. Permanent/HC in VNP). Does NOT settle P vs. NP, but clears a 47-year prerequisite lower-bound barrier if Statement.lean checks out.",
+        wiki: "wiki/research/vp-vs-vnp-2026-analysis.md", code: null, x: 675, y: 95 },
+
+      { id: "lean-resolution-phase2", label: "Lean 4 Ph.2: Resolution Soundness", area: "cs06-eth-lean-frontier", kind: "formal_proof", depth: "deep",
+        summary: "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness.",
+        takeaway: "14 kernel-verified theorems built live via `lake build` with zero sorry, zero custom axioms, and zero Classical.choice!",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: "lean/PnpLab/Resolution.lean", x: 565, y: 548 },
 
       { id: "eth-lean-2026", label: "Oct 2026 ETH & Lean 4 Audit", area: "cs06-eth-lean-frontier", kind: "formal_proof", depth: "deep",
         summary: "Concurrent OpenAI (#378) and Anthropic (MainResults.lean) claims proving #3-SAT in 2^o(n) via SWAP-singlet tensor recursion, checked in Lean 4.",
-        takeaway: "Disputed / peer review pending. Crossover > 2^(10^9) vars; refuting ETH does not imply P = NP. Drives our PnpLab Lean 4 testbed.",
-        wiki: "wiki/case-studies/cs06-eth-lean-frontier.md", code: "lean/PnpLab/Basic.lean", x: 655, y: 590 }
+        takeaway: "Disputed / peer review pending. Crossover > 2^(10^9) vars; does not imply P=NP or even NP=SUBEXP (super-linear reductions).",
+        wiki: "wiki/case-studies/cs06-eth-lean-frontier.md", code: "lean/PnpLab/Basic.lean", x: 755, y: 632 },
+
+      { id: "lean-readability-crisis", label: "AI Lean Readability & Swarm Steering", area: "cs06-eth-lean-frontier", kind: "concept", depth: "medium",
+        summary: "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): kernel-valid AI proofs can be bloated/unreadable, obscuring intuition and reproducible agent workflows.",
+        takeaway: "Validates pnp-lab's core rule: pair clean Lean proofs with visual human intuition, transparent agent protocols, and zero bloat.",
+        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 545, y: 645 }
     ];
 
     const INITIAL_EDGES = [
@@ -261,6 +304,12 @@
       { id: "q-root-to-nphard", from: "p-vs-np-root", to: "np-hard-outside-np", status: "answered",
         question: "Which hard problems can NEVER be defined as P because they don't even sit inside NP?",
         answer: "NP-Hard problems lacking O(poly(n)) verifiers: Optimal TSP, TQBF (PSPACE), and the undecidable Halting Problem." },
+      { id: "q-root-to-vpvnp", from: "p-vs-np-root", to: "vp-vs-vnp", status: "partial",
+        question: "What did Anthropic & OpenAI claim on Nov 23, 2026 about VP ≠ VNP, and does it solve P vs. NP?",
+        answer: "Claimed quasipolynomial circuit lower bounds (> m^(c*(log m)^(1/3))) for HC & Permanent + border closure in Lean 4 (no human check yet). Does NOT settle P vs. NP, but is a major algebraic stepping stone." },
+      { id: "q-vpvnp-to-tensors", from: "vp-vs-vnp", to: "tensor-sharp3sat", status: "answered",
+        question: "How does Determinant (VP) vs. Permanent (VNP) mirror our own 3-XOR-SAT (P) vs. #3-SAT (#P) lab experiments?",
+        answer: "Determinant & 3-XOR-SAT exploit sign/GF(2) cancellation for O(n³) Gaussian elimination; Permanent & #3-SAT lack cancellation and are #P-Complete." },
       { id: "q-3sat-to-2sat", from: "sat3-switches", to: "cliff-2sat", status: "answered",
         question: "Why does dropping from 3 literals per padlock to 2 suddenly collapse exponential search into linear time?",
         answer: "2-SAT clauses become forced implications (¬a → b) solvable by Tarjan/Kosaraju SCC in O(n+m) with zero branching." },
@@ -273,6 +322,9 @@
       { id: "q-3sat-to-phase", from: "sat3-switches", to: "phase-transition", status: "answered",
         question: "Are all random 3-SAT formulas equally hard, or is there a sharp difficulty spike?",
         answer: "Difficulty spikes sharply around α = m/n ≈ 4.26 where SAT probability plunges from ~100% to ~0%." },
+      { id: "q-phase-to-1rsb", from: "phase-transition", to: "clustering-1rsb-sp", status: "open",
+        question: "Does anything dramatic happen to the geometry of solutions BEFORE the α ≈ 4.26 SAT/UNSAT cliff?",
+        answer: "Yes! Around α_d ≈ 3.92 solutions shatter into disconnected 1-RSB clusters; Survey Propagation navigates them up to N=10^5." },
       { id: "q-3sat-to-sparse", from: "sat3-switches", to: "sparse-column-lock", status: "answered",
         question: "Can we view 3-SAT as sparse matrix pathfinding rather than logic syntax?",
         answer: "Yes: an m×n matrix (+1/-1/0) with a Column-Lock rule forbidding simultaneous +1 and -1 in any variable column." },
@@ -293,34 +345,58 @@
         answer: "K workers shave only log₂(K) variables: 10^6 GPUs buy only ~20 variables before hitting the exact same exponential wall." },
       { id: "q-matmul-to-dpll", from: "linear-matmul", to: "dpll-backtracking", status: "answered",
         question: "Instead of materializing all 2^n lines in RAM, what happens if we explore one branch at a time and force unit clauses?",
-        answer: "DPLL backtracking uses O(n) stack space and solves n=45 at α=4.26 in 98.79 ms (473 nodes) vs. ~25 PB for Matmul." },
-      { id: "q-matmul-to-tensors", from: "linear-matmul", to: "tensor-sharp3sat", status: "partial",
+        answer: "DPLL backtracking uses O(n) stack space and solves n=45 at α=4.26 in 105.17 ms (473 nodes) vs. ~25 PB for Matmul." },
+      { id: "q-matmul-to-tensors", from: "linear-matmul", to: "tensor-sharp3sat", status: "answered",
         question: "Can we keep the linear-algebra / matrix viewpoint without building B_(2n×2^n) by contracting small local tensors instead?",
-        answer: "Yes — each clause is a 2×2×2 tensor; smart contraction order compresses the state space for exact #3-SAT (Milestone 3)." },
+        answer: "Built & verified (M3): greedy min-rank contraction counts n=40 banded 3-SAT in 19.04 ms and 0.007 MB RAM (75B× less than Matmul)!" },
+      { id: "q-tensors-to-ftnmp", from: "tensor-sharp3sat", to: "ftnmp-hybrid", status: "open",
+        question: "When dense random 3-SAT graphs have high treewidth and hit tensor-rank RAM limits, how can we scale further?",
+        answer: "FTNMP (Phys. Rev. E 2024) contracts short loops exactly with tensors and passes Belief Propagation messages over long loops." },
       { id: "q-matmul-to-lowrank", from: "linear-matmul", to: "low-rank-open", status: "open",
         question: "Within structured linear-algebraic SAT, can low-rank / sparse block factorization or XOR-subsystem extraction beat brute force on real benchmarks?",
         answer: "Open research thread: combine GF(2) linear extraction with low-rank tensor compression on structured instances." },
       { id: "q-phase-to-dpll", from: "phase-transition", to: "dpll-backtracking", status: "answered",
         question: "How does DPLL node count behave right across the α ≈ 4.26 cliff?",
         answer: "Measured at n=24: median nodes jump from 15 (α=3.0) to 56 (α=4.40), then fall to 37 in Easy-UNSAT (α=6.0)." },
-      { id: "q-dpll-to-cdcl", from: "dpll-backtracking", to: "cdcl-frontier", status: "partial",
-        question: "Why does basic DPLL stall past n ~ 60, and how do CDCL (1-UIP, VSIDS) & LLM-evolved solvers (AESAT/SATLUTION) scale further?",
-        answer: "Learning conflict clauses prunes repeated dead subtrees; Milestone 2 targets CDCL for n=100 at α=4.26 in < 2.0s." },
+      { id: "q-dpll-to-cdcl", from: "dpll-backtracking", to: "cdcl-frontier", status: "answered",
+        question: "Why does basic DPLL stall past n ~ 60, and how does CDCL (2-watched literals, 1-UIP learning, VSIDS) scale past n = 100?",
+        answer: "Built & verified (M2): CDCL learns conflict clauses and backjumps, solving n=100 at α=4.26 in 43.50 ms (288 conflicts)." },
+      { id: "q-cdcl-to-parity-er", from: "cdcl-frontier", to: "cdcl-parity-er", status: "open",
+        question: "Because CDCL is trapped inside the Resolution proof system, how are 2026 solvers breaking past Resolution lower bounds?",
+        answer: "CDCL(⊕) adds native GF(2) parity reasoning (Res(⊕)), and SAT 2026 gate-factoring / ERCL adds auxiliary variables for Extended Resolution." },
+      { id: "q-xor-to-cdcl-parity", from: "xor-gf2", to: "cdcl-parity-er", status: "open",
+        question: "Can we fuse our O(n³) GF(2) Gaussian elimination solver directly into CDCL propagation?",
+        answer: "Yes — that is the exact architecture of CDCL(⊕) (arXiv:2605.15002), a high-value Milestone 4 experiment for pnp-lab." },
+      { id: "q-3col-to-drat", from: "graph-3coloring", to: "drat-encoding-design", status: "open",
+        question: "Does the exact way we encode a problem into 3-SAT change how fast CDCL solves it?",
+        answer: "Dramatically! Oct 2026 DRAT trace analysis found carry-propagation bottlenecks and redesigned encodings for up to 64× speedup." },
+      { id: "q-cdcl-to-drat", from: "cdcl-frontier", to: "drat-encoding-design", status: "open",
+        question: "Can we inspect which learned clauses bottleneck CDCL and emit machine-checkable UNSAT proofs?",
+        answer: "Open next step: emit RUP/DRAT proof logs from cdcl.py and check them directly against our Lean 4 Resolution theorems." },
+      { id: "q-cdcl-to-ai", from: "cdcl-frontier", to: "ai-guided-sat", status: "answered",
+        question: "Should we replace CDCL with an LLM directly, or use AI to evolve CDCL heuristics?",
+        answer: "Direct LLM prompting fails on UNSAT (arXiv:2605.28602); AI wins by evolving symbolic heuristics (AESAT/SATLUTION) & guiding branching (SAT-ACT)." },
+      { id: "q-cdcl-to-lean-res", from: "cdcl-frontier", to: "lean-resolution-phase2", status: "answered",
+        question: "How do we mathematically prove that CDCL's learned conflict clauses never discard a valid solution or falsely claim UNSAT?",
+        answer: "Built & kernel-checked in Lean 4.14.0 (`PnpLab/Resolution.lean`): proved `resolution_sound`, `learned_clause_preserves_sat`, and `unsat_of_resDeriv_empty`!" },
+      { id: "q-lean-res-to-eth", from: "lean-resolution-phase2", to: "eth-lean-2026", status: "partial",
+        question: "How does verifying local Resolution soundness scale up to auditing 50-page asymptotic complexity proofs like the Oct 2026 ETH claims?",
+        answer: "The same TCB hygiene applies (zero sorry, standard axioms, finite alphabet guards), plus human audit of paper-to-Lean statement fidelity." },
+      { id: "q-lean-res-to-readability", from: "lean-resolution-phase2", to: "lean-readability-crisis", status: "answered",
+        question: "If AI swarms can generate 17M lines of kernel-valid Lean code (like Alpöge's Nov 2026 Riemann proof), why isn't kernel acceptance alone enough for real research?",
+        answer: "Kernel-valid Lean can still be bloated and unreadable; math must teach intuition and share reproducible agent-steering workflows—validating pnp-lab's clean Lean + LLM Wiki design." },
       { id: "q-tensors-to-eth", from: "tensor-sharp3sat", to: "eth-lean-2026", status: "partial",
         question: "How did the Oct 2026 OpenAI & Anthropic Lean 4 proofs use tensor-network contraction to claim a 2^o(n) #3-SAT algorithm?",
         answer: "Grid SWAP = I − 2·singlet low-rank decomposition yields e(9K^16) ≤ 0.9·e(K) + O(1/K), driving the exponent to o(n) asymptotically." },
       { id: "q-eth-to-root", from: "eth-lean-2026", to: "p-vs-np-root", status: "answered",
-        question: "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or break practical cryptography?",
-        answer: "No — 2^o(n) is still super-polynomial (not P), crossover exceeds 2^(10^9) variables, and independent academic review is ongoing." },
-      { id: "q-xor-to-lowrank", from: "xor-gf2", to: "low-rank-open", status: "open",
-        question: "Can we detect hidden GF(2) XOR-linear islands inside mixed 3-SAT formulas and solve those layers in O(n³)?",
-        answer: "Open Milestone 4 hybrid idea: extract parity subsystems before handing non-linear clauses to CDCL / tensor contraction." }
+        question: "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or even prove NP = SUBEXP?",
+        answer: "No to both — 2^o(n) is super-polynomial (not P), super-linear Cook-Levin reductions block NP=SUBEXP, and crossover exceeds 2^(10^9) vars." }
     ];
 
     let nodes = INITIAL_NODES.map(n => ({ ...n }));
     let edges = INITIAL_EDGES.map(e => ({ ...e }));
-    let selectedType = "node"; // "node" | "edge"
-    let selectedId = "linear-matmul"; // Default focus on the exact example user asked for!
+    let selectedType = "node";
+    let selectedId = "cdcl-frontier";
     let draggingNode = null;
     let dragOffset = { x: 0, y: 0 };
 
@@ -363,7 +439,19 @@
       renderAll();
     }
 
-    function resetLayout() {
+    function showOpenFrontiers() {
+      document.getElementById("filter-area").value = "all";
+      document.getElementById("filter-status").value = "open";
+      document.getElementById("search-input").value = "";
+      selectedType = "node";
+      selectedId = "cdcl-parity-er";
+      renderAll();
+    }
+
+    function resetAll() {
+      document.getElementById("filter-area").value = "all";
+      document.getElementById("filter-status").value = "all";
+      document.getElementById("search-input").value = "";
       nodes.forEach(n => {
         const orig = INITIAL_NODES.find(o => o.id === n.id);
         if (orig) { n.x = orig.x; n.y = orig.y; }
@@ -397,24 +485,20 @@
       const nid = nodes.some(n => n.id === slug) ? slug + "-" + (nodes.length + 1) : slug;
       const fromNode = getNode(fromId) || nodes[0];
       const newNode = {
-        id: nid,
-        label,
-        area: fromNode.area,
+        id: nid, label, area: fromNode.area,
         kind: status === "open" ? "open_frontier" : "concept",
         depth: status === "open" ? "frontier" : "medium",
-        summary: answer,
-        takeaway: "Added interactively during graph exploration.",
-        wiki: fromNode.wiki,
-        code: null,
-        x: Math.min(890, Math.max(90, fromNode.x + 115)),
-        y: Math.min(600, Math.max(60, fromNode.y + 85))
+        summary: answer, takeaway: "Added interactively during graph exploration.",
+        wiki: fromNode.wiki, code: null,
+        x: Math.min(950, Math.max(90, fromNode.x + 115)),
+        y: Math.min(640, Math.max(55, fromNode.y + 80))
       };
       const eid = "q-" + fromId.slice(0, 10) + "-to-" + nid.slice(0, 12);
       const newEdge = { id: eid, from: fromId, to: nid, status, question: q, answer };
       nodes.push(newNode);
       edges.push(newEdge);
 
-      const yamlSnippet = `# Append to nodes: in wiki/graph/knowledge_graph.yaml
+      document.getElementById("yaml-output").textContent = `# Append to nodes: in wiki/graph/knowledge_graph.yaml
   - id: ${nid}
     label: "${label.replace(/"/g, '\\"')}"
     area: ${newNode.area}
@@ -423,8 +507,8 @@
     summary: "${answer.replace(/"/g, '\\"')}"
     key_takeaway: "Added during inquiry exploration."
     wiki_page: "${newNode.wiki}"
-    x: ${(newNode.x / 980).toFixed(2)}
-    y: ${(newNode.y / 650).toFixed(2)}
+    x: ${(newNode.x / W).toFixed(2)}
+    y: ${(newNode.y / H).toFixed(2)}
 
 # Append to edges: in wiki/graph/knowledge_graph.yaml
   - id: ${eid}
@@ -433,9 +517,8 @@
     question: "${q.replace(/"/g, '\\"')}"
     answer_summary: "${answer.replace(/"/g, '\\"')}"
     status: ${status}
-    discovered_in: session-2026-11-23`;
+    discovered_in: session-2026-11-24`;
 
-      document.getElementById("yaml-output").textContent = yamlSnippet;
       selectedType = "node";
       selectedId = nid;
       populateFromSelect();
@@ -443,8 +526,7 @@
     }
 
     function copyYaml() {
-      const txt = document.getElementById("yaml-output").textContent;
-      navigator.clipboard?.writeText(txt);
+      navigator.clipboard?.writeText(document.getElementById("yaml-output").textContent);
       const btn = document.getElementById("copy-btn");
       btn.textContent = "Copied ✓";
       setTimeout(() => btn.textContent = "Copy YAML", 1500);
@@ -477,7 +559,6 @@
         if (areaOk && qOk && statusFilter === "all") matchingNodeSet.add(n.id);
       });
 
-      // Active neighborhood around current selection
       const neighborNodes = new Set();
       const neighborEdges = new Set();
       if (selectedType === "node") {
@@ -503,10 +584,7 @@
 
       const svg = document.getElementById("graph-svg");
       const fg = cssVar("--foreground", "#eee");
-      const muted = cssVar("--muted-foreground", "#888");
       const card = cssVar("--card", "#1a1a1a");
-      const bg = cssVar("--background", "#111");
-      const border = cssVar("--border", "#333");
 
       let defs = `<defs>
         <marker id="arrow-answered" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -528,34 +606,28 @@
         const dx = b.x - a.x, dy = b.y - a.y;
         const dist = Math.hypot(dx, dy) || 1;
         const ux = dx / dist, uy = dy / dist;
-        // Offset endpoints to avoid covering node pills
-        const startX = a.x + ux * 28, startY = a.y + uy * 18;
-        const endX = b.x - ux * 30, endY = b.y - uy * 20;
-        // Gentle quadratic curve for visual separation
-        const curveOffset = (e.id === "q-eth-to-root") ? -130 : ((e.from < e.to ? 1 : -1) * 18);
+        const startX = a.x + ux * 26, startY = a.y + uy * 16;
+        const endX = b.x - ux * 28, endY = b.y - uy * 18;
+        const curveOffset = (e.id === "q-eth-to-root") ? -170 : ((e.from < e.to ? 1 : -1) * 16);
         const mx = (startX + endX) / 2 - uy * curveOffset;
         const my = (startY + endY) / 2 + ux * curveOffset;
-        // Point on quadratic Bezier at t=0.5
         const qx = 0.25 * startX + 0.5 * mx + 0.25 * endX;
         const qy = 0.25 * startY + 0.5 * my + 0.25 * endY;
 
         const isSel = selectedType === "edge" && selectedId === e.id;
         const isAdj = neighborEdges.has(e.id);
-        const opacity = isSel ? 1.0 : (isAdj ? 0.92 : 0.24);
-        const strokeW = isSel ? 3.2 : (isAdj ? 2.1 : 1.3);
+        const opacity = isSel ? 1.0 : (isAdj ? 0.94 : 0.22);
+        const strokeW = isSel ? 3.0 : (isAdj ? 2.0 : 1.2);
         const col = statusColor(e.status);
         const dash = e.status === "open" ? 'stroke-dasharray="5,4"' : (e.status === "partial" ? 'stroke-dasharray="8,3"' : "");
 
         edgesHtml += `
           <g class="edge-hit" onclick="focusEdge('${e.id}')" opacity="${opacity}">
-            <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}"
-              fill="none" stroke="transparent" stroke-width="14" />
-            <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}"
-              fill="none" stroke="${col}" stroke-width="${strokeW}" ${dash}
-              marker-end="url(#arrow-${e.status})" />
+            <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}" fill="none" stroke="transparent" stroke-width="14" />
+            <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}" fill="none" stroke="${col}" stroke-width="${strokeW}" ${dash} marker-end="url(#arrow-${e.status})" />
             ${isAdj || isSel ? `
-              <circle cx="${qx}" cy="${qy}" r="${isSel ? 10 : 8.5}" fill="${isSel ? col : card}" stroke="${col}" stroke-width="1.6" />
-              <text x="${qx}" y="${qy + 3.5}" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="${isSel ? '#ffffff' : col}">?</text>
+              <circle cx="${qx}" cy="${qy}" r="${isSel ? 9.5 : 8}" fill="${isSel ? col : card}" stroke="${col}" stroke-width="1.5" />
+              <text x="${qx}" y="${qy + 3.5}" text-anchor="middle" font-size="9.5" font-family="monospace" font-weight="bold" fill="${isSel ? '#ffffff' : col}">?</text>
             ` : ""}
           </g>
         `;
@@ -566,19 +638,19 @@
         if (!matchingNodeSet.has(n.id)) return;
         const isSel = selectedType === "node" && selectedId === n.id;
         const isNbr = neighborNodes.has(n.id);
-        const opacity = isSel ? 1.0 : (isNbr ? 0.96 : 0.38);
+        const opacity = isSel ? 1.0 : (isNbr ? 0.96 : 0.36);
         const col = areaColor(n.area);
-        const pillW = Math.max(122, Math.min(182, n.label.length * 6.4 + 22));
-        const pillH = 32;
+        const pillW = Math.max(118, Math.min(188, n.label.length * 6.0 + 22));
+        const pillH = 29;
 
         nodesHtml += `
-          <g class="node-group" data-node-id="${n.id}" transform="translate(${n.x}, ${n.y})" opacity="${opacity}"
+          <g class="node-group" transform="translate(${n.x}, ${n.y})" opacity="${opacity}"
              onmousedown="startDrag(event, '${n.id}')" onclick="focusNode('${n.id}')">
-            <rect x="${-pillW / 2}" y="${-pillH / 2}" width="${pillW}" height="${pillH}" rx="9"
-              fill="${isSel ? col : card}" stroke="${isSel ? fg : col}" stroke-width="${isSel ? 2.4 : 1.6}"
+            <rect x="${-pillW / 2}" y="${-pillH / 2}" width="${pillW}" height="${pillH}" rx="8"
+              fill="${isSel ? col : card}" stroke="${isSel ? fg : col}" stroke-width="${isSel ? 2.3 : 1.5}"
               ${n.kind === "open_frontier" ? 'stroke-dasharray="4,3"' : ""} />
-            <circle cx="${-pillW / 2 + 10}" cy="0" r="3.5" fill="${isSel ? '#ffffff' : col}" />
-            <text x="5" y="4" text-anchor="middle" font-size="10.5" font-weight="${isSel ? '700' : '600'}"
+            <circle cx="${-pillW / 2 + 9}" cy="0" r="3.2" fill="${isSel ? '#ffffff' : col}" />
+            <text x="5" y="3.5" text-anchor="middle" font-size="10" font-weight="${isSel ? '700' : '600'}"
               fill="${isSel ? '#ffffff' : fg}">${n.label}</text>
           </g>
         `;
@@ -648,7 +720,6 @@
             </div>
           </div>
 
-          <!-- Incoming Questions -->
           <div class="space-y-1.5">
             <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
               Questions That Led Us Here (${incoming.length})
@@ -657,7 +728,7 @@
               incoming.map(e => {
                 const src = getNode(e.from);
                 return `
-                  <button onclick="focusEdge('${e.id}')" class="w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] space-y-1">
+                  <button onclick="focusEdge('${e.id}')" class="w-full text-left p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] space-y-0.5">
                     <div class="flex items-center justify-between text-xs font-mono">
                       <span class="text-[var(--muted-foreground)]">From: ${src.label}</span>
                       <span style="color:${statusColor(e.status)}">${e.status}</span>
@@ -669,17 +740,16 @@
             }
           </div>
 
-          <!-- Outgoing Questions -->
           <div class="space-y-1.5">
             <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
               Questions That Branched From Here (${outgoing.length})
             </div>
-            ${outgoing.length === 0 ? `<div class="text-xs text-[var(--muted-foreground)] italic">Leaf frontier — click "+ Add Question / Node" to branch further.</div>` :
+            ${outgoing.length === 0 ? `<div class="text-xs text-[var(--muted-foreground)] italic">Open leaf frontier — click "+ Add Question" to branch further.</div>` :
               outgoing.map(e => {
                 const dst = getNode(e.to);
                 const c = statusColor(e.status);
                 return `
-                  <div class="p-2.5 rounded-lg border bg-[var(--background)] space-y-1" style="border-color:${e.status === 'open' ? c : 'var(--border)'}">
+                  <div class="p-2 rounded-lg border bg-[var(--background)] space-y-0.5" style="border-color:${e.status === 'open' ? c : 'var(--border)'}">
                     <div class="flex items-center justify-between text-xs font-mono">
                       <button onclick="focusNode('${dst.id}')" class="font-semibold hover:underline" style="color:${areaColor(dst.area)}">→ ${dst.label}</button>
                       <span class="uppercase" style="color:${c}">${e.status}</span>
@@ -694,12 +764,10 @@
       `;
     }
 
-    // ---- Drag Support ----
     function svgPoint(evt) {
       const svg = document.getElementById("graph-svg");
       const pt = svg.createSVGPoint();
-      pt.x = evt.clientX;
-      pt.y = evt.clientY;
+      pt.x = evt.clientX; pt.y = evt.clientY;
       return pt.matrixTransform(svg.getScreenCTM().inverse());
     }
 
@@ -716,15 +784,14 @@
     window.addEventListener("mousemove", evt => {
       if (!draggingNode) return;
       const p = svgPoint(evt);
-      draggingNode.x = Math.max(70, Math.min(910, p.x + dragOffset.x));
-      draggingNode.y = Math.max(30, Math.min(620, p.y + dragOffset.y));
+      draggingNode.x = Math.max(70, Math.min(970, p.x + dragOffset.x));
+      draggingNode.y = Math.max(30, Math.min(660, p.y + dragOffset.y));
       renderAll();
     });
 
     window.addEventListener("mouseup", () => { draggingNode = null; });
     window.addEventListener("themechange", renderAll);
 
-    // Initial render
     renderAll();
   </script>
 </body>

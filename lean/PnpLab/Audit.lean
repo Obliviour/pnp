@@ -8,6 +8,7 @@
 -/
 
 import PnpLab.Basic
+import PnpLab.Resolution
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -16,3 +17,10 @@ import PnpLab.Basic
 #print axioms PnpLab.sat_empty_cnf
 #print axioms PnpLab.unsat_of_empty_clause
 #print axioms PnpLab.satisfiable_tail
+#print axioms PnpLab.unit_forced
+#print axioms PnpLab.negLit_conflict
+#print axioms PnpLab.resolution_sound
+#print axioms PnpLab.learned_clause_preserves_sat
+#print axioms PnpLab.resDeriv_sound
+#print axioms PnpLab.unsat_of_resDeriv_empty
+#print axioms PnpLab.demo_contradiction_unsat

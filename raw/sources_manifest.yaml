@@ -68,3 +68,87 @@ sources:
     published: "1971-1972"
     ingested_on: "2026-11-23"
     status: ingested
+
+  - id: cdcl-parity-2026
+    title: "Extending CDCL to Disjunctions of Parity Equations — CDCL(⊕) / Res(⊕)"
+    kind: external_reference
+    url: "https://arxiv.org/abs/2605.15002"
+    published: "2026-11-21"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: extended-resolution-sat26
+    title: "Factoring Learned Clauses (SAT 2026) & Extended Resolution Clause Learning via Dual Implication Points (LMCS 2026)"
+    kind: external_reference
+    url: "https://cca.informatik.uni-freiburg.de/papers/PollittBattlemanFleuryVizelHeuleBiereBryant-SAT26.pdf"
+    published: "2026"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: drat-proof-guided-encoding-2026
+    title: "Proof-Guided SAT Encoding Selection for Bit-Vector Multiplication (DRAT bottleneck analysis, 64x speedup)"
+    kind: external_reference
+    url: "https://ceur-ws.org/Vol-4289/paper6.pdf"
+    published: "2026-10-09"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: survey-propagation-mezard-2002
+    title: "Analytic and Algorithmic Solution of Random Satisfiability Problems (1-RSB Clustering & Survey Propagation)"
+    author: "Marc Mézard, Giorgio Parisi, Riccardo Zecchina"
+    kind: external_reference
+    venue: "Science 297 (2002)"
+    published: "2002"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: tensor-ftnmp-pre-2024
+    title: "Counting the Number of Solutions in Satisfiability Problems with Tensor-Network Message Passing (FTNMP)"
+    kind: external_reference
+    url: "https://link.aps.org/doi/10.1103/PhysRevE.110.034126"
+    published: "2024-09-24"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: llm-sat-limits-2026
+    title: "Satisfiability Solving with LLMs (arXiv:2605.28602) & SAT-ACT Outcome-Derived CDCL Branching (arXiv:2610.41290)"
+    kind: external_reference
+    url: "https://arxiv.org/abs/2605.28602"
+    published: "2026-11-04"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: reddit-3sat-pnp-pulse-2026
+    title: "Reddit CS & Math Community Synthesis (r/computerscience, r/AskComputerScience, r/algorithms, r/ClaudeAI — Oct-Nov 2026)"
+    kind: external_reference
+    url: "https://www.reddit.com/r/computerscience/comments/1xgbivj/openai_releases_paper_claim_exponential_time/"
+    published: "2026-11-24"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: anthropic-vp-vnp-2026
+    title: "VP ≠ VNP over every field (Claude / Anthropic Paper & 73k-line Lean 4 Proof + r/technology discussion)"
+    author: "Claude (Anthropic)"
+    kind: external_reference
+    url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md"
+    reddit_url: "https://www.reddit.com/r/technology/comments/1y4eulr/anthropic_claims_to_have_proven_vp_vnp_the/"
+    published: "2026-11-23"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: openai-vp-vnp-2026
+    title: "OpenAI Concurrent Claimed Proof of VP ≠ VNP (30-page Manuscript & ~440k-line Lean 4 Proof)"
+    author: "OpenAI Internal Research Model"
+    kind: external_reference
+    url: "https://explainx.ai/blog/openai-vp-vnp-different-lean-proof-november-2026"
+    published: "2026-11-23"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: reddit-alpoge-rh-lean-readability-2026
+    title: "Levent Alpöge breaks his silence on the Riemann hypothesis — AI Lean Proof Readability, Agent Swarms & Scientific Communication (r/ArtificialInteligence)"
+    kind: external_reference
+    url: "https://www.reddit.com/r/ArtificialInteligence/comments/1y40yl0/comment/19t3rhty3kdoh/?force-legacy-sct=1"
+    published: "2026-11-24"
+    ingested_on: "2026-11-24"
+    status: ingested

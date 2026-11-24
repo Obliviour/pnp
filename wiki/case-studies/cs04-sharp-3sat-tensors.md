@@ -14,7 +14,7 @@ sources:
 # CS-04: #3-SAT Model Counting & Tensor Networks
 
 - **Complexity Class:** $\mathbf{\#P}$-Complete (strictly harder than $\mathbf{NP}$ under standard assumptions; by Toda's Theorem, $\mathbf{PH} \subseteq \mathbf{P}^{\mathbf{\#P}}$)
-- **Status:** Baseline ground-truth counter (`count_matmul`) implemented & tested; Milestone 3 (`tensor_counter.py` via contraction/compression) planned next.
+- **Status:** Active (Milestone 3 complete) — `tensor_counter.py` verified with 30/30 exact parity vs. `count_matmul`; counts `n=40` banded 3-SAT (`1,120` solutions) in `19.04 ms` using `0.007 MB` RAM (vs. `~524 TB` for All-Lines Matmul).
 
 ## 1. What Is This Case Study?
 Instead of asking *"Does at least one satisfying assignment exist?"* (3-SAT), **#3-SAT** asks: *"Exactly how many of the $2^n$ assignments satisfy every clause?"*

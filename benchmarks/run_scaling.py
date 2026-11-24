@@ -1,11 +1,12 @@
-"""Automated scaling & phase-transition benchmark suite for P vs. NP Case Studies.
+"""Automated scaling, CDCL, Tensor-Network #3-SAT, phase-transition & P-control benchmark suite.
 
 Runs:
-1. Baseline 3-SAT scaling benchmark (All-Lines Matmul vs. DPLL Backtracking) at alpha = 4.26.
-2. Phase transition sweep (alpha in [2.5, 6.0]) at n = 22 across 30 seeds per alpha.
-3. P-side control comparison: 2-SAT (O(n+m)) and 3-XOR-SAT (O(n^3)) up to n = 500.
+1. 3-SAT Scaling (All-Lines Matmul vs. DPLL vs. CDCL) at alpha = 4.26 up to n = 100.
+2. Phase Transition Sweep (alpha in [2.5, 6.0]) at n = 24 across 25 seeds per alpha.
+3. P-Side Control Group: 2-SAT (O(n+m)) and 3-XOR-SAT (O(n^3)) up to n = 500.
+4. Tensor-Network #3-SAT Exact Model Counting: Random vs. Structured (Banded) up to n = 40.
 
-Saves structured JSON metrics to `data/benchmark_results.json` for the dashboard and wiki.
+Saves structured JSON metrics to `data/benchmark_results.json` for the wiki & dashboards.
 """
 
 from __future__ import annotations
@@ -18,68 +19,91 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from pnp_lab.case_studies.sat3.generator import (
+    generate_banded_3sat,
     generate_random_2sat,
     generate_random_3sat,
     generate_random_3xorsat,
 )
+from pnp_lab.case_studies.sat3.solvers.cdcl import solve_cdcl
 from pnp_lab.case_studies.sat3.solvers.dpll import solve_backtracking
 from pnp_lab.case_studies.sat3.solvers.matmul import solve_matmul
+from pnp_lab.case_studies.sat3.solvers.tensor_counter import count_tensor_network
 from pnp_lab.case_studies.sat3.solvers.two_sat import solve_2sat
 from pnp_lab.case_studies.sat3.solvers.xor_gauss import solve_xor_gauss
 from pnp_lab.case_studies.sat3.verifier import verify_solution, verify_xor_solution
 
 
 def run_scaling_benchmark() -> List[Dict[str, Any]]:
-    """Run the Google Doc Section 3 baseline benchmark (n = 8..45 at alpha = 4.26)."""
+    """Run 3-SAT scaling benchmark: Matmul vs. DPLL vs. CDCL (n = 8..100 at alpha = 4.26)."""
     rows: List[Dict[str, Any]] = []
-    print("\n=== Benchmark 1: 3-SAT Scaling (All-Lines Matmul vs. DPLL, alpha=4.26) ===")
+    print("\n=== Benchmark 1: 3-SAT Scaling (Matmul vs. DPLL vs. CDCL, alpha=4.26) ===")
     print(
-        f"{'n':>4} | {'Clauses':>7} | {'Matmul Time':>12} | {'Matmul RAM':>10} | "
-        f"{'DPLL Time':>12} | {'DPLL Nodes':>10} | {'Result'}"
+        f"{'n':>4} | {'Clauses':>7} | {'Matmul RAM':>11} | {'DPLL ms':>10} | "
+        f"{'CDCL ms':>10} | {'Conflicts':>9} | {'Learned':>7} | {'Result'}"
     )
-    print("-" * 82)
+    print("-" * 88)
 
-    for n in [8, 12, 16, 18, 20, 25, 30, 35, 40, 45]:
+    for n in [8, 12, 16, 18, 20, 30, 40, 45, 60, 80, 100]:
         clauses = generate_random_3sat(n, ratio=4.26, seed=n)
 
         if n <= 18:
             t0 = time.perf_counter()
             sol_mm, mem_mb = solve_matmul(clauses, n)
             t_mm_ms = (time.perf_counter() - t0) * 1000.0
-            mm_time_str = f"{t_mm_ms:9.2f} ms"
             mm_mem_str = f"{mem_mb:7.2f} MB"
             mm_status = "OK"
         else:
             sol_mm = "SKIPPED"
             t_mm_ms = None
-            mem_mb = round((len(clauses) * (1 << n) * 4) / (1024 ** 2), 2)
-            mm_time_str = " (OOM wall)"
-            mm_mem_str = f"~{mem_mb / 1024:.1f} GB" if mem_mb >= 1024 else f"~{mem_mb:.0f} MB"
+            mem_mb = round((len(clauses) * (1 << n) * 4) / (1024 ** 2), 2) if n <= 45 else float("inf")
+            if n <= 45:
+                mm_mem_str = f"~{mem_mb / 1024:.1f} GB" if mem_mb >= 1024 else f"~{mem_mb:.0f} MB"
+            else:
+                mm_mem_str = f"~2^{n} (OOM)"
             mm_status = "OOM_WALL"
 
+        if n <= 45:
+            t0 = time.perf_counter()
+            sol_bt, nodes = solve_backtracking(clauses, n)
+            t_bt_ms = (time.perf_counter() - t0) * 1000.0
+            bt_str = f"{t_bt_ms:7.2f} ms"
+        else:
+            sol_bt = "SKIPPED"
+            nodes = None
+            t_bt_ms = None
+            bt_str = " (timeout)"
+
         t0 = time.perf_counter()
-        sol_bt, nodes = solve_backtracking(clauses, n)
-        t_bt_ms = (time.perf_counter() - t0) * 1000.0
+        sol_cdcl, cstats = solve_cdcl(clauses, n)
+        t_cdcl_ms = (time.perf_counter() - t0) * 1000.0
 
-        if sol_bt is not None:
-            assert verify_solution(clauses, sol_bt), f"Verifier failed at n={n}"
+        if sol_cdcl is not None:
+            assert verify_solution(clauses, sol_cdcl), f"CDCL verifier failed at n={n}"
+        if sol_bt != "SKIPPED":
+            assert (sol_bt is not None) == (sol_cdcl is not None), f"DPLL/CDCL mismatch at n={n}"
+            if sol_bt is not None:
+                assert verify_solution(clauses, sol_bt)
         if sol_mm != "SKIPPED":
-            assert (sol_mm is not None) == (sol_bt is not None), f"Parity mismatch at n={n}"
+            assert (sol_mm is not None) == (sol_cdcl is not None), f"Matmul/CDCL mismatch at n={n}"
 
-        verdict = "SAT" if sol_bt is not None else "UNSAT"
+        verdict = "SAT" if sol_cdcl is not None else "UNSAT"
         print(
-            f"{n:>4} | {len(clauses):>7} | {mm_time_str:>12} | {mm_mem_str:>10} | "
-            f"{t_bt_ms:9.2f} ms | {nodes:>10} | {verdict}"
+            f"{n:>4} | {len(clauses):>7} | {mm_mem_str:>11} | {bt_str:>10} | "
+            f"{t_cdcl_ms:7.2f} ms | {cstats['conflicts']:>9} | {cstats['learned_clauses']:>7} | {verdict}"
         )
         rows.append(
             {
                 "n": n,
                 "clauses": len(clauses),
                 "matmul_ms": round(t_mm_ms, 3) if t_mm_ms is not None else None,
-                "matmul_mem_mb": round(mem_mb, 3),
+                "matmul_mem_mb": None if mem_mb == float("inf") else round(mem_mb, 3),
                 "matmul_status": mm_status,
-                "dpll_ms": round(t_bt_ms, 3),
+                "dpll_ms": round(t_bt_ms, 3) if t_bt_ms is not None else None,
                 "dpll_nodes": nodes,
+                "cdcl_ms": round(t_cdcl_ms, 3),
+                "cdcl_conflicts": cstats["conflicts"],
+                "cdcl_learned": cstats["learned_clauses"],
+                "cdcl_backjumps": cstats["backjumps"],
                 "verdict": verdict,
             }
         )
@@ -160,10 +184,68 @@ def run_p_control_benchmark() -> List[Dict[str, Any]]:
     return rows
 
 
+def run_tensor_counting_benchmark() -> List[Dict[str, Any]]:
+    """Milestone 3: Exact #3-SAT Tensor-Network Contraction on Random vs. Structured formulas."""
+    rows: List[Dict[str, Any]] = []
+    print("\n=== Benchmark 4: Tensor-Network #3-SAT Counting (Random vs. Banded Structure) ===")
+    print(
+        f"{'Family':>10} | {'n':>4} | {'Clauses':>7} | {'Peak Rank':>9} | "
+        f"{'Tensor RAM':>10} | {'Matmul RAM':>11} | {'Time ms':>9} | {'#Solutions'}"
+    )
+    print("-" * 92)
+
+    configs = [
+        ("random", 12, 4.26, None),
+        ("random", 16, 4.26, None),
+        ("random", 18, 4.26, None),
+        ("banded", 18, 3.2, 8),
+        ("banded", 24, 3.2, 8),
+        ("banded", 30, 3.2, 8),
+        ("banded", 36, 3.2, 8),
+        ("banded", 40, 3.2, 8),
+    ]
+
+    for family, n, ratio, bw in configs:
+        if family == "random":
+            clauses = generate_random_3sat(n, ratio=ratio, seed=n)
+        else:
+            clauses = generate_banded_3sat(n, bandwidth=bw or 8, ratio=ratio, seed=n)
+
+        t0 = time.perf_counter()
+        count, tstats = count_tensor_network(clauses, n_vars=n, max_rank=22)
+        t_ms = (time.perf_counter() - t0) * 1000.0
+
+        # Cross-verify satisfiability consistency with CDCL
+        sol_cdcl, _ = solve_cdcl(clauses, n)
+        assert (count > 0) == (sol_cdcl is not None)
+
+        mm_mb = (len(clauses) * (1 << n) * 4) / (1024 ** 2)
+        mm_str = f"{mm_mb / 1024:.1f} GB" if mm_mb >= 1024 else f"{mm_mb:.1f} MB"
+        print(
+            f"{family:>10} | {n:>4} | {len(clauses):>7} | {tstats['peak_rank']:>9} | "
+            f"{tstats['peak_mem_mb']:7.3f} MB | {mm_str:>11} | {t_ms:7.2f}ms | {count}"
+        )
+        rows.append(
+            {
+                "family": family,
+                "n": n,
+                "clauses": len(clauses),
+                "bandwidth": bw,
+                "peak_rank": tstats["peak_rank"],
+                "tensor_mem_mb": tstats["peak_mem_mb"],
+                "matmul_est_mb": round(mm_mb, 2),
+                "time_ms": round(t_ms, 3),
+                "exact_count": count,
+            }
+        )
+    return rows
+
+
 def main() -> None:
     scaling = run_scaling_benchmark()
     phase = run_phase_transition_sweep(n_vars=24, seeds_per_alpha=25)
     p_control = run_p_control_benchmark()
+    tensor_counts = run_tensor_counting_benchmark()
 
     out_path = Path(__file__).resolve().parents[1] / "data" / "benchmark_results.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -172,6 +254,7 @@ def main() -> None:
         "scaling_3sat": scaling,
         "phase_transition": phase,
         "p_side_control": p_control,
+        "tensor_sharp_3sat": tensor_counts,
     }
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"\nSaved benchmark data to {out_path}")

@@ -131,16 +131,36 @@ def main() -> int:
     if not ok_wiki:
         all_ok = False
 
-    # 3. Lean 4 TCB Hygiene
+    # 3. Lean 4 TCB Hygiene + live `lake build` (when elan/lake is available)
     ok_lean, lean_errors = check_lean_hygiene()
-    print(f"[3/4] Lean 4 TCB Hygiene Audit:          {'PASS' if ok_lean else 'FAIL'}")
+    lake_bin = Path.home() / ".elan" / "bin" / "lake"
+    lake_cmd = str(lake_bin) if lake_bin.exists() else "lake"
+    lake_built = False
+    if ok_lean:
+        try:
+            proc_lake = subprocess.run(
+                [lake_cmd, "build"],
+                cwd=str(LEAN_DIR),
+                capture_output=True,
+                text=True,
+            )
+            if proc_lake.returncode != 0:
+                ok_lean = False
+                lean_errors.append(f"lake build failed:\n{proc_lake.stdout}\n{proc_lake.stderr}")
+            else:
+                lake_built = True
+        except FileNotFoundError:
+            pass
+
+    print(f"[3/4] Lean 4 TCB Hygiene & Build:        {'PASS' if ok_lean else 'FAIL'}")
     if not ok_lean:
         for err in lean_errors:
             print(f"      ERROR: {err}")
         all_ok = False
     else:
         lean_count = len(list(LEAN_SRC_DIR.rglob("*.lean")))
-        print(f"      Scanned {lean_count} Lean files — zero sorry/axiom/unsafe violations; autoImplicit=false.")
+        build_note = "lake build VERIFIED" if lake_built else "static check (lake not installed)"
+        print(f"      Scanned {lean_count} Lean files — zero sorry/axiom/unsafe; autoImplicit=false; {build_note}.")
 
     # 4. Raw layer integrity
     ok_raw, raw_errors = check_raw_integrity()

@@ -66,21 +66,22 @@ From Anthropic's README summary, the engine behind the $2^{o(n)}$ `#3-SAT` contr
 
 ---
 
-## 3. Code Analysis of Our `lean/PnpLab/Basic.lean` Testbed
+## 3. Code Analysis of Our `lean/PnpLab/` Testbed (Phase 1 + Phase 2 Live-Verified on Lean 4.14.0)
 
-Our local Lean 4 module establishes the **Layer-0 Formal Core** of `pnp-lab`:
+Our local Lean 4 library (`lean/PnpLab/Basic.lean`, `Resolution.lean`, `Audit.lean`) is **live-compiled via `lake build` on Lean 4.14.0** (enforced automatically by `scripts/agent_gate.py`):
 
 1. **Strict Compiler Hygiene (`lakefile.lean`):** Sets `autoImplicit := false` and `relaxedAutoImplicit := false`. This prevents silent typos from being turned into universally quantified ghost variables — a classic source of vacuous Lean proofs.
-2. **Executable ↔ Propositional Bridge (`verifySolution_eq_true`):**
-   - `verifySolution : CNF n → Assignment n → Bool` is a computable Boolean function mirroring Python's `verifier.py::verify_solution`.
-   - `verifySolution_eq_true` proves `verifySolution φ a = true ↔ ∀ c ∈ φ, ∃ l ∈ c, a l.1 = l.2` constructively (no `Classical.choice` needed!).
-   - `satisfiable_of_verify` lifts any passing Boolean certificate into a proof of `Satisfiable φ`.
-3. **Structural Invariants Verified:**
-   - `sat_empty_cnf`: empty clause list is always satisfiable.
-   - `unsat_of_empty_clause`: presence of `[]` forces `¬ Satisfiable φ` (foundation for formalizing Resolution / DPLL conflict soundness!).
-   - `satisfiable_tail`: clause monotonicity (`Satisfiable (c :: φ) → Satisfiable φ`).
-4. **Axiom Audit (`Audit.lean`) & Anti-Hacking Gate (`scripts/agent_gate.py`):**
-   - Our automated Python gatekeeper scans every `.lean` file in `lean/PnpLab/` to forbid `sorry`, `admit`, custom `axiom`, `unsafe`, `@[implemented_by ...]`, or `@[extern ...]` smuggling — directly countering the Lean reward-hacking vectors documented in 2026 automated theorem-proving literature (e.g., *EasyProver*, arXiv:2610.38174).
+2. **Phase 1 — Executable ↔ Propositional Bridge (`Basic.lean`):**
+   - `verifySolution : CNF n → Assignment n → Bool` mirrors Python's `verifier.py::verify_solution`.
+   - `verifySolution_eq_true` proves `verifySolution φ a = true ↔ ∀ c ∈ φ, ∃ l ∈ c, a l.1 = l.2` constructively (axioms: `[propext, Quot.sound]`, zero `Classical.choice`).
+   - `satisfiable_of_verify`, `sat_empty_cnf`, `unsat_of_empty_clause`, and `satisfiable_tail` verify base structural invariants.
+3. **Phase 2 — CDCL & Resolution Soundness (`Resolution.lean`):**
+   - `unit_forced`: proves unit propagation is sound (any unit clause `[l] ∈ φ` forces `a l.1 = l.2`).
+   - `resolution_sound`: proves binary Resolution over opposite literals `l` and `negLit l` always produces a satisfied resolvent `c₁ ++ c₂`.
+   - `learned_clause_preserves_sat`: proves that adding *any* entailed conflict clause `c` leaves satisfiability strictly unchanged (`Satisfiable (c :: φ) ↔ Satisfiable φ`) — formalizing CDCL's core correctness invariant! (Zero axioms!)
+   - `ResDeriv`, `resDeriv_sound`, `unsat_of_resDeriv_empty`, and `demo_contradiction_unsat`: inductive proof-certificate datatype proving that deriving the empty clause `[]` via Resolution mathematically certifies `¬ Satisfiable φ` (foundation for checking DRAT/RUP traces emitted by `cdcl.py`).
+4. **Live Axiom Audit (`Audit.lean`) & Anti-Hacking Gate (`scripts/agent_gate.py`):**
+   - Running `lake env lean PnpLab/Audit.lean` confirms all **14 exported theorems** depend at most on `[propext, Quot.sound]` (not even `Classical.choice`!), with zero `sorry`, `admit`, custom `axiom`, `unsafe`, `@[implemented_by]`, or `@[extern]`.
 
 ---
 

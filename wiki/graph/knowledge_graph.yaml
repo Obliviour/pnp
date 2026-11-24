@@ -2,8 +2,8 @@
 # Nodes = Concepts, Mechanisms, Barriers, Solvers, Proofs, or Open Frontiers.
 # Edges = Driving Questions that led from one node to another, plus what we learned.
 
-version: 1
-updated: "2026-11-23"
+version: 2
+updated: "2026-11-24"
 
 nodes:
   - id: p-vs-np-root
@@ -14,8 +14,8 @@ nodes:
     summary: "Does every problem whose solution can be verified in polynomial time (NP) also have a polynomial-time solver (P)?"
     key_takeaway: "All six case studies probe a specific boundary on this map: P vs. NP-Complete, horizontal reductions, #P counting, NP-Hard outside NP, and subexponential 2^o(n)."
     wiki_page: "wiki/overview/p-vs-np-map.md"
-    x: 0.50
-    y: 0.08
+    x: 0.48
+    y: 0.07
 
   - id: sat3-switches
     label: "3-SAT: Switches & Padlocks"
@@ -27,7 +27,7 @@ nodes:
     wiki_page: "wiki/case-studies/cs01-3sat.md"
     code_ref: "src/pnp_lab/case_studies/sat3/verifier.py"
     x: 0.42
-    y: 0.24
+    y: 0.21
 
   - id: cliff-2sat
     label: "2-SAT Implication Graph (P)"
@@ -35,11 +35,11 @@ nodes:
     kind: solver
     depth: deep
     summary: "Every 2-clause (a OR b) becomes forced chains (~a -> b, ~b -> a), decided in O(n+m) via Strongly Connected Components."
-    key_takeaway: "Benchmarked at n=500 in 2.22 ms. No conditional branching = linear time."
+    key_takeaway: "Benchmarked at n=500 in 2.26 ms. No conditional branching = linear time."
     wiki_page: "wiki/case-studies/cs02-tractable-twins.md"
     code_ref: "src/pnp_lab/case_studies/sat3/solvers/two_sat.py"
-    x: 0.14
-    y: 0.24
+    x: 0.13
+    y: 0.19
 
   - id: xor-gf2
     label: "3-XOR-SAT & GF(2) Linearity (P)"
@@ -47,11 +47,11 @@ nodes:
     kind: solver
     depth: deep
     summary: "Replacing inclusive OR with XOR parity enables O(n^3) Gaussian elimination over GF(2)."
-    key_takeaway: "Benchmarked at n=500 in 25.68 ms. Inclusive OR creates non-linear products (xy, xz, yz, xyz) that shatter row reduction."
+    key_takeaway: "Benchmarked at n=500 in 27.69 ms. Inclusive OR creates non-linear products (xy, xz, yz, xyz) that shatter row reduction."
     wiki_page: "wiki/case-studies/cs02-tractable-twins.md"
     code_ref: "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py"
-    x: 0.14
-    y: 0.44
+    x: 0.13
+    y: 0.36
 
   - id: graph-3coloring
     label: "Graph 3-Coloring Reduction"
@@ -62,8 +62,8 @@ nodes:
     key_takeaway: "Verified on K3 (SAT), K4 (UNSAT), and C5 (SAT). Proves cross-domain NP-Completeness."
     wiki_page: "wiki/case-studies/cs03-graph-coloring-reduction.md"
     code_ref: "src/pnp_lab/case_studies/sat3/generator.py"
-    x: 0.16
-    y: 0.66
+    x: 0.12
+    y: 0.54
 
   - id: phase-transition
     label: "Phase Transition (alpha ~= 4.26)"
@@ -74,8 +74,19 @@ nodes:
     key_takeaway: "Measured at n=24 (25 seeds/alpha): SAT drops 100% -> 68% -> 0% while median DPLL nodes peak at 56.0 around alpha=4.40."
     wiki_page: "wiki/case-studies/cs01-3sat.md"
     code_ref: "benchmarks/run_scaling.py"
-    x: 0.34
-    y: 0.44
+    x: 0.30
+    y: 0.36
+
+  - id: clustering-1rsb-sp
+    label: "1-RSB Clustering & Survey Prop."
+    area: cs01-3sat
+    kind: open_frontier
+    depth: medium
+    summary: "Statistical physics shows solutions shatter into disconnected clusters around alpha_d ~= 3.92 before alpha_c ~= 4.26; Survey Propagation passes warnings to solve N=10^5 random 3-SAT."
+    key_takeaway: "Open exploration: visualize frozen backbone clusters and compare message-passing SP against CDCL near alpha = 4.2."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    x: 0.25
+    y: 0.50
 
   - id: sparse-column-lock
     label: "Sparse Matrix & Column-Lock"
@@ -85,8 +96,8 @@ nodes:
     summary: "Viewing 3-SAT as an m x n sparse matrix (+1/-1/0) frames solving as pathfinding where no column can be locked +1 and -1 simultaneously."
     key_takeaway: "Bridges combinatorial logic to linear-algebra and pathfinding intuitions."
     wiki_page: "wiki/overview/exploration-history.md"
-    x: 0.56
-    y: 0.36
+    x: 0.55
+    y: 0.30
 
   - id: self-attention-analogy
     label: "Self-Attention & KV-Cache Analogy"
@@ -97,7 +108,7 @@ nodes:
     key_takeaway: "Attention improves heuristic correlation across clauses, but O(m^2) cannot erase 2^n branch multiplicity."
     wiki_page: "wiki/overview/exploration-history.md"
     x: 0.72
-    y: 0.34
+    y: 0.28
 
   - id: linear-matmul
     label: "All-Lines Linear Matmul (A @ B = C)"
@@ -109,7 +120,7 @@ nodes:
     wiki_page: "wiki/overview/exploration-history.md"
     code_ref: "src/pnp_lab/case_studies/sat3/solvers/matmul.py"
     x: 0.60
-    y: 0.54
+    y: 0.45
 
   - id: ram-oom-wall
     label: "O(2^n) RAM Explosion Wall"
@@ -120,8 +131,8 @@ nodes:
     key_takeaway: "Linearizing SAT into a single dense GEMM trades exponential time for an even harsher exponential RAM wall."
     wiki_page: "wiki/case-studies/cs01-3sat.md"
     code_ref: "data/benchmark_results.json"
-    x: 0.76
-    y: 0.54
+    x: 0.80
+    y: 0.44
 
   - id: sharding-limit
     label: "Distributed Sharding (log2 K Limit)"
@@ -132,7 +143,7 @@ nodes:
     key_takeaway: "1,000,000 parallel workers reduce effective scale by only ~20 variables—hardware scaling cannot defeat 2^n."
     wiki_page: "wiki/overview/exploration-history.md"
     x: 0.88
-    y: 0.44
+    y: 0.34
 
   - id: dpll-backtracking
     label: "DPLL Backtracking + Unit Prop."
@@ -140,68 +151,147 @@ nodes:
     kind: solver
     depth: deep
     summary: "Depth-first search in O(n) stack space that immediately forces unit clauses and prunes dead subtrees."
-    key_takeaway: "Solves n=45 at alpha=4.26 in 98.79 ms (473 nodes) where Matmul would need ~25 PB RAM."
+    key_takeaway: "Solves n=45 at alpha=4.26 in 105.17 ms (473 nodes) where Matmul would need ~25 PB RAM."
     wiki_page: "wiki/case-studies/cs01-3sat.md"
     code_ref: "src/pnp_lab/case_studies/sat3/solvers/dpll.py"
-    x: 0.42
-    y: 0.68
+    x: 0.41
+    y: 0.56
 
   - id: cdcl-frontier
-    label: "CDCL, 1-UIP & AI Solvers (AESAT)"
+    label: "CDCL (2-WL, 1-UIP, VSIDS)"
+    area: cs01-3sat
+    kind: solver
+    depth: deep
+    summary: "Milestone 2 implemented: Conflict-Driven Clause Learning with 2-watched literals, 1-UIP clause learning, backjumping, VSIDS, phase saving, and Luby restarts."
+    key_takeaway: "Measured: solves n=100 at alpha=4.26 in 43.50 ms (288 conflicts, 287 learned clauses) and 100% parity across 50 seeds."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/cdcl.py"
+    x: 0.36
+    y: 0.72
+
+  - id: cdcl-parity-er
+    label: "CDCL(⊕) & Extended Resolution"
     area: cs01-3sat
     kind: open_frontier
     depth: frontier
-    summary: "Conflict-Driven Clause Learning (2-watched literals, 1-UIP backjumping, VSIDS) plus 2025-2026 LLM-evolved solvers (AESAT, SATLUTION)."
-    key_takeaway: "Milestone 2 target: solve n=100 at alpha=4.26 in < 2.0s. Still bounded by Resolution lower bounds in worst case."
-    wiki_page: "wiki/research/sat-literature-survey.md"
-    x: 0.36
-    y: 0.86
+    summary: "2026 breakthroughs (CDCL(⊕) arXiv:2605.15002; SAT 2026 gate factoring; LMCS 2026 ERCL) break pure Resolution's exponential lower bounds by adding F2 parity & auxiliary variables."
+    key_takeaway: "Directly fuses our CS-01 (CDCL) and CS-02 (3-XOR-SAT GF(2)) into a stronger proof system."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    x: 0.14
+    y: 0.72
+
+  - id: drat-encoding-design
+    label: "DRAT Proof-Guided Encodings"
+    area: cs03-graph-coloring
+    kind: open_frontier
+    depth: frontier
+    summary: "Oct 2026 AWS/Freiburg/Oxford study analyzed DRAT proof traces to spot bottleneck variables and redesign CNF encodings for up to 64x speedup."
+    key_takeaway: "Open next step: emit RUP/DRAT traces from cdcl.py and verify them directly with our Lean 4 Resolution kernel!"
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    x: 0.18
+    y: 0.88
+
+  - id: ai-guided-sat
+    label: "AI-Guided CDCL vs. Direct LLMs"
+    area: cs01-3sat
+    kind: concept
+    depth: medium
+    summary: "2026 studies show direct LLM SAT prompting fails on UNSAT (arXiv:2605.28602), while LLM-evolved heuristics (AESAT, SATLUTION) and GNN/RL branching (SAT-ACT) set records."
+    key_takeaway: "Use AI to evolve symbolic solver code & branching heuristics, never as an unverified direct SAT oracle."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    x: 0.42
+    y: 0.89
 
   - id: tensor-sharp3sat
-    label: "#3-SAT & Tensor-Network Contraction"
+    label: "#3-SAT Tensor Contraction"
+    area: cs04-sharp-3sat
+    kind: solver
+    depth: deep
+    summary: "Milestone 3 implemented: local 2x2x2 clause tensors contracted in greedy min-rank variable elimination order for exact #3-SAT model counting."
+    key_takeaway: "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 19.04 ms using 0.007 MB RAM vs. ~524 TB for Matmul; 30/30 exact parity."
+    wiki_page: "wiki/case-studies/cs04-sharp-3sat-tensors.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/solvers/tensor_counter.py"
+    x: 0.62
+    y: 0.62
+
+  - id: ftnmp-hybrid
+    label: "FTNMP: Tensor + Message Passing"
     area: cs04-sharp-3sat
     kind: open_frontier
-    depth: medium
-    summary: "Representing clauses as 2x2x2 local tensors and contracting them smartly instead of materializing all 2^n Matmul columns."
-    key_takeaway: "Milestone 3 target (n <= 30 under 500 MB RAM). Directly connects linear algebra to #P-Complete counting and Oct 2026 ETH proofs."
-    wiki_page: "wiki/case-studies/cs04-sharp-3sat-tensors.md"
-    code_ref: "src/pnp_lab/case_studies/sat3/solvers/matmul.py"
-    x: 0.62
-    y: 0.74
+    depth: frontier
+    summary: "Phys. Rev. E (2024) pinches short factor-graph loops into exact local tensors while passing Belief Propagation messages across long loops."
+    key_takeaway: "Solves the high-treewidth RAM ceiling of exact tensor contraction on large random 3-SAT graphs."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    x: 0.86
+    y: 0.60
 
   - id: low-rank-open
-    label: "Open: Low-Rank / Structured GPU SAT"
+    label: "Open: Low-Rank / Structured SAT"
     area: cs01-3sat
     kind: open_frontier
     depth: frontier
     summary: "Can low-rank decompositions, sparse block contractions, or hybrid XOR-linear extraction speed up structured real-world 3-SAT?"
     key_takeaway: "Unexplored research branch emerging directly from All-Lines Matmul & GF(2) linearity."
     wiki_page: "wiki/case-studies/cs04-sharp-3sat-tensors.md"
-    x: 0.82
-    y: 0.70
+    x: 0.84
+    y: 0.75
 
   - id: np-hard-outside-np
-    label: "NP-Hard Beyond NP (TQBF, Halting)"
+    label: "NP-Hard Beyond NP (TQBF/Halting)"
     area: cs05-np-hard-beyond-np
     kind: concept
     depth: medium
     summary: "Problems at least as hard as NP-Complete that have NO polynomial-time verifier (TSP-Opt, TQBF in PSPACE, Halting Undecidable)."
     key_takeaway: "Anchors the outer ceiling of NP: NP-Hard != NP-Complete, and undecidable NP-Hard problems can never be in P."
     wiki_page: "wiki/case-studies/cs05-np-hard-beyond-np.md"
-    x: 0.86
-    y: 0.16
+    x: 0.82
+    y: 0.14
+
+  - id: vp-vs-vnp
+    label: "Algebraic VP ≠ VNP (Nov 2026 Claims)"
+    area: p-vs-np
+    kind: formal_proof
+    depth: medium
+    summary: "Nov 23, 2026: Anthropic (70p, 73k Lean lines, m^(c*(log m)^(1/3)) + border VPBar) and OpenAI (30p, 440k Lean lines) claimed proofs of Valiant's 1979 VP != VNP over every field; human audit pending."
+    key_takeaway: "Algebraic twin of P vs. NP (Determinant in VP vs. Permanent/HC in VNP). Does NOT settle P vs. NP, but clears a 47-year prerequisite lower-bound barrier if Statement.lean checks out."
+    wiki_page: "wiki/research/vp-vs-vnp-2026-analysis.md"
+    x: 0.66
+    y: 0.14
+
+  - id: lean-resolution-phase2
+    label: "Lean 4 Phase 2: Resolution Soundness"
+    area: cs06-eth-lean-frontier
+    kind: formal_proof
+    depth: deep
+    summary: "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness."
+    key_takeaway: "14 kernel-verified theorems built live via `lake build` with zero sorry, zero custom axioms, and zero Classical.choice."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    code_ref: "lean/PnpLab/Resolution.lean"
+    x: 0.54
+    y: 0.79
 
   - id: eth-lean-2026
-    label: "Oct 2026 ETH Refutation & Lean 4 Audit"
+    label: "Oct 2026 ETH Refutation & Lean Audit"
     area: cs06-eth-lean-frontier
     kind: formal_proof
     depth: deep
     summary: "Concurrent OpenAI (#378) and Anthropic (MainResults.lean) claims proving #3-SAT in 2^o(n) via SWAP-singlet tensor recursion, checked in Lean 4."
-    key_takeaway: "Disputed / peer review pending. Crossover > 2^(10^9) vars; refuting ETH does not imply P = NP. Drives our PnpLab Lean 4 testbed."
+    key_takeaway: "Disputed / peer review pending. Crossover > 2^(10^9) vars; does not imply P=NP or even NP=SUBEXP (super-linear reductions)."
     wiki_page: "wiki/case-studies/cs06-eth-lean-frontier.md"
     code_ref: "lean/PnpLab/Basic.lean"
-    x: 0.68
+    x: 0.72
     y: 0.90
+
+  - id: lean-readability-crisis
+    label: "AI Lean Readability & Swarm Steering"
+    area: cs06-eth-lean-frontier
+    kind: concept
+    depth: medium
+    summary: "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): machine-verified AI proofs can be bloated/unreadable, obscuring mathematical intuition and reproducible agent workflows."
+    key_takeaway: "Validates pnp-lab's core rule: pair machine-checked Lean proofs with concise, visual human intuition, transparent agent protocols, and zero bloat."
+    wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
+    x: 0.56
+    y: 0.94
 
 edges:
   - id: q-root-to-3sat
@@ -219,6 +309,22 @@ edges:
     answer_summary: "NP-Hard problems lacking O(poly(n)) verifiers: Optimal TSP, TQBF (PSPACE), and the undecidable Halting Problem."
     status: answered
     discovered_in: session-2026-11-23
+
+  - id: q-root-to-vpvnp
+    from: p-vs-np-root
+    to: vp-vs-vnp
+    question: "What did Anthropic & OpenAI claim on Nov 23, 2026 about VP != VNP, and does it solve P vs. NP?"
+    answer_summary: "Claimed quasipolynomial circuit lower bounds (> m^(c*(log m)^(1/3))) for HC & Permanent + border closure in Lean 4 (no human check yet). Does NOT settle P vs. NP, but is a major algebraic stepping stone."
+    status: partial
+    discovered_in: anthropic-vp-vnp-2026
+
+  - id: q-vpvnp-to-tensors
+    from: vp-vs-vnp
+    to: tensor-sharp3sat
+    question: "How does Determinant (VP) vs. Permanent (VNP) mirror our own 3-XOR-SAT (P) vs. #3-SAT (#P) lab experiments?"
+    answer_summary: "Determinant & 3-XOR-SAT exploit sign/GF(2) cancellation for O(n^3) Gaussian elimination; Permanent & #3-SAT lack cancellation and are #P-Complete."
+    status: answered
+    discovered_in: anthropic-vp-vnp-2026
 
   - id: q-3sat-to-2sat
     from: sat3-switches
@@ -251,6 +357,14 @@ edges:
     answer_summary: "Difficulty spikes sharply around alpha = m/n ~= 4.26 where SAT probability plunges from ~100% to ~0%."
     status: answered
     discovered_in: handoff-google-doc
+
+  - id: q-phase-to-1rsb
+    from: phase-transition
+    to: clustering-1rsb-sp
+    question: "Does anything dramatic happen to the geometry of solutions BEFORE the alpha ~= 4.26 SAT/UNSAT cliff?"
+    answer_summary: "Yes! Around alpha_d ~= 3.92 solutions shatter into disconnected 1-RSB clusters; Survey Propagation navigates them up to N=10^5."
+    status: open
+    discovered_in: survey-propagation-mezard-2002
 
   - id: q-3sat-to-sparse
     from: sat3-switches
@@ -304,7 +418,7 @@ edges:
     from: linear-matmul
     to: dpll-backtracking
     question: "Instead of materializing all 2^n lines in RAM, what happens if we explore one branch at a time and force unit clauses?"
-    answer_summary: "DPLL backtracking uses O(n) stack space and solves n=45 at alpha=4.26 in 98.79 ms (473 nodes) vs. 25 PB for Matmul."
+    answer_summary: "DPLL backtracking uses O(n) stack space and solves n=45 at alpha=4.26 in 105.17 ms (473 nodes) vs. ~25 PB for Matmul."
     status: answered
     discovered_in: handoff-google-doc
 
@@ -312,9 +426,17 @@ edges:
     from: linear-matmul
     to: tensor-sharp3sat
     question: "Can we keep the linear-algebra / matrix viewpoint without building B_(2n x 2^n) by contracting small local tensors instead?"
-    answer_summary: "Yes — each clause is a 2x2x2 tensor; smart contraction order compresses the state space for exact #3-SAT (Milestone 3)."
-    status: partial
+    answer_summary: "Built & verified (M3): greedy min-rank contraction counts n=40 banded 3-SAT in 19 ms and 0.007 MB RAM (75B x less than Matmul)!"
+    status: answered
     discovered_in: handoff-google-doc
+
+  - id: q-tensors-to-ftnmp
+    from: tensor-sharp3sat
+    to: ftnmp-hybrid
+    question: "When dense random 3-SAT graphs have high treewidth and hit tensor-rank RAM limits, how can we scale further?"
+    answer_summary: "FTNMP (Phys. Rev. E 2024) contracts short loops exactly with tensors and passes Belief Propagation messages over long loops."
+    status: open
+    discovered_in: tensor-ftnmp-pre-2024
 
   - id: q-matmul-to-lowrank
     from: linear-matmul
@@ -328,17 +450,81 @@ edges:
     from: phase-transition
     to: dpll-backtracking
     question: "How does DPLL node count behave right across the alpha ~= 4.26 cliff?"
-    answer_summary: "Measured at n=24: median nodes triple from 15 (alpha=3.0) to 56 (alpha=4.40), then fall to 37 in Easy-UNSAT (alpha=6.0)."
+    answer_summary: "Measured at n=24: median nodes jump from 15 (alpha=3.0) to 56 (alpha=4.40), then fall to 37 in Easy-UNSAT (alpha=6.0)."
     status: answered
     discovered_in: session-2026-11-23
 
   - id: q-dpll-to-cdcl
     from: dpll-backtracking
     to: cdcl-frontier
-    question: "Why does basic DPLL stall past n ~ 60, and how do CDCL (1-UIP, VSIDS) & LLM-evolved solvers (AESAT/SATLUTION) scale further?"
-    answer_summary: "Learning conflict clauses prunes repeated dead subtrees; Milestone 2 will implement CDCL for n=100 at alpha=4.26 in < 2s."
-    status: partial
+    question: "Why does basic DPLL stall past n ~ 60, and how does CDCL (2-watched literals, 1-UIP learning, VSIDS) scale past n = 100?"
+    answer_summary: "Built & verified (M2): CDCL learns conflict clauses and backjumps, solving n=100 at alpha=4.26 in 43.50 ms (288 conflicts)."
+    status: answered
     discovered_in: handoff-google-doc
+
+  - id: q-cdcl-to-parity-er
+    from: cdcl-frontier
+    to: cdcl-parity-er
+    question: "Because CDCL is trapped inside the Resolution proof system, how are 2026 solvers breaking past Resolution lower bounds?"
+    answer_summary: "CDCL(⊕) adds native GF(2) parity reasoning (Res(⊕)), and SAT 2026 gate-factoring / ERCL adds auxiliary variables for Extended Resolution."
+    status: open
+    discovered_in: cdcl-parity-2026
+
+  - id: q-xor-to-cdcl-parity
+    from: xor-gf2
+    to: cdcl-parity-er
+    question: "Can we fuse our O(n^3) GF(2) Gaussian elimination solver directly into CDCL propagation?"
+    answer_summary: "Yes — that is the exact architecture of CDCL(⊕) (arXiv:2605.15002), a high-value Milestone 4 experiment for pnp-lab."
+    status: open
+    discovered_in: cdcl-parity-2026
+
+  - id: q-3col-to-drat
+    from: graph-3coloring
+    to: drat-encoding-design
+    question: "Does the exact way we encode a problem into 3-SAT change how fast CDCL solves it?"
+    answer_summary: "Dramatically! Oct 2026 DRAT trace analysis found carry-propagation bottlenecks and redesigned encodings for up to 64x speedup."
+    status: open
+    discovered_in: drat-proof-guided-encoding-2026
+
+  - id: q-cdcl-to-drat
+    from: cdcl-frontier
+    to: drat-encoding-design
+    question: "Can we inspect which learned clauses bottleneck CDCL and emit machine-checkable UNSAT proofs?"
+    answer_summary: "Open next step: emit RUP/DRAT proof logs from cdcl.py and check them directly against our Lean 4 Resolution theorems."
+    status: open
+    discovered_in: drat-proof-guided-encoding-2026
+
+  - id: q-cdcl-to-ai
+    from: cdcl-frontier
+    to: ai-guided-sat
+    question: "Should we replace CDCL with an LLM directly, or use AI to evolve CDCL heuristics?"
+    answer_summary: "Direct LLM prompting fails on UNSAT (arXiv:2605.28602); AI wins by evolving symbolic heuristics (AESAT/SATLUTION) & guiding branching (SAT-ACT)."
+    status: answered
+    discovered_in: llm-sat-limits-2026
+
+  - id: q-cdcl-to-lean-res
+    from: cdcl-frontier
+    to: lean-resolution-phase2
+    question: "How do we mathematically prove that CDCL's learned conflict clauses never discard a valid solution or falsely claim UNSAT?"
+    answer_summary: "Built & kernel-checked in Lean 4.14.0 (`PnpLab/Resolution.lean`): proved `resolution_sound`, `learned_clause_preserves_sat`, and `unsat_of_resDeriv_empty`!"
+    status: answered
+    discovered_in: session-2026-11-24
+
+  - id: q-lean-res-to-eth
+    from: lean-resolution-phase2
+    to: eth-lean-2026
+    question: "How does verifying local Resolution soundness scale up to auditing 50-page asymptotic complexity proofs like the Oct 2026 ETH claims?"
+    answer_summary: "The same TCB hygiene applies (zero sorry, standard axioms, finite alphabet guards), plus human audit of paper-to-Lean statement fidelity."
+    status: partial
+    discovered_in: session-2026-11-24
+
+  - id: q-lean-res-to-readability
+    from: lean-resolution-phase2
+    to: lean-readability-crisis
+    question: "If AI swarms can generate 17M lines of kernel-valid Lean code (like Alpöge's Nov 2026 Riemann proof), why isn't kernel acceptance alone enough for real research?"
+    answer_summary: "Kernel-valid Lean can still be bloated and unreadable; math must teach intuition and share reproducible agent-steering workflows—validating pnp-lab's clean Lean + LLM Wiki design."
+    status: answered
+    discovered_in: reddit-alpoge-rh-lean-readability-2026
 
   - id: q-tensors-to-eth
     from: tensor-sharp3sat
@@ -351,15 +537,7 @@ edges:
   - id: q-eth-to-root
     from: eth-lean-2026
     to: p-vs-np-root
-    question: "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or break practical cryptography?"
-    answer_summary: "No — 2^o(n) is still super-polynomial (not P), crossover exceeds 2^(10^9) variables, and independent academic review is still ongoing."
+    question: "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or even prove NP = SUBEXP?"
+    answer_summary: "No to both — 2^o(n) is super-polynomial (not P), super-linear Cook-Levin reductions block NP=SUBEXP, and crossover exceeds 2^(10^9) vars."
     status: answered
-    discovered_in: session-2026-11-23
-
-  - id: q-xor-to-lowrank
-    from: xor-gf2
-    to: low-rank-open
-    question: "Can we detect hidden GF(2) XOR-linear islands inside mixed 3-SAT formulas and solve those layers in O(n^3)?"
-    answer_summary: "Open Milestone 4 hybrid idea: extract parity subsystems before handing non-linear clauses to CDCL / tensor contraction."
-    status: open
-    discovered_in: handoff-google-doc
+    discovered_in: reddit-3sat-pnp-pulse-2026
