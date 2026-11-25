@@ -1,0 +1,55 @@
+# Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
+# Tracks falsifiable hypotheses, empirical/formal verdicts, surprises, and earlier
+# Knowledge Graph nodes revisited when new interactions change our understanding.
+
+version: 2
+updated: "2026-11-24"
+
+hypotheses:
+  - id: H-001
+    date: "2026-11-23"
+    status: confirmed
+    hypothesis: "Evaluating all 2^n 3-SAT assignments via single dense linear matmul (A @ B = C) will hit an O(2^n) RAM wall past n=20, whereas DPLL backtracking solves n=45 in O(n) stack space."
+    experiment: "benchmarks/run_scaling.py (Matmul vs. DPLL at alpha=4.26)"
+    outcome_summary: "Confirmed: Matmul hit 113 MB at n=18 and ~25 PB projected at n=45; DPLL solved n=45 in ~100 ms."
+    revisited_nodes: [linear-matmul, ram-oom-wall, dpll-backtracking]
+
+  - id: H-002
+    date: "2026-11-24"
+    status: confirmed
+    hypothesis: "Adding 2-watched literals + 1-UIP conflict learning + VSIDS + Luby restarts (CDCL) will solve n=100 random 3-SAT at alpha=4.26 under 2.0s, and greedy min-rank tensor contraction (#3-SAT) will compress banded n=30-40 instances under 1 MB RAM."
+    experiment: "cdcl.py + tensor_counter.py + tests/test_solvers.py"
+    outcome_summary: "Confirmed: CDCL proved n=100 UNSAT in 43.50 ms; Tensor contraction counted n=40 banded 3-SAT (1,120 solutions) in 19.04 ms and 0.007 MB RAM (vs ~524 TB Matmul)."
+    revisited_nodes: [cdcl-frontier, tensor-sharp3sat, linear-matmul]
+
+  - id: H-003
+    date: "2026-11-24"
+    status: confirmed
+    hypothesis: "Characteristic-2 sign collapse (det == perm mod 2) can be proved constructively in Lean 4 without Mathlib, and explains why Anthropic's Nov 2026 VP != VNP proof restricts Permanent to char != 2 and uses Hamiltonian Cycle polynomial over all fields."
+    experiment: "lean/PnpLab/Algebraic.lean + wiki/research/vp-vnp-statement-audit.md"
+    outcome_summary: "Confirmed & live-compiled in Lean 4.14.0 (`det2_mod2_eq_perm2_mod2`, `det3_mod2_eq_perm3_mod2`, `evalMod2_eq_evalCircuit_mod2`); verbatim audit of Anthropic's 98-line Statement.lean found 0 definition loopholes and revealed Strassen-spectrum Zorn/diagonalization bypass of Algebraic Natural Proofs."
+    revisited_nodes: [vp-vs-vnp, xor-gf2, pnp-three-barriers]
+
+  - id: H-004
+    date: "2026-11-24"
+    status: surprising_twist
+    hypothesis: "Pure CDCL (Resolution) will blow up exponentially on PHP_n and 3-regular Tseitin parity graphs while hybrid GF(2) CDCL(⊕) solves Tseitin in poly-time; randomized algorithms (WalkSAT, Godsil-Gutman MC, Schwartz-Zippel PIT) will expose where randomness succeeds vs. hits structural walls."
+    experiment: "hard_instances.py + walksat.py + hybrid_parity.py + algebraic/det_vs_perm.py + benchmarks/run_explorations.py (89 tests PASS)"
+    outcome_summary: "Confirmed + Major Surprise: (1) CDCL blew up 20,396x from PHP_3 (0.38 ms, 9 confl.) to PHP_7 (7,709.8 ms, 6,135 confl.); (2) Hybrid CDCL(⊕) beat CDCL 39x on Tseitin n=16 (0.45 ms vs 17.46 ms); (3) WalkSAT found 23/23 SAT in 0.5-3.4 ms but burned 20k flips on 7/7 UNSAT (RP vs coNP asymmetry); (4) SURPRISE: Godsil-Gutman Permanent MC looked great on dense 0/1 matrices (0.65% err at m=16) yet collapsed completely to 0.0 (100% error!) at m=20 on block-diagonal J_2^10 matrices due to exponential rare-event variance; (5) Schwartz-Zippel PIT verified Vandermonde identity in 3.6 ms (error <= 8.77e-92)."
+    revisited_nodes: [cdcl-frontier, xor-gf2, phase-transition, vp-vs-vnp]
+
+  - id: H-005
+    date: "2026-11-24"
+    status: confirmed
+    hypothesis: "Can we formalize an executable, clause-order-independent Lean 4 Resolution UNSAT proof checker and full 2-Coloring Karp reduction equisatisfiability constructively with zero Mathlib and zero Classical.choice?"
+    experiment: "lean/PnpLab/ProofCert.lean + lean/PnpLab/Reduction.lean (live lake build on Lean 4.14.0)"
+    outcome_summary: "Confirmed: 34 total constructive theorems compiled with 0 sorry, 0 custom axioms, 0 Classical.choice — including `encode2Col_iff_is2Colorable`, `triangle_not_2colorable`, `checkTrace_sound`, and `verified_unsat_by_checker` (by decide)."
+    revisited_nodes: [graph-3coloring, lean-resolution-phase2]
+
+  - id: H-006
+    date: "2026-11-24"
+    status: queued
+    hypothesis: "Can our Python CDCL solver emit a real Resolution trace on PHP_3 / PHP_4 UNSAT formulas that automatically generates a Lean 4 file verified end-to-end by `PnpLab.ProofCert.checkTrace_sound`, and can we upgrade `PnpLab.Algebraic` from formula trees (VF) to indexed DAG circuits (true VP)?"
+    experiment: "Next 8h Autonomous Researcher cycle (also incorporating newly watched arXiv:2611.30887v1 circuit lower bound for binary-encoded 3-SAT)"
+    outcome_summary: "Queued for next research iteration."
+    revisited_nodes: [cdcl-frontier, lean-algebraic-reduction-cert, vp-vs-vnp]

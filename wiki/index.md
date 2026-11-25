@@ -20,6 +20,8 @@
 - [SAT & P vs. NP Literature Survey](research/sat-literature-survey.md) — From Cook-Levin (1971) and DPLL/CDCL to AESAT/SATLUTION (2025–2026) and the Oct 2026 ETH claims.
 - [Self-Research Study: Reddit & Academic Frontier in 3-SAT](research/community-and-frontier-3sat-study.md) — Plain-English guide to M2 CDCL, M3 Tensor `#3-SAT`, Lean 4 Phase 2, plus 2026 breakthroughs (`CDCL(⊕)`, Extended Resolution, DRAT encodings, 1-RSB Survey Propagation, FTNMP, Reddit pulse).
 - [VP ≠ VNP (Nov 2026 Anthropic & OpenAI Claims)](research/vp-vs-vnp-2026-analysis.md) — Plain-English breakdown of Valiant's algebraic P vs. NP conjecture (Determinant vs. Permanent), `Statement.lean` audit, and why it leaves P vs. NP open.
+- [VP ≠ VNP `Statement.lean` Line-by-Line TCB Audit](research/vp-vnp-statement-audit.md) — Verbatim audit of Anthropic's 98-line `Statement.lean` (commit `918c8e2`): 0 definition loopholes found, plus 4 open review caveats.
+- [The Three P ≠ NP Barriers & Claim Audit Rubric](research/p-vs-np-barriers-rubric.md) — Visual models of Relativization (1975), Natural Proofs (1997), and Algebrization (2009), randomness (`BPP`/`RP`/PIT), and why `VP ≠ VNP` sidesteps Algebraic Natural Proofs without breaking Boolean `P ≠ NP`.
 - [LLM Wiki Architecture Research](research/llm-wiki-architecture.md) — How Karpathy's LLM Wiki, MindBase, Link, and OKF inform our persistent research knowledge base.
 
 ## Decisions (ADRs)

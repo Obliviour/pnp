@@ -152,3 +152,57 @@ sources:
     published: "2026-11-24"
     ingested_on: "2026-11-24"
     status: ingested
+
+  - id: baker-gill-solovay-1975
+    title: "Relativizations of the P =? NP Question"
+    author: "T. Baker, J. Gill, R. Solovay"
+    kind: external_reference
+    venue: "SIAM J. Comput. 4(4), 431-442"
+    published: "1975"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: razborov-rudich-1997
+    title: "Natural Proofs"
+    author: "A. A. Razborov, S. Rudich"
+    kind: external_reference
+    venue: "J. Comput. Syst. Sci. 55(1), 24-35"
+    published: "1997"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: aaronson-wigderson-2009
+    title: "Algebrization: A New Barrier in Complexity Theory"
+    author: "S. Aaronson, A. Wigderson"
+    kind: external_reference
+    venue: "ACM Trans. Comput. Theory 1(1), Article 2"
+    published: "2009"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: kabanets-impagliazzo-2004
+    title: "Derandomizing Polynomial Identity Tests Means Proving Circuit Lower Bounds"
+    author: "V. Kabanets, R. Impagliazzo"
+    kind: external_reference
+    venue: "Comput. Complexity 13, 1-46"
+    published: "2004"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: grochow-algebraic-natural-proofs-2017
+    title: "Towards an Algebraic Natural Proofs Barrier via Polynomial Identity Testing"
+    author: "J. A. Grochow, M. Kumar, M. Saks, S. Saraf"
+    kind: external_reference
+    url: "https://arxiv.org/abs/1701.01717"
+    published: "2017"
+    ingested_on: "2026-11-24"
+    status: ingested
+
+  - id: fortnow-vp-vnp-blog-2026
+    title: "VP ≠ VNP (Computational Complexity Blog Analysis)"
+    author: "Lance Fortnow"
+    kind: external_reference
+    url: "https://blog.computationalcomplexity.org/2026/11/vp-vnp.html"
+    published: "2026-11-24"
+    ingested_on: "2026-11-24"
+    status: ingested

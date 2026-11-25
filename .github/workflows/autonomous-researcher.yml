@@ -1,0 +1,126 @@
+name: Curious LLM Researcher & CI Gatekeeper
+
+on:
+  schedule:
+    # Triggers an autonomous Curious LLM Researcher cycle every 8 hours (when enabled & >=40% budget)
+    - cron: '0 */8 * * *'
+  workflow_dispatch:
+    inputs:
+      research_focus:
+        description: 'Optional curiosity seed or node ID to explore (leave empty for autonomous choice)'
+        required: false
+        default: ''
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  ci-gatekeeper:
+    name: "1. Gatekeeper (198 Tests + Wiki/Graph Lint + Live Lean 4.14.0)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q --upgrade pip
+          .venv/bin/pip install -q -e ".[dev]"
+
+      - name: Install Lean 4.14.0 (elan)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run 4-Check Multi-Agent Gatekeeper
+        run: .venv/bin/python scripts/agent_gate.py
+
+  curious-llm-researcher:
+    name: "2. Curious Autonomous LLM Researcher (>=40% Weekly Budget Floor)"
+    needs: ci-gatekeeper
+    if: |
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      && vars.ENABLE_AUTONOMOUS_LLM == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 & Lean 4.14.0
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q -e ".[dev]"
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Enforce >= 40% Remaining Weekly Budget Floor
+        id: budget
+        run: |
+          WEEKLY_LIMIT="${{ vars.WEEKLY_BUDGET_USD || '25.0' }}"
+          if .venv/bin/python scripts/research_budget.py check --weekly-limit-usd "$WEEKLY_LIMIT" --min-remaining-pct 40.0; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Headless Curious LLM Researcher (No Hardcoded Research Paths)
+        if: steps.budget.outputs.allowed == 'true'
+        env:
+          # Set ONE API key in GitHub Repo Settings -> Secrets (ANTHROPIC_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY)
+          # and set repo variable ENABLE_AUTONOMOUS_LLM=true (optional: LLM_RUNNER_CMD to choose CLI)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RESEARCH_FOCUS: ${{ github.event.inputs.research_focus }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH="research/curious-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "pnp-lab-researcher[bot]"
+          git config user.email "pnp-lab-researcher[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+
+          PROMPT_FILE="/tmp/researcher_task.md"
+          cp agents/RESEARCHER_PROMPT.md "$PROMPT_FILE"
+          if [ -n "${RESEARCH_FOCUS:-}" ]; then
+            printf "\n\n## Optional Human Curiosity Seed\nExplore starting from: %s\n" "$RESEARCH_FOCUS" >> "$PROMPT_FILE"
+          fi
+
+          # Plug-and-play headless agent CLI (auto-selects whichever API key secret is configured)
+          if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+            npx -y @anthropic-ai/claude-code -p "$(cat "$PROMPT_FILE")" --allowedTools "Bash,Read,Edit,Write,WebSearch,WebFetch"
+          elif [ -n "${GEMINI_API_KEY:-}" ]; then
+            npx -y @google/gemini-cli -p "$(cat "$PROMPT_FILE")" --yolo
+          elif [ -n "${OPENAI_API_KEY:-}" ]; then
+            npx -y @openai/codex exec "$(cat "$PROMPT_FILE")"
+          else
+            echo "No LLM API secret configured (set ANTHROPIC_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY)."
+            exit 0
+          fi
+
+          # Mandatory safety gate: never open a PR if tests, wiki lint, or Lean 4 build fail!
+          .venv/bin/python scripts/agent_gate.py
+
+          # Record estimated cycle cost against weekly budget floor
+          CYCLE_COST="${{ vars.ESTIMATED_CYCLE_COST_USD || '1.50' }}"
+          .venv/bin/python scripts/research_budget.py record --spent-usd "$CYCLE_COST" --note "$BRANCH"
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Curious LLM research cycle: $BRANCH"
+            git push -u origin "$BRANCH"
+            gh pr create \
+              --title "[Curious Researcher] New P vs. NP experiment & Knowledge Graph revisit ($BRANCH)" \
+              --body "Autonomous Curious LLM Researcher cycle completed.\n\n- Passed \`scripts/agent_gate.py\` (4/4 checks: pytest + wiki/graph lint + live Lean 4.14.0 build + raw immutability)\n- Review \`wiki/research/hypothesis_ledger.yaml\` and \`wiki/graph/knowledge_graph.yaml\` for new hypotheses and revisited nodes."
+          else
+            echo "No repository changes produced during this cycle."
+          fi

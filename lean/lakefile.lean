@@ -9,4 +9,11 @@ package «pnp_lab_lean» where
 
 @[default_target]
 lean_lib «PnpLab» where
-  roots := #[`PnpLab.Basic, `PnpLab.Resolution, `PnpLab.Audit]
+  roots := #[
+    `PnpLab.Basic,
+    `PnpLab.Resolution,
+    `PnpLab.Algebraic,
+    `PnpLab.Reduction,
+    `PnpLab.ProofCert,
+    `PnpLab.Audit
+  ]

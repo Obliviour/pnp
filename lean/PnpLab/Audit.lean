@@ -9,6 +9,9 @@
 
 import PnpLab.Basic
 import PnpLab.Resolution
+import PnpLab.Algebraic
+import PnpLab.Reduction
+import PnpLab.ProofCert
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -24,3 +27,23 @@ import PnpLab.Resolution
 #print axioms PnpLab.resDeriv_sound
 #print axioms PnpLab.unsat_of_resDeriv_empty
 #print axioms PnpLab.demo_contradiction_unsat
+#print axioms PnpLab.circuitSize_pos
+#print axioms PnpLab.nodeCount_eq
+#print axioms PnpLab.evalMod2_eq_evalCircuit_mod2
+#print axioms PnpLab.det2_ne_perm2_witness
+#print axioms PnpLab.det2_mod2_eq_perm2_mod2
+#print axioms PnpLab.det3_ne_perm3_witness
+#print axioms PnpLab.det3_mod2_eq_perm3_mod2
+#print axioms PnpLab.circuit_perm2_exists
+#print axioms PnpLab.encode2Col_length
+#print axioms PnpLab.encode2Col_clause_length
+#print axioms PnpLab.satisfies_encode2Col_iff
+#print axioms PnpLab.encode2Col_iff_is2Colorable
+#print axioms PnpLab.triangle_not_2colorable
+#print axioms PnpLab.triangle_is_3colorable
+#print axioms PnpLab.encode2Col_triangle_unsat
+#print axioms PnpLab.isResolvent_sound
+#print axioms PnpLab.checkStep_sound
+#print axioms PnpLab.checkTraceAux_sound
+#print axioms PnpLab.checkTrace_sound
+#print axioms PnpLab.verified_unsat_by_checker
