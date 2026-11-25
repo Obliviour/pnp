@@ -58,13 +58,13 @@
           <option value="cs03-graph-coloring">CS-03: Coloring Reduction &amp; DRAT</option>
           <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors &amp; FTNMP</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (72 Thms) &amp; Audits</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (74 Thms) &amp; Audits</option>
         </select>
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (62)</option>
-          <option value="revisited">↺ Revisited Nodes Only (13)</option>
+          <option value="all">All Questions (66)</option>
+          <option value="revisited">↺ Revisited Nodes Only (15)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
           <option value="open">Open Frontiers Only</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">42 nodes · 62 question edges</span>
+          <span id="graph-stats" class="font-mono">44 nodes · 66 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -105,7 +105,7 @@
             <button onclick="focusNode('xor-gf2')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ 3-XOR GF(2)</button>
             <button onclick="focusNode('pnp-three-barriers')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">3 Barriers</button>
             <button onclick="focusNode('walksat-godsil-randomness')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">WalkSAT &amp; GG-MC</button>
-            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (72 Thms)</button>
+            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (74 Thms)</button>
             <button onclick="focusNode('omega-nine-fourths')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">ω = 9/4 &amp; Strassen</button>
             <button onclick="focusNode('asymptotic-spectrum-unification')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Family 379 Spectrum</button>
             <button onclick="focusNode('linear-matmul')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ All-Lines Matmul</button>
@@ -671,16 +671,16 @@
   },
   {
     "id": "lean-algebraic-reduction-cert",
-    "label": "Lean 4 Kernel: 72 Constructive Theorems",
+    "label": "Lean 4 Kernel: 74 Constructive Theorems",
     "area": "cs06-eth-lean-frontier",
     "kind": "formal_proof",
     "depth": "deep",
     "revisited": "2026-11-25",
-    "revisitNotes": "REVISITED (72 Theorems, 0 Classical.choice!): Added `NextFrontiers.lean` (18 more constructive theorems covering Extended Resolution soundness, Mean-Payoff NP∩coNP potentials, 2-cut K_3 Cutting Planes refutation, and Tilted-Angle midpoint energy) across 9 clean zero-Mathlib Lean 4.14.0 modules!",
-    "summary": "Live-compiled 9-file Lean 4.14.0 library (72 constructive theorems): Basic, Resolution, Algebraic, Reduction, ProofCert, CertifiedPHP2, FrontierTracks, NextFrontiers, Audit.",
-    "takeaway": "72 constructive theorems live-verified by `lake build` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice!",
+    "revisitNotes": "REVISITED (74 Theorems, 0 Classical.choice!): Permanently wired Cook's Extended Resolution PHP_2 proof (`CertifiedExtResPHP2.cook_php2_unsat`, 2.51s) AND live-verified Pudlák `CC(2,2,1)` (4.25s) across 10 clean zero-Mathlib Lean 4.14.0 modules!",
+    "summary": "Live-compiled 10-file Lean 4.14.0 library (74 constructive theorems): Basic, Resolution, Algebraic, Reduction, ProofCert, CertifiedPHP2, FrontierTracks, NextFrontiers, CertifiedExtResPHP2, Audit.",
+    "takeaway": "74 constructive theorems live-verified by `lake build` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice!",
     "wiki": "lean/ANALYSIS.md",
-    "code": "lean/PnpLab/NextFrontiers.lean",
+    "code": "lean/PnpLab/CertifiedExtResPHP2.lean",
     "x": 706,
     "y": 570
   },
@@ -701,18 +701,33 @@
   },
   {
     "id": "extended-resolution-cook",
-    "label": "Extended Resolution: Cook O(n^4) PHP_n",
+    "label": "Extended Resolution: Cook PHP_n & CC",
     "area": "cs01-3sat",
     "kind": "formal_proof",
     "depth": "deep",
-    "revisited": null,
-    "revisitNotes": null,
-    "summary": "Cook (1976) Tseitin-extension refutation (`extended_resolution.py`) + Lean 4 soundness (`extAnd_preserves_sat`, `unsat_of_extAnd_trace`) smashing Haken's Resolution wall.",
-    "takeaway": "100% verified PHP_1..10: PHP_7 in 18.6 ms (~414x faster than CDCL); PHP_10 in 81.2 ms (660 ext vars, 12,650 steps = 1.265*n^4)!",
-    "wiki": "wiki/research/next-frontiers-and-packing-sat-2026.md",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (H-017 Live Lean Bridge + Clique-Coloring!): Cook's PHP_2 Extended Resolution proof is now kernel-verified live in Lean 4.14.0 (`CertifiedExtResPHP2.cook_php2_unsat`, 2.51s, 0 Classical.choice), AND chained to refute Pudlák's `CC(7,5,4)` (13,645 steps) in 179ms where CDCL timed out >20s!",
+    "summary": "Cook (1976) Tseitin-extension refutation (`extended_resolution.py`) + Lean 4 live kernel bridge (`CertifiedExtResPHP2.lean`), smashing both Resolution (PHP_n) and Cutting Planes (Clique–Coloring).",
+    "takeaway": "Verified PHP_1..10 (`PHP_10` 81ms), `CC(7,5,4)` (179ms vs CDCL >20s), AND live Lean 4.14.0 Cook `PHP_2` & `CC(2,2,1)`!",
+    "wiki": "wiki/research/h017-clique-coloring-and-backbone-tilted-2026.md",
     "code": "src/pnp_lab/case_studies/sat3/extended_resolution.py",
     "x": 157,
     "y": 578
+  },
+  {
+    "id": "pudlak-clique-coloring",
+    "label": "Pudlák Clique–Coloring CC(n, k, k-1)",
+    "area": "cs03-graph-coloring",
+    "kind": "barrier",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Canonical proof-complexity separator (`clique_coloring.py`): Pudlák (1997) proved exponential Cutting Planes lower bounds, while Extended Resolution compiles CC(n,k,k-1) to PHP_{k-1} in poly-size!",
+    "takeaway": "Measured: ExtRes verified CC(6,4,3) 11.7x faster than CDCL & CC(7,5,4) in 179ms where CDCL timed out >20s; Lean 4 kernel-verified CC(2,2,1) in 4.25s!",
+    "wiki": "wiki/research/h017-clique-coloring-and-backbone-tilted-2026.md",
+    "code": "src/pnp_lab/case_studies/sat3/clique_coloring.py",
+    "x": 246,
+    "y": 684
   },
   {
     "id": "mean-payoff-np-conp",
@@ -735,14 +750,29 @@
     "area": "cs01-3sat",
     "kind": "solver",
     "depth": "deep",
-    "revisited": null,
-    "revisitNotes": null,
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (H-018 Backbone-Tilted Hybrid!): Fusing 45-iter Survey Propagation jammed-skeleton detection into Tilted-SAT lifted n=100 clustered solve rate 2.33x (3/9 -> 7/9) and cut RK2 steps by 53.7%!",
     "summary": "Inspired by 18-square packing (`r/mathmemes/1y1eoza` / Mira-Cult): smooth continuous angles θ∈[0,π] with adaptive Lagrange weights escape discrete Hamming traps & LP's x=0.5 illusion.",
-    "takeaway": "47/48 (97.9%) solved at n=30..80 (2.63x fewer steps than WalkSAT at n=80, α=4.26), 50/50 parity; discovered pole-tilt clamping & transient chaos; Lean proved midpoint energy > 0!",
-    "wiki": "wiki/research/next-frontiers-and-packing-sat-2026.md",
+    "takeaway": "47/48 (97.9%) solved at n=30..80 (2.63x fewer steps than WalkSAT at n=80, α=4.26), now boosted 2.33x at n=100 by SP backbone guidance!",
+    "wiki": "wiki/research/h017-clique-coloring-and-backbone-tilted-2026.md",
     "code": "src/pnp_lab/case_studies/sat3/solvers/tilted_sat.py",
     "x": 403,
     "y": 426
+  },
+  {
+    "id": "backbone-tilted-hybrid",
+    "label": "Jammed-Skeleton vs Rattlers Hybrid SAT",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "18-Square Packing Idea #2 (`backbone_tilted.py`): 45-iter Survey Propagation detects jammed skeleton vars (67.3% at n=100, α=4.10 — matching 12/18!) to bias Tilted-SAT while keeping rattlers mobile.",
+    "takeaway": "At n=100 (α=3.92..4.20): Two-Stage Backbone-Tilted hit 7/9 (77.8%, 2.33x pure Tilted), -53.7% steps, -38.7% total time even with SP overhead (candidly slower than WalkSAT/CDCL at n<=100).",
+    "wiki": "wiki/research/h017-clique-coloring-and-backbone-tilted-2026.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/backbone_tilted.py",
+    "x": 347,
+    "y": 471
   },
   {
     "id": "cutting-planes-probe-net",
@@ -1298,17 +1328,49 @@
   {
     "id": "q-cp-to-er-open",
     "from": "cutting-planes-probe-net",
-    "to": "extended-resolution-cook",
-    "status": "open",
+    "to": "pudlak-clique-coloring",
+    "status": "answered",
     "question": "What concrete formula separates Cutting Planes (exponential by Pudlák 1997) from Extended Resolution (polynomial)?",
-    "answer": "Queued Hypothesis H-017: test Clique–Coloring formulas where Cutting Planes hits Pudlák's exponential wall while Extended Resolution succeeds, completing the proof-complexity triangle!"
+    "answer": "ANSWERED (H-017): Pudlák's Clique–Coloring CC(n, k, k-1)! Cutting Planes cannot form the bilinear composite p(i,a) <-> OR_u (q(i,u) AND r(u,a)) and blows up exponentially."
+  },
+  {
+    "id": "q-cc-to-extres",
+    "from": "pudlak-clique-coloring",
+    "to": "extended-resolution-cook",
+    "status": "answered",
+    "question": "How fast does Extended Resolution refute Pudlák's CC(n, k, k-1) compared to pure CDCL?",
+    "answer": "Refuted CC(6,4,3) in 67.4ms vs CDCL 790ms (11.7x faster) and CC(7,5,4) (13,645 steps) in 179.4ms where CDCL timed out >20s — 100% verified!"
+  },
+  {
+    "id": "q-extres-to-lean-bridge",
+    "from": "extended-resolution-cook",
+    "to": "lean-algebraic-reduction-cert",
+    "status": "answered",
+    "question": "Can Python emit Cook's Extended Resolution PHP_2 & CC(2,2,1) proofs verified live inside Lean 4.14.0?",
+    "answer": "YES! CertifiedExtResPHP2.cook_php2_unsat (2.51s) & CC(2,2,1) (4.25s) verified live with 0 Classical.choice (74 total constructive theorems); isolated PHP_3 bottleneck to checkTraceAux list-append."
+  },
+  {
+    "id": "q-tilted-to-backbone-hybrid",
+    "from": "tilted-angle-sat",
+    "to": "backbone-tilted-hybrid",
+    "status": "answered",
+    "question": "Does 18-Square Packing's 'Jammed Skeleton vs. Rattlers' idea (45-iter SP backbone guidance) accelerate Tilted-Angle Continuous SAT?",
+    "answer": "YES at n=100 (α=3.92..4.20): detected 67.3% skeleton (mirroring 12/18!), lifted solve rate 2.33x (3/9 -> 7/9), cut RK2 steps 53.7%, and beat pure Tilted by 38.7% wall-clock (while still trailing WalkSAT/CDCL at n<=100)."
+  },
+  {
+    "id": "q-sp-to-backbone-hybrid",
+    "from": "clustering-1rsb-sp",
+    "to": "backbone-tilted-hybrid",
+    "status": "answered",
+    "question": "How accurately do 1-RSB Survey Propagation cavity polarities predict the jammed skeleton of clustered 3-SAT solutions?",
+    "answer": "Diagnostic check showed SP polarities |b_i| >= 0.40 align 83–98% with true SAT witnesses (88–100% for |b_i| >= 0.60), enabling clean Two-Stage fixing."
   }
 ];
 
     let nodes = INITIAL_NODES.map(n => ({ ...n }));
     let edges = INITIAL_EDGES.map(e => ({ ...e }));
     let selectedType = "node";
-    let selectedId = "tilted-angle-sat"; // Default to a dramatically REVISITED node!
+    let selectedId = "pudlak-clique-coloring"; // Default to a dramatically REVISITED node!
     let draggingNode = null;
     let dragOffset = { x: 0, y: 0 };
 

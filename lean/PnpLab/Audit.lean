@@ -15,6 +15,7 @@ import PnpLab.ProofCert
 import PnpLab.CertifiedPHP2
 import PnpLab.FrontierTracks
 import PnpLab.NextFrontiers
+import PnpLab.CertifiedExtResPHP2
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -88,3 +89,5 @@ import PnpLab.NextFrontiers
 #print axioms PnpLab.tiltedClauseEnergy3_boolToHalf_zero_of_sat
 #print axioms PnpLab.tilted_midpoint_energy_pos
 #print axioms PnpLab.tilted_midpoint_breaks_lp_illusion
+#print axioms PnpLab.Generated.php2_ext_unsat
+#print axioms PnpLab.Generated.cook_php2_unsat

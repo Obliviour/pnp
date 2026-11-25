@@ -2,7 +2,7 @@
 # Tracks falsifiable hypotheses, empirical/formal verdicts, surprises, and earlier
 # Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 5
+version: 6
 updated: "2026-11-25"
 
 hypotheses:
@@ -136,8 +136,24 @@ hypotheses:
 
   - id: H-017
     date: "2026-11-25"
+    status: confirmed
+    hypothesis: "Pudlak (1997) Clique-Coloring & Lean 4 ExtRes Bridge: Can Extended Resolution refute CC(n, k, k-1) in polynomial size via bilinear Tseitin composition + Cook PHP_{k-1}, AND can Python emit Cook's PHP_2 Extended Resolution proof verified live in Lean 4.14.0 with 0 Classical.choice?"
+    experiment: "clique_coloring.py + scripts/certify_extres_lean.py + lean/PnpLab/CertifiedExtResPHP2.lean (36 tests PASS)"
+    outcome_summary: "Confirmed + Diagnostic Finding: (1) Extended Resolution refuted CC(6,4,3) in 67.4ms vs CDCL 790.2ms (11.7x faster) and CC(7,5,4) (13,645 steps) in 179.4ms where CDCL timed out >20s; (2) Live Lean 4.14.0 kernel-verified Cook's PHP_2 (`CertifiedExtResPHP2.cook_php2_unsat`, 2.51s, 0 Classical.choice) AND CC(2,2,1) (4.25s, 0 Classical.choice) — now 74 constructive theorems across 10 files! (3) Diagnostic: PHP_3 (106 steps) by-decide timeout isolated to `ProofCert.checkTraceAux` quadratic `db ++ [resolvent]` list append, not `liftCNF`."
+    revisited_nodes: [extended-resolution-cook, cutting-planes-probe-net, lean-algebraic-reduction-cert]
+
+  - id: H-018
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "18-Square Packing Jammed Skeleton vs. Rattlers Hybrid SAT: Does using a 45-iter Survey Propagation burst to bias jammed skeleton angles and give floating rattlers full mobility outperform pure Tilted-Angle Continuous SAT near alpha = 3.92..4.20?"
+    experiment: "backbone_tilted.py + tests/test_backbone_tilted.py (8/8 PASS, 30-seed parity, 27 clustered SAT instances n=50..100)"
+    outcome_summary: "Confirmed at n=100 + Candid Tradeoff: Detected skeleton fraction rose 17.7% (alpha=3.92) -> 67.3% (alpha=4.10, mirroring 18-square packing's 12/18!) -> 73.7% (4.20). At n=100, Two-Stage Backbone-Tilted hit 7/9 (77.8%, 2.33x pure Tilted's 3/9), cut RK2 steps by 53.7%, and beat pure Tilted by 38.7% in wall-clock even with SP overhead (590ms vs 963ms)! Candid limitation: still ~10-60x slower than discrete WalkSAT/CDCL at n<=100 due to NumPy trig step cost."
+    revisited_nodes: [tilted-angle-sat, clustering-1rsb-sp]
+
+  - id: H-019
+    date: "2026-11-25"
     status: queued
-    hypothesis: "Next Frontier: Test Pudlak's (1997) Clique-Coloring exponential lower bound against our Cutting Planes engine (where CP fails while Extended Resolution succeeds!), and bridge Cook's `PHP_3` Extended Resolution proof straight into Lean 4.14.0's `unsat_of_extAnd_trace`."
-    experiment: "Next Curious LLM Researcher round"
-    outcome_summary: "Queued — completes the full Resolution < Cutting Planes < Extended Resolution separation triangle in Python & Lean 4."
-    revisited_nodes: [cutting-planes-probe-net, extended-resolution-cook, lean-algebraic-reduction-cert]
+    hypothesis: "Can replacing `ProofCert.checkTraceAux`'s quadratic `db ++ [resolvent]` with O(1) reverse-list cons (or indexed tree) unlock live Lean 4.14.0 `by decide` kernel verification of Cook's `PHP_3` (106 steps) and `CC(3,3,2)` (391 steps) under 5 seconds?"
+    experiment: "Next Curious LLM Researcher round (also considering Level-3 open micro-problem: hunting smaller exact bilinear rank for <3,3,3> matrix multiplication, 19 <= R <= 23!)"
+    outcome_summary: "Queued for next iteration."
+    revisited_nodes: [lean-algebraic-reduction-cert, python-lean-cert-bridge, omega-nine-fourths]

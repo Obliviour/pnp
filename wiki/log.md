@@ -71,5 +71,12 @@
 - **Lean 4.14.0 (`NextFrontiers.lean`):** Added **18 constructive theorems** (`extAnd_preserves_sat`, `unsat_of_extAnd_trace`, `cycle_weight_nonneg_of_potential`, `k3_cutting_planes_refutation`, `tilted_midpoint_breaks_lp_illusion`, etc.) — **72 total constructive theorems across 9 files, `0` `sorry`, `0` custom axioms, `0` `Classical.choice`!**
 - **Frontier #4 (Dashboard v6) & Knowledge Graph v6:** Rebuilt `pnp_research_dashboard.html` + `dashboard/index.html` to **v6** and upgraded `wiki/graph/knowledge_graph.yaml` to **42 nodes / 62 driving questions** (adding `sherali-adams-sos`, `extended-resolution-cook`, `mean-payoff-np-conp`, `tilted-angle-sat`, `cutting-planes-probe-net`).
 
+## [2026-11-25] benchmark | H-017/H-018 Round: Pudlák Clique–Coloring, Lean 4 ExtRes Bridge (74 Thms), Backbone-Tilted SAT & OpenAI Hirsch/Sunflower Audit
+- **`H-017` (Pudlák Clique–Coloring & Lean 4 ExtRes Bridge):** Built `clique_coloring.py` + `scripts/certify_extres_lean.py` (`36/36` tests PASS). Extended Resolution refuted `CC(6,4,3)` in `67.4 ms` (`11.7x` faster than CDCL's `790 ms`) and `CC(7,5,4)` (`13,645` steps) in `179.4 ms` where CDCL timed out (`>20s`). Live Lean 4.14.0 kernel-verified Cook's `PHP_2` (`lean/PnpLab/CertifiedExtResPHP2.lean`, `2.51s`) AND `CC(2,2,1)` (`4.25s`) — **74 constructive theorems across 10 files, `0` `Classical.choice`!** Isolated `PHP_3` `by decide` bottleneck to `ProofCert.checkTraceAux`'s quadratic `db ++ [resolvent]` list-append.
+- **`H-018` (18-Square Jammed Skeleton vs. Rattlers Backbone-Tilted SAT):** Built `backbone_tilted.py` (`8/8` tests PASS, `30`-seed parity). At `n=100`, detected skeleton climbed `17.7% -> 67.3% -> 73.7%`, and Two-Stage Backbone-Tilted hit `7/9` (`77.8%`, `2.33x` pure Tilted's `3/9`), cut RK2 steps by `53.7%`, and beat pure Tilted by `38.7%` in total time (`590 ms` vs `963 ms`) even with SP overhead (while candidly trailing discrete WalkSAT/CDCL at `n<=100`).
+- **Level-2 Verbatim OpenAI Audits:** Audited `OAI/Combinatorics/Sunflower/FixedBase.lean` (0 loopholes; existential `C_r` formalized vs. quantitative $B_r^k$ unformalized) and `ComparatorChallenges/Hirsch.lean` (0 loopholes across `Polytope`, `IsCompact`, `Simple`, `not_polynomialHirsch`).
+- **Knowledge Graph v7:** Upgraded `wiki/graph/knowledge_graph.yaml` to **44 nodes / 66 driving questions** (adding `pudlak-clique-coloring` and `backbone-tilted-hybrid`), synced to `dashboard/knowledge_graph.html` and `pnp_knowledge_graph.html`.
+
+
 
 

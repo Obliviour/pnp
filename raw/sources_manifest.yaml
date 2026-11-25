@@ -317,5 +317,15 @@ sources:
     ingested_on: "2026-11-25"
     status: ingested
 
+  - id: pudlak-1997-clique-coloring
+    title: "Lower Bounds for Resolution and Cutting Plane Proofs and Monotone Computations (Clique–Coloring Exponential Lower Bound)"
+    author: "Pavel Pudlák"
+    kind: external_reference
+    venue: "Journal of Symbolic Logic 62(3), 981-998"
+    published: "1997"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+
 
 
