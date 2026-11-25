@@ -2,8 +2,8 @@
 # Tracks falsifiable hypotheses, empirical/formal verdicts, surprises, and earlier
 # Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 2
-updated: "2026-11-24"
+version: 3
+updated: "2026-11-25"
 
 hypotheses:
   - id: H-001
@@ -47,9 +47,25 @@ hypotheses:
     revisited_nodes: [graph-3coloring, lean-resolution-phase2]
 
   - id: H-006
-    date: "2026-11-24"
+    date: "2026-11-25"
+    status: confirmed
+    hypothesis: "Can our Python solver emit real binary Resolution traces on K3 2-Coloring, PHP_2, PHP_3, and random UNSAT 3-SAT that compile end-to-end in Lean 4.14.0 via `PnpLab.ProofCert.checkTrace_sound`, AND can we upgrade `PnpLab.Algebraic` from formula trees (VF) to indexed straight-line DAGs (VP)?"
+    experiment: "proof_bridge.py + scripts/certify_unsat_lean.py + lean/PnpLab/CertifiedPHP2.lean + lean/PnpLab/Algebraic.lean (ArithDAG)"
+    outcome_summary: "Confirmed 4/4 live in Lean 4.14.0 with ZERO Classical.choice (`[propext, Quot.sound]`): k3TwoCol (5 steps, 0.85s), php2 (10 steps, 1.20s, permanently wired into `CertifiedPHP2.lean`), rand3Sat8 (21 steps, 3.50s), and php3 (40 steps, 4.66s)! Also upgraded `Algebraic.lean` with indexed `ArithDAG` (true VP fan-out reuse) and proved `evalDAG_repeatedSquaring` computes x^(2^k) in k+1 gates."
+    revisited_nodes: [cdcl-frontier, lean-algebraic-reduction-cert, drat-encoding-design, vp-vs-vnp]
+
+  - id: H-007
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Does OpenAI's Nov 24, 2026 claimed ω = 9/4 (α = 1/2) exact rectangular matrix multiplication formula let All-Lines 3-SAT Matmul beat m * 2^n, and can we constructively verify Strassen's rank-7 scheme in Lean 4 alongside a verbatim audit of `ComparatorChallenges/MatrixExponent.lean`?"
+    experiment: "matmul_exponent.py + benchmarks/run_omega_and_bridge.py + lean/PnpLab/Algebraic.lean (`strassen_2x2_correct`, `omega_formula_square_check`) + gh API audit of openai/math Family 379"
+    outcome_summary: "Confirmed + Surprising Twist: (1) Constructively proved `strassen_2x2_correct` in Lean 4.14.0 (0 Classical.choice) and verified 7^k vs 8^k exact parity in Python up to n=32 (16,807 vs 32,768 muls); (2) Verbatim audit of `MatrixExponent.lean` found clean division-free straight-line DAG definitions + 4 caveats (division-free vs paper's division claim, formal vs functional over F_q, total cost vs nonscalar muls, zero human review yet); (3) SURPRISE: All-Lines 3-SAT Matmul A_(m x 2n) @ B_(2n x 2^n) is NOT even in the free rectangular regime for small n=12..45 (pays a small tripod penalty (1+a)b > a) and only crosses into exact free regime at n >= 53, staying pinned >= Theta(m * 2^n) for all n; (4) Uncovered that OpenAI Family 379 unifies ω=9/4, stronger VP!=VNP (exp(c(log N)^2/(log log N)^2)), AND the Fixed-Petal Sunflower Conjecture under ONE Hilbert-space mean-width tensor geometry!"
+    revisited_nodes: [linear-matmul, xor-gf2, vp-vs-vnp, tensor-sharp3sat]
+
+  - id: H-008
+    date: "2026-11-25"
     status: queued
-    hypothesis: "Can our Python CDCL solver emit a real Resolution trace on PHP_3 / PHP_4 UNSAT formulas that automatically generates a Lean 4 file verified end-to-end by `PnpLab.ProofCert.checkTrace_sound`, and can we upgrade `PnpLab.Algebraic` from formula trees (VF) to indexed DAG circuits (true VP)?"
-    experiment: "Next 8h Autonomous Researcher cycle (also incorporating newly watched arXiv:2611.30887v1 circuit lower bound for binary-encoded 3-SAT)"
-    outcome_summary: "Queued for next research iteration."
-    revisited_nodes: [cdcl-frontier, lean-algebraic-reduction-cert, vp-vs-vnp]
+    hypothesis: "Can we build a toy finite-dimensional Python + Lean 4 model of Strassen's Asymptotic Spectrum / Hilbert mean-width tripod (plus Razborov's Sunflower monotone approximation method for CLIQUE), and benchmark 1-RSB Survey Propagation vs. WalkSAT near alpha_d ~= 3.92..4.26?"
+    experiment: "Next Curious LLM Researcher round"
+    outcome_summary: "Queued — see ranked recommendations from 2026-11-25 research round."
+    revisited_nodes: [pnp-three-barriers, clustering-1rsb-sp, omega-nine-fourths, asymptotic-spectrum-unification]

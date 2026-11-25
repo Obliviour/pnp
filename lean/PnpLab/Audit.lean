@@ -12,6 +12,7 @@ import PnpLab.Resolution
 import PnpLab.Algebraic
 import PnpLab.Reduction
 import PnpLab.ProofCert
+import PnpLab.CertifiedPHP2
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -35,6 +36,10 @@ import PnpLab.ProofCert
 #print axioms PnpLab.det3_ne_perm3_witness
 #print axioms PnpLab.det3_mod2_eq_perm3_mod2
 #print axioms PnpLab.circuit_perm2_exists
+#print axioms PnpLab.evalDAG_step_top
+#print axioms PnpLab.evalDAG_repeatedSquaring
+#print axioms PnpLab.strassen_2x2_correct
+#print axioms PnpLab.omega_formula_square_check
 #print axioms PnpLab.encode2Col_length
 #print axioms PnpLab.encode2Col_clause_length
 #print axioms PnpLab.satisfies_encode2Col_iff
@@ -47,3 +52,4 @@ import PnpLab.ProofCert
 #print axioms PnpLab.checkTraceAux_sound
 #print axioms PnpLab.checkTrace_sound
 #print axioms PnpLab.verified_unsat_by_checker
+#print axioms PnpLab.Generated.php2_unsat

@@ -15,5 +15,6 @@ lean_lib «PnpLab» where
     `PnpLab.Algebraic,
     `PnpLab.Reduction,
     `PnpLab.ProofCert,
+    `PnpLab.CertifiedPHP2,
     `PnpLab.Audit
   ]

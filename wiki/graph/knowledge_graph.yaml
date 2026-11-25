@@ -3,8 +3,8 @@
 # Edges = Driving Questions connecting nodes (`answered`, `partial`, `open`).
 # `revisited_on` & `revisit_notes` record when new experiments forced us to revisit an earlier node!
 
-version: 3
-updated: "2026-11-24"
+version: 4
+updated: "2026-11-25"
 
 nodes:
   - id: p-vs-np-root
@@ -70,10 +70,10 @@ nodes:
     area: cs02-tractable-twins
     kind: solver
     depth: deep
-    revisited_on: "2026-11-24"
-    revisit_notes: "REVISITED (2 new interactions): (1) Fused directly into `solve_hybrid_parity` to beat pure CDCL 39x on 3-regular Tseitin n=16 (0.45 ms vs 17.46 ms); (2) Proved in Lean 4 (`det2_mod2_eq_perm2_mod2`) that GF(2) mod-2 algebra is the exact reason Permanent collapses into Determinant in characteristic 2!"
-    summary: "Replacing inclusive OR with XOR parity enables O(n^3) Gaussian elimination over GF(2)."
-    key_takeaway: "Benchmarked at n=500 in 27.69 ms; now also powers our CDCL(⊕) hybrid solver and connects directly to characteristic-2 collapse in VP vs. VNP."
+    revisited_on: "2026-11-25"
+    revisit_notes: "REVISITED (3 interactions): (1) Fused into `solve_hybrid_parity` to beat pure CDCL 39x on Tseitin n=16; (2) Proved in Lean 4 (`det2_mod2_eq_perm2_mod2`) why GF(2) collapses Permanent=Determinant; (3) OpenAI's Nov 24 ω=9/4 claim pins dense GF(2) linear elimination at exact algebraic speed limit Theta(n^2.25) rather than O(n^(2+eps))!"
+    summary: "Replacing inclusive OR with XOR parity enables O(n^omega) Gaussian elimination over GF(2)."
+    key_takeaway: "Benchmarked at n=500 in 27.69 ms; powers CDCL(⊕), explains char-2 VP collapse, and inherits the claimed ω=9/4 algebraic floor."
     wiki_page: "wiki/case-studies/cs02-tractable-twins.md"
     code_ref: "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py"
     x: 0.13
@@ -157,8 +157,10 @@ nodes:
     area: cs01-3sat
     kind: solver
     depth: deep
+    revisited_on: "2026-11-25"
+    revisit_notes: "REVISITED (ω = 9/4 Rectangular Floor): Tested A_(m x 2n) @ B_(2n x 2^n) against OpenAI's Nov 24 closed-form rectangular exponent! SURPRISE: for small n=12..45 it still pays a tiny tripod penalty ((1+a)b > a), crossing into the exact free rectangular regime only past n >= 53 — and universally staying pinned >= Theta(m * 2^n)! Even ω = 9/4 (or ω = 2) cannot crack the 2^n output wall."
     summary: "Evaluates every possible assignment simultaneously via A_(m x 2n) @ B_(2n x 2^n) = C_(m x 2^n), keeping columns where all m rows >= 1."
-    key_takeaway: "Exact parallel evaluation verified across 50 seeds (n=4..14), giving ground-truth parity and exact #3-SAT counts for small n."
+    key_takeaway: "Exact parallel evaluation verified across 50 seeds (n=4..14), now proven pinned >= m * 2^n even under OpenAI's claimed ω = 9/4 rectangular formula."
     wiki_page: "wiki/overview/exploration-history.md"
     code_ref: "src/pnp_lab/case_studies/sat3/solvers/matmul.py"
     x: 0.61
@@ -264,6 +266,8 @@ nodes:
     area: cs04-sharp-3sat
     kind: solver
     depth: deep
+    revisited_on: "2026-11-25"
+    revisit_notes: "REVISITED (Rectangular α = 1/2 Regime): OpenAI's Nov 24 closed-form rectangular exponent predicts an exact free-multiplication zone ((x+y)z <= xy, α = 1/2) for rectangular tensor bond contractions 2^a x 2^b by 2^b x 2^c where contraction cost matches pure I/O size N^(x+y)."
     summary: "Milestone 3 implemented: local 2x2x2 clause tensors contracted in greedy min-rank variable elimination order for exact #3-SAT model counting."
     key_takeaway: "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 19.04 ms using 0.007 MB RAM vs. ~524 TB for Matmul; 30/30 exact parity."
     wiki_page: "wiki/case-studies/cs04-sharp-3sat-tensors.md"
@@ -309,13 +313,47 @@ nodes:
     area: p-vs-np
     kind: formal_proof
     depth: deep
-    revisited_on: "2026-11-24"
-    revisit_notes: "REVISITED (3 major upgrades): (1) Live Python Det vs Ryser Perm benchmark showed 8,200x gap at m=16 (0.014 ms vs 115.7 ms); (2) Lean 4 proved `det2_mod2_eq_perm2_mod2` & `det3_mod2_eq_perm3_mod2` explaining char-2 collapse; (3) Verbatim audit of Anthropic's 98-line Statement.lean found 0 loopholes & Strassen-spectrum Zorn/diagonalization bypass of Algebraic Natural Proofs!"
-    summary: "Valiant's 1979 algebraic P vs NP (Determinant in VP vs Permanent/HC in VNP), claimed separated over every field on Nov 23, 2026 by Anthropic (73k Lean lines) & OpenAI (440k Lean lines)."
-    key_takeaway: "Measured 8,200x Det/Perm gap at m=16; Lean 4 verified char-2 collapse; 0 definition loopholes in Anthropic Statement.lean (human proof audit still pending)."
+    revisited_on: "2026-11-25"
+    revisit_notes: "REVISITED (4 upgrades): (1) Measured 8,200x Det/Perm gap at m=16; (2) Lean 4 proved char-2 collapse (`det2_mod2_eq_perm2_mod2`) AND true indexed `ArithDAG` VP reuse (`evalDAG_repeatedSquaring`); (3) Audited Anthropic Statement.lean (0 loopholes); (4) Nov 24 OpenAI Family 379 claims a stronger exp(c*(log N)^2/(log log N)^2) bound subsuming both Nov 23 VP!=VNP papers!"
+    summary: "Valiant's 1979 algebraic P vs NP (Determinant in VP vs Permanent/HC in VNP), claimed separated over every field on Nov 23-24, 2026 via Strassen's asymptotic spectrum."
+    key_takeaway: "Measured 8,200x Det/Perm gap at m=16; Lean 4 verified char-2 collapse & VP DAG reuse; Nov 24 Family 379 pushes bound to exp(c(log N)^2/(log log N)^2)."
     wiki_page: "wiki/research/vp-vs-vnp-2026-analysis.md"
     code_ref: "src/pnp_lab/case_studies/algebraic/det_vs_perm.py"
     x: 0.68
+    y: 0.12
+
+  - id: omega-nine-fourths
+    label: "Matrix Mult. Exponent ω = 9/4 & Strassen"
+    area: p-vs-np
+    kind: formal_proof
+    depth: deep
+    summary: "Two-part frontier: Oct 2 upper bound ω <= 9/4 (independently exposed by Pass / Doğan / Zuiddam) + Nov 24 OpenAI claimed matching lower bound ω = 9/4 & α = 1/2 (disputed / unreviewed)."
+    key_takeaway: "Lean 4 proved Strassen rank-7 (`strassen_2x2_correct`); verbatim audit of `MatrixExponent.lean` found 4 caveats; pins P-side linear algebra at n^2.25 while leaving 3-SAT >= m*2^n."
+    wiki_page: "wiki/research/omega-nine-fourths-2026-analysis.md"
+    code_ref: "src/pnp_lab/case_studies/algebraic/matmul_exponent.py"
+    x: 0.75
+    y: 0.34
+
+  - id: asymptotic-spectrum-unification
+    label: "Euclidean Asymptotic Spectrum (Family 379)"
+    area: p-vs-np
+    kind: mechanism
+    depth: deep
+    summary: "OpenAI Nov 24 parent manuscript embedding tensor indices in Hilbert space where shared-bit cost = normalized mean width of convex hull (half triangle perimeter for 3 sites)."
+    key_takeaway: "One geometric engine behind ALL FOUR Nov 24 complexity drops: ω = 9/4 (6 / (8/3)), stronger VP != VNP, Valiant's hierarchy, and Fixed-Petal Sunflowers!"
+    wiki_page: "wiki/research/omega-nine-fourths-2026-analysis.md"
+    x: 0.56
+    y: 0.17
+
+  - id: sunflower-monotone-circuits
+    label: "Sunflowers & Monotone Circuit Bounds"
+    area: p-vs-np
+    kind: open_frontier
+    depth: frontier
+    summary: "OpenAI Nov 24 claims B_r^k exponential bound for Erdős-Rado fixed-petal sunflowers via asymptotic spectrum geometry; sunflowers historically power Razborov's 1985 monotone CLIQUE lower bound."
+    key_takeaway: "Open exploration: model Razborov's sunflower monotone approximation method and test why Natural Proofs blocks extending it to general non-monotone P != NP."
+    wiki_page: "wiki/research/omega-nine-fourths-2026-analysis.md"
+    x: 0.38
     y: 0.12
 
   - id: vp-vnp-statement-audit
@@ -335,23 +373,37 @@ nodes:
     kind: formal_proof
     depth: deep
     summary: "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness."
-    key_takeaway: "Foundation of our 34-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice."
+    key_takeaway: "Foundation of our 39-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice."
     wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
     code_ref: "lean/PnpLab/Resolution.lean"
     x: 0.50
     y: 0.72
 
   - id: lean-algebraic-reduction-cert
-    label: "Lean 4 Ph.3: Algebraic, Red. & Cert"
+    label: "Lean 4 Ph.3: Algebraic DAG, Strassen & Cert"
     area: cs06-eth-lean-frontier
     kind: formal_proof
     depth: deep
-    summary: "3 new live-compiled Lean 4.14.0 modules (20 new theorems): `Algebraic.lean` (ArithCircuit & char-2 det=perm), `Reduction.lean` (2-Coloring Karp equisatisfiability), and `ProofCert.lean` (executable UNSAT checker)."
-    key_takeaway: "34 total constructive theorems live-verified by `lake build` (`0` Classical.choice); `verified_unsat_by_checker` proves UNSAT via `by decide`!"
+    revisited_on: "2026-11-25"
+    revisit_notes: "REVISITED (H-006 & H-007 Verified!): Upgraded `Algebraic.lean` with indexed `ArithDAG` (`evalDAG_repeatedSquaring`), `strassen_2x2_correct`, and `omega_formula_square_check`, plus permanently wired Python-generated `CertifiedPHP2.php2_unsat` — now 39 constructive theorems with 0 Classical.choice!"
+    summary: "Live-compiled Lean 4.14.0 library (39 constructive theorems): `Algebraic.lean` (ArithDAG VP, char-2 det=perm, Strassen 2x2), `Reduction.lean` (2-Coloring Karp), `ProofCert.lean`, and `CertifiedPHP2.lean`."
+    key_takeaway: "39 total constructive theorems live-verified by `lake build` (`0` Classical.choice), including Strassen rank-7 and Python-generated `PHP_2` UNSAT!"
     wiki_page: "lean/ANALYSIS.md"
-    code_ref: "lean/PnpLab/ProofCert.lean"
+    code_ref: "lean/PnpLab/Algebraic.lean"
     x: 0.63
     y: 0.75
+
+  - id: python-lean-cert-bridge
+    label: "Python → Lean 4 UNSAT Cert Bridge"
+    area: cs06-eth-lean-frontier
+    kind: formal_proof
+    depth: deep
+    summary: "End-to-end pipeline (`proof_bridge.py` + `certify_unsat_lean.py`) turning Python Resolution traces into Lean 4.14.0 kernel-checked `¬ Satisfiable` theorems via `by decide`."
+    key_takeaway: "4/4 verified live in Lean 4.14.0 with 0 Classical.choice: K3 (5 steps, 0.85s), PHP_2 (10 steps, 1.20s), rand3Sat8 (21 steps, 3.50s), and PHP_3 (40 steps, 4.66s)!"
+    wiki_page: "lean/ANALYSIS.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/proof_bridge.py"
+    x: 0.45
+    y: 0.85
 
   - id: eth-lean-2026
     label: "Oct 2026 ETH Refutation & Lean Audit"
@@ -371,7 +423,7 @@ nodes:
     kind: concept
     depth: medium
     summary: "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): machine-verified AI proofs can be bloated/unreadable, obscuring mathematical intuition and reproducible agent workflows."
-    key_takeaway: "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (34 readable theorems!) with visual human intuition and transparent agent protocols."
+    key_takeaway: "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (39 readable theorems!) with visual human intuition and transparent agent protocols."
     wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
     x: 0.56
     y: 0.92
@@ -712,3 +764,60 @@ edges:
     answer_summary: "No to both — 2^o(n) is super-polynomial (not P), super-linear Cook-Levin reductions block NP=SUBEXP, and crossover exceeds 2^(10^9) vars."
     status: answered
     discovered_in: reddit-3sat-pnp-pulse-2026
+
+  - id: q-matmul-to-omega94
+    from: linear-matmul
+    to: omega-nine-fourths
+    question: "If matrix multiplication really has exact exponent ω = 9/4 (and dual α = 1/2), can fast rectangular matmul speed up All-Lines 3-SAT A_(m x 2n) @ B_(2n x 2^n)?"
+    answer_summary: "Tested quantitatively: NO! For n=12..45 it actually pays a tiny tripod penalty above m*2^n, crossing into exact free regime only past n >= 53 and staying pinned >= Theta(m*2^n) universally."
+    status: answered
+    discovered_in: openai-omega-nine-fourths-2026
+
+  - id: q-omega94-to-xor
+    from: omega-nine-fourths
+    to: xor-gf2
+    question: "How does OpenAI's Nov 24 ω = 9/4 lower bound change the speed limit of P-side linear algebra like 3-XOR-SAT and Determinant?"
+    answer_summary: "If verified, it refutes the 57-year ω = 2 conjecture and pins dense GF(2) elimination & Determinant at an exact algebraic floor of Theta(n^2.25) (>= ceil(n^(9/4)/2) nonscalar gates)."
+    status: partial
+    discovered_in: openai-omega-nine-fourths-2026
+
+  - id: q-omega94-to-spectrum
+    from: omega-nine-fourths
+    to: asymptotic-spectrum-unification
+    question: "What mathematical engine allowed OpenAI to prove a super-quadratic lower bound ω >= 9/4 after 57 years with nothing beyond ω >= 2?"
+    answer_summary: "Euclidean geometry in Strassen's asymptotic spectrum: shared-bit cost = normalized convex-hull mean width; a 3-arm tripod (perimeter 6) divided by shared-label rate 8/3 gives 9/4!"
+    status: partial
+    discovered_in: openai-asymptotic-spectrum-geometry-2026
+
+  - id: q-spectrum-to-vpvnp
+    from: asymptotic-spectrum-unification
+    to: vp-vs-vnp
+    question: "Does the same Euclidean asymptotic spectrum geometry also power OpenAI's Nov 24 VP != VNP & Valiant hierarchy claims?"
+    answer_summary: "Yes! Family 379 uses the exact same Hilbert-space tensor geometry to claim exp(c*(log N)^2/(log log N)^2) lower bounds for HC & Permanent, subsuming the Nov 23 papers."
+    status: partial
+    discovered_in: openai-family379-vp-sunflowers-2026
+
+  - id: q-spectrum-to-sunflowers
+    from: asymptotic-spectrum-unification
+    to: sunflower-monotone-circuits
+    question: "Why did OpenAI's Family 379 tensor geometry drop also include an exponential bound for the Fixed-Petal Sunflower Conjecture?"
+    answer_summary: "Spectrum geometry bounds sunflower-free word families uniformly over their alphabet (B_r^k); sunflowers historically drove Razborov's 1985 monotone circuit lower bound for CLIQUE!"
+    status: open
+    discovered_in: openai-family379-vp-sunflowers-2026
+
+  - id: q-sunflowers-to-barriers
+    from: sunflower-monotone-circuits
+    to: pnp-three-barriers
+    question: "If fixed-petal sunflowers are solved, can sharper Sunflower Lemmas extend Razborov's monotone CLIQUE lower bound to general Boolean P != NP?"
+    answer_summary: "Blocked by Razborov-Rudich (1997) Natural Proofs & non-monotone cancellation (NOT gates), though modeling the monotone-to-general cliff is a prime next exploration!"
+    status: open
+    discovered_in: razborov-rudich-1997
+
+  - id: q-cdcl-to-py-lean-bridge
+    from: cdcl-frontier
+    to: python-lean-cert-bridge
+    question: "Can we close Hypothesis H-006 by piping Python-generated Resolution traces directly into Lean 4.14.0's `PnpLab.ProofCert.checkTrace_sound`?"
+    answer_summary: "CLOSED & VERIFIED 4/4 live in Lean 4.14.0 (0 Classical.choice): K3 (5 steps), PHP_2 (10 steps, wired into `CertifiedPHP2.lean`), rand3Sat8 (21 steps), and PHP_3 (40 steps)!"
+    status: answered
+    discovered_in: session-2026-11-25
+

@@ -1,0 +1,230 @@
+{
+  "generated_on": "2026-11-25",
+  "strassen_vs_naive": [
+    {
+      "n": 2,
+      "k": 1,
+      "naive_muls": 8,
+      "strassen_muls": 7,
+      "mul_reduction_ratio": 1.1429,
+      "openai_floor_gates": 3,
+      "strassen_ms": 0.146,
+      "naive_ms": 0.023,
+      "exact_parity": true
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "naive_muls": 64,
+      "strassen_muls": 49,
+      "mul_reduction_ratio": 1.3061,
+      "openai_floor_gates": 12,
+      "strassen_ms": 0.518,
+      "naive_ms": 0.065,
+      "exact_parity": true
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "naive_muls": 512,
+      "strassen_muls": 343,
+      "mul_reduction_ratio": 1.4927,
+      "openai_floor_gates": 54,
+      "strassen_ms": 3.082,
+      "naive_ms": 0.447,
+      "exact_parity": true
+    },
+    {
+      "n": 16,
+      "k": 4,
+      "naive_muls": 4096,
+      "strassen_muls": 2401,
+      "mul_reduction_ratio": 1.706,
+      "openai_floor_gates": 256,
+      "strassen_ms": 21.017,
+      "naive_ms": 3.292,
+      "exact_parity": true
+    },
+    {
+      "n": 32,
+      "k": 5,
+      "naive_muls": 32768,
+      "strassen_muls": 16807,
+      "mul_reduction_ratio": 1.9497,
+      "openai_floor_gates": 1218,
+      "strassen_ms": 150.541,
+      "naive_ms": 25.79,
+      "exact_parity": true
+    }
+  ],
+  "square_exponent_comparison_n1000": [
+    {
+      "method": "Schoolbook (Naive)",
+      "omega": 3.0,
+      "n_pow_omega": 1000000000.0,
+      "speedup_vs_naive": 1.0
+    },
+    {
+      "method": "Strassen (1969, rank 7)",
+      "omega": 2.807355,
+      "n_pow_omega": 264280284.8,
+      "speedup_vs_naive": 3.78
+    },
+    {
+      "method": "Alman-Duan-Williams et al. (2026 published)",
+      "omega": 2.371177,
+      "n_pow_omega": 12987662.7,
+      "speedup_vs_naive": 77.0
+    },
+    {
+      "method": "OpenAI Claimed Exact (Nov 24, 2026: 9/4)",
+      "omega": 2.25,
+      "n_pow_omega": 5623413.3,
+      "speedup_vs_naive": 177.83
+    },
+    {
+      "method": "Refuted Conjecture (omega = 2)",
+      "omega": 2.0,
+      "n_pow_omega": 1000000.0,
+      "speedup_vs_naive": 1000.0
+    }
+  ],
+  "dual_exponent_sweep": [
+    {
+      "t": 0.1,
+      "omega_1_1_t": 2.0,
+      "free_regime": true
+    },
+    {
+      "t": 0.25,
+      "omega_1_1_t": 2.0,
+      "free_regime": true
+    },
+    {
+      "t": 0.4,
+      "omega_1_1_t": 2.0,
+      "free_regime": true
+    },
+    {
+      "t": 0.5,
+      "omega_1_1_t": 2.0,
+      "free_regime": true
+    },
+    {
+      "t": 0.6,
+      "omega_1_1_t": 2.016667,
+      "free_regime": false
+    },
+    {
+      "t": 0.75,
+      "omega_1_1_t": 2.083333,
+      "free_regime": false
+    },
+    {
+      "t": 0.9,
+      "omega_1_1_t": 2.177778,
+      "free_regime": false
+    },
+    {
+      "t": 1.0,
+      "omega_1_1_t": 2.25,
+      "free_regime": false
+    }
+  ],
+  "all_lines_3sat_rectangular_floor": [
+    {
+      "n": 12.0,
+      "m": 51.0,
+      "weight_a_clauses": 0.472702,
+      "weight_b_literals": 0.38208,
+      "weight_c_assignments": 1.0,
+      "free_regime": 0.0,
+      "rectangular_omega": 1.483911,
+      "trivial_output_exponent": 1.472702,
+      "log2_ops_floor": 17.807,
+      "log2_schoolbook_ops": 22.257
+    },
+    {
+      "n": 18.0,
+      "m": 77.0,
+      "weight_a_clauses": 0.348155,
+      "weight_b_literals": 0.287218,
+      "weight_c_assignments": 1.0,
+      "free_regime": 0.0,
+      "rectangular_omega": 1.351969,
+      "trivial_output_exponent": 1.348155,
+      "log2_ops_floor": 24.335,
+      "log2_schoolbook_ops": 29.437
+    },
+    {
+      "n": 30.0,
+      "m": 128.0,
+      "weight_a_clauses": 0.233333,
+      "weight_b_literals": 0.196896,
+      "weight_c_assignments": 1.0,
+      "free_regime": 0.0,
+      "rectangular_omega": 1.233825,
+      "trivial_output_exponent": 1.233333,
+      "log2_ops_floor": 37.015,
+      "log2_schoolbook_ops": 42.907
+    },
+    {
+      "n": 45.0,
+      "m": 192.0,
+      "weight_a_clauses": 0.168555,
+      "weight_b_literals": 0.144263,
+      "weight_c_assignments": 1.0,
+      "free_regime": 0.0,
+      "rectangular_omega": 1.168555,
+      "trivial_output_exponent": 1.168555,
+      "log2_ops_floor": 52.585,
+      "log2_schoolbook_ops": 59.077
+    },
+    {
+      "n": 60.0,
+      "m": 256.0,
+      "weight_a_clauses": 0.133333,
+      "weight_b_literals": 0.115115,
+      "weight_c_assignments": 1.0,
+      "free_regime": 1.0,
+      "rectangular_omega": 1.133333,
+      "trivial_output_exponent": 1.133333,
+      "log2_ops_floor": 68.0,
+      "log2_schoolbook_ops": 74.907
+    }
+  ],
+  "resolution_bridge_traces": [
+    {
+      "instance": "k3_2coloring",
+      "n_vars": 3,
+      "n_clauses": 6,
+      "resolution_steps": 5,
+      "python_ms": 0.086,
+      "verified_python": true
+    },
+    {
+      "instance": "php2",
+      "n_vars": 6,
+      "n_clauses": 9,
+      "resolution_steps": 10,
+      "python_ms": 0.146,
+      "verified_python": true
+    },
+    {
+      "instance": "rand_3sat_n8",
+      "n_vars": 8,
+      "n_clauses": 48,
+      "resolution_steps": 21,
+      "python_ms": 1.07,
+      "verified_python": true
+    },
+    {
+      "instance": "php3",
+      "n_vars": 12,
+      "n_clauses": 22,
+      "resolution_steps": 40,
+      "python_ms": 0.863,
+      "verified_python": true
+    }
+  ]
+}

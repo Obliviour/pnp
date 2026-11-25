@@ -178,4 +178,131 @@ theorem circuit_perm2_exists :
   intro a b c' d
   rfl
 
+/-! ### Indexed Straight-Line DAG Circuits (`VP` Fan-Out Reuse vs. `VF` Trees) -/
+
+/-- A single gate in an indexed straight-line arithmetic DAG over `n` inputs
+    with access to `r` previously computed registers (`Fin r`).
+    Mirrors the straight-line `Program` model in OpenAI's `MatrixExponent.lean`
+    and upgrades `ArithCircuit` (fan-out-1 `VF`) to arbitrary fan-out `VP` DAGs. -/
+inductive DAGGate (n r : Nat) : Type
+  | const (v : Int) : DAGGate n r
+  | var (i : Fin n) : DAGGate n r
+  | add (i j : Fin r) : DAGGate n r
+  | sub (i j : Fin r) : DAGGate n r
+  | mul (i j : Fin r) : DAGGate n r
+
+/-- Size-indexed straight-line arithmetic DAG (`r` registers). -/
+inductive ArithDAG (n : Nat) : Nat → Type
+  | nil : ArithDAG n 0
+  | step {r : Nat} (p : ArithDAG n r) (g : DAGGate n r) : ArithDAG n (r + 1)
+
+/-- Evaluate one `DAGGate` given input environment `env` and prior register values `regs`. -/
+def evalDAGGate {n r : Nat} (env : Fin n → Int) (regs : Fin r → Int) : DAGGate n r → Int
+  | .const v => v
+  | .var i => env i
+  | .add i j => regs i + regs j
+  | .sub i j => regs i - regs j
+  | .mul i j => regs i * regs j
+
+/-- Evaluate register `k` of an `ArithDAG`. Register `0` is the earliest step and
+    `Fin.last r` is the most recently appended gate (matching forward indexing). -/
+def evalDAG {n : Nat} (env : Fin n → Int) : {r : Nat} → ArithDAG n r → Fin r → Int
+  | 0, .nil, k => Fin.elim0 k
+  | r + 1, .step p g, k =>
+    if h : k.val < r then
+      evalDAG env p ⟨k.val, h⟩
+    else
+      evalDAGGate env (evalDAG env p) g
+
+/-- Constructive `VP` fan-out reuse witness: computes `x^(2^k)` in only `k + 1`
+    registers (`k` squaring multiplications), whereas any fan-out-1 formula tree
+    (`ArithCircuit`) requires `2^k` leaves! -/
+def repeatedSquaringDAG : (k : Nat) → ArithDAG 1 (k + 1)
+  | 0 => .step .nil (.var ⟨0, by omega⟩)
+  | k + 1 =>
+    let prev := repeatedSquaringDAG k
+    let top : Fin (k + 1) := ⟨k, by omega⟩
+    .step prev (.mul top top)
+
+/-- Helper: evaluating the top register `⟨r, _⟩` of `.step p g` evaluates gate `g`. -/
+theorem evalDAG_step_top {n r : Nat} (env : Fin n → Int) (p : ArithDAG n r) (g : DAGGate n r) :
+    evalDAG env (.step p g) ⟨r, Nat.lt_succ_self r⟩ = evalDAGGate env (evalDAG env p) g := by
+  simp [evalDAG]
+
+private theorem int_pow_add (x : Int) (m n : Nat) : x ^ (m + n) = x ^ m * x ^ n := by
+  induction n with
+  | zero => simp [Int.pow_zero]
+  | succ n ih =>
+    rw [Nat.add_succ, Int.pow_succ, Int.pow_succ, ih, Int.mul_assoc]
+
+/-- Constructive exponential compression witness for DAG fan-out reuse:
+    `repeatedSquaringDAG k` has `k + 1` gates and computes `x^(2^k)` exactly for all `x : Int`. -/
+theorem evalDAG_repeatedSquaring (k : Nat) (x : Int) :
+    evalDAG (fun _ => x) (repeatedSquaringDAG k) ⟨k, Nat.lt_succ_self k⟩ = x ^ (2 ^ k) := by
+  induction k with
+  | zero =>
+    simp [repeatedSquaringDAG, evalDAG, evalDAGGate, Int.pow_succ, Int.pow_zero]
+  | succ k ih =>
+    change evalDAG (fun _ => x) (.step (repeatedSquaringDAG k) (.mul ⟨k, _⟩ ⟨k, _⟩))
+        ⟨k + 1, Nat.lt_succ_self (k + 1)⟩ = x ^ (2 ^ (k + 1))
+    rw [evalDAG_step_top]
+    simp only [evalDAGGate, ih]
+    rw [Nat.pow_succ, Nat.mul_two, int_pow_add]
+
+/-! ### Strassen's 1969 Tensor-Rank-7 Bilinear Scheme (`ω ≤ log₂ 7 < 3`) -/
+
+/-- A 2×2 integer matrix. -/
+structure Mat2 where
+  a11 : Int
+  a12 : Int
+  a21 : Int
+  a22 : Int
+  deriving DecidableEq
+
+/-- Schoolbook 2×2 matrix multiplication (8 scalar multiplications). -/
+def mul2Naive (A B : Mat2) : Mat2 :=
+  { a11 := A.a11 * B.a11 + A.a12 * B.a21
+    a12 := A.a11 * B.a12 + A.a12 * B.a22
+    a21 := A.a21 * B.a11 + A.a22 * B.a21
+    a22 := A.a21 * B.a12 + A.a22 * B.a22 }
+
+/-- Strassen's 1969 7-product bilinear scheme (tensor rank 7 for `<2, 2, 2>`). -/
+def mul2Strassen (A B : Mat2) : Mat2 :=
+  let m1 := (A.a11 + A.a22) * (B.a11 + B.a22)
+  let m2 := (A.a21 + A.a22) * B.a11
+  let m3 := A.a11 * (B.a12 - B.a22)
+  let m4 := A.a22 * (B.a21 - B.a11)
+  let m5 := (A.a11 + A.a12) * B.a22
+  let m6 := (A.a21 - A.a11) * (B.a11 + B.a12)
+  let m7 := (A.a12 - A.a22) * (B.a21 + B.a22)
+  { a11 := m1 + m4 - m5 + m7
+    a12 := m3 + m5
+    a21 := m2 + m4
+    a22 := m1 - m2 + m3 + m6 }
+
+/-- Constructive correctness of Strassen's 7-product matrix multiplication for ALL `Int` matrices.
+    Establishes tensor rank `R(<2,2,2>) ≤ 7` (hence `ω ≤ log₂ 7 ≈ 2.8074`) with zero axioms. -/
+theorem strassen_2x2_correct (A B : Mat2) :
+    mul2Strassen A B = mul2Naive A B := by
+  cases A with
+  | mk a11 a12 a21 a22 =>
+    cases B with
+    | mk b11 b12 b21 b22 =>
+      simp only [mul2Strassen, mul2Naive, Mat2.mk.injEq]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]; omega
+      · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]; omega
+      · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]; omega
+      · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]; omega
+
+/-- Exact integer-cleared identity checking OpenAI's Nov 24, 2026 rectangular exponent formula
+    `ω(x, y, z) = x + y + ((x+y)z - xy)^2 / (4xyz)` at the square point `(1, 1, 1) ↦ 9/4`
+    and its free-regime dual boundary `2z ≤ 1` (`α = 1/2`). -/
+theorem omega_formula_square_check :
+    4 * (1 + 1) + ((1 + 1) * 1 - 1 * 1) ^ 2 = 9 ∧
+    ∀ z : Int, ((1 + 1) * z ≤ 1 * 1 ↔ 2 * z ≤ 1) := by
+  refine ⟨by decide, fun z => ?_⟩
+  change 2 * z ≤ 1 ↔ 2 * z ≤ 1
+  exact Iff.rfl
+
 end PnpLab

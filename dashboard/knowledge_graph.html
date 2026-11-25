@@ -58,19 +58,19 @@
           <option value="cs03-graph-coloring">CS-03: Coloring Reduction &amp; DRAT</option>
           <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors &amp; FTNMP</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (34 Thms) &amp; Audits</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (39 Thms) &amp; Audits</option>
         </select>
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (42)</option>
-          <option value="revisited">↺ Revisited Nodes Only (5)</option>
+          <option value="all">All Questions (49)</option>
+          <option value="revisited">↺ Revisited Nodes Only (8)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
           <option value="open">Open Frontiers Only</option>
         </select>
 
-        <input id="search-input" type="text" placeholder="Search (PHP, Tseitin, WalkSAT, Barrier, Lean, VP)..."
+        <input id="search-input" type="text" placeholder="Search (ω=9/4, Strassen, Spectrum, PHP, Lean, VP)..."
           oninput="renderAll()"
           class="ml-1 w-64 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]" />
       </div>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">31 nodes · 42 question edges</span>
+          <span id="graph-stats" class="font-mono">35 nodes · 49 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -105,8 +105,11 @@
             <button onclick="focusNode('xor-gf2')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ 3-XOR GF(2)</button>
             <button onclick="focusNode('pnp-three-barriers')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">3 Barriers</button>
             <button onclick="focusNode('walksat-godsil-randomness')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">WalkSAT &amp; GG-MC</button>
-            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (34 Thms)</button>
-            <button onclick="focusNode('vp-vnp-statement-audit')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Statement.lean Audit</button>
+            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (39 Thms)</button>
+            <button onclick="focusNode('omega-nine-fourths')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">ω = 9/4 &amp; Strassen</button>
+            <button onclick="focusNode('asymptotic-spectrum-unification')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Family 379 Spectrum</button>
+            <button onclick="focusNode('linear-matmul')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ All-Lines Matmul</button>
+            <button onclick="focusNode('python-lean-cert-bridge')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Py→Lean Cert Bridge</button>
           </div>
         </div>
       </aside>
@@ -171,216 +174,932 @@
   <script>
     const W = 1120, H = 760;
     const INITIAL_NODES = [
-      { id: "p-vs-np-root", label: "P vs. NP (Main Area)", area: "p-vs-np", kind: "root", depth: "deep", revisited: null,
-        summary: "Does every problem whose solution can be verified in polynomial time (NP) also have a polynomial-time solver (P)?",
-        takeaway: "All six case studies probe a specific boundary on this map, now guarded by the 3 Classical Barriers (Relativization, Natural Proofs, Algebrization).",
-        wiki: "wiki/overview/p-vs-np-map.md", code: null, x: 535, y: 44 },
-
-      { id: "pnp-three-barriers", label: "3 Classical P ≠ NP Barriers", area: "p-vs-np", kind: "barrier", depth: "deep", revisited: null,
-        summary: "Relativization (1975), Natural Proofs (1997), and Algebrization (2009) — the three mathematical walls ruling out naive P ≠ NP proof strategies.",
-        takeaway: "Anthropic's VP ≠ VNP sidesteps Algebraic Natural Proofs via Strassen's spectrum (Zorn + diagonalization), yet Boolean PRFs keep Natural Proofs intact for P ≠ NP.",
-        wiki: "wiki/research/p-vs-np-barriers-rubric.md", code: null, x: 300, y: 52 },
-
-      { id: "randomness-pit-bpp", label: "Randomness: BPP, RP & PIT", area: "p-vs-np", kind: "mechanism", depth: "deep", revisited: null,
-        summary: "Explores where randomness breaks deterministic walls (Schwartz–Zippel PIT in RP/coRP, IP=PSPACE) vs. where it hits variance or barrier walls.",
-        takeaway: "Measured: Schwartz–Zippel verified Vandermonde_8 identity in 3.6 ms (error ≤ 8.77e-92). Non-zeroness is NP-Complete for CNF vs. RP for VP circuits!",
-        wiki: "wiki/research/p-vs-np-barriers-rubric.md", code: "src/pnp_lab/case_studies/algebraic/det_vs_perm.py", x: 145, y: 112 },
-
-      { id: "sat3-switches", label: "3-SAT: Switches & Padlocks", area: "cs01-3sat", kind: "concept", depth: "deep", revisited: null,
-        summary: "n binary switches and m 3-literal OR padlocks in series. Checking a key is O(m); finding one faces 2^n states.",
-        takeaway: "Canonical NP-Complete anchor (Cook–Levin 1971): crack 3-SAT in polynomial time and P = NP.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "src/pnp_lab/case_studies/sat3/verifier.py", x: 495, y: 138 },
-
-      { id: "cliff-2sat", label: "2-SAT Implication Graph (P)", area: "cs02-tractable-twins", kind: "solver", depth: "deep", revisited: null,
-        summary: "Every 2-clause (a ∨ b) becomes forced chains (¬a → b, ¬b → a), decided in O(n+m) via Strongly Connected Components.",
-        takeaway: "Benchmarked at n=500 in 2.26 ms. Now formally linked via Lean 4 Karp reduction (`encode2Col_iff_is2Colorable`).",
-        wiki: "wiki/case-studies/cs02-tractable-twins.md", code: "src/pnp_lab/case_studies/sat3/solvers/two_sat.py", x: 145, y: 192 },
-
-      { id: "xor-gf2", label: "3-XOR-SAT & GF(2) Linearity", area: "cs02-tractable-twins", kind: "solver", depth: "deep",
-        revisited: "REVISITED (2 new interactions): (1) Fused directly into `solve_hybrid_parity` to beat pure CDCL 39× on 3-regular Tseitin n=16 (0.45 ms vs 17.46 ms); (2) Proved in Lean 4 (`det2_mod2_eq_perm2_mod2`) that GF(2) mod-2 algebra is the exact reason Permanent collapses into Determinant in characteristic 2!",
-        summary: "Replacing inclusive OR with XOR parity enables O(n³) Gaussian elimination over GF(2).",
-        takeaway: "Benchmarked at n=500 in 27.69 ms; now powers our CDCL(⊕) hybrid solver and links directly to char-2 collapse in VP vs. VNP.",
-        wiki: "wiki/case-studies/cs02-tractable-twins.md", code: "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py", x: 135, y: 280 },
-
-      { id: "graph-3coloring", label: "Graph k-Coloring & Lean Red.", area: "cs03-graph-coloring", kind: "mechanism", depth: "deep",
-        revisited: "REVISITED: Upgraded from Python-only reduction to machine-checked Lean 4.14.0 (`PnpLab/Reduction.lean`), proving `encode2Col_iff_is2Colorable`, linear size `encode2Col_length`, and K3 witnesses `triangle_not_2colorable` & `triangle_is_3colorable` with zero Classical.choice!",
-        summary: "2-Coloring is O(V+E) BFS, while 3-Coloring compiles mechanically into 3-SAT with 3|V| vars and 4|V|+3|E| clauses.",
-        takeaway: "Verified empirically in Python (K3/K4/C5) AND formally proved equisatisfiable in Lean 4.14.0.",
-        wiki: "wiki/case-studies/cs03-graph-coloring-reduction.md", code: "lean/PnpLab/Reduction.lean", x: 125, y: 388 },
-
-      { id: "phase-transition", label: "Phase Transition (α ≈ 4.26)", area: "cs01-3sat", kind: "mechanism", depth: "deep",
-        revisited: "REVISITED: WalkSAT randomized local search found 23/23 SAT formulas across α=3.5..4.26 in 0.5–3.4 ms, yet burned all 20,000 flips (~105 ms) on 7/7 UNSAT formulas — exposing a dramatic SAT vs. UNSAT asymmetry right at α=4.26!",
-        summary: "Random 3-SAT transitions sharply from ~100% SAT (α < 4.0) to ~100% UNSAT (α > 4.5) right around α = m/n ≈ 4.26.",
-        takeaway: "DPLL peaks at α=4.40 (56 nodes), while WalkSAT stays fast on SAT right up to 4.26 and stalls completely on UNSAT.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "benchmarks/run_scaling.py", x: 335, y: 245 },
-
-      { id: "walksat-godsil-randomness", label: "WalkSAT & Godsil–Gutman MC", area: "cs01-3sat", kind: "solver", depth: "deep", revisited: null,
-        summary: "Empirical test of randomness on SAT (WalkSAT local search) and #P Permanent (Godsil–Gutman Monte Carlo estimator).",
-        takeaway: "WalkSAT solved 23/23 SAT (0.5–3.4 ms) but can NEVER certify UNSAT (RP vs coNP). Godsil–Gutman had 0.65% err on dense m=16 yet collapsed to 0.0 (100% err!) at m=20 on block-diagonal J₂¹⁰!",
-        wiki: "wiki/research/p-vs-np-barriers-rubric.md", code: "src/pnp_lab/case_studies/sat3/solvers/walksat.py", x: 310, y: 335 },
-
-      { id: "clustering-1rsb-sp", label: "1-RSB Clustering & Survey Prop.", area: "cs01-3sat", kind: "open_frontier", depth: "medium", revisited: null,
-        summary: "Statistical physics shows solutions shatter into disconnected clusters around α_d ≈ 3.92 before α_c ≈ 4.26; Survey Propagation solves N=10^5 random 3-SAT.",
-        takeaway: "Open exploration: visualize frozen backbone clusters and compare message-passing SP against WalkSAT & CDCL near α = 4.2.",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 265, y: 425 },
-
-      { id: "sparse-column-lock", label: "Sparse Matrix & Column-Lock", area: "cs01-3sat", kind: "concept", depth: "medium", revisited: null,
-        summary: "Viewing 3-SAT as an m×n sparse matrix (+1/-1/0) frames solving as pathfinding where no column can lock +1 and -1 simultaneously.",
-        takeaway: "Bridges combinatorial logic to linear-algebra and pathfinding intuitions.",
-        wiki: "wiki/overview/exploration-history.md", code: null, x: 615, y: 205 },
-
-      { id: "self-attention-analogy", label: "Self-Attention & KV-Cache", area: "cs01-3sat", kind: "concept", depth: "medium", revisited: null,
-        summary: "Transformer self-attention dynamically pairs clauses in O(m²) to eliminate search-path amnesia.",
-        takeaway: "Attention improves heuristic correlation across clauses, but O(m²) cannot erase 2^n branch multiplicity.",
-        wiki: "wiki/overview/exploration-history.md", code: null, x: 785, y: 192 },
-
-      { id: "linear-matmul", label: "All-Lines Linear Matmul (A@B=C)", area: "cs01-3sat", kind: "solver", depth: "deep", revisited: null,
-        summary: "Evaluates every possible assignment simultaneously via A_(m×2n) @ B_(2n×2^n) = C_(m×2^n), keeping columns where all m rows ≥ 1.",
-        takeaway: "Exact parallel evaluation verified across 50 seeds (n=4..14), giving ground-truth parity and exact #3-SAT counts for small n.",
-        wiki: "wiki/overview/exploration-history.md", code: "src/pnp_lab/case_studies/sat3/solvers/matmul.py", x: 675, y: 298 },
-
-      { id: "ram-oom-wall", label: "O(2^n) RAM Explosion Wall", area: "cs01-3sat", kind: "barrier", depth: "deep", revisited: null,
-        summary: "Materializing all 2^n columns of B and C doubles memory per variable: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45.",
-        takeaway: "Linearizing SAT into one dense GEMM trades exponential time for an even harsher exponential RAM wall.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "data/benchmark_results.json", x: 910, y: 298 },
-
-      { id: "sharding-limit", label: "Sharding Limit (log₂ K Wall)", area: "cs01-3sat", kind: "barrier", depth: "medium", revisited: null,
-        summary: "Partitioning the 2^n search tree across K GPUs (Cube-and-Conquer) shaves at most log₂(K) variables off the exponent.",
-        takeaway: "1,000,000 GPUs reduce effective scale by only ~20 variables—hardware scaling cannot defeat 2^n.",
-        wiki: "wiki/overview/exploration-history.md", code: null, x: 985, y: 235 },
-
-      { id: "dpll-backtracking", label: "DPLL Backtracking + Unit Prop.", area: "cs01-3sat", kind: "solver", depth: "deep", revisited: null,
-        summary: "Depth-first search in O(n) stack space that immediately forces unit clauses and prunes dead subtrees.",
-        takeaway: "Solves n=45 at α=4.26 in 105.17 ms (473 nodes) where Matmul would need ~25 PB RAM.",
-        wiki: "wiki/case-studies/cs01-3sat.md", code: "src/pnp_lab/case_studies/sat3/solvers/dpll.py", x: 475, y: 372 },
-
-      { id: "cdcl-frontier", label: "M2: CDCL (2-WL, 1-UIP, VSIDS)", area: "cs01-3sat", kind: "solver", depth: "deep",
-        revisited: "REVISITED (BROKEN ON PURPOSE!): After crushing random 3-SAT n=100 in 43.5 ms, we attacked cdcl.py with Pigeonhole Principle PHP_n: conflicts exploded 9 → 32 → 156 → 723 → 6,135 (20,396× slowdown to 7.7s at PHP_7 on just 56 vars!), empirically proving CDCL's Resolution lower-bound ceiling!",
-        summary: "Milestone 2 implemented: Conflict-Driven Clause Learning with 2-watched literals, 1-UIP learning, backjumping, VSIDS, phase saving, and Luby restarts.",
-        takeaway: "Fast on random 3-SAT (43.5 ms at n=100) yet provably exponential on PHP_n (7.7s at PHP_7) & Tseitin parity graphs.",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: "src/pnp_lab/case_studies/sat3/solvers/cdcl.py", x: 425, y: 492 },
-
-      { id: "php-tseitin-resolution-wall", label: "PHP_n & Tseitin Resolution Wall", area: "cs01-3sat", kind: "barrier", depth: "deep", revisited: null,
-        summary: "Classic Resolution torture tests (`hard_instances.py`): Pigeonhole Principle (n+1 pigeons, n holes) and odd-charge 3-regular Tseitin parity graphs.",
-        takeaway: "Measured: PHP_3→PHP_7 exploded 20,396× for CDCL (6,135 conflicts); Tseitin n=16 took 267 conflicts (17.5 ms) for CDCL vs. 0.45 ms for hybrid GF(2)!",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: "src/pnp_lab/case_studies/sat3/hard_instances.py", x: 270, y: 520 },
-
-      { id: "cdcl-parity-er", label: "Hybrid CDCL(⊕) & Extended Res.", area: "cs01-3sat", kind: "solver", depth: "deep", revisited: null,
-        summary: "Built `solve_hybrid_parity`: extracts canonical XOR blocks from CNF and refutes parity UNSAT in O(n³) over GF(2) before falling back to CDCL.",
-        takeaway: "Measured: 39.0× faster than pure CDCL on Tseitin n=16 (0.448 ms vs. 17.46 ms) and passes 50/50 random 3-SAT parity checks!",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: "src/pnp_lab/case_studies/sat3/solvers/hybrid_parity.py", x: 120, y: 520 },
-
-      { id: "drat-encoding-design", label: "DRAT Proof-Guided Encodings", area: "cs03-graph-coloring", kind: "open_frontier", depth: "frontier", revisited: null,
-        summary: "Oct 2026 AWS/Freiburg/Oxford study analyzed DRAT proof traces to spot bottleneck variables and redesign CNF encodings for up to 64× speedup.",
-        takeaway: "Queued H-006: emit Resolution traces from cdcl.py on PHP_3/PHP_4 and verify them directly with Lean 4 `PnpLab.ProofCert.checkTrace`!",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 185, y: 645 },
-
-      { id: "ai-guided-sat", label: "AI-Guided CDCL vs. Direct LLMs", area: "cs01-3sat", kind: "concept", depth: "medium", revisited: null,
-        summary: "2026 studies show direct LLM SAT prompting fails on UNSAT (arXiv:2605.28602), while LLM-evolved heuristics (AESAT, SATLUTION) and GNN/RL branching (SAT-ACT) set records.",
-        takeaway: "Use AI to evolve symbolic solver code & branching heuristics, never as an unverified direct SAT oracle.",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 390, y: 645 },
-
-      { id: "tensor-sharp3sat", label: "M3: #3-SAT Tensor Contraction", area: "cs04-sharp-3sat", kind: "solver", depth: "deep", revisited: null,
-        summary: "Milestone 3 implemented: local 2×2×2 clause tensors contracted in greedy min-rank variable elimination order for exact #3-SAT model counting.",
-        takeaway: "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 19.04 ms using 0.007 MB RAM vs. ~524 TB for Matmul; 30/30 exact parity.",
-        wiki: "wiki/case-studies/cs04-sharp-3sat-tensors.md", code: "src/pnp_lab/case_studies/sat3/solvers/tensor_counter.py", x: 715, y: 412 },
-
-      { id: "ftnmp-hybrid", label: "FTNMP: Tensor + Message Passing", area: "cs04-sharp-3sat", kind: "open_frontier", depth: "frontier", revisited: null,
-        summary: "Phys. Rev. E (2024) pinches short factor-graph loops into exact local tensors while passing Belief Propagation messages across long loops.",
-        takeaway: "Solves the high-treewidth RAM ceiling of exact tensor contraction on large random 3-SAT graphs.",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 980, y: 395 },
-
-      { id: "low-rank-open", label: "Open: Low-Rank / Structured SAT", area: "cs01-3sat", kind: "open_frontier", depth: "frontier", revisited: null,
-        summary: "Can low-rank decompositions, sparse block contractions, or hybrid XOR-linear extraction speed up structured real-world 3-SAT?",
-        takeaway: "Unexplored research branch emerging directly from All-Lines Matmul & GF(2) linearity.",
-        wiki: "wiki/case-studies/cs04-sharp-3sat-tensors.md", code: null, x: 965, y: 495 },
-
-      { id: "np-hard-outside-np", label: "NP-Hard Beyond NP (TQBF/Halting)", area: "cs05-np-hard-beyond-np", kind: "concept", depth: "medium", revisited: null,
-        summary: "Problems at least as hard as NP-Complete with NO polynomial-time verifier (TSP-Opt, TQBF in PSPACE, Halting Undecidable).",
-        takeaway: "Anchors the outer ceiling of NP: NP-Hard ≠ NP-Complete, and undecidable NP-Hard problems can never be in P.",
-        wiki: "wiki/case-studies/cs05-np-hard-beyond-np.md", code: null, x: 985, y: 88 },
-
-      { id: "vp-vs-vnp", label: "Algebraic VP ≠ VNP (Det vs Perm)", area: "p-vs-np", kind: "formal_proof", depth: "deep",
-        revisited: "REVISITED (3 major upgrades): (1) Live Python Det vs Ryser Perm benchmark showed 8,200× gap at m=16 (0.014 ms vs 115.7 ms); (2) Lean 4 proved `det2_mod2_eq_perm2_mod2` & `det3_mod2_eq_perm3_mod2` explaining char-2 collapse; (3) Verbatim audit of Anthropic's 98-line Statement.lean found 0 loopholes & Strassen-spectrum Zorn/diagonalization bypass of Algebraic Natural Proofs!",
-        summary: "Valiant's 1979 algebraic P vs NP (Determinant in VP vs Permanent/HC in VNP), claimed separated over every field on Nov 23, 2026 by Anthropic (73k Lean lines) & OpenAI (440k Lean lines).",
-        takeaway: "Measured 8,200× Det/Perm gap at m=16; Lean 4 verified char-2 collapse; 0 definition loopholes in Anthropic Statement.lean (human review pending).",
-        wiki: "wiki/research/vp-vs-vnp-2026-analysis.md", code: "src/pnp_lab/case_studies/algebraic/det_vs_perm.py", x: 745, y: 88 },
-
-      { id: "vp-vnp-statement-audit", label: "Audit: Anthropic Statement.lean", area: "cs06-eth-lean-frontier", kind: "formal_proof", depth: "deep", revisited: null,
-        summary: "Verbatim line-by-line TCB audit of Anthropic's 98-line `vp-vnp/Statement.lean` (commit `918c8e2`) and `Challenge.lean`.",
-        takeaway: "0 definition loopholes found across Computes/VP/VPBar/VNP/perm/hc; 4 open caveats tracked (GCT corollary unformalized, Zorn non-constructivity, Appendix Q & OpenAI diff).",
-        wiki: "wiki/research/vp-vnp-statement-audit.md", code: null, x: 950, y: 162 },
-
-      { id: "lean-resolution-phase2", label: "Lean 4 Ph.2: Resolution Soundness", area: "cs06-eth-lean-frontier", kind: "formal_proof", depth: "deep", revisited: null,
-        summary: "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness.",
-        takeaway: "Foundation of our 34-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice.",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: "lean/PnpLab/Resolution.lean", x: 555, y: 552 },
-
-      { id: "lean-algebraic-reduction-cert", label: "Lean 4 Ph.3: Algebraic, Red. & Cert", area: "cs06-eth-lean-frontier", kind: "formal_proof", depth: "deep", revisited: null,
-        summary: "3 new live-compiled Lean 4.14.0 modules (20 new theorems): `Algebraic.lean` (ArithCircuit & char-2 det=perm), `Reduction.lean` (2-Coloring Karp equisatisfiability), and `ProofCert.lean` (executable UNSAT checker).",
-        takeaway: "34 total constructive theorems live-verified by `lake build` (`0` Classical.choice); `verified_unsat_by_checker` proves UNSAT via `by decide`!",
-        wiki: "lean/ANALYSIS.md", code: "lean/PnpLab/ProofCert.lean", x: 725, y: 575 },
-
-      { id: "eth-lean-2026", label: "Oct 2026 ETH Refutation & Audit", area: "cs06-eth-lean-frontier", kind: "formal_proof", depth: "deep", revisited: null,
-        summary: "Concurrent OpenAI (#378) and Anthropic (MainResults.lean) claims proving #3-SAT in 2^o(n) via SWAP-singlet tensor recursion, checked in Lean 4.",
-        takeaway: "Disputed / peer review pending. Crossover > 2^(10^9) vars; does not imply P=NP or even NP=SUBEXP (super-linear reductions).",
-        wiki: "wiki/case-studies/cs06-eth-lean-frontier.md", code: "lean/PnpLab/Basic.lean", x: 880, y: 675 },
-
-      { id: "lean-readability-crisis", label: "AI Lean Readability & Swarms", area: "cs06-eth-lean-frontier", kind: "concept", depth: "medium", revisited: null,
-        summary: "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): kernel-valid AI proofs can be bloated/unreadable, obscuring intuition and reproducible agent workflows.",
-        takeaway: "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (34 readable theorems!) with visual human intuition and transparent agent protocols.",
-        wiki: "wiki/research/community-and-frontier-3sat-study.md", code: null, x: 615, y: 705 }
-    ];
+  {
+    "id": "p-vs-np-root",
+    "label": "P vs. NP (Main Area)",
+    "area": "p-vs-np",
+    "kind": "root",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Does every problem whose solution can be verified in polynomial time (NP) also have a polynomial-time solver (P)?",
+    "takeaway": "All six case studies probe a specific boundary on this map, now guarded by the 3 Classical Barriers (Relativization, Natural Proofs, Algebrization).",
+    "wiki": "wiki/overview/p-vs-np-map.md",
+    "code": null,
+    "x": 538,
+    "y": 46
+  },
+  {
+    "id": "pnp-three-barriers",
+    "label": "3 Classical P ≠ NP Barriers",
+    "area": "p-vs-np",
+    "kind": "barrier",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Relativization (1975), Natural Proofs (1997), and Algebrization (2009) — the three mathematical walls that rule out naive P != NP proof strategies.",
+    "takeaway": "Anthropic's VP != VNP sidesteps Algebraic Natural Proofs via Strassen's spectrum (Zorn + diagonalization), yet Boolean PRFs keep Natural Proofs intact for P != NP.",
+    "wiki": "wiki/research/p-vs-np-barriers-rubric.md",
+    "code": null,
+    "x": 302,
+    "y": 53
+  },
+  {
+    "id": "randomness-pit-bpp",
+    "label": "Randomness: BPP, RP & Schwartz-Zippel PIT",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Explores where randomness breaks deterministic walls (Schwartz-Zippel PIT in RP/coRP, IP=PSPACE) vs. where it hits variance or barrier walls (Algebrization, Kabanets-Impagliazzo).",
+    "takeaway": "Measured: Schwartz-Zippel verified Vandermonde_8 identity in 3.6 ms (error <= 8.77e-92). Deciding non-zeroness is NP-Complete for Boolean CNF vs. RP for VP circuits!",
+    "wiki": "wiki/research/p-vs-np-barriers-rubric.md",
+    "code": "src/pnp_lab/case_studies/algebraic/det_vs_perm.py",
+    "x": 157,
+    "y": 106
+  },
+  {
+    "id": "sat3-switches",
+    "label": "3-SAT: Switches & Padlocks",
+    "area": "cs01-3sat",
+    "kind": "concept",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "n binary switches and m 3-literal OR padlocks in series. Checking a key is O(m); finding one faces 2^n states.",
+    "takeaway": "Canonical NP-Complete anchor (Cook-Levin 1971): crack 3-SAT in polynomial time and P = NP.",
+    "wiki": "wiki/case-studies/cs01-3sat.md",
+    "code": "src/pnp_lab/case_studies/sat3/verifier.py",
+    "x": 493,
+    "y": 137
+  },
+  {
+    "id": "cliff-2sat",
+    "label": "2-SAT Implication Graph (P)",
+    "area": "cs02-tractable-twins",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Every 2-clause (a OR b) becomes forced chains (~a -> b, ~b -> a), decided in O(n+m) via Strongly Connected Components.",
+    "takeaway": "Benchmarked at n=500 in 2.26 ms. Now formally linked via Lean 4 Karp reduction (`encode2Col_iff_is2Colorable`).",
+    "wiki": "wiki/case-studies/cs02-tractable-twins.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/two_sat.py",
+    "x": 157,
+    "y": 190
+  },
+  {
+    "id": "xor-gf2",
+    "label": "3-XOR-SAT & GF(2) Linearity (P)",
+    "area": "cs02-tractable-twins",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (3 interactions): (1) Fused into `solve_hybrid_parity` to beat pure CDCL 39x on Tseitin n=16; (2) Proved in Lean 4 (`det2_mod2_eq_perm2_mod2`) why GF(2) collapses Permanent=Determinant; (3) OpenAI's Nov 24 ω=9/4 claim pins dense GF(2) linear elimination at exact algebraic speed limit Theta(n^2.25) rather than O(n^(2+eps))!",
+    "summary": "Replacing inclusive OR with XOR parity enables O(n^omega) Gaussian elimination over GF(2).",
+    "takeaway": "Benchmarked at n=500 in 27.69 ms; powers CDCL(⊕), explains char-2 VP collapse, and inherits the claimed ω=9/4 algebraic floor.",
+    "wiki": "wiki/case-studies/cs02-tractable-twins.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py",
+    "x": 146,
+    "y": 281
+  },
+  {
+    "id": "graph-3coloring",
+    "label": "Graph k-Coloring & Lean Reduction",
+    "area": "cs03-graph-coloring",
+    "kind": "mechanism",
+    "depth": "deep",
+    "revisited": "2026-11-24",
+    "revisitNotes": "REVISITED: Upgraded from Python-only reduction to machine-checked Lean 4.14.0 (`PnpLab/Reduction.lean`), proving `encode2Col_iff_is2Colorable`, linear size `encode2Col_length`, and K3 witnesses `triangle_not_2colorable` & `triangle_is_3colorable` with zero Classical.choice!",
+    "summary": "2-Coloring is O(V+E) BFS, while 3-Coloring compiles mechanically into 3-SAT with 3|V| vars and 4|V|+3|E| clauses.",
+    "takeaway": "Verified empirically in Python (K3/K4/C5) AND formally proved equisatisfiable in Lean 4.14.0.",
+    "wiki": "wiki/case-studies/cs03-graph-coloring-reduction.md",
+    "code": "lean/PnpLab/Reduction.lean",
+    "x": 134,
+    "y": 388
+  },
+  {
+    "id": "phase-transition",
+    "label": "Phase Transition (alpha ~= 4.26)",
+    "area": "cs01-3sat",
+    "kind": "mechanism",
+    "depth": "deep",
+    "revisited": "2026-11-24",
+    "revisitNotes": "REVISITED: WalkSAT randomized local search found 23/23 SAT formulas across alpha=3.5..4.26 in 0.5-3.4 ms, yet burned all 20,000 flips (~105 ms) on 7/7 UNSAT formulas — exposing a dramatic SAT vs. UNSAT asymmetry right at alpha=4.26!",
+    "summary": "Random 3-SAT transitions sharply from ~100% SAT (alpha < 4.0) to ~100% UNSAT (alpha > 4.5) right around alpha = m/n ~= 4.26.",
+    "takeaway": "DPLL peaks at alpha=4.40 (56 nodes), while WalkSAT stays fast on SAT right up to 4.26 and stalls completely on UNSAT.",
+    "wiki": "wiki/case-studies/cs01-3sat.md",
+    "code": "benchmarks/run_scaling.py",
+    "x": 336,
+    "y": 243
+  },
+  {
+    "id": "walksat-godsil-randomness",
+    "label": "WalkSAT & Godsil-Gutman MC Limits",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Empirical test of randomness on SAT (WalkSAT local search) and #P Permanent (Godsil-Gutman Monte Carlo estimator).",
+    "takeaway": "WalkSAT solved 23/23 SAT (0.5-3.4 ms) but can NEVER certify UNSAT (RP vs coNP). Godsil-Gutman had 0.65% err on dense m=16 yet collapsed to 0.0 (100% err!) at m=20 on block-diagonal J_2^10!",
+    "wiki": "wiki/research/p-vs-np-barriers-rubric.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/walksat.py",
+    "x": 314,
+    "y": 334
+  },
+  {
+    "id": "clustering-1rsb-sp",
+    "label": "1-RSB Clustering & Survey Prop.",
+    "area": "cs01-3sat",
+    "kind": "open_frontier",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Statistical physics shows solutions shatter into disconnected clusters around alpha_d ~= 3.92 before alpha_c ~= 4.26; Survey Propagation passes warnings to solve N=10^5 random 3-SAT.",
+    "takeaway": "Open exploration: visualize frozen backbone clusters and compare message-passing SP against WalkSAT & CDCL near alpha = 4.2.",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": null,
+    "x": 269,
+    "y": 426
+  },
+  {
+    "id": "sparse-column-lock",
+    "label": "Sparse Matrix & Column-Lock",
+    "area": "cs01-3sat",
+    "kind": "concept",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Viewing 3-SAT as an m x n sparse matrix (+1/-1/0) frames solving as pathfinding where no column can be locked +1 and -1 simultaneously.",
+    "takeaway": "Bridges combinatorial logic to linear-algebra and pathfinding intuitions.",
+    "wiki": "wiki/overview/exploration-history.md",
+    "code": null,
+    "x": 616,
+    "y": 205
+  },
+  {
+    "id": "self-attention-analogy",
+    "label": "Self-Attention & KV-Cache Analogy",
+    "area": "cs01-3sat",
+    "kind": "concept",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Transformer self-attention dynamically pairs clauses in O(m^2) to eliminate search-path amnesia.",
+    "takeaway": "Attention improves heuristic correlation across clauses, but O(m^2) cannot erase 2^n branch multiplicity.",
+    "wiki": "wiki/overview/exploration-history.md",
+    "code": null,
+    "x": 806,
+    "y": 190
+  },
+  {
+    "id": "linear-matmul",
+    "label": "All-Lines Linear Matmul (A @ B = C)",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (ω = 9/4 Rectangular Floor): Tested A_(m x 2n) @ B_(2n x 2^n) against OpenAI's Nov 24 closed-form rectangular exponent! SURPRISE: for small n=12..45 it still pays a tiny tripod penalty ((1+a)b > a), crossing into the exact free rectangular regime only past n >= 53 — and universally staying pinned >= Theta(m * 2^n)! Even ω = 9/4 (or ω = 2) cannot crack the 2^n output wall.",
+    "summary": "Evaluates every possible assignment simultaneously via A_(m x 2n) @ B_(2n x 2^n) = C_(m x 2^n), keeping columns where all m rows >= 1.",
+    "takeaway": "Exact parallel evaluation verified across 50 seeds (n=4..14), now proven pinned >= m * 2^n even under OpenAI's claimed ω = 9/4 rectangular formula.",
+    "wiki": "wiki/overview/exploration-history.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/matmul.py",
+    "x": 683,
+    "y": 296
+  },
+  {
+    "id": "ram-oom-wall",
+    "label": "O(2^n) RAM Explosion Wall",
+    "area": "cs01-3sat",
+    "kind": "barrier",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Materializing all 2^n columns of B and C causes memory to double per variable: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45.",
+    "takeaway": "Linearizing SAT into a single dense GEMM trades exponential time for an even harsher exponential RAM wall.",
+    "wiki": "wiki/case-studies/cs01-3sat.md",
+    "code": "data/benchmark_results.json",
+    "x": 907,
+    "y": 296
+  },
+  {
+    "id": "sharding-limit",
+    "label": "Distributed Sharding (log2 K Limit)",
+    "area": "cs01-3sat",
+    "kind": "barrier",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Partitioning the 2^n search tree across K GPUs (Cube-and-Conquer) shaves at most log2(K) variables off the exponent.",
+    "takeaway": "1,000,000 parallel workers reduce effective scale by only ~20 variables—hardware scaling cannot defeat 2^n.",
+    "wiki": "wiki/overview/exploration-history.md",
+    "code": null,
+    "x": 1008,
+    "y": 236
+  },
+  {
+    "id": "dpll-backtracking",
+    "label": "DPLL Backtracking + Unit Prop.",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Depth-first search in O(n) stack space that immediately forces unit clauses and prunes dead subtrees.",
+    "takeaway": "Solves n=45 at alpha=4.26 in 105.17 ms (473 nodes) where Matmul would need ~25 PB RAM.",
+    "wiki": "wiki/case-studies/cs01-3sat.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/dpll.py",
+    "x": 482,
+    "y": 372
+  },
+  {
+    "id": "cdcl-frontier",
+    "label": "M2: CDCL (2-WL, 1-UIP, VSIDS)",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": "2026-11-24",
+    "revisitNotes": "REVISITED (BROKEN ON PURPOSE!): After crushing random 3-SAT n=100 in 43.5 ms, we attacked cdcl.py with Pigeonhole Principle PHP_n: conflicts exploded 9 -> 32 -> 156 -> 723 -> 6,135 (20,396x slowdown to 7.7s at PHP_7 on just 56 vars!), empirically proving CDCL's Resolution lower-bound ceiling!",
+    "summary": "Milestone 2 implemented: Conflict-Driven Clause Learning with 2-watched literals, 1-UIP clause learning, backjumping, VSIDS, phase saving, and Luby restarts.",
+    "takeaway": "Fast on random 3-SAT (43.5 ms at n=100) yet provably exponential on PHP_n (7.7s at PHP_7) & Tseitin parity graphs.",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/cdcl.py",
+    "x": 426,
+    "y": 494
+  },
+  {
+    "id": "php-tseitin-resolution-wall",
+    "label": "PHP_n & Tseitin Resolution Wall",
+    "area": "cs01-3sat",
+    "kind": "barrier",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Classic Resolution torture tests (`hard_instances.py`): Pigeonhole Principle (n+1 pigeons, n holes) and odd-charge 3-regular Tseitin parity graphs.",
+    "takeaway": "Measured: PHP_3->PHP_7 exploded 20,396x for CDCL (6,135 conflicts); Tseitin n=16 took 267 conflicts (17.5 ms) for CDCL vs. 0.45 ms for hybrid GF(2)!",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": "src/pnp_lab/case_studies/sat3/hard_instances.py",
+    "x": 280,
+    "y": 517
+  },
+  {
+    "id": "cdcl-parity-er",
+    "label": "Hybrid CDCL(⊕) & Extended Res.",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Built `solve_hybrid_parity`: extracts canonical XOR blocks from CNF and refutes parity UNSAT in O(n^3) over GF(2) before falling back to CDCL. Next step: Extended Resolution gate factoring.",
+    "takeaway": "Measured: 39.0x faster than pure CDCL on Tseitin n=16 (0.448 ms vs. 17.46 ms) and passes 50/50 random 3-SAT parity checks!",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/hybrid_parity.py",
+    "x": 134,
+    "y": 517
+  },
+  {
+    "id": "drat-encoding-design",
+    "label": "DRAT Proof-Guided Encodings",
+    "area": "cs03-graph-coloring",
+    "kind": "open_frontier",
+    "depth": "frontier",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Oct 2026 AWS/Freiburg/Oxford study analyzed DRAT proof traces to spot bottleneck variables and redesign CNF encodings for up to 64x speedup.",
+    "takeaway": "Next queued hypothesis H-006: emit Resolution traces from cdcl.py on PHP_3/PHP_4 and verify them directly with Lean 4 `PnpLab.ProofCert.checkTrace`!",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": null,
+    "x": 190,
+    "y": 638
+  },
+  {
+    "id": "ai-guided-sat",
+    "label": "AI-Guided CDCL vs. Direct LLMs",
+    "area": "cs01-3sat",
+    "kind": "concept",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "2026 studies show direct LLM SAT prompting fails on UNSAT (arXiv:2605.28602), while LLM-evolved heuristics (AESAT, SATLUTION) and GNN/RL branching (SAT-ACT) set records.",
+    "takeaway": "Use AI to evolve symbolic solver code & branching heuristics, never as an unverified direct SAT oracle.",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": null,
+    "x": 403,
+    "y": 638
+  },
+  {
+    "id": "tensor-sharp3sat",
+    "label": "M3: #3-SAT Tensor Contraction",
+    "area": "cs04-sharp-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (Rectangular α = 1/2 Regime): OpenAI's Nov 24 closed-form rectangular exponent predicts an exact free-multiplication zone ((x+y)z <= xy, α = 1/2) for rectangular tensor bond contractions 2^a x 2^b by 2^b x 2^c where contraction cost matches pure I/O size N^(x+y).",
+    "summary": "Milestone 3 implemented: local 2x2x2 clause tensors contracted in greedy min-rank variable elimination order for exact #3-SAT model counting.",
+    "takeaway": "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 19.04 ms using 0.007 MB RAM vs. ~524 TB for Matmul; 30/30 exact parity.",
+    "wiki": "wiki/case-studies/cs04-sharp-3sat-tensors.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/tensor_counter.py",
+    "x": 717,
+    "y": 410
+  },
+  {
+    "id": "ftnmp-hybrid",
+    "label": "FTNMP: Tensor + Message Passing",
+    "area": "cs04-sharp-3sat",
+    "kind": "open_frontier",
+    "depth": "frontier",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Phys. Rev. E (2024) pinches short factor-graph loops into exact local tensors while passing Belief Propagation messages across long loops.",
+    "takeaway": "Solves the high-treewidth RAM ceiling of exact tensor contraction on large random 3-SAT graphs.",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": null,
+    "x": 986,
+    "y": 395
+  },
+  {
+    "id": "low-rank-open",
+    "label": "Open: Low-Rank / Structured SAT",
+    "area": "cs01-3sat",
+    "kind": "open_frontier",
+    "depth": "frontier",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Can low-rank decompositions, sparse block contractions, or hybrid XOR-linear extraction speed up structured real-world 3-SAT?",
+    "takeaway": "Unexplored research branch emerging directly from All-Lines Matmul & GF(2) linearity.",
+    "wiki": "wiki/case-studies/cs04-sharp-3sat-tensors.md",
+    "code": null,
+    "x": 974,
+    "y": 494
+  },
+  {
+    "id": "np-hard-outside-np",
+    "label": "NP-Hard Beyond NP (TQBF/Halting)",
+    "area": "cs05-np-hard-beyond-np",
+    "kind": "concept",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Problems at least as hard as NP-Complete that have NO polynomial-time verifier (TSP-Opt, TQBF in PSPACE, Halting Undecidable).",
+    "takeaway": "Anchors the outer ceiling of NP: NP-Hard != NP-Complete, and undecidable NP-Hard problems can never be in P.",
+    "wiki": "wiki/case-studies/cs05-np-hard-beyond-np.md",
+    "code": null,
+    "x": 986,
+    "y": 91
+  },
+  {
+    "id": "vp-vs-vnp",
+    "label": "Algebraic VP ≠ VNP (Det vs Perm)",
+    "area": "p-vs-np",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (4 upgrades): (1) Measured 8,200x Det/Perm gap at m=16; (2) Lean 4 proved char-2 collapse (`det2_mod2_eq_perm2_mod2`) AND true indexed `ArithDAG` VP reuse (`evalDAG_repeatedSquaring`); (3) Audited Anthropic Statement.lean (0 loopholes); (4) Nov 24 OpenAI Family 379 claims a stronger exp(c*(log N)^2/(log log N)^2) bound subsuming both Nov 23 VP!=VNP papers!",
+    "summary": "Valiant's 1979 algebraic P vs NP (Determinant in VP vs Permanent/HC in VNP), claimed separated over every field on Nov 23-24, 2026 via Strassen's asymptotic spectrum.",
+    "takeaway": "Measured 8,200x Det/Perm gap at m=16; Lean 4 verified char-2 collapse & VP DAG reuse; Nov 24 Family 379 pushes bound to exp(c(log N)^2/(log log N)^2).",
+    "wiki": "wiki/research/vp-vs-vnp-2026-analysis.md",
+    "code": "src/pnp_lab/case_studies/algebraic/det_vs_perm.py",
+    "x": 762,
+    "y": 91
+  },
+  {
+    "id": "omega-nine-fourths",
+    "label": "Matrix Mult. Exponent ω = 9/4 & Strassen",
+    "area": "p-vs-np",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Two-part frontier: Oct 2 upper bound ω <= 9/4 (independently exposed by Pass / Doğan / Zuiddam) + Nov 24 OpenAI claimed matching lower bound ω = 9/4 & α = 1/2 (disputed / unreviewed).",
+    "takeaway": "Lean 4 proved Strassen rank-7 (`strassen_2x2_correct`); verbatim audit of `MatrixExponent.lean` found 4 caveats; pins P-side linear algebra at n^2.25 while leaving 3-SAT >= m*2^n.",
+    "wiki": "wiki/research/omega-nine-fourths-2026-analysis.md",
+    "code": "src/pnp_lab/case_studies/algebraic/matmul_exponent.py",
+    "x": 840,
+    "y": 258
+  },
+  {
+    "id": "asymptotic-spectrum-unification",
+    "label": "Euclidean Asymptotic Spectrum (Family 379)",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "OpenAI Nov 24 parent manuscript embedding tensor indices in Hilbert space where shared-bit cost = normalized mean width of convex hull (half triangle perimeter for 3 sites).",
+    "takeaway": "One geometric engine behind ALL FOUR Nov 24 complexity drops: ω = 9/4 (6 / (8/3)), stronger VP != VNP, Valiant's hierarchy, and Fixed-Petal Sunflowers!",
+    "wiki": "wiki/research/omega-nine-fourths-2026-analysis.md",
+    "code": null,
+    "x": 627,
+    "y": 129
+  },
+  {
+    "id": "sunflower-monotone-circuits",
+    "label": "Sunflowers & Monotone Circuit Bounds",
+    "area": "p-vs-np",
+    "kind": "open_frontier",
+    "depth": "frontier",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "OpenAI Nov 24 claims B_r^k exponential bound for Erdős-Rado fixed-petal sunflowers via asymptotic spectrum geometry; sunflowers historically power Razborov's 1985 monotone CLIQUE lower bound.",
+    "takeaway": "Open exploration: model Razborov's sunflower monotone approximation method and test why Natural Proofs blocks extending it to general non-monotone P != NP.",
+    "wiki": "wiki/research/omega-nine-fourths-2026-analysis.md",
+    "code": null,
+    "x": 426,
+    "y": 91
+  },
+  {
+    "id": "vp-vnp-statement-audit",
+    "label": "Audit: Anthropic Statement.lean",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Verbatim line-by-line TCB audit of Anthropic's 98-line `vp-vnp/Statement.lean` (commit `918c8e2`) and `Challenge.lean`.",
+    "takeaway": "0 definition loopholes found across Computes/VP/VPBar/VNP/perm/hc; 4 open caveats tracked (GCT corollary unformalized, Zorn non-constructivity, Appendix Q & OpenAI diff).",
+    "wiki": "wiki/research/vp-vnp-statement-audit.md",
+    "code": null,
+    "x": 941,
+    "y": 160
+  },
+  {
+    "id": "lean-resolution-phase2",
+    "label": "Lean 4 Ph.2: Resolution Soundness",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness.",
+    "takeaway": "Foundation of our 39-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice.",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": "lean/PnpLab/Resolution.lean",
+    "x": 560,
+    "y": 547
+  },
+  {
+    "id": "lean-algebraic-reduction-cert",
+    "label": "Lean 4 Ph.3: Algebraic DAG, Strassen & Cert",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (H-006 & H-007 Verified!): Upgraded `Algebraic.lean` with indexed `ArithDAG` (`evalDAG_repeatedSquaring`), `strassen_2x2_correct`, and `omega_formula_square_check`, plus permanently wired Python-generated `CertifiedPHP2.php2_unsat` — now 39 constructive theorems with 0 Classical.choice!",
+    "summary": "Live-compiled Lean 4.14.0 library (39 constructive theorems): `Algebraic.lean` (ArithDAG VP, char-2 det=perm, Strassen 2x2), `Reduction.lean` (2-Coloring Karp), `ProofCert.lean`, and `CertifiedPHP2.lean`.",
+    "takeaway": "39 total constructive theorems live-verified by `lake build` (`0` Classical.choice), including Strassen rank-7 and Python-generated `PHP_2` UNSAT!",
+    "wiki": "lean/ANALYSIS.md",
+    "code": "lean/PnpLab/Algebraic.lean",
+    "x": 706,
+    "y": 570
+  },
+  {
+    "id": "python-lean-cert-bridge",
+    "label": "Python → Lean 4 UNSAT Cert Bridge",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "End-to-end pipeline (`proof_bridge.py` + `certify_unsat_lean.py`) turning Python Resolution traces into Lean 4.14.0 kernel-checked `¬ Satisfiable` theorems via `by decide`.",
+    "takeaway": "4/4 verified live in Lean 4.14.0 with 0 Classical.choice: K3 (5 steps, 0.85s), PHP_2 (10 steps, 1.20s), rand3Sat8 (21 steps, 3.50s), and PHP_3 (40 steps, 4.66s)!",
+    "wiki": "lean/ANALYSIS.md",
+    "code": "src/pnp_lab/case_studies/sat3/proof_bridge.py",
+    "x": 504,
+    "y": 646
+  },
+  {
+    "id": "eth-lean-2026",
+    "label": "Oct 2026 ETH Refutation & Lean Audit",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Concurrent OpenAI (#378) and Anthropic (MainResults.lean) claims proving #3-SAT in 2^o(n) via SWAP-singlet tensor recursion, checked in Lean 4.",
+    "takeaway": "Disputed / peer review pending. Crossover > 2^(10^9) vars; does not imply P=NP or even NP=SUBEXP (super-linear reductions).",
+    "wiki": "wiki/case-studies/cs06-eth-lean-frontier.md",
+    "code": "lean/PnpLab/Basic.lean",
+    "x": 874,
+    "y": 661
+  },
+  {
+    "id": "lean-readability-crisis",
+    "label": "AI Lean Readability & Swarm Steering",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "concept",
+    "depth": "medium",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): machine-verified AI proofs can be bloated/unreadable, obscuring mathematical intuition and reproducible agent workflows.",
+    "takeaway": "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (39 readable theorems!) with visual human intuition and transparent agent protocols.",
+    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
+    "code": null,
+    "x": 627,
+    "y": 699
+  }
+];
 
     const INITIAL_EDGES = [
-      { id: "q-root-to-3sat", from: "p-vs-np-root", to: "sat3-switches", status: "answered", question: "What is the cleanest concrete testbed where solving one problem in poly-time settles P vs. NP?", answer: "3-SAT (Cook–Levin): switches & 3-contact padlocks with an O(m) verifier." },
-      { id: "q-root-to-barriers", from: "p-vs-np-root", to: "pnp-three-barriers", status: "answered", question: "Why have 55 years of diagonalization, circuit invariants, and arithmetization failed to separate P from NP?", answer: "Three mathematical walls block them: Relativization (1975), Natural Proofs (1997, colliding with PRFs), and Algebrization (2009)." },
-      { id: "q-barriers-to-randomness", from: "pnp-three-barriers", to: "randomness-pit-bpp", status: "answered", question: "How do randomness (BPP, RP, IP=PSPACE) and Schwartz–Zippel PIT interact with Relativization, Algebrization, and circuit lower bounds?", answer: "IP=PSPACE breaks Relativization but algebrizes; Kabanets–Impagliazzo links derandomizing PIT to circuit lower bounds; PIT is RP for VP vs NP-Complete for CNF." },
-      { id: "q-root-to-nphard", from: "p-vs-np-root", to: "np-hard-outside-np", status: "answered", question: "Which hard problems can NEVER be defined as P because they don't even sit inside NP?", answer: "NP-Hard problems lacking O(poly(n)) verifiers: Optimal TSP, TQBF (PSPACE), and the undecidable Halting Problem." },
-      { id: "q-root-to-vpvnp", from: "p-vs-np-root", to: "vp-vs-vnp", status: "partial", question: "What did Anthropic & OpenAI claim on Nov 23, 2026 about VP ≠ VNP, and does it solve P vs. NP?", answer: "Claimed quasipolynomial circuit lower bounds (> m^(c*(log m)^(1/3))) + border VPBar in Lean 4; 0 loopholes in Statement.lean, human review pending. Leaves P vs. NP open." },
-      { id: "q-vpvnp-to-barriers", from: "vp-vs-vnp", to: "pnp-three-barriers", status: "answered", question: "How did Anthropic's claimed VP ≠ VNP proof bypass Algebraic Natural Proofs, and why doesn't it break Boolean Natural Proofs for P ≠ NP?", answer: "Strassen-spectrum split uses Zorn's lemma (non-constructive) & diagonalization (non-large); Boolean P ≠ NP stays blocked by x²=x bit ops & cryptographic PRFs." },
-      { id: "q-vpvnp-to-audit", from: "vp-vs-vnp", to: "vp-vnp-statement-audit", status: "partial", question: "Does Anthropic's 98-line Statement.lean faithfully encode Valiant's VP, VPBar, and VNP without hidden loopholes?", answer: "Verbatim audit of commit 918c8e2 found 0 definition loopholes; 4 caveats tracked (GCT corollary unformalized, Zorn/ineffective m₀, Appendix Q & OpenAI diff)." },
-      { id: "q-audit-to-eth", from: "vp-vnp-statement-audit", to: "eth-lean-2026", status: "answered", question: "How do the TCB audit lessons from vp-vnp/Statement.lean compare to Oct 2026's ETH MainResults.lean and OpenAI #378?", answer: "Both rely on short Mathlib-only statement files + Comparator/nanoda dual kernels, yet both require human semantic audits for prose-vs-Lean deltas." },
-      { id: "q-vpvnp-to-tensors", from: "vp-vs-vnp", to: "tensor-sharp3sat", status: "answered", question: "How does Determinant (VP) vs. Permanent (VNP) mirror our own 3-XOR-SAT (P) vs. #3-SAT (#P) lab experiments?", answer: "Measured: Det takes 0.014 ms vs Ryser Perm 115.7 ms at m=16 (8,200× gap); both Det & 3-XOR-SAT exploit algebraic cancellation that Perm & #3-SAT lack." },
-      { id: "q-vpvnp-to-lean-alg", from: "vp-vs-vnp", to: "lean-algebraic-reduction-cert", status: "answered", question: "Can we formally prove in Lean 4 why characteristic 2 collapses Determinant = Permanent (forcing Anthropic to use Hamiltonian Cycle for p=2)?", answer: "Yes! Proved constructively in `PnpLab/Algebraic.lean`: `det2_mod2_eq_perm2_mod2`, `det3_mod2_eq_perm3_mod2`, and `evalMod2_eq_evalCircuit_mod2` (zero Classical.choice)." },
-      { id: "q-3sat-to-2sat", from: "sat3-switches", to: "cliff-2sat", status: "answered", question: "Why does dropping from 3 literals per padlock to 2 suddenly collapse exponential search into linear time?", answer: "2-SAT clauses become forced implications (¬a → b) solvable by Tarjan/Kosaraju SCC in O(n+m) with zero branching." },
-      { id: "q-3sat-to-xor", from: "sat3-switches", to: "xor-gf2", status: "answered", question: "What if we keep 3 variables per clause, but replace OR with XOR parity?", answer: "3-XOR-SAT becomes linear algebra over GF(2) (O(n³) Gaussian elimination); OR fails because of non-linear terms xy, xz, yz, xyz." },
-      { id: "q-3sat-to-3col", from: "sat3-switches", to: "graph-3coloring", status: "answered", question: "How does a non-Boolean problem like Graph k-Coloring reduce mechanically to SAT, and can we prove equisatisfiability in Lean 4?", answer: "Encoded in Python (K3/K4/C5) AND proved constructively in Lean 4 (`PnpLab/Reduction.lean`: `encode2Col_iff_is2Colorable` + linear blowup `encode2Col_length`)." },
-      { id: "q-3col-to-lean-cert", from: "graph-3coloring", to: "lean-algebraic-reduction-cert", status: "answered", question: "Does our Lean 4 formalization verify both equisatisfiability AND the polynomial size bound of the graph-coloring reduction?", answer: "Yes: `encode2Col_length` proves exactly `2 * edges.length` 2-CNF clauses, plus `encode2Col_triangle_unsat` connects K3 directly to 2-SAT UNSAT." },
-      { id: "q-3sat-to-phase", from: "sat3-switches", to: "phase-transition", status: "answered", question: "Are all random 3-SAT formulas equally hard, or is there a sharp difficulty spike?", answer: "Difficulty spikes sharply around α = m/n ≈ 4.26 where SAT probability plunges from ~100% to ~0%." },
-      { id: "q-phase-to-walksat", from: "phase-transition", to: "walksat-godsil-randomness", status: "answered", question: "What happens if we throw randomness (WalkSAT local search & Monte Carlo Permanent) at hard SAT and #P problems?", answer: "WalkSAT solved 23/23 SAT in 0.5–3.4 ms yet burned 20k flips on 7/7 UNSAT (RP vs coNP); Godsil–Gutman MC collapsed to 0.0 (100% err!) at m=20 on block-diagonal J₂¹⁰." },
-      { id: "q-randomness-to-walksat", from: "randomness-pit-bpp", to: "walksat-godsil-randomness", status: "answered", question: "Why does Schwartz–Zippel PIT succeed with error ≤ 10^-91 while Godsil–Gutman Permanent MC collapses to 100% error on sparse block matrices?", answer: "Low-degree polynomials vanish on at most d/|F| points (Schwartz–Zippel), whereas rare-event Permanent terms have exponentially shrinking hit probability P=2^(-m/2)." },
-      { id: "q-phase-to-1rsb", from: "phase-transition", to: "clustering-1rsb-sp", status: "open", question: "Does anything dramatic happen to the geometry of solutions BEFORE the α ≈ 4.26 SAT/UNSAT cliff?", answer: "Yes! Around α_d ≈ 3.92 solutions shatter into disconnected 1-RSB clusters; Survey Propagation navigates them up to N=10^5." },
-      { id: "q-3sat-to-sparse", from: "sat3-switches", to: "sparse-column-lock", status: "answered", question: "Can we view 3-SAT as sparse matrix pathfinding rather than logic syntax?", answer: "Yes: an m×n matrix (+1/-1/0) with a Column-Lock rule forbidding simultaneous +1 and -1 in any variable column." },
-      { id: "q-3sat-to-attention", from: "sat3-switches", to: "self-attention-analogy", status: "answered", question: "Could Transformer self-attention / KV caches link distant clauses and cure backtracking path amnesia?", answer: "Attention correlates clause pairs in O(m²), helping heuristics, but cannot bypass the 2^n state explosion." },
-      { id: "q-sparse-to-matmul", from: "sparse-column-lock", to: "linear-matmul", status: "answered", question: "Can we test ALL 2^n switch settings at once using a single linear matrix multiplication?", answer: "Yes! A_(m×2n) @ B_(2n×2^n) = C_(m×2^n) evaluates every assignment in one GEMM; valid columns have all entries ≥ 1." },
-      { id: "q-attention-to-matmul", from: "self-attention-analogy", to: "linear-matmul", status: "answered", question: "If we flatten all parallel attention/search lines into one dense matrix, what exact matrix equation do we get?", answer: "We get All-Lines Matmul C = A @ B, exposing immediately where the exponential dimension hides (2^n columns of B)." },
-      { id: "q-matmul-to-oom", from: "linear-matmul", to: "ram-oom-wall", status: "answered", question: "What breaks when we scale All-Lines Linear Matmul past n = 18..20?", answer: "Matrix B and C require O(m · 2^n) RAM: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45 — an insurmountable memory wall." },
-      { id: "q-matmul-to-sharding", from: "linear-matmul", to: "sharding-limit", status: "answered", question: "What if we shard those 2^n Matmul columns across 1,000,000 GPUs in parallel?", answer: "K workers shave only log₂(K) variables: 10^6 GPUs buy only ~20 variables before hitting the exact same exponential wall." },
-      { id: "q-matmul-to-dpll", from: "linear-matmul", to: "dpll-backtracking", status: "answered", question: "Instead of materializing all 2^n lines in RAM, what happens if we explore one branch at a time and force unit clauses?", answer: "DPLL backtracking uses O(n) stack space and solves n=45 at α=4.26 in 105.17 ms (473 nodes) vs. ~25 PB for Matmul." },
-      { id: "q-matmul-to-tensors", from: "linear-matmul", to: "tensor-sharp3sat", status: "answered", question: "Can we keep the linear-algebra / matrix viewpoint without building B_(2n×2^n) by contracting small local tensors instead?", answer: "Built & verified (M3): greedy min-rank contraction counts n=40 banded 3-SAT in 19.04 ms and 0.007 MB RAM (75B× less than Matmul)!" },
-      { id: "q-tensors-to-ftnmp", from: "tensor-sharp3sat", to: "ftnmp-hybrid", status: "open", question: "When dense random 3-SAT graphs have high treewidth and hit tensor-rank RAM limits, how can we scale further?", answer: "FTNMP (Phys. Rev. E 2024) contracts short loops exactly with tensors and passes Belief Propagation messages over long loops." },
-      { id: "q-matmul-to-lowrank", from: "linear-matmul", to: "low-rank-open", status: "open", question: "Within structured linear-algebraic SAT, can low-rank / sparse block factorization or XOR-subsystem extraction beat brute force on real benchmarks?", answer: "Open research thread: combine GF(2) linear extraction with low-rank tensor compression on structured instances." },
-      { id: "q-phase-to-dpll", from: "phase-transition", to: "dpll-backtracking", status: "answered", question: "How does DPLL node count behave right across the α ≈ 4.26 cliff?", answer: "Measured at n=24: median nodes jump from 15 (α=3.0) to 56 (α=4.40), then fall to 37 in Easy-UNSAT (α=6.0)." },
-      { id: "q-dpll-to-cdcl", from: "dpll-backtracking", to: "cdcl-frontier", status: "answered", question: "Why does basic DPLL stall past n ~ 60, and how does CDCL (2-watched literals, 1-UIP learning, VSIDS) scale past n = 100?", answer: "Built & verified (M2): CDCL learns conflict clauses and backjumps, solving n=100 at α=4.26 in 43.50 ms (288 conflicts)." },
-      { id: "q-cdcl-to-php-wall", from: "cdcl-frontier", to: "php-tseitin-resolution-wall", status: "answered", question: "If CDCL solves n=100 random 3-SAT in 43 ms, what concrete formulas actually break CDCL exponentially?", answer: "Tested live: PHP_3→PHP_7 exploded 20,396× (0.38 ms → 7,709.8 ms, 6,135 conflicts on 56 vars!) and Tseitin n=16 quadrupled to 267 conflicts." },
-      { id: "q-php-to-hybrid-parity", from: "php-tseitin-resolution-wall", to: "cdcl-parity-er", status: "answered", question: "How much faster is hybrid GF(2) parity extraction (`CDCL(⊕)`) than pure CDCL on Tseitin parity graphs?", answer: "Measured: `solve_hybrid_parity` extracts 100% of XOR blocks and refutes Tseitin n=16 in 0.448 ms vs. 17.46 ms for pure CDCL (39.0× speedup)!" },
-      { id: "q-xor-to-cdcl-parity", from: "xor-gf2", to: "cdcl-parity-er", status: "partial", question: "Can we fuse our O(n³) GF(2) Gaussian elimination solver directly into CDCL propagation?", answer: "Prototype built (`hybrid_parity.py`, 50/50 parity PASS + 39× Tseitin speedup); next open step is full in-loop Res(⊕) / Extended Resolution gate factoring." },
-      { id: "q-3col-to-drat", from: "graph-3coloring", to: "drat-encoding-design", status: "open", question: "Does the exact way we encode a problem into 3-SAT change how fast CDCL solves it?", answer: "Dramatically! Oct 2026 DRAT trace analysis found carry-propagation bottlenecks and redesigned encodings for up to 64× speedup." },
-      { id: "q-cdcl-to-drat", from: "cdcl-frontier", to: "drat-encoding-design", status: "open", question: "Can our Python CDCL solver emit a real Resolution trace on PHP_3/PHP_4 that passes our Lean 4 executable checker `PnpLab.ProofCert.checkTrace` end-to-end?", answer: "Queued Hypothesis H-006: `ProofCert.lean` is already live-compiled; next cycle connects Python CDCL trace emission straight into Lean 4." },
-      { id: "q-cdcl-to-ai", from: "cdcl-frontier", to: "ai-guided-sat", status: "answered", question: "Should we replace CDCL with an LLM directly, or use AI to evolve CDCL heuristics?", answer: "Direct LLM prompting fails on UNSAT (arXiv:2605.28602); AI wins by evolving symbolic heuristics (AESAT/SATLUTION) & guiding branching (SAT-ACT)." },
-      { id: "q-cdcl-to-lean-res", from: "cdcl-frontier", to: "lean-resolution-phase2", status: "answered", question: "How do we mathematically prove that CDCL's learned conflict clauses never discard a valid solution or falsely claim UNSAT?", answer: "Built & kernel-checked in Lean 4.14.0 (`PnpLab/Resolution.lean`): proved `resolution_sound`, `learned_clause_preserves_sat`, and `unsat_of_resDeriv_empty`!" },
-      { id: "q-lean-res-to-cert", from: "lean-resolution-phase2", to: "lean-algebraic-reduction-cert", status: "answered", question: "Can we upgrade our abstract Resolution proof into an executable Lean 4 UNSAT trace checker proved sound via `by decide`?", answer: "Yes! Built `PnpLab/ProofCert.lean`: `checkTrace_sound` + `verified_unsat_by_checker` live-compiled on Lean 4.14.0 with zero Classical.choice!" },
-      { id: "q-lean-res-to-eth", from: "lean-resolution-phase2", to: "eth-lean-2026", status: "partial", question: "How does verifying local Resolution soundness scale up to auditing 50-page asymptotic complexity proofs like the Oct 2026 ETH claims?", answer: "The same TCB hygiene applies (zero sorry, standard axioms, finite alphabet guards), plus human audit of paper-to-Lean statement fidelity." },
-      { id: "q-lean-res-to-readability", from: "lean-resolution-phase2", to: "lean-readability-crisis", status: "answered", question: "If AI swarms can generate 17M lines of kernel-valid Lean code (like Alpöge's Nov 2026 Riemann proof), why isn't kernel acceptance alone enough for real research?", answer: "Kernel-valid Lean can still be bloated and unreadable; math must teach intuition and share reproducible agent-steering workflows—validating pnp-lab's clean 34-theorem Lean design." },
-      { id: "q-tensors-to-eth", from: "tensor-sharp3sat", to: "eth-lean-2026", status: "partial", question: "How did the Oct 2026 OpenAI & Anthropic Lean 4 proofs use tensor-network contraction to claim a 2^o(n) #3-SAT algorithm?", answer: "Grid SWAP = I − 2·singlet low-rank decomposition yields e(9K^16) ≤ 0.9·e(K) + O(1/K), driving the exponent to o(n) asymptotically." },
-      { id: "q-eth-to-root", from: "eth-lean-2026", to: "p-vs-np-root", status: "answered", question: "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or even prove NP = SUBEXP?", answer: "No to both — 2^o(n) is super-polynomial (not P), super-linear Cook–Levin reductions block NP=SUBEXP, and crossover exceeds 2^(10^9) vars." }
-    ];
+  {
+    "id": "q-root-to-3sat",
+    "from": "p-vs-np-root",
+    "to": "sat3-switches",
+    "status": "answered",
+    "question": "What is the cleanest concrete testbed where solving one problem in poly-time settles P vs. NP?",
+    "answer": "3-SAT (Cook-Levin): switches & 3-contact padlocks with an O(m) verifier."
+  },
+  {
+    "id": "q-root-to-barriers",
+    "from": "p-vs-np-root",
+    "to": "pnp-three-barriers",
+    "status": "answered",
+    "question": "Why have 55 years of diagonalization, circuit invariants, and arithmetization failed to separate P from NP?",
+    "answer": "Three mathematical walls block them: Relativization (1975), Natural Proofs (1997, colliding with PRFs), and Algebrization (2009)."
+  },
+  {
+    "id": "q-barriers-to-randomness",
+    "from": "pnp-three-barriers",
+    "to": "randomness-pit-bpp",
+    "status": "answered",
+    "question": "How do randomness (BPP, RP, IP=PSPACE) and Schwartz-Zippel PIT interact with Relativization, Algebrization, and circuit lower bounds?",
+    "answer": "IP=PSPACE breaks Relativization but algebrizes; Kabanets-Impagliazzo links derandomizing PIT to circuit lower bounds; PIT is in RP for VP vs NP-Complete for CNF."
+  },
+  {
+    "id": "q-root-to-nphard",
+    "from": "p-vs-np-root",
+    "to": "np-hard-outside-np",
+    "status": "answered",
+    "question": "Which hard problems can NEVER be defined as P because they don't even sit inside NP?",
+    "answer": "NP-Hard problems lacking O(poly(n)) verifiers: Optimal TSP, TQBF (PSPACE), and the undecidable Halting Problem."
+  },
+  {
+    "id": "q-root-to-vpvnp",
+    "from": "p-vs-np-root",
+    "to": "vp-vs-vnp",
+    "status": "partial",
+    "question": "What did Anthropic & OpenAI claim on Nov 23, 2026 about VP != VNP, and does it solve P vs. NP?",
+    "answer": "Claimed quasipolynomial circuit lower bounds (> m^(c*(log m)^(1/3))) + border VPBar in Lean 4; 0 loopholes in Statement.lean, human review pending. Leaves P vs. NP open."
+  },
+  {
+    "id": "q-vpvnp-to-barriers",
+    "from": "vp-vs-vnp",
+    "to": "pnp-three-barriers",
+    "status": "answered",
+    "question": "How did Anthropic's claimed VP != VNP proof bypass Algebraic Natural Proofs, and why doesn't it break Boolean Natural Proofs for P != NP?",
+    "answer": "Strassen-spectrum split uses Zorn's lemma (non-constructive) & diagonalization (non-large); Boolean P != NP stays blocked by x^2=x bit ops & cryptographic PRFs."
+  },
+  {
+    "id": "q-vpvnp-to-audit",
+    "from": "vp-vs-vnp",
+    "to": "vp-vnp-statement-audit",
+    "status": "partial",
+    "question": "Does Anthropic's 98-line Statement.lean faithfully encode Valiant's VP, VPBar, and VNP without hidden loopholes?",
+    "answer": "Verbatim audit of commit 918c8e2 found 0 definition loopholes; 4 caveats tracked (GCT corollary unformalized, Zorn/ineffective m0, Appendix Q & OpenAI diff)."
+  },
+  {
+    "id": "q-audit-to-eth",
+    "from": "vp-vnp-statement-audit",
+    "to": "eth-lean-2026",
+    "status": "answered",
+    "question": "How do the TCB audit lessons from vp-vnp/Statement.lean compare to Oct 2026's ETH MainResults.lean and OpenAI #378?",
+    "answer": "Both rely on short Mathlib-only statement files + Comparator/nanoda dual kernels, yet both require human semantic audits for prose-vs-Lean deltas."
+  },
+  {
+    "id": "q-vpvnp-to-tensors",
+    "from": "vp-vs-vnp",
+    "to": "tensor-sharp3sat",
+    "status": "answered",
+    "question": "How does Determinant (VP) vs. Permanent (VNP) mirror our own 3-XOR-SAT (P) vs. #3-SAT (#P) lab experiments?",
+    "answer": "Measured: Det takes 0.014 ms vs Ryser Perm 115.7 ms at m=16 (8,200x gap); both Det & 3-XOR-SAT exploit algebraic cancellation that Perm & #3-SAT lack."
+  },
+  {
+    "id": "q-vpvnp-to-lean-alg",
+    "from": "vp-vs-vnp",
+    "to": "lean-algebraic-reduction-cert",
+    "status": "answered",
+    "question": "Can we formally prove in Lean 4 why characteristic 2 collapses Determinant = Permanent (forcing Anthropic to use Hamiltonian Cycle for p=2)?",
+    "answer": "Yes! Proved constructively in `PnpLab/Algebraic.lean`: `det2_mod2_eq_perm2_mod2`, `det3_mod2_eq_perm3_mod2`, and `evalMod2_eq_evalCircuit_mod2` (zero Classical.choice)."
+  },
+  {
+    "id": "q-3sat-to-2sat",
+    "from": "sat3-switches",
+    "to": "cliff-2sat",
+    "status": "answered",
+    "question": "Why does dropping from 3 literals per padlock to 2 suddenly collapse exponential search into linear time?",
+    "answer": "2-SAT clauses become forced implications (~a -> b) solvable by Tarjan/Kosaraju SCC in O(n+m) with zero branching."
+  },
+  {
+    "id": "q-3sat-to-xor",
+    "from": "sat3-switches",
+    "to": "xor-gf2",
+    "status": "answered",
+    "question": "What if we keep 3 variables per clause, but replace OR with XOR parity?",
+    "answer": "3-XOR-SAT becomes linear algebra over GF(2) (O(n^3) Gaussian elimination); OR fails because of non-linear terms xy, xz, yz, xyz."
+  },
+  {
+    "id": "q-3sat-to-3col",
+    "from": "sat3-switches",
+    "to": "graph-3coloring",
+    "status": "answered",
+    "question": "How does a non-Boolean problem like Graph k-Coloring reduce mechanically to SAT, and can we prove equisatisfiability in Lean 4?",
+    "answer": "Encoded in Python (K3/K4/C5) AND proved constructively in Lean 4 (`PnpLab/Reduction.lean`: `encode2Col_iff_is2Colorable` + linear blowup `encode2Col_length`)."
+  },
+  {
+    "id": "q-3col-to-lean-cert",
+    "from": "graph-3coloring",
+    "to": "lean-algebraic-reduction-cert",
+    "status": "answered",
+    "question": "Does our Lean 4 formalization verify both equisatisfiability AND the polynomial size bound of the graph-coloring reduction?",
+    "answer": "Yes: `encode2Col_length` proves exactly `2 * edges.length` 2-CNF clauses, plus `encode2Col_triangle_unsat` connects K3 directly to 2-SAT UNSAT."
+  },
+  {
+    "id": "q-3sat-to-phase",
+    "from": "sat3-switches",
+    "to": "phase-transition",
+    "status": "answered",
+    "question": "Are all random 3-SAT formulas equally hard, or is there a sharp difficulty spike?",
+    "answer": "Difficulty spikes sharply around alpha = m/n ~= 4.26 where SAT probability plunges from ~100% to ~0%."
+  },
+  {
+    "id": "q-phase-to-walksat",
+    "from": "phase-transition",
+    "to": "walksat-godsil-randomness",
+    "status": "answered",
+    "question": "What happens if we throw randomness (WalkSAT local search & Monte Carlo Permanent) at hard SAT and #P problems?",
+    "answer": "WalkSAT solved 23/23 SAT in 0.5-3.4 ms yet burned 20k flips on 7/7 UNSAT (RP vs coNP); Godsil-Gutman MC collapsed to 0.0 (100% err!) at m=20 on block-diagonal J_2^10."
+  },
+  {
+    "id": "q-randomness-to-walksat",
+    "from": "randomness-pit-bpp",
+    "to": "walksat-godsil-randomness",
+    "status": "answered",
+    "question": "Why does Schwartz-Zippel PIT succeed with error <= 10^-91 while Godsil-Gutman Permanent MC collapses to 100% error on sparse block matrices?",
+    "answer": "Low-degree polynomials vanish on at most d/|F| points (Schwartz-Zippel), whereas rare-event Permanent terms have exponentially shrinking hit probability P=2^(-m/2)."
+  },
+  {
+    "id": "q-phase-to-1rsb",
+    "from": "phase-transition",
+    "to": "clustering-1rsb-sp",
+    "status": "open",
+    "question": "Does anything dramatic happen to the geometry of solutions BEFORE the alpha ~= 4.26 SAT/UNSAT cliff?",
+    "answer": "Yes! Around alpha_d ~= 3.92 solutions shatter into disconnected 1-RSB clusters; Survey Propagation navigates them up to N=10^5."
+  },
+  {
+    "id": "q-3sat-to-sparse",
+    "from": "sat3-switches",
+    "to": "sparse-column-lock",
+    "status": "answered",
+    "question": "Can we view 3-SAT as sparse matrix pathfinding rather than logic syntax?",
+    "answer": "Yes: an m x n matrix (+1/-1/0) with a Column-Lock rule forbidding simultaneous +1 and -1 in any variable column."
+  },
+  {
+    "id": "q-3sat-to-attention",
+    "from": "sat3-switches",
+    "to": "self-attention-analogy",
+    "status": "answered",
+    "question": "Could Transformer self-attention / KV caches link distant clauses and cure backtracking path amnesia?",
+    "answer": "Attention correlates clause pairs in O(m^2), helping heuristics, but cannot bypass the 2^n state explosion."
+  },
+  {
+    "id": "q-sparse-to-matmul",
+    "from": "sparse-column-lock",
+    "to": "linear-matmul",
+    "status": "answered",
+    "question": "Can we test ALL 2^n switch settings at once using a single linear matrix multiplication?",
+    "answer": "Yes! A_(m x 2n) @ B_(2n x 2^n) = C_(m x 2^n) evaluates every assignment in one GEMM; valid columns have all entries >= 1."
+  },
+  {
+    "id": "q-attention-to-matmul",
+    "from": "self-attention-analogy",
+    "to": "linear-matmul",
+    "status": "answered",
+    "question": "If we flatten all parallel attention/search lines into one dense matrix, what exact matrix equation do we get?",
+    "answer": "We get All-Lines Matmul C = A @ B, exposing immediately where the exponential dimension hides (2^n columns of B)."
+  },
+  {
+    "id": "q-matmul-to-oom",
+    "from": "linear-matmul",
+    "to": "ram-oom-wall",
+    "status": "answered",
+    "question": "What breaks when we scale All-Lines Linear Matmul past n = 18..20?",
+    "answer": "Matrix B and C require O(m * 2^n) RAM: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45 — an insurmountable memory wall."
+  },
+  {
+    "id": "q-matmul-to-sharding",
+    "from": "linear-matmul",
+    "to": "sharding-limit",
+    "status": "answered",
+    "question": "What if we shard those 2^n Matmul columns across 1,000,000 GPUs in parallel?",
+    "answer": "K workers shave only log2(K) variables: 10^6 GPUs buy only ~20 variables before hitting the exact same exponential wall."
+  },
+  {
+    "id": "q-matmul-to-dpll",
+    "from": "linear-matmul",
+    "to": "dpll-backtracking",
+    "status": "answered",
+    "question": "Instead of materializing all 2^n lines in RAM, what happens if we explore one branch at a time and force unit clauses?",
+    "answer": "DPLL backtracking uses O(n) stack space and solves n=45 at alpha=4.26 in 105.17 ms (473 nodes) vs. ~25 PB for Matmul."
+  },
+  {
+    "id": "q-matmul-to-tensors",
+    "from": "linear-matmul",
+    "to": "tensor-sharp3sat",
+    "status": "answered",
+    "question": "Can we keep the linear-algebra / matrix viewpoint without building B_(2n x 2^n) by contracting small local tensors instead?",
+    "answer": "Built & verified (M3): greedy min-rank contraction counts n=40 banded 3-SAT in 19.04 ms and 0.007 MB RAM (75B x less than Matmul)!"
+  },
+  {
+    "id": "q-tensors-to-ftnmp",
+    "from": "tensor-sharp3sat",
+    "to": "ftnmp-hybrid",
+    "status": "open",
+    "question": "When dense random 3-SAT graphs have high treewidth and hit tensor-rank RAM limits, how can we scale further?",
+    "answer": "FTNMP (Phys. Rev. E 2024) contracts short loops exactly with tensors and passes Belief Propagation messages over long loops."
+  },
+  {
+    "id": "q-matmul-to-lowrank",
+    "from": "linear-matmul",
+    "to": "low-rank-open",
+    "status": "open",
+    "question": "Within structured linear-algebraic SAT, can low-rank / sparse block factorization or XOR-subsystem extraction beat brute force on real benchmarks?",
+    "answer": "Open research thread: combine GF(2) linear extraction with low-rank tensor compression on structured instances."
+  },
+  {
+    "id": "q-phase-to-dpll",
+    "from": "phase-transition",
+    "to": "dpll-backtracking",
+    "status": "answered",
+    "question": "How does DPLL node count behave right across the alpha ~= 4.26 cliff?",
+    "answer": "Measured at n=24: median nodes jump from 15 (alpha=3.0) to 56 (alpha=4.40), then fall to 37 in Easy-UNSAT (alpha=6.0)."
+  },
+  {
+    "id": "q-dpll-to-cdcl",
+    "from": "dpll-backtracking",
+    "to": "cdcl-frontier",
+    "status": "answered",
+    "question": "Why does basic DPLL stall past n ~ 60, and how does CDCL (2-watched literals, 1-UIP learning, VSIDS) scale past n = 100?",
+    "answer": "Built & verified (M2): CDCL learns conflict clauses and backjumps, solving n=100 at alpha=4.26 in 43.50 ms (288 conflicts)."
+  },
+  {
+    "id": "q-cdcl-to-php-wall",
+    "from": "cdcl-frontier",
+    "to": "php-tseitin-resolution-wall",
+    "status": "answered",
+    "question": "If CDCL solves n=100 random 3-SAT in 43 ms, what concrete formulas actually break CDCL exponentially?",
+    "answer": "Tested live: PHP_3->PHP_7 exploded 20,396x (0.38 ms -> 7,709.8 ms, 6,135 conflicts on 56 vars!) and Tseitin n=16 quadrupled to 267 conflicts."
+  },
+  {
+    "id": "q-php-to-hybrid-parity",
+    "from": "php-tseitin-resolution-wall",
+    "to": "cdcl-parity-er",
+    "status": "answered",
+    "question": "How much faster is hybrid GF(2) parity extraction (`CDCL(⊕)`) than pure CDCL on Tseitin parity graphs?",
+    "answer": "Measured: `solve_hybrid_parity` extracts 100% of XOR blocks and refutes Tseitin n=16 in 0.448 ms vs. 17.46 ms for pure CDCL (39.0x speedup)!"
+  },
+  {
+    "id": "q-xor-to-cdcl-parity",
+    "from": "xor-gf2",
+    "to": "cdcl-parity-er",
+    "status": "partial",
+    "question": "Can we fuse our O(n^3) GF(2) Gaussian elimination solver directly into CDCL propagation?",
+    "answer": "Prototype built (`hybrid_parity.py`, 50/50 parity PASS + 39x Tseitin speedup); next open step is full in-loop Res(⊕) / Extended Resolution gate factoring."
+  },
+  {
+    "id": "q-3col-to-drat",
+    "from": "graph-3coloring",
+    "to": "drat-encoding-design",
+    "status": "open",
+    "question": "Does the exact way we encode a problem into 3-SAT change how fast CDCL solves it?",
+    "answer": "Dramatically! Oct 2026 DRAT trace analysis found carry-propagation bottlenecks and redesigned encodings for up to 64x speedup."
+  },
+  {
+    "id": "q-cdcl-to-drat",
+    "from": "cdcl-frontier",
+    "to": "drat-encoding-design",
+    "status": "open",
+    "question": "Can our Python CDCL solver emit a real Resolution trace on PHP_3/PHP_4 that passes our Lean 4 executable checker `PnpLab.ProofCert.checkTrace` end-to-end?",
+    "answer": "Queued Hypothesis H-006: `ProofCert.lean` is already live-compiled; next cycle connects Python CDCL trace emission straight into Lean 4."
+  },
+  {
+    "id": "q-cdcl-to-ai",
+    "from": "cdcl-frontier",
+    "to": "ai-guided-sat",
+    "status": "answered",
+    "question": "Should we replace CDCL with an LLM directly, or use AI to evolve CDCL heuristics?",
+    "answer": "Direct LLM prompting fails on UNSAT (arXiv:2605.28602); AI wins by evolving symbolic heuristics (AESAT/SATLUTION) & guiding branching (SAT-ACT)."
+  },
+  {
+    "id": "q-cdcl-to-lean-res",
+    "from": "cdcl-frontier",
+    "to": "lean-resolution-phase2",
+    "status": "answered",
+    "question": "How do we mathematically prove that CDCL's learned conflict clauses never discard a valid solution or falsely claim UNSAT?",
+    "answer": "Built & kernel-checked in Lean 4.14.0 (`PnpLab/Resolution.lean`): proved `resolution_sound`, `learned_clause_preserves_sat`, and `unsat_of_resDeriv_empty`!"
+  },
+  {
+    "id": "q-lean-res-to-cert",
+    "from": "lean-resolution-phase2",
+    "to": "lean-algebraic-reduction-cert",
+    "status": "answered",
+    "question": "Can we upgrade our abstract Resolution proof into an executable Lean 4 UNSAT trace checker proved sound via `by decide`?",
+    "answer": "Yes! Built `PnpLab/ProofCert.lean`: `checkTrace_sound` + `verified_unsat_by_checker` live-compiled on Lean 4.14.0 with zero Classical.choice!"
+  },
+  {
+    "id": "q-lean-res-to-eth",
+    "from": "lean-resolution-phase2",
+    "to": "eth-lean-2026",
+    "status": "partial",
+    "question": "How does verifying local Resolution soundness scale up to auditing 50-page asymptotic complexity proofs like the Oct 2026 ETH claims?",
+    "answer": "The same TCB hygiene applies (zero sorry, standard axioms, finite alphabet guards), plus human audit of paper-to-Lean statement fidelity."
+  },
+  {
+    "id": "q-lean-res-to-readability",
+    "from": "lean-resolution-phase2",
+    "to": "lean-readability-crisis",
+    "status": "answered",
+    "question": "If AI swarms can generate 17M lines of kernel-valid Lean code (like Alpöge's Nov 2026 Riemann proof), why isn't kernel acceptance alone enough for real research?",
+    "answer": "Kernel-valid Lean can still be bloated and unreadable; math must teach intuition and share reproducible agent-steering workflows—validating pnp-lab's clean 34-theorem Lean design."
+  },
+  {
+    "id": "q-tensors-to-eth",
+    "from": "tensor-sharp3sat",
+    "to": "eth-lean-2026",
+    "status": "partial",
+    "question": "How did the Oct 2026 OpenAI & Anthropic Lean 4 proofs use tensor-network contraction to claim a 2^o(n) #3-SAT algorithm?",
+    "answer": "Grid SWAP = I - 2*singlet low-rank decomposition yields e(9K^16) <= 0.9*e(K) + O(1/K), driving the exponent to o(n) asymptotically."
+  },
+  {
+    "id": "q-eth-to-root",
+    "from": "eth-lean-2026",
+    "to": "p-vs-np-root",
+    "status": "answered",
+    "question": "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or even prove NP = SUBEXP?",
+    "answer": "No to both — 2^o(n) is super-polynomial (not P), super-linear Cook-Levin reductions block NP=SUBEXP, and crossover exceeds 2^(10^9) vars."
+  },
+  {
+    "id": "q-matmul-to-omega94",
+    "from": "linear-matmul",
+    "to": "omega-nine-fourths",
+    "status": "answered",
+    "question": "If matrix multiplication really has exact exponent ω = 9/4 (and dual α = 1/2), can fast rectangular matmul speed up All-Lines 3-SAT A_(m x 2n) @ B_(2n x 2^n)?",
+    "answer": "Tested quantitatively: NO! For n=12..45 it actually pays a tiny tripod penalty above m*2^n, crossing into exact free regime only past n >= 53 and staying pinned >= Theta(m*2^n) universally."
+  },
+  {
+    "id": "q-omega94-to-xor",
+    "from": "omega-nine-fourths",
+    "to": "xor-gf2",
+    "status": "partial",
+    "question": "How does OpenAI's Nov 24 ω = 9/4 lower bound change the speed limit of P-side linear algebra like 3-XOR-SAT and Determinant?",
+    "answer": "If verified, it refutes the 57-year ω = 2 conjecture and pins dense GF(2) elimination & Determinant at an exact algebraic floor of Theta(n^2.25) (>= ceil(n^(9/4)/2) nonscalar gates)."
+  },
+  {
+    "id": "q-omega94-to-spectrum",
+    "from": "omega-nine-fourths",
+    "to": "asymptotic-spectrum-unification",
+    "status": "partial",
+    "question": "What mathematical engine allowed OpenAI to prove a super-quadratic lower bound ω >= 9/4 after 57 years with nothing beyond ω >= 2?",
+    "answer": "Euclidean geometry in Strassen's asymptotic spectrum: shared-bit cost = normalized convex-hull mean width; a 3-arm tripod (perimeter 6) divided by shared-label rate 8/3 gives 9/4!"
+  },
+  {
+    "id": "q-spectrum-to-vpvnp",
+    "from": "asymptotic-spectrum-unification",
+    "to": "vp-vs-vnp",
+    "status": "partial",
+    "question": "Does the same Euclidean asymptotic spectrum geometry also power OpenAI's Nov 24 VP != VNP & Valiant hierarchy claims?",
+    "answer": "Yes! Family 379 uses the exact same Hilbert-space tensor geometry to claim exp(c*(log N)^2/(log log N)^2) lower bounds for HC & Permanent, subsuming the Nov 23 papers."
+  },
+  {
+    "id": "q-spectrum-to-sunflowers",
+    "from": "asymptotic-spectrum-unification",
+    "to": "sunflower-monotone-circuits",
+    "status": "open",
+    "question": "Why did OpenAI's Family 379 tensor geometry drop also include an exponential bound for the Fixed-Petal Sunflower Conjecture?",
+    "answer": "Spectrum geometry bounds sunflower-free word families uniformly over their alphabet (B_r^k); sunflowers historically drove Razborov's 1985 monotone circuit lower bound for CLIQUE!"
+  },
+  {
+    "id": "q-sunflowers-to-barriers",
+    "from": "sunflower-monotone-circuits",
+    "to": "pnp-three-barriers",
+    "status": "open",
+    "question": "If fixed-petal sunflowers are solved, can sharper Sunflower Lemmas extend Razborov's monotone CLIQUE lower bound to general Boolean P != NP?",
+    "answer": "Blocked by Razborov-Rudich (1997) Natural Proofs & non-monotone cancellation (NOT gates), though modeling the monotone-to-general cliff is a prime next exploration!"
+  },
+  {
+    "id": "q-cdcl-to-py-lean-bridge",
+    "from": "cdcl-frontier",
+    "to": "python-lean-cert-bridge",
+    "status": "answered",
+    "question": "Can we close Hypothesis H-006 by piping Python-generated Resolution traces directly into Lean 4.14.0's `PnpLab.ProofCert.checkTrace_sound`?",
+    "answer": "CLOSED & VERIFIED 4/4 live in Lean 4.14.0 (0 Classical.choice): K3 (5 steps), PHP_2 (10 steps, wired into `CertifiedPHP2.lean`), rand3Sat8 (21 steps), and PHP_3 (40 steps)!"
+  }
+];
 
     let nodes = INITIAL_NODES.map(n => ({ ...n }));
     let edges = INITIAL_EDGES.map(e => ({ ...e }));
     let selectedType = "node";
-    let selectedId = "cdcl-frontier"; // Default to a dramatically REVISITED node!
+    let selectedId = "omega-nine-fourths"; // Default to a dramatically REVISITED node!
     let draggingNode = null;
     let dragOffset = { x: 0, y: 0 };
 

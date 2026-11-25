@@ -206,3 +206,41 @@ sources:
     published: "2026-11-24"
     ingested_on: "2026-11-24"
     status: ingested
+
+  - id: openai-omega-nine-fourths-2026
+    title: "The matrix multiplication exponent is nine fourths (OpenAI Math Preprint & Lean Scope #107)"
+    author: "OpenAI Internal Research Model"
+    kind: external_reference
+    url: "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+    lean_url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MatrixExponent.lean"
+    published: "2026-11-24"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: openai-asymptotic-spectrum-geometry-2026
+    title: "Euclidean geometry in the asymptotic spectrum of tensors (OpenAI Family 379 Parent Manuscript)"
+    author: "OpenAI Internal Research Model"
+    kind: external_reference
+    url: "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+    published: "2026-11-24"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: openai-family379-vp-sunflowers-2026
+    title: "OpenAI Family 379 Companion Preprints: Circuit lower bounds for Hamiltonian cycle and the permanent, Paths/trees/grids separate Valiant's hierarchy, and An exponential bound for sunflowers"
+    author: "OpenAI Internal Research Model"
+    kind: external_reference
+    url: "https://github.com/openai/math/blob/main/history.md"
+    published: "2026-11-24"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: pass-zuiddam-omega-upper-2026
+    title: "Independent Human Expositions of the Oct 2, 2026 Upper Bound ω ≤ 9/4 (Rafael Pass arXiv:2610.28627; Doğan–Lysikov–Sakabe–Walter arXiv:2611.09716; Amanov–van den Berg–Zuiddam Lean)"
+    author: "Rafael Pass; Mahmut Levent Doğan et al.; Jeroen Zuiddam et al."
+    kind: external_reference
+    url: "https://arxiv.org/abs/2610.28627"
+    published: "2026-10-20"
+    ingested_on: "2026-11-25"
+    status: ingested
+
