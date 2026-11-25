@@ -271,4 +271,51 @@ sources:
     ingested_on: "2026-11-25"
     status: ingested
 
+  - id: mira-cult-square-packing-18-2026
+    title: "The Smallest Square That Holds 18 Unit Squares — Exact Q(sqrt(7)) Construction & 21-Point Probe-Net Lower Bound (+ r/mathmemes 1y1eoza)"
+    author: "Mira Cult & GPT-6.2 Astra"
+    kind: external_reference
+    url: "https://github.com/Mira-Cult/math/tree/main/notes/geometry/unit-square-packing-18"
+    reddit_url: "https://www.reddit.com/r/mathmemes/comments/1y1eoza/wake_up_new_optimal_18_square_packing_dropped/"
+    published: "2026-11-20"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: cook-1976-extended-resolution
+    title: "A Short Proof of the Pigeon Hole Principle Using Extended Resolution"
+    author: "Stephen A. Cook"
+    kind: external_reference
+    venue: "ACM SIGACT News 8(4), 28-32"
+    published: "1976"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: zwick-paterson-1996-mean-payoff
+    title: "The Complexity of Mean Payoff Games on Graphs (NP ∩ coNP Dual Certificates)"
+    author: "Uri Zwick, Mike Paterson"
+    kind: external_reference
+    venue: "Theoretical Computer Science 158(1-2), 343-359"
+    published: "1996"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: grigoriev-2001-sos-lower-bound
+    title: "Linear Lower Bound on Degrees of Positivstellensatz Calculus Proofs for the Parity / Tseitin Formula (SoS Hierarchy)"
+    author: "Dima Grigoriev"
+    kind: external_reference
+    venue: "Theoretical Computer Science 259(1-2), 613-622"
+    published: "2001"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: ercsey-ravasz-2011-continuous-sat
+    title: "Optimization Hardness as Transient Chaos in an Analog Approach to Constraint Satisfaction (Continuous-Time SAT)"
+    author: "Mária Ercsey-Ravasz, Zoltán Toroczkai"
+    kind: external_reference
+    venue: "Nature Physics 7, 966-970"
+    published: "2011"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+
 

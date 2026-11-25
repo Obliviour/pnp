@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP Research Lab Dashboard</title>
+  <title>P vs. NP Research Lab Dashboard (v6)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 md:p-6">
@@ -12,30 +12,30 @@
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
           <span>Main Area: P vs. NP</span>
           <span>•</span>
           <span>Repo: Obliviour/pnp</span>
           <span>•</span>
-          <span>Nov 2026</span>
+          <span>Dashboard v6 · Nov 25, 2026</span>
         </div>
-        <h1 class="text-xl md:text-2xl font-bold mt-1">P vs. NP Research Lab &amp; Case Study Dashboard</h1>
+        <h1 class="text-xl md:text-2xl font-bold mt-1">P vs. NP Research Lab — Empirical &amp; Formal Frontier Dashboard</h1>
         <p class="text-xs md:text-sm text-[var(--muted-foreground)] mt-1">
-          Visualizing our 6 P vs. NP Case Studies, live 3-SAT scaling &amp; phase-transition data, Lean 4 formal audit, and 3-Layer LLM Wiki health.
+          Live measured data from our 6 Case Studies, 5 Frontier Tracks, Proof Complexity Ladder (Resolution → Cutting Planes → Extended Resolution), SoS Relaxation Hierarchy, 18-Square Tilted-SAT, Mean-Payoff Games (NP ∩ coNP), and 72 constructive Lean 4 theorems.
         </p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
-          <div class="text-xs text-[var(--muted-foreground)]">Tests</div>
-          <div class="text-base font-bold font-mono text-[var(--success)]">77 / 77</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Pytest Suite</div>
+          <div class="text-base font-bold font-mono text-[var(--success)]">332 PASS</div>
         </div>
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
-          <div class="text-xs text-[var(--muted-foreground)]">Case Studies</div>
-          <div class="text-base font-bold font-mono text-[var(--primary)]">6 Areas</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Lean 4.14.0</div>
+          <div class="text-base font-bold font-mono text-[var(--primary)]">72 Thms</div>
         </div>
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
-          <div class="text-xs text-[var(--muted-foreground)]">Wiki Pages</div>
-          <div class="text-base font-bold font-mono">12 · 72 links</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Knowledge Graph</div>
+          <div class="text-base font-bold font-mono">42n · 62q</div>
         </div>
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-center">
           <div class="text-xs text-[var(--muted-foreground)]">Agent Gate</div>
@@ -47,298 +47,275 @@
     <!-- Navigation Tabs -->
     <nav class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3" role="tablist">
       <button onclick="switchTab('map')" id="tab-map" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
-        1. P vs. NP Map &amp; Case Studies
+        1. P vs. NP Map &amp; NP ∩ coNP
       </button>
-      <button onclick="switchTab('bench')" id="tab-bench" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
-        2. 3-SAT Benchmarks &amp; Simulator
+      <button onclick="switchTab('proof')" id="tab-proof" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
+        2. Proof Ladder &amp; SoS Hierarchy
+      </button>
+      <button onclick="switchTab('physics')" id="tab-physics" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
+        3. 1-RSB, Klee–Minty &amp; Tilted-SAT
       </button>
       <button onclick="switchTab('lean')" id="tab-lean" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
-        3. Lean 4 &amp; ETH Formal Audit
-      </button>
-      <button onclick="switchTab('wiki')" id="tab-wiki" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors">
-        4. LLM Wiki &amp; Agent Guardrails
+        4. Lean 4 Kernel (72 Thms) &amp; Audits
       </button>
     </nav>
 
-    <!-- TAB 1: P vs. NP Map & Case Studies -->
+    <!-- TAB 1: P vs NP Complexity Map & Mean-Payoff NP ∩ coNP -->
     <section id="panel-map" class="tab-panel space-y-5">
-      <!-- Complexity Boundary Strip -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold">Main Area: Complexity Class Boundary Map</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Click any Case Study below to inspect what it isolates on the P vs. NP landscape.</p>
+            <h2 class="text-base font-bold">Complete Complexity Boundary Map (Updated with NP ∩ coNP &amp; Nov 2026 Drops)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Every region below has concrete Python implementations + live-compiled Lean 4.14.0 theorems in pnp-lab.</p>
           </div>
           <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">
-            P ⊆ NP (NP-Complete = NP ∩ NP-Hard) ⊂ #P / PSPACE ⊂ NP-Hard (Undecidable)
+            P ⊆ NP ∩ coNP ⊆ NP ⊆ #P / PSPACE ⊂ Undecidable
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 pt-1 text-xs">
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-2.5 pt-1 text-xs">
+          <div class="rounded-lg border border-[var(--success)] bg-[var(--background)] p-3">
             <div class="font-mono font-bold text-[var(--success)]">P (Polynomial)</div>
-            <div class="text-[var(--muted-foreground)] mt-1">Fast to solve &amp; verify. Forced chains or linear algebra.</div>
-            <div class="mt-2 font-mono text-[var(--foreground)]">CS-02: 2-SAT, 3-XOR</div>
+            <div class="text-[var(--muted-foreground)] mt-1">2-SAT (2.3ms), 3-XOR GF(2), Det, LP (Family 380 strongly poly, ω=9/4 floor).</div>
+          </div>
+          <div class="rounded-lg border border-[var(--chart-2)] bg-[var(--background)] p-3">
+            <div class="font-mono font-bold" style="color:var(--chart-2)">NP ∩ coNP</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Mean-Payoff Games! Exact zero-gap dual Fraction potential certs verified in 0.1–0.6ms.</div>
           </div>
           <div class="rounded-lg border border-[var(--primary)] bg-[var(--background)] p-3">
             <div class="font-mono font-bold text-[var(--primary)]">NP-Complete</div>
-            <div class="text-[var(--muted-foreground)] mt-1">O(m) verifier; break 1 in poly-time ⇒ P = NP.</div>
-            <div class="mt-2 font-mono text-[var(--foreground)]">CS-01: 3-SAT · CS-03: 3-Col</div>
+            <div class="text-[var(--muted-foreground)] mt-1">3-SAT, 3-Coloring, 0/1 ILP, k-CLIQUE. O(m) verifier; break 1 ⇒ P = NP.</div>
           </div>
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
-            <div class="font-mono font-bold text-[var(--warning)]">Subexp. Frontier</div>
-            <div class="text-[var(--muted-foreground)] mt-1">2^o(n) refutes ETH, but still super-polynomial ≠ P.</div>
-            <div class="mt-2 font-mono text-[var(--foreground)]">CS-06: Oct 2026 Lean</div>
+          <div class="rounded-lg border border-[var(--warning)] bg-[var(--background)] p-3">
+            <div class="font-mono font-bold text-[var(--warning)]">Subexp / Alg.</div>
+            <div class="text-[var(--muted-foreground)] mt-1">ETH 2^o(n) &amp; VP ≠ VNP (Family 379: exp(c(log N)²/(log log N)²), disputed).</div>
           </div>
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="rounded-lg border border-[var(--accent)] bg-[var(--background)] p-3">
             <div class="font-mono font-bold text-[var(--accent)]">#P-Complete</div>
-            <div class="text-[var(--muted-foreground)] mt-1">Count ALL solutions via tensor networks.</div>
-            <div class="mt-2 font-mono text-[var(--foreground)]">CS-04: #3-SAT</div>
+            <div class="text-[var(--muted-foreground)] mt-1">#3-SAT Tensor Contraction (n=40 in 19ms, 0.007MB) &amp; Permanent (8,200× vs Det).</div>
           </div>
-          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="rounded-lg border border-[var(--error)] bg-[var(--background)] p-3">
             <div class="font-mono font-bold text-[var(--error)]">NP-Hard ∉ NP</div>
-            <div class="text-[var(--muted-foreground)] mt-1">No O(poly) verifier; cannot be in P (Undecidable).</div>
-            <div class="mt-2 font-mono text-[var(--foreground)]">CS-05: TQBF, Halting</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Optimal TSP, TQBF (PSPACE), Undecidable Halting — no poly verifier.</div>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Case Study Grid + Detail Inspector -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-5 space-y-2" id="cs-list"></div>
-        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col justify-between" id="cs-detail"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: Benchmarks & Live 3-SAT Simulator -->
-    <section id="panel-bench" class="tab-panel hidden space-y-5">
+      <!-- Mean-Payoff Games NP ∩ coNP Table + Algebraic Spectrum Card -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Chart 1: Phase Transition -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-bold">Phase Transition Sweep (n = 24, 25 seeds / α)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">SAT % plunges across α ≈ 4.26–4.60 right where median DPLL search nodes peak.</p>
-            </div>
-            <span class="text-xs font-mono text-[var(--muted-foreground)]">Measured</span>
+            <h2 class="text-sm font-bold">Frontier #3: Mean-Payoff Games (NP ∩ coNP Dual Certificates)</h2>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)]">100% Zero-Gap</span>
           </div>
-          <canvas id="phaseChart" width="520" height="250" class="w-full rounded-lg"></canvas>
-          <div class="flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-2 rounded-sm" style="background: var(--chart-1)"></span>SAT Probability (%)</span>
-            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-2 rounded-sm" style="background: var(--chart-2)"></span>Median DPLL Nodes</span>
-          </div>
-        </div>
-
-        <!-- Chart 2: Matmul RAM Wall vs DPLL -->
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-bold">All-Lines Matmul RAM Explosion (α = 4.26, log10 MB)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">O(m·2^n) memory hits OOM wall above n=20 (~512 GB at n=30, ~25 PB at n=45).</p>
-            </div>
-            <span class="text-xs font-mono text-[var(--error)]">OOM Wall &gt; n=20</span>
-          </div>
-          <canvas id="ramChart" width="520" height="250" class="w-full rounded-lg"></canvas>
-          <div class="flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
-            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-2 rounded-sm" style="background: var(--chart-4)"></span>Measured Matmul RAM (n ≤ 18)</span>
-            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-2 rounded-sm" style="background: var(--error)"></span>Projected OOM Wall (n ≥ 20)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Measured Tables + Switches & Padlocks Interactive Playground -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- P-Side Control vs 3-SAT table -->
-        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
-          <h2 class="text-sm font-bold">CS-02 P-Side Control Group (2-SAT &amp; 3-XOR-SAT)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">At n = 500 variables (2^500 &gt; atoms in universe), polynomial structure finishes in milliseconds.</p>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Exact Farey Energy Progress Measure + Karp parity. Even strongly connected 2-player graphs are routinely non-ergodic — requiring reachable-subgraph Bellman–Ford Fraction potentials (formally proved sound in <code>NextFrontiers.lean</code>).
+          </p>
           <div class="overflow-x-auto">
             <table class="w-full text-xs font-mono border-collapse">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
-                  <th class="py-2 pr-3">n</th>
-                  <th class="py-2 pr-3">2-SAT O(n+m)</th>
-                  <th class="py-2 pr-3">3-XOR O(n³)</th>
-                  <th class="py-2">Verified</th>
+                  <th class="py-1.5 pr-2">Game Graph</th>
+                  <th class="py-1.5 pr-2">|V|/|E|</th>
+                  <th class="py-1.5 pr-2">Exact ν(s)</th>
+                  <th class="py-1.5 pr-2">Ergodic?</th>
+                  <th class="py-1.5">Cert ms</th>
                 </tr>
               </thead>
-              <tbody id="pcontrol-tbody"></tbody>
+              <tbody id="mpg-tbody" class="divide-y divide-[var(--border)]"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Interactive Switches & Padlocks Mini-Simulator -->
-        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-bold">Interactive 3-SAT Playground: Switches &amp; Padlocks</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">Toggle switches x₁…x₄ and watch the O(m) NP verifier test all 5 padlocks live.</p>
-            </div>
-            <span id="sim-verdict" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full border"></span>
+            <h2 class="text-sm font-bold">Track 1 &amp; 2: Family 379 Tripod (ω = 9/4) &amp; NOT-Gate Wall</h2>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--warning)] text-[var(--warning)]">Disputed (Unreviewed)</span>
           </div>
-
-          <!-- Switch toggles -->
-          <div class="grid grid-cols-4 gap-2" id="sim-switches"></div>
-
-          <!-- Padlocks -->
-          <div class="space-y-1.5" id="sim-clauses"></div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+              <div class="font-semibold text-[var(--primary)]">Hilbert Mean-Width Tripod</div>
+              <div class="font-mono text-base font-bold">6 / (8/3) = 9/4</div>
+              <div class="text-[var(--muted-foreground)]">Distance-2 tripod perimeter 6.0, mean width 3.0 (MC 3.0014). Strassen 7-term CP matches &lt;2,2,2&gt; with 0.0 err.</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+              <div class="font-semibold text-[var(--accent)]">W-State Border &lt; Exact</div>
+              <div class="font-mono text-base font-bold">2 &lt; 3</div>
+              <div class="text-[var(--muted-foreground)]">Nilpotent slice pencil (J²=0) certifies exact rank 3; W_ε Frobenius error decays 0.173 → 1.73e-6 (why VPBar ≠ VP).</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+              <div class="font-semibold text-[var(--warning)]">Sunflower Crossover</div>
+              <div class="font-mono text-base font-bold">61.45× at k=10</div>
+              <div class="text-[var(--muted-foreground)]">Factorial Erdős–Rado beats B₃ᵏ up to k=6 (46,080 vs 46,656) before exploding 61.45× worse at k=10.</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+              <div class="font-semibold text-[var(--error)]">Single NOT-Gate Escape</div>
+              <div class="font-mono text-base font-bold">0% → 4.17% → 50%</div>
+              <div class="text-[var(--muted-foreground)]">Monotone 3-CLIQUE: 0/5,120 violations. 1 NOT gate: 8/192 (4.17%). XOR: 96/192 (50%). Proved in Lean 4!</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: Lean 4 & ETH Formal Audit -->
-    <section id="panel-lean" class="tab-panel hidden space-y-5">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <!-- TAB 2: Proof Complexity Ladder & SoS Relaxation Hierarchy -->
+    <section id="panel-proof" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Chart: PHP_n Proof Complexity Ladder -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div>
-            <h2 class="text-base font-bold">Lean 4 Comparative Audit: PnpLab vs. Oct 2026 ETH Proofs</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Grounded in `anthropics/formal-math/eth/MainResults.lean`, `openai/math/lean/docs/378.md`, and `lean/PnpLab/Basic.lean`.</p>
+            <h2 class="text-sm font-bold">PHP_n Proof Complexity Ladder (Log-Scale Runtime, ms)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Pure CDCL (Resolution) explodes 20,396× by PHP₇ (7,710 ms), while Extended Resolution (Cook 1976) hits 18.6 ms (414× faster) and Cutting Planes hits 6.9 ms (1,088× faster) — crushing PHP₂₀ in 124.6 ms!</p>
           </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-[var(--warning)] text-[var(--warning)]">
-            ETH Status: Lean Checked · Peer Review Pending
+          <canvas id="chart-php" height="240" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)]"></canvas>
+          <div class="flex flex-wrap gap-4 text-xs font-mono text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-2 inline-block rounded" style="background:var(--error)"></span>CDCL (Resolution, 2^Ω(n))</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-2 inline-block rounded" style="background:var(--primary)"></span>Extended Res. (O(n⁴), PHP₁₀=81ms)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-2 inline-block rounded" style="background:var(--success)"></span>Cutting Planes (O(n²), PHP₂₀=125ms)</span>
+          </div>
+        </div>
+
+        <!-- 4-Way Relaxation Hierarchy Table -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">Frontier #1: Strict 4-Way Relaxation Separation (LP ⊊ SA-2 ⊊ SoS-2 ⊊ ILP)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Live pure-NumPy Simplex (verified Farkas duals) + SoS PSD moment-matrix eigenvalues (<code>np.linalg.eigvalsh</code>).</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                  <th class="py-1.5 pr-2">UNSAT Formula</th>
+                  <th class="py-1.5 pr-2">LP-1</th>
+                  <th class="py-1.5 pr-2">SA-2 (RLT)</th>
+                  <th class="py-1.5 pr-2">SoS-2 PSD</th>
+                  <th class="py-1.5">Detail</th>
+                </tr>
+              </thead>
+              <tbody id="sos-tbody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHP_6 Encoding Redesign Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2">
+        <h2 class="text-sm font-bold">Track 4 Surprise: Proof-Guided Encoding Redesign on PHP₆ &amp; Grötzsch M₄</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="font-mono text-[var(--muted-foreground)]">PHP₆ · Naive Pairwise</div>
+            <div class="text-lg font-bold font-mono text-[var(--error)] mt-1">7,029 steps · 467.5 ms</div>
+            <div class="text-[var(--muted-foreground)] mt-1">934 CDCL conflicts (baseline Haken Resolution wall).</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <div class="font-mono text-[var(--muted-foreground)]">PHP₆ · Sinz Sequential AMO</div>
+            <div class="text-lg font-bold font-mono text-[var(--warning)] mt-1">6,970 steps · 248.5 ms</div>
+            <div class="text-[var(--muted-foreground)] mt-1">SURPRISE: Conflicts dropped 2.15× (435), yet proof length barely moved (-0.8%)!</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--success)] rounded-lg p-3">
+            <div class="font-mono text-[var(--success)]">PHP₆ · Sₙ Symmetry-Broken Sinz</div>
+            <div class="text-lg font-bold font-mono text-[var(--success)] mt-1">63 steps · 3.17 ms</div>
+            <div class="text-[var(--muted-foreground)] mt-1">111.57× shorter proof &amp; 147.7× speedup! (Grötzsch M₄ S₃: 5.80× fewer conflicts).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 1-RSB Freezing, Klee-Minty & 18-Square Tilted-SAT -->
+    <section id="panel-physics" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Chart: 1-RSB Clustering Curve -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">Track 3: 1-RSB Clustering &amp; Backbone Freezing Sweep (n = 100)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Strictly 0.0% warnings in the replica-symmetric liquid phase (α ≤ 3.6), jumping sharply right at α_d = 3.92 to 32.0% edges / 10.6% frozen backbone and 61.9% / 52.0% at α = 4.26!</p>
+          </div>
+          <canvas id="chart-1rsb" height="220" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)]"></canvas>
+        </div>
+
+        <!-- Chart: Klee-Minty Dantzig vs Bland Fibonacci -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">Track 5: Klee–Minty Cube Pivots (d = 3..8) — Why Family 380 LP Cuts the Interior</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Dantzig visits all 2^d − 1 vertices (255 at d=8 vs. Hirsch diameter 8), while Bland follows a clean Fibonacci-exponential recurrence (5, 9, 15, 25, 41, 67; diffs 2·F_k).</p>
+          </div>
+          <canvas id="chart-km" height="220" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)]"></canvas>
+        </div>
+      </div>
+
+      <!-- Interactive 18-Square Packing Tilted-Switch Energy Explorer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Frontier #5A: 18-Square Packing "Tilted-Switch" Energy vs. LP x = 0.5 Trap</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Drag the switch angle θ ∈ [0°, 180°] to watch why LP's midpoint (x = 0.5) falsely satisfies UNSAT 3-clauses (1.5 ≥ 1), while nonlinear tilted-angle energy E(θ) = sin²((θ−θ*)/2)³ stays strictly positive (0.125 &gt; 0) at 90° — and why pole-tilt clamping avoids sin(θ) = 0 gradient freeze!
+            </p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-[var(--primary)] text-[var(--primary)]">
+            Tilted-SAT: 47/48 (97.9%) · 2.63× fewer steps than WalkSAT at n=80, α=4.26
           </span>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
-                <th class="py-2 pr-3">Audit Dimension</th>
-                <th class="py-2 pr-3">Anthropic (Oct 27, 2026)</th>
-                <th class="py-2 pr-3">OpenAI #378 (Oct 26, 2026)</th>
-                <th class="py-2">Our `pnp-lab` Testbed</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Machine / Spec Model</td>
-                <td class="py-2 pr-3 font-mono">Mathlib FinTM2 (∀ i, Finite Γ i)</td>
-                <td class="py-2 pr-3 font-mono">Deterministic TM + poly-space</td>
-                <td class="py-2 font-mono">Constructive verifySolution ↔ Satisfiable</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Formalized Bound</td>
-                <td class="py-2 pr-3 font-mono">2^(C·min{km/√log m, k²n·loglog n/√log n})</td>
-                <td class="py-2 pr-3 font-mono">Lean: (loglog n)² / √log n</td>
-                <td class="py-2 font-mono">Exact O(m) certificate soundness</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Paper ↔ Lean Delta</td>
-                <td class="py-2 pr-3">182-line `MainResults.lean` + `PaperIndex.lean`</td>
-                <td class="py-2 pr-3 text-[var(--warning)]">Paper claims loglog n; Lean proves (loglog n)²</td>
-                <td class="py-2 text-[var(--success)]">1:1 parity with `verifier.py`</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Axioms &amp; Kernel</td>
-                <td class="py-2 pr-3 font-mono">[propext, Classical.choice, Quot.sound] + nanoda</td>
-                <td class="py-2 pr-3 font-mono">Standard axioms + Comparator</td>
-                <td class="py-2 font-mono">Zero custom axioms · autoImplicit=false</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Interactive Asymptotic vs Practical Explorer -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
-          <h2 class="text-sm font-bold">Why 2^o(n) Refutes ETH Without Solving P vs. NP (or Practical SAT)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">
-            Slide log₁₀(n) to compare exponent growth: Polynomial (n³), Subexponential (n·log₂log₂ n / √log₂ n), and Brute Force (n).
-          </p>
-          <div class="flex items-center gap-3">
-            <label class="text-xs font-mono text-[var(--muted-foreground)]" for="exp-slider">log₁₀(n):</label>
-            <input id="exp-slider" type="range" min="2" max="12" step="1" value="6" class="flex-1 accent-[var(--primary)]" oninput="updateAsymptotic()" />
-            <span id="exp-label" class="text-xs font-mono font-bold w-24 text-right">n = 10^6</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-xs">
+          <div class="space-y-2 bg-[var(--background)] border border-[var(--border)] rounded-lg p-3">
+            <label class="flex justify-between font-mono">
+              <span>Uniform Switch Tilt Angle θ</span>
+              <span id="tilt-deg-val" class="font-bold text-[var(--primary)]">90° (s = 0.500)</span>
+            </label>
+            <input id="tilt-slider" type="range" min="0" max="180" value="90" oninput="updateTiltExplorer()" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-[var(--muted-foreground)] font-mono">
+              <span>0° (False)</span>
+              <span>90° (Midpoint)</span>
+              <span>180° (True)</span>
+            </div>
           </div>
-          <div class="grid grid-cols-3 gap-2.5 text-xs font-mono" id="exp-readout"></div>
-          <p class="text-xs text-[var(--muted-foreground)] pt-1">
-            Key insight (Dias &amp; Lima, 2026): with realistic constant C, the subexponential bound only beats brute-force 2^n above ~2^(10^9) variables, and still grows faster than every polynomial n^k.
-          </p>
-        </div>
 
-        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5">
-          <h2 class="text-sm font-bold">TCB Anti-Reward-Hacking Checklist</h2>
-          <ul class="text-xs space-y-2 text-[var(--muted-foreground)]">
-            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">Zero sorry / admit:</strong> Enforced statically by `scripts/agent_gate.py`.</span></li>
-            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">autoImplicit = false:</strong> Blocks silent ghost variables in `lakefile.lean`.</span></li>
-            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">Finite alphabet guard:</strong> Audited in `MainResults.lean` (`∀ i, Finite Γ i`).</span></li>
-            <li class="flex items-start gap-2"><span class="text-[var(--success)] font-bold">✓</span><span><strong class="text-[var(--foreground)]">`φ.Nodup` guard:</strong> Prevents duplicate-clause length blowup loopholes.</span></li>
-            <li class="flex items-start gap-2"><span class="text-[var(--warning)] font-bold">•</span><span><strong class="text-[var(--foreground)]">Next (Phase 2):</strong> Formalize DPLL unit propagation &amp; Resolution soundness in Lean 4.</span></li>
-          </ul>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1 font-mono">
+            <div class="text-[var(--muted-foreground)]">all8CNF (UNSAT 3-SAT, 8 clauses)</div>
+            <div>LP Min Clause Sum: <span id="tilt-lp" class="font-bold">1.500 ≥ 1 (FALSELY FEASIBLE!)</span></div>
+            <div>Tilted Energy E(θ): <span id="tilt-energy" class="font-bold text-[var(--success)]">1.0000 &gt; 0 (NO FALSE ZERO!)</span></div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1 font-mono">
+            <div class="text-[var(--muted-foreground)]">Gradient Factor |sin(θ)|</div>
+            <div id="tilt-grad" class="text-base font-bold text-[var(--primary)]">1.000 (Active Torque)</div>
+            <div id="tilt-note" class="text-[var(--muted-foreground)]">Midpoint gives max gradient leverage; clamping θ ∈ [3.4°, 176.6°] prevents pole lock!</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: LLM Wiki & Multi-Agent Guardrails -->
-    <section id="panel-wiki" class="tab-panel hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- 3-Layer Wiki Architecture -->
-        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
-          <h2 class="text-sm font-bold">3-Layer Compounding LLM Wiki (Karpathy + MindBase + Link Pattern)</h2>
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-              <div class="flex justify-between font-mono font-bold">
-                <span>Layer 1: raw/ (Immutable Evidence)</span>
-                <span class="text-[var(--muted-foreground)]">8 registered sources · READ-ONLY</span>
-              </div>
-              <p class="text-[var(--muted-foreground)] mt-1">Archived Google Doc handoff + manifest of Karpathy LLM Wiki, OpenAI #378, Anthropic ETH, AESAT, SATLUTION, Cook-Levin, Impagliazzo-Paturi.</p>
-            </div>
-            <div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--background)]">
-              <div class="flex justify-between font-mono font-bold">
-                <span class="text-[var(--primary)]">Layer 2: wiki/ (Compiled Knowledge Graph)</span>
-                <span class="text-[var(--success)]">12 pages · 72 links · 0 orphans</span>
-              </div>
-              <p class="text-[var(--muted-foreground)] mt-1">`index.md` catalog + append-only `log.md` + `overview/`, `case-studies/` (CS-01..CS-06), `research/`, and `decisions/` (ADR-001). Disputed claims carry explicit frontmatter (`status: disputed`).</p>
-            </div>
-            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-              <div class="flex justify-between font-mono font-bold">
-                <span>Layer 3: SCHEMA.md + scripts/wiki_lint.py</span>
-                <span class="text-[var(--success)]">Deterministic · 0 LLM guesswork</span>
-              </div>
-              <p class="text-[var(--muted-foreground)] mt-1">Computes broken links, missing frontmatter, unknown sources, index drift, and log grammar errors inside `pytest` and `agent_gate.py`.</p>
-            </div>
+    <!-- TAB 4: Lean 4.14.0 Formal Kernel (72 Theorems) & Wiki Health -->
+    <section id="panel-lean" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Live-Compiled Lean 4.14.0 Library — 72 Constructive Theorems, 0 Classical.choice</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Zero Mathlib, zero sorry, zero admit, zero custom axioms, <code>autoImplicit := false</code>. Every module verified live by <code>lake build</code> inside <code>agent_gate.py</code>.</p>
           </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-[var(--success)] text-[var(--success)]">
+            9 Files · 72 Theorems · 0 Classical.choice
+          </span>
         </div>
 
-        <!-- Multi-Agent Gatekeeper Status -->
-        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">Multi-Agent Gatekeeper (`agent_gate.py`)</h2>
-            <span class="text-xs font-mono text-[var(--success)] font-bold">EXIT 0</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="lean-cards"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2 text-xs">
+        <h2 class="text-sm font-bold">Primary-Source Verbatim Lean Audits Performed in pnp-lab (2026)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="font-mono font-bold text-[var(--primary)]">Anthropic vp-vnp/Statement.lean</div>
+            <div class="text-[var(--muted-foreground)]">98 lines audited verbatim (`918c8e2`). 0 definition loopholes; 4 caveats (GCT unformalized, Zorn non-constructivity, Appendix Q, OpenAI diff).</div>
           </div>
-          <div class="space-y-2 text-xs">
-            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between items-center">
-              <div>
-                <div class="font-semibold">[1/4] Empirical &amp; Parity Tests</div>
-                <div class="text-[var(--muted-foreground)]">50-seed Matmul==DPLL, 2-SAT, 3-XOR, 3-Col</div>
-              </div>
-              <span class="font-mono font-bold text-[var(--success)]">77 PASS</span>
-            </div>
-            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between items-center">
-              <div>
-                <div class="font-semibold">[2/4] Deterministic LLM Wiki Lint</div>
-                <div class="text-[var(--muted-foreground)]">12 pages, 72 links, 0 orphans, 4 logs</div>
-              </div>
-              <span class="font-mono font-bold text-[var(--success)]">0 ERR</span>
-            </div>
-            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between items-center">
-              <div>
-                <div class="font-semibold">[3/4] Lean 4 TCB Hygiene</div>
-                <div class="text-[var(--muted-foreground)]">0 sorry/axiom/unsafe; autoImplicit=false</div>
-              </div>
-              <span class="font-mono font-bold text-[var(--success)]">CLEAN</span>
-            </div>
-            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between items-center">
-              <div>
-                <div class="font-semibold">[4/4] Raw Layer Immutability</div>
-                <div class="text-[var(--muted-foreground)]">Manifest local artifacts intact</div>
-              </div>
-              <span class="font-mono font-bold text-[var(--success)]">INTACT</span>
-            </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="font-mono font-bold text-[var(--warning)]">OpenAI MatrixExponent &amp; SpectralFlatLaw</div>
+            <div class="text-[var(--muted-foreground)]">Family 379 (`ω=9/4`, `α=1/2`). Clean division-free DAG model + 5 mean-width axioms; 4 caveats (division-free vs paper, formal vs F_q, total cost vs nonscalar, unreviewed).</div>
           </div>
-          <div class="text-xs text-[var(--muted-foreground)] pt-1">
-            5 Isolated Agent Roles defined in `agents/PROTOCOL.md`: Solver Engineer · Lean Formalizer · Wiki Maintainer · Research Analyst · Gatekeeper.
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="font-mono font-bold text-[var(--accent)]">OpenAI Family 380 (lean/docs/380.md)</div>
+            <div class="text-[var(--muted-foreground)]">Rational RAM strongly poly LP + superpolynomial simple polytope diameter (Hirsch disproof). Marked `disputed` pending independent human review.</div>
           </div>
         </div>
       </div>
@@ -347,447 +324,197 @@
   </div>
 
   <script>
-    // ---- Real Measured Data from data/benchmark_results.json ----
-    const CASE_STUDIES = [
-      {
-        id: "CS-01",
-        title: "3-SAT (Switches & Padlocks)",
-        cls: "NP-Complete",
-        inNp: "Yes — O(m) verifier",
-        status: "Active · 50-seed parity PASS",
-        what: "Decide whether n binary switches can satisfy m 3-literal OR clauses simultaneously.",
-        understand: "Why adding a 3rd literal triggers an exponential cliff, why random instances peak in hardness at α ≈ 4.26, and why All-Lines Matmul hits an O(2^n) RAM wall (~25 PB at n=45) while DPLL prunes to 473 nodes.",
-        role: "Canonical NP-Complete anchor (Cook-Levin): a polynomial-time 3-SAT algorithm immediately proves P = NP.",
-        files: "src/pnp_lab/case_studies/sat3/solvers/{matmul.py, dpll.py} · wiki/case-studies/cs01-3sat.md"
-      },
-      {
-        id: "CS-02",
-        title: "2-SAT & 3-XOR-SAT (P-Side Control)",
-        cls: "P",
-        inNp: "Yes — O(m) verifier",
-        status: "Active · Benchmarked to n=500",
-        what: "Two structural twins of 3-SAT: 2-literal OR clauses (2-SAT) and 3-literal XOR parity equations (3-XOR-SAT).",
-        understand: "The exact structural ingredients that keep a problem in P: 2-SAT yields deterministic implication chains (SCC, O(n+m)), while 3-XOR-SAT preserves GF(2) linearity (Gaussian elimination, O(n³)). Inclusive 3-OR adds non-linear terms (xy, xz, yz, xyz).",
-        role: "Control group isolating where polynomial tractability ends and NP-Completeness begins.",
-        files: "src/pnp_lab/case_studies/sat3/solvers/{two_sat.py, xor_gauss.py} · wiki/case-studies/cs02-tractable-twins.md"
-      },
-      {
-        id: "CS-03",
-        title: "Graph k-Coloring & Reductions",
-        cls: "NP-Complete (k=3) / P (k=2)",
-        inNp: "Yes — O(|V|+|E|) verifier",
-        status: "Active · K3/K4/C5 verified",
-        what: "Assign k colors to vertices of a graph so no edge connects matching colors (2-Coloring in P vs. 3-Coloring NP-Complete).",
-        understand: "How polynomial-time Karp reductions mechanically compile non-Boolean problems into 3-SAT (3|V| variables, 4|V|+3|E| clauses) — proving why cracking 3-SAT solves thousands of other combinatorial problems at once.",
-        role: "Demonstrates horizontal equivalence across NP-Complete domains (Karp's 21 problems).",
-        files: "src/pnp_lab/case_studies/sat3/generator.py::reduce_3coloring_to_3sat · wiki/case-studies/cs03-graph-coloring-reduction.md"
-      },
-      {
-        id: "CS-04",
-        title: "#3-SAT Model Counting & Tensors",
-        cls: "#P-Complete",
-        inNp: "No (Counting class #P)",
-        status: "Baseline counter active · Milestone 3 next",
-        what: "Count the exact number of satisfying assignments among all 2^n states instead of finding just one.",
-        understand: "How clauses form local 2×2×2 tensors and how tensor-network contraction compresses the 2^n state space — directly linking our lab to the Oct 2026 SWAP-singlet ETH proofs.",
-        role: "Bridges decision complexity (NP) to counting complexity (#P) and modern tensor-network algorithms.",
-        files: "src/pnp_lab/case_studies/sat3/solvers/matmul.py::count_matmul · wiki/case-studies/cs04-sharp-3sat-tensors.md"
-      },
-      {
-        id: "CS-05",
-        title: "NP-Hard Beyond NP",
-        cls: "NP-Hard (PSPACE / Undecidable)",
-        inNp: "NO — No poly-time verifier",
-        status: "Documented · Taxonomy anchored",
-        what: "Problems at least as hard as NP-Complete that CANNOT be verified in polynomial time: Optimal TSP / MAX-SAT, TQBF (PSPACE-Complete), and the Halting Problem (Undecidable).",
-        understand: "Why NP-Hard ≠ NP-Complete: without a polynomial-time certificate verifier, these problems lie strictly outside NP — and undecidable NP-Hard problems can NEVER be in P even if P = NP.",
-        role: "Defines the outer upper boundary of NP so we never confuse NP-Hard with NP-Complete.",
-        files: "wiki/case-studies/cs05-np-hard-beyond-np.md"
-      },
-      {
-        id: "CS-06",
-        title: "ETH Refutation & Lean 4 Frontier",
-        cls: "Subexponential 2^o(n) Frontier",
-        inNp: "Yes (3-SAT / #3-SAT)",
-        status: "Active · Disputed / Peer review pending",
-        what: "Machine-checked Lean 4 formalizations of 3-SAT complexity, including the Oct 26–27, 2026 OpenAI & Anthropic 2^o(n) ETH refutation claims.",
-        understand: "Why refuting ETH (2^o(n)) does NOT prove P = NP, why asymptotic crossover past 2^(10^9) says nothing about practical solving, and what a Lean kernel certifies vs. what humans must audit.",
-        role: "Establishes our dual-verification methodology (Python empirical parity + Lean 4 zero-sorry TCB auditing).",
-        files: "lean/PnpLab/Basic.lean · lean/ANALYSIS.md · papers/lean_test_environment_paper.md"
-      }
+    const MPG_DATA = [
+      { name: "TwoCycle_Choice_V4", ve: "4 / 7", val: "2", erg: "No", ms: "0.14" },
+      { name: "Parity_Reduced_V6", ve: "6 / 12", val: "73/3 (24.33)", erg: "Yes", ms: "0.26" },
+      { name: "Fractional_Cycle_V5", ve: "5 / 10", val: "5/3 (1.67)", erg: "Yes", ms: "0.27" },
+      { name: "NonErgodic_V6_s0", ve: "6 / 8", val: "4", erg: "No", ms: "0.16" },
+      { name: "Random_MPG_V10", ve: "10 / 30", val: "7", erg: "No", ms: "0.27" },
+      { name: "Random_MPG_V16", ve: "16 / 48", val: "0", erg: "No", ms: "0.62" },
+      { name: "Random_MPG_V24", ve: "24 / 72", val: "11/2 (5.5)", erg: "No", ms: "0.49" }
     ];
 
-    const PHASE_DATA = [
-      { alpha: 2.50, sat: 100.0, nodes: 14.0 },
-      { alpha: 3.00, sat: 100.0, nodes: 15.0 },
-      { alpha: 3.50, sat: 92.0,  nodes: 15.0 },
-      { alpha: 3.80, sat: 92.0,  nodes: 23.0 },
-      { alpha: 4.00, sat: 80.0,  nodes: 20.0 },
-      { alpha: 4.15, sat: 76.0,  nodes: 30.0 },
-      { alpha: 4.26, sat: 68.0,  nodes: 39.0 },
-      { alpha: 4.40, sat: 64.0,  nodes: 56.0 },
-      { alpha: 4.60, sat: 44.0,  nodes: 53.0 },
-      { alpha: 5.00, sat: 20.0,  nodes: 43.0 },
-      { alpha: 5.50, sat: 12.0,  nodes: 37.0 },
-      { alpha: 6.00, sat: 0.0,   nodes: 37.0 }
+    const SOS_DATA = [
+      { name: "K3_2Col (w=2)", lp1: "Fooled", sa2: "REFUTED", sos2: "REFUTED", note: "Farkas hᵀλ = -1/6 (2.2ms)" },
+      { name: "PHP_2 (w=2)", lp1: "Fooled", sa2: "REFUTED", sos2: "REFUTED", note: "Farkas hᵀλ = -1/9 (13.1ms)" },
+      { name: "Tseitin_C5 (w=2)", lp1: "Fooled", sa2: "REFUTED", sos2: "REFUTED", note: "Farkas hᵀλ = -1/10 (5.8ms)" },
+      { name: "PHP_3 (w=2,3)", lp1: "Fooled", sa2: "Fooled", sos2: "REFUTED", note: "SoS min_eig = -1/6 < 0!" },
+      { name: "Tseitin_5 (w=3)", lp1: "Fooled", sa2: "Fooled", sos2: "Fooled", note: "Strictly PD (+0.104) — Grigoriev!" },
+      { name: "Tseitin_3reg (w=3)", lp1: "Fooled", sa2: "Fooled", sos2: "Fooled", note: "Strictly PD (+0.073) — Grigoriev!" },
+      { name: "all8CNF (w=3)", lp1: "Fooled", sa2: "Fooled", sos2: "Fooled", note: "Strictly PD (+0.134) — width-3 wall" }
     ];
 
-    const RAM_DATA = [
-      { n: 8,  mb: 0.05,        oom: false, dpllMs: 0.15 },
-      { n: 12, mb: 1.18,        oom: false, dpllMs: 0.28 },
-      { n: 16, mb: 25.01,       oom: false, dpllMs: 1.18 },
-      { n: 18, mb: 113.01,      oom: false, dpllMs: 4.52 },
-      { n: 20, mb: 340.0,       oom: true,  dpllMs: 0.51 },
-      { n: 25, mb: 13568.0,     oom: true,  dpllMs: 2.68 },
-      { n: 30, mb: 524288.0,    oom: true,  dpllMs: 2.25 },
-      { n: 35, mb: 19529728.0,  oom: true,  dpllMs: 37.91 },
-      { n: 40, mb: 713031680.0, oom: true,  dpllMs: 46.37 },
-      { n: 45, mb: 25769803776, oom: true,  dpllMs: 98.79 }
+    const LEAN_MODULES = [
+      { file: "Basic.lean", count: 7, desc: "O(m) SAT verifier soundness, empty-clause UNSAT, tail satisfiability." },
+      { file: "Resolution.lean", count: 7, desc: "Unit propagation, binary resolution, CDCL learned-clause invariance." },
+      { file: "Algebraic.lean", count: 12, desc: "Char-2 det=perm (2×2, 3×3), VP indexed ArithDAG (x^(2^k)), Strassen 2×2 rank-7." },
+      { file: "Reduction.lean", count: 7, desc: "Constructive 2-Coloring Karp reduction equisatisfiability & linear blowup + K₃." },
+      { file: "ProofCert.lean", count: 5, desc: "Executable DRAT-style resolution trace checker proved sound via by decide." },
+      { file: "CertifiedPHP2.lean", count: 1, desc: "Python-generated 10-step PHP₂ UNSAT proof kernel-checked live in Lean 4." },
+      { file: "FrontierTracks.lean", count: 15, desc: "Tripod 9/4, Strassen rank^k, 3-sunflower, NOT-gate escape, all8 LP vs ILP cliff." },
+      { file: "NextFrontiers.lean", count: 18, desc: "ExtRes Tseitin soundness, MPG NP∩coNP potentials, CG K₃ cut, tilted midpoint." }
     ];
 
-    const P_CONTROL = [
-      { n: 20,  t2: "0.089 ms", tx: "0.063 ms" },
-      { n: 50,  t2: "0.199 ms", tx: "0.274 ms" },
-      { n: 100, t2: "0.315 ms", tx: "1.090 ms" },
-      { n: 250, t2: "1.015 ms", tx: "5.929 ms" },
-      { n: 500, t2: "2.218 ms", tx: "25.676 ms" }
-    ];
-
-    // ---- Tab Switching ----
-    let currentTab = "map";
-    function switchTab(name) {
-      currentTab = name;
-      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
-      document.getElementById("panel-" + name).classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.style.backgroundColor = "var(--card)";
-        btn.style.color = "var(--muted-foreground)";
-        btn.style.borderColor = "var(--border)";
-      });
-      const active = document.getElementById("tab-" + name);
-      active.style.backgroundColor = "var(--primary)";
-      active.style.color = "var(--primary-foreground)";
-      active.style.borderColor = "var(--primary)";
-      if (name === "bench") {
-        requestAnimationFrame(drawCharts);
-      }
-    }
-
-    // ---- Case Studies Master-Detail ----
-    let selectedCs = 0;
-    function renderCaseStudies() {
-      const listEl = document.getElementById("cs-list");
-      listEl.innerHTML = CASE_STUDIES.map((cs, i) => `
-        <button onclick="selectCs(${i})" class="w-full text-left p-3 rounded-xl border transition-colors ${
-          i === selectedCs
-            ? "bg-[var(--card)] border-[var(--primary)]"
-            : "bg-[var(--card)] border-[var(--border)] opacity-85 hover:opacity-100"
-        }">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-mono font-bold text-[var(--primary)]">${cs.id} · ${cs.cls}</span>
-            <span class="text-xs text-[var(--muted-foreground)]">${cs.inNp.startsWith("Yes") ? "∈ NP" : "∉ NP"}</span>
-          </div>
-          <div class="text-sm font-semibold mt-0.5">${cs.title}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${cs.status}</div>
-        </button>
+    function populateTables() {
+      document.getElementById("mpg-tbody").innerHTML = MPG_DATA.map(r => `
+        <tr>
+          <td class="py-1.5 pr-2 font-semibold">${r.name}</td>
+          <td class="py-1.5 pr-2 text-[var(--muted-foreground)]">${r.ve}</td>
+          <td class="py-1.5 pr-2 text-[var(--primary)]">${r.val}</td>
+          <td class="py-1.5 pr-2">${r.erg}</td>
+          <td class="py-1.5 text-[var(--success)]">${r.ms} ms</td>
+        </tr>
       `).join("");
 
-      const cs = CASE_STUDIES[selectedCs];
-      document.getElementById("cs-detail").innerHTML = `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-            <div>
-              <div class="text-xs font-mono text-[var(--primary)] font-bold">${cs.id} — Sub-Area Case Study</div>
-              <h3 class="text-lg font-bold mt-0.5">${cs.title}</h3>
-            </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">${cs.cls}</span>
-          </div>
+      const pill = v => v === "REFUTED"
+        ? `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)]">REFUTED</span>`
+        : `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--error)] text-[var(--error)]">Fooled</span>`;
 
-          <div class="space-y-3 text-xs leading-relaxed">
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">1. What Is This Case Study?</div>
-              <div>${cs.what}</div>
-            </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--primary)]">
-              <div class="font-bold uppercase tracking-wider text-[var(--primary)] mb-1">2. The Thing to Understand</div>
-              <div>${cs.understand}</div>
-            </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">3. Role in P vs. NP</div>
-              <div>${cs.role}</div>
-            </div>
+      document.getElementById("sos-tbody").innerHTML = SOS_DATA.map(r => `
+        <tr>
+          <td class="py-1.5 pr-2 font-semibold">${r.name}</td>
+          <td class="py-1.5 pr-2">${pill(r.lp1)}</td>
+          <td class="py-1.5 pr-2">${pill(r.sa2)}</td>
+          <td class="py-1.5 pr-2">${pill(r.sos2)}</td>
+          <td class="py-1.5 text-[var(--muted-foreground)]">${r.note}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("lean-cards").innerHTML = LEAN_MODULES.map(m => `
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+          <div class="flex items-center justify-between font-mono">
+            <span class="font-bold text-[var(--primary)]">${m.file}</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)]">${m.count} thms</span>
           </div>
+          <div class="text-[var(--muted-foreground)]">${m.desc}</div>
         </div>
-
-        <div class="pt-4 mt-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <span class="font-mono text-[var(--muted-foreground)] truncate">${cs.files}</span>
-          <span class="font-mono shrink-0 text-[var(--success)]">${cs.inNp}</span>
-        </div>
-      `;
-    }
-    function selectCs(idx) {
-      selectedCs = idx;
-      renderCaseStudies();
+      `).join("");
     }
 
-    // ---- P-Side Control Table ----
-    document.getElementById("pcontrol-tbody").innerHTML = P_CONTROL.map(r => `
-      <tr class="border-b border-[var(--border)]">
-        <td class="py-2 pr-3 font-bold">${r.n}</td>
-        <td class="py-2 pr-3 text-[var(--success)]">${r.t2}</td>
-        <td class="py-2 pr-3 text-[var(--primary)]">${r.tx}</td>
-        <td class="py-2 text-[var(--success)]">PASS ✓</td>
-      </tr>
-    `).join("");
-
-    // ---- Interactive 3-SAT Switches & Padlocks Simulator ----
-    const simState = { 1: false, 2: true, 3: false, 4: true };
-    const SIM_CLAUSES = [
-      [1, -2, 3],
-      [-1, 2, 4],
-      [-2, -3, -4],
-      [1, 3, -4],
-      [-1, -3, 4]
-    ];
-
-    function toggleSwitch(v) {
-      simState[v] = !simState[v];
-      renderSimulator();
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
     }
 
-    function renderSimulator() {
-      const swEl = document.getElementById("sim-switches");
-      swEl.innerHTML = [1, 2, 3, 4].map(v => {
-        const on = simState[v];
-        return `
-          <button onclick="toggleSwitch(${v})" class="p-2.5 rounded-lg border text-center font-mono text-xs transition-colors"
-            style="background:${on ? "var(--primary)" : "var(--background)"}; color:${on ? "var(--primary-foreground)" : "var(--foreground)"}; border-color:${on ? "var(--primary)" : "var(--border)"}">
-            <div class="font-bold">x${v}</div>
-            <div>${on ? "TRUE (1)" : "FALSE (0)"}</div>
-          </button>
-        `;
-      }).join("");
-
-      let allSat = true;
-      const clEl = document.getElementById("sim-clauses");
-      clEl.innerHTML = SIM_CLAUSES.map((clause, idx) => {
-        const litHTML = clause.map(lit => {
-          const v = Math.abs(lit);
-          const val = lit > 0 ? simState[v] : !simState[v];
-          const label = (lit > 0 ? "x" : "¬x") + v;
-          return `<span class="px-1.5 py-0.5 rounded font-mono" style="background:${val ? "var(--success)" : "var(--card)"}; color:${val ? "#fff" : "var(--muted-foreground)"}">${label}</span>`;
-        }).join(" ∨ ");
-        const opened = clause.some(lit => (lit > 0 ? simState[Math.abs(lit)] : !simState[Math.abs(lit)]));
-        if (!opened) allSat = false;
-        return `
-          <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border bg-[var(--background)] text-xs"
-            style="border-color:${opened ? "var(--border)" : "var(--error)"}">
-            <div class="flex items-center gap-1.5">
-              <span class="font-mono text-[var(--muted-foreground)]">C${idx + 1}:</span>
-              <span>(${litHTML})</span>
-            </div>
-            <span class="font-mono font-bold" style="color:${opened ? "var(--success)" : "var(--error)"}">
-              ${opened ? "UNLOCKED" : "LOCKED"}
-            </span>
-          </div>
-        `;
-      }).join("");
-
-      const badge = document.getElementById("sim-verdict");
-      badge.textContent = allSat ? "SAT · VERIFIER PASS" : "UNSAT (TRY SWITCHES)";
-      badge.style.color = allSat ? "var(--success)" : "var(--error)";
-      badge.style.borderColor = allSat ? "var(--success)" : "var(--error)";
-    }
-
-    // ---- Canvas Charts (Theme-Aware) ----
-    function cssVar(name, fallback) {
-      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-      return val || fallback;
-    }
-
-    function drawCharts() {
-      drawPhaseChart();
-      drawRamChart();
-    }
-
-    function drawPhaseChart() {
-      const canvas = document.getElementById("phaseChart");
-      if (!canvas) return;
+    function drawLineChart(canvasId, xLabels, series, yTitle, isLog = false) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || canvas.offsetParent === null) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, rect.width * dpr);
+      canvas.height = Math.max(180, rect.height * dpr);
       const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
+      ctx.scale(dpr, dpr);
+      const w = rect.width, h = rect.height;
+      const pad = { l: 50, r: 18, t: 16, b: 32 };
+      const cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
 
-      const bg = cssVar("--background", "#111");
-      const border = cssVar("--border", "#333");
-      const fg = cssVar("--muted-foreground", "#888");
-      const c1 = cssVar("--chart-1", "#3b82f6");
-      const c2 = cssVar("--chart-2", "#f59e0b");
+      const fg = cssVar("--foreground"), muted = cssVar("--muted-foreground"), border = cssVar("--border");
+      ctx.clearRect(0, 0, w, h);
 
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
+      const vals = series.flatMap(s => s.data.filter(v => v !== null));
+      const yMin = isLog ? Math.log10(Math.min(...vals.filter(v => v > 0))) : 0;
+      const yMax = isLog ? Math.log10(Math.max(...vals)) : Math.max(...vals) * 1.1;
 
-      const pad = { l: 42, r: 42, t: 18, b: 30 };
-      const pw = W - pad.l - pad.r;
-      const ph = H - pad.t - pad.b;
-
-      const xOf = a => pad.l + ((a - 2.5) / (6.0 - 2.5)) * pw;
-      const ySat = s => pad.t + (1 - s / 100) * ph;
-      const yNodes = nd => pad.t + (1 - nd / 64) * ph;
-
-      // Grid lines
-      ctx.strokeStyle = border;
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i++) {
-        const y = pad.t + (i / 4) * ph;
-        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-      }
-
-      // Critical alpha = 4.26 dashed marker
-      const xCrit = xOf(4.26);
-      ctx.save();
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = c2;
-      ctx.beginPath(); ctx.moveTo(xCrit, pad.t); ctx.lineTo(xCrit, pad.t + ph); ctx.stroke();
-      ctx.restore();
-      ctx.fillStyle = c2;
-      ctx.font = "11px monospace";
-      ctx.fillText("α=4.26", xCrit + 4, pad.t + 12);
-
-      // Bars for median nodes
-      ctx.fillStyle = c2;
-      ctx.globalAlpha = 0.35;
-      PHASE_DATA.forEach(d => {
-        const x = xOf(d.alpha);
-        const y = yNodes(d.nodes);
-        ctx.fillRect(x - 7, y, 14, pad.t + ph - y);
-      });
-      ctx.globalAlpha = 1.0;
-
-      // Line for SAT %
-      ctx.strokeStyle = c1;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      PHASE_DATA.forEach((d, i) => {
-        const x = xOf(d.alpha), y = ySat(d.sat);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-
-      // Points for SAT %
-      ctx.fillStyle = c1;
-      PHASE_DATA.forEach(d => {
-        ctx.beginPath();
-        ctx.arc(xOf(d.alpha), ySat(d.sat), 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Axis labels
-      ctx.fillStyle = fg;
-      ctx.font = "11px monospace";
-      ctx.fillText("100%", 4, pad.t + 4);
-      ctx.fillText("50%", 10, pad.t + ph / 2 + 4);
-      ctx.fillText("0%", 16, pad.t + ph + 4);
-      ctx.fillText("64 nd", W - pad.r + 4, pad.t + 4);
-      ctx.fillText("32 nd", W - pad.r + 4, pad.t + ph / 2 + 4);
-      [2.5, 3.5, 4.26, 5.0, 6.0].forEach(a => {
-        ctx.fillText(a.toFixed(a === 4.26 ? 2 : 1), xOf(a) - 12, H - 8);
-      });
-    }
-
-    function drawRamChart() {
-      const canvas = document.getElementById("ramChart");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      const bg = cssVar("--background", "#111");
-      const border = cssVar("--border", "#333");
-      const fg = cssVar("--muted-foreground", "#888");
-      const cOk = cssVar("--chart-4", "#10b981");
-      const cErr = cssVar("--error", "#ef4444");
-
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      const pad = { l: 48, r: 18, t: 18, b: 30 };
-      const pw = W - pad.l - pad.r;
-      const ph = H - pad.t - pad.b;
-
-      // log10(MB) from -2 to 11
-      const minLog = -2, maxLog = 11;
-      const yOf = mb => {
-        const lg = Math.log10(mb);
-        return pad.t + (1 - (lg - minLog) / (maxLog - minLog)) * ph;
+      const mapX = i => pad.l + (i / Math.max(1, xLabels.length - 1)) * cw;
+      const mapY = v => {
+        const val = isLog ? Math.log10(Math.max(v, 0.05)) : v;
+        return pad.t + ch - ((val - yMin) / Math.max(0.001, yMax - yMin)) * ch;
       };
 
       ctx.strokeStyle = border;
       ctx.lineWidth = 1;
-      [0, 3, 6, 9].forEach(lg => {
-        const y = pad.t + (1 - (lg - minLog) / (maxLog - minLog)) * ph;
-        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-        ctx.fillStyle = fg;
-        ctx.font = "11px monospace";
-        const lbl = lg === 0 ? "1 MB" : lg === 3 ? "1 GB" : lg === 6 ? "1 TB" : "1 PB";
-        ctx.fillText(lbl, 4, y + 4);
-      });
-
-      const barW = Math.floor(pw / RAM_DATA.length) - 8;
-      RAM_DATA.forEach((d, idx) => {
-        const x = pad.l + idx * (pw / RAM_DATA.length) + 4;
-        const y = yOf(d.mb);
-        ctx.fillStyle = d.oom ? cErr : cOk;
-        ctx.fillRect(x, y, barW, pad.t + ph - y);
-        ctx.fillStyle = fg;
-        ctx.font = "11px monospace";
-        ctx.fillText("n=" + d.n, x, H - 8);
-      });
-    }
-
-    // ---- Asymptotic Exponent Explorer ----
-    function updateAsymptotic() {
-      const p = Number(document.getElementById("exp-slider").value);
-      const n = Math.pow(10, p);
-      document.getElementById("exp-label").textContent = "n = 10^" + p;
-
-      const log2n = Math.log2(n);
-      const log2log2n = Math.log2(log2n);
-      const polyBits = (3 * log2n).toFixed(1); // log2(n^3)
-      const subexpBits = (n * log2log2n / Math.sqrt(log2n));
-      const ratioPct = ((subexpBits / n) * 100).toFixed(1);
-
-      function fmtBig(v) {
-        if (v < 1e4) return v.toFixed(0);
-        return v.toExponential(2);
+      for (let g = 0; g <= 4; g++) {
+        const gy = pad.t + (g / 4) * ch;
+        ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke();
+        const raw = yMax - (g / 4) * (yMax - yMin);
+        const lbl = isLog ? (10 ** raw >= 100 ? Math.round(10 ** raw) : (10 ** raw).toFixed(1)) : raw.toFixed(raw >= 10 ? 0 : 1);
+        ctx.fillStyle = muted; ctx.font = "11px monospace"; ctx.textAlign = "right";
+        ctx.fillText(lbl, pad.l - 6, gy + 4);
       }
 
-      document.getElementById("exp-readout").innerHTML = `
-        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-          <div class="text-[var(--muted-foreground)]">P: O(n³)</div>
-          <div class="text-sm font-bold text-[var(--success)] mt-1">2^${polyBits}</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">Polynomial</div>
-        </div>
-        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--warning)]">
-          <div class="text-[var(--muted-foreground)]">ETH Refutation (C=1)</div>
-          <div class="text-sm font-bold text-[var(--warning)] mt-1">2^(${fmtBig(subexpBits)})</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">${ratioPct}% of brute exp.</div>
-        </div>
-        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-          <div class="text-[var(--muted-foreground)]">Brute Force 2^n</div>
-          <div class="text-sm font-bold text-[var(--error)] mt-1">2^(${fmtBig(n)})</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">Exponential</div>
-        </div>
-      `;
+      ctx.fillStyle = muted; ctx.font = "11px monospace"; ctx.textAlign = "center";
+      xLabels.forEach((lbl, i) => ctx.fillText(lbl, mapX(i), h - 10));
+
+      series.forEach(s => {
+        const col = cssVar(s.colorVar);
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        let started = false;
+        s.data.forEach((v, i) => {
+          if (v === null) { started = false; return; }
+          const x = mapX(i), y = mapY(v);
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        s.data.forEach((v, i) => {
+          if (v === null) return;
+          ctx.beginPath(); ctx.arc(mapX(i), mapY(v), 3.6, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+
+      ctx.fillStyle = fg; ctx.font = "11px monospace"; ctx.textAlign = "left";
+      ctx.fillText(yTitle, pad.l + 4, pad.t + 12);
     }
 
-    // ---- Init ----
-    renderCaseStudies();
-    renderSimulator();
-    updateAsymptotic();
+    function drawAllCharts() {
+      drawLineChart("chart-php", ["PHP2", "PHP3", "PHP5", "PHP6", "PHP7", "PHP10", "PHP15", "PHP20"], [
+        { colorVar: "--error", data: [0.11, 0.37, 13.6, 180.5, 7508.9, null, null, null] },
+        { colorVar: "--primary", data: [0.27, 0.94, 4.88, 9.95, 18.61, 81.19, null, null] },
+        { colorVar: "--success", data: [0.44, 0.78, 2.95, 4.8, 6.90, 17.20, 48.54, 124.64] }
+      ], "Runtime (ms, log10)", true);
+
+      drawLineChart("chart-1rsb", ["3.20", "3.60", "3.92", "4.10", "4.20", "4.26"], [
+        { colorVar: "--primary", data: [0, 0, 32.0, 54.6, 52.9, 61.9] },
+        { colorVar: "--warning", data: [0, 0, 10.6, 35.2, 52.8, 52.0] }
+      ], "% Non-Trivial Surveys (blue) vs Frozen Backbone (amber)", false);
+
+      drawLineChart("chart-km", ["d=3", "d=4", "d=5", "d=6", "d=7", "d=8"], [
+        { colorVar: "--error", data: [7, 15, 31, 63, 127, 255] },
+        { colorVar: "--warning", data: [5, 9, 15, 25, 41, 67] },
+        { colorVar: "--success", data: [3, 4, 5, 6, 7, 8] }
+      ], "Pivots: Dantzig 2^d-1 (red) · Bland Fib (amber) · Diameter (green)", false);
+    }
+
+    function updateTiltExplorer() {
+      const deg = Number(document.getElementById("tilt-slider").value);
+      const rad = deg * Math.PI / 180;
+      const s = Math.sin(rad / 2) ** 2;
+      const uPos = 1 - s, uNeg = s;
+      const minLP = Math.min(3 * s, 3 * (1 - s), 2 * s + (1 - s), s + 2 * (1 - s));
+      // Total energy across all 8 sign combos of all8CNF: (uPos + uNeg)^3 = 1!
+      const eAll8 = (uPos + uNeg) ** 3;
+      const minClauseE = Math.min(uPos ** 3, uNeg ** 3, (uPos ** 2) * uNeg, uPos * (uNeg ** 2));
+      const sinT = Math.abs(Math.sin(rad));
+
+      document.getElementById("tilt-deg-val").textContent = `${deg}° (s = ${s.toFixed(3)})`;
+      const lpEl = document.getElementById("tilt-lp");
+      lpEl.textContent = minLP >= 1 - 1e-9 ? `${minLP.toFixed(3)} ≥ 1 (FALSELY FEASIBLE!)` : `${minLP.toFixed(3)} < 1 (Infeasible)`;
+      lpEl.style.color = minLP >= 1 - 1e-9 ? cssVar("--error") : cssVar("--success");
+
+      document.getElementById("tilt-energy").textContent = `E = ${eAll8.toFixed(4)} (min clause ${minClauseE.toFixed(4)})`;
+      document.getElementById("tilt-grad").textContent = sinT < 0.06
+        ? `${sinT.toFixed(3)} (POLE LOCKED! Clamp Needed)`
+        : `${sinT.toFixed(3)} (Active Torque)`;
+      document.getElementById("tilt-grad").style.color = sinT < 0.06 ? cssVar("--error") : cssVar("--primary");
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("panel-" + name).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const active = b.id === "tab-" + name;
+        b.style.background = active ? cssVar("--primary") : cssVar("--card");
+        b.style.color = active ? cssVar("--primary-foreground") : cssVar("--foreground");
+        b.style.borderColor = active ? cssVar("--primary") : cssVar("--border");
+      });
+      requestAnimationFrame(drawAllCharts);
+    }
+
+    populateTables();
+    updateTiltExplorer();
     switchTab("map");
-    window.addEventListener("themechange", () => {
-      if (currentTab === "bench") drawCharts();
-    });
+    window.addEventListener("resize", drawAllCharts);
+    window.addEventListener("themechange", drawAllCharts);
   </script>
 </body>
 </html>

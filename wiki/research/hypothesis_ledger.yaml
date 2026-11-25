@@ -2,7 +2,7 @@
 # Tracks falsifiable hypotheses, empirical/formal verdicts, surprises, and earlier
 # Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 4
+version: 5
 updated: "2026-11-25"
 
 hypotheses:
@@ -104,8 +104,40 @@ hypotheses:
 
   - id: H-013
     date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Frontier #1 (Sherali-Adams & SoS Hierarchy): Can degree-2 Sherali-Adams / SoS lifts break the x=0.5 half-integral LP trap on K3_2Col & PHP_n, and where do they hit Grigoriev's SoS degree lower bound?"
+    experiment: "sherali_adams_sos.py (Pure-NumPy Phase-I Simplex with Farkas duals + SoS PSD moment-matrix eigvalsh)"
+    outcome_summary: "Confirmed strict 4-way separation: LP-1 fooled by all 7 UNSAT -> SA-2 crushes width-2 K3_2Col (-1/6), PHP_2 (-1/9), Tseitin_C5 (-1/10) -> SoS-2 PSD crushes PHP_3 via negative eigenvalue min_eig = -1/6 (-0.1667) -> yet width-3 Tseitin_5 (+0.104), Tseitin_3reg_6 (+0.073), and all8CNF (+0.134) remain strictly positive-definite (Grigoriev SoS barrier)!"
+    revisited_nodes: [lp-ilp-family380, php-tseitin-resolution-wall]
+
+  - id: H-014
+    date: "2026-11-25"
+    status: confirmed
+    hypothesis: "Frontier #2 (Cook 1976 Extended Resolution): Can Tseitin extension variables refute PHP_n in polynomial size O(n^4), crushing PHP_7..10 where CDCL explodes exponentially, with soundness proved constructively in Lean 4?"
+    experiment: "extended_resolution.py + lean/PnpLab/NextFrontiers.lean (`extAnd_preserves_sat`, `extOr_preserves_sat`, `unsat_of_extAnd_trace`)"
+    outcome_summary: "Confirmed 100% verified for PHP_1..10: PHP_7 refuted in 18.61 ms (~414x faster than CDCL's ~7.7s); PHP_10 (110 vars, 561 clauses) refuted & verified in 81.2 ms gen / 108.8 ms verify (660 ext vars, 12,650 steps = 1.265*n^4). Soundness formally proved in Lean 4.14.0 with 0 Classical.choice!"
+    revisited_nodes: [php-tseitin-resolution-wall, cdcl-parity-er, lean-algebraic-reduction-cert]
+
+  - id: H-015
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Frontier #3 (Turn-Based Mean-Payoff Games in NP ∩ coNP): Can we solve 2-player MPGs exactly and independently verify zero-gap dual NP + coNP potential certificates in O(|E|) exact Fraction arithmetic & Lean 4?"
+    experiment: "mean_payoff_games.py + lean/PnpLab/NextFrontiers.lean (`cycle_weight_nonneg_of_potential`, `cycle_weight_nonpos_of_dual_potential`)"
+    outcome_summary: "Confirmed + Surprise: 100% Karp parity and 100% zero-gap Fraction dual certificates verified in 0.13-0.62 ms across |V|=4..24 & 20 random stress seeds! SURPRISE: Even strongly connected 2-player graphs with Hamiltonian backbones are routinely non-ergodic ([-7/5, 11/2] at |V|=24), requiring reachable-subgraph Bellman-Ford potentials."
+    revisited_nodes: [p-vs-np-root, lp-ilp-family380]
+
+  - id: H-016
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Frontier #5 (18-Square Packing `r/mathmemes/1y1eoza` Thinking Applied to SAT): Can continuous Tilted-Angle SAT escape discrete Hamming traps & LP's x=0.5 illusion, and can 21-Point Probe-Net Cutting Planes crush PHP_20 in milliseconds?"
+    experiment: "tilted_sat.py + cutting_planes.py + lean/PnpLab/NextFrontiers.lean (`k3_cutting_planes_refutation`, `tilted_midpoint_breaks_lp_illusion`)"
+    outcome_summary: "Confirmed + 2 Surprises: (1) Tilted-SAT achieved 50/50 parity & 47/48 (97.9%) solved across n=30..80 (2.63x fewer steps than WalkSAT flips at n=80, alpha=4.26); SURPRISE: Pole-tilt clamping (theta in [0.06, pi-0.06]) is essential to prevent sin(theta)=0 gradient freeze, and 1-ULP sensitivity confirmed transient chaos near alpha=4.26! (2) Zero-float Cutting Planes refuted PHP_7 in 6.90 ms (1,088x faster than CDCL) and PHP_20 (420 vars, 4,221 clauses) in 124.6 ms (763 inference steps, 380 CG cuts), plus 2-cut K3 refutation proved constructively in Lean 4!"
+    revisited_nodes: [walksat-godsil-randomness, phase-transition, php-tseitin-resolution-wall, lean-algebraic-reduction-cert]
+
+  - id: H-017
+    date: "2026-11-25"
     status: queued
-    hypothesis: "Next Frontier: (1) Can Sherali-Adams / Sum-of-Squares (SoS) degree-2/3 LP lifts break the x=0.5 half-integral trap on PHP_n & K3 2-Coloring, and where do they hit Grigoriev's SoS degree lower bound on Tseitin/3-SAT? (2) Can we formalize Mean-Payoff Games (NP cap coNP) & Extended Resolution (Cook's poly-size PHP_n proof!) in Python + Lean 4?"
+    hypothesis: "Next Frontier: Test Pudlak's (1997) Clique-Coloring exponential lower bound against our Cutting Planes engine (where CP fails while Extended Resolution succeeds!), and bridge Cook's `PHP_3` Extended Resolution proof straight into Lean 4.14.0's `unsat_of_extAnd_trace`."
     experiment: "Next Curious LLM Researcher round"
-    outcome_summary: "Queued — see Next-Step Roadmap from 2026-11-25 Five-Track Sprint."
-    revisited_nodes: [lp-ilp-family380, php-tseitin-resolution-wall, cdcl-parity-er]
+    outcome_summary: "Queued — completes the full Resolution < Cutting Planes < Extended Resolution separation triangle in Python & Lean 4."
+    revisited_nodes: [cutting-planes-probe-net, extended-resolution-cook, lean-algebraic-reduction-cert]

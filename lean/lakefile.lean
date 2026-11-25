@@ -17,5 +17,6 @@ lean_lib «PnpLab» where
     `PnpLab.ProofCert,
     `PnpLab.CertifiedPHP2,
     `PnpLab.FrontierTracks,
+    `PnpLab.NextFrontiers,
     `PnpLab.Audit
   ]

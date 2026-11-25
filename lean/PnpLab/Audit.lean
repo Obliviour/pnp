@@ -14,6 +14,7 @@ import PnpLab.Reduction
 import PnpLab.ProofCert
 import PnpLab.CertifiedPHP2
 import PnpLab.FrontierTracks
+import PnpLab.NextFrontiers
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -69,3 +70,21 @@ import PnpLab.FrontierTracks
 #print axioms PnpLab.lp_relaxation_sound
 #print axioms PnpLab.all8CNF_is_3cnf
 #print axioms PnpLab.all8_3sat_unsat_but_lp_feasible
+#print axioms PnpLab.extendAssign_lt
+#print axioms PnpLab.extendAssign_last
+#print axioms PnpLab.extAnd_preserves_sat
+#print axioms PnpLab.extOr_preserves_sat
+#print axioms PnpLab.unsat_of_extAnd_unsat
+#print axioms PnpLab.unsat_of_extOr_unsat
+#print axioms PnpLab.unsat_of_extAnd_trace
+#print axioms PnpLab.unsat_of_extOr_trace
+#print axioms PnpLab.walk_potential_telescope
+#print axioms PnpLab.cycle_weight_nonneg_of_potential
+#print axioms PnpLab.walk_dual_potential_telescope
+#print axioms PnpLab.cycle_weight_nonpos_of_dual_potential
+#print axioms PnpLab.cp_ceil_div_sound
+#print axioms PnpLab.cp_floor_div_sound
+#print axioms PnpLab.k3_cutting_planes_refutation
+#print axioms PnpLab.tiltedClauseEnergy3_boolToHalf_zero_of_sat
+#print axioms PnpLab.tilted_midpoint_energy_pos
+#print axioms PnpLab.tilted_midpoint_breaks_lp_illusion
