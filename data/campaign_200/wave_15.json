@@ -1,0 +1,397 @@
+{
+  "wave": "wave_15",
+  "campaign": "campaign_200",
+  "arc": "Arc E \u2014 Lean 4.14.0 Formal Verification Sprint #1",
+  "title": "Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5)",
+  "hypothesis_range": "H-163..H-172",
+  "generated_at_utc": "2026-11-25T15:24:03Z",
+  "total_elapsed_s": 143.311,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "lean_file": "lean/PnpLab/Campaign2Part1.lean",
+  "lean_file_sha256": "9350bf8a4a9d279d22bcb58e82fceec20ddbb0bf082183e97f136e1d1cf64c92",
+  "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+  "full_compile_elapsed_s": 58.869,
+  "full_compile_zero_warnings": true,
+  "tcb_scan_errors": [],
+  "exported_theorems_count": 21,
+  "exported_theorems": [
+    "PnpLab.quat_fast8_unit_correct",
+    "PnpLab.connected147_3x3_correct",
+    "PnpLab.sym3_fast15_correct",
+    "PnpLab.comm3_fast20_correct",
+    "PnpLab.huangEntry_symm",
+    "PnpLab.huangEntry_sq_eq_n_id",
+    "PnpLab.fooling_set_rect_at_most_one",
+    "PnpLab.fooling_set_cover_lower_bound",
+    "PnpLab.sperner1d_parity",
+    "PnpLab.sperner1d_exists",
+    "PnpLab.clause3_distinct_sat_count_eq_7",
+    "PnpLab.exists_ge_of_sum_ge",
+    "PnpLab.clause3_sat_count_eq_7",
+    "PnpLab.exists_assignment_seven_eighths",
+    "PnpLab.mod3_e2_resonance_layers",
+    "PnpLab.mod3_e2_agree_n8_eq_219",
+    "PnpLab.mod3_n6_nonsym_beats_sym",
+    "PnpLab.ramsey_k6_unsat",
+    "PnpLab.vdw_3_3_9_unsat",
+    "PnpLab.mutilated4_unsat",
+    "PnpLab.gt5_unsat"
+  ],
+  "axiom_audit": {
+    "audit_elapsed_s": 57.9,
+    "audited_count": 21,
+    "expected_count": 21,
+    "missing_theorems": [],
+    "disallowed_axioms": {},
+    "zero_classical_choice": true,
+    "all_purely_constructive": true,
+    "axioms_by_theorem": {
+      "PnpLab.quat_fast8_unit_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.connected147_3x3_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sym3_fast15_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.comm3_fast20_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.huangEntry_symm": [
+        "propext"
+      ],
+      "PnpLab.huangEntry_sq_eq_n_id": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.fooling_set_rect_at_most_one": [],
+      "PnpLab.fooling_set_cover_lower_bound": [
+        "propext"
+      ],
+      "PnpLab.sperner1d_parity": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sperner1d_exists": [],
+      "PnpLab.clause3_distinct_sat_count_eq_7": [],
+      "PnpLab.exists_ge_of_sum_ge": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.clause3_sat_count_eq_7": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.exists_assignment_seven_eighths": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.mod3_e2_resonance_layers": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.mod3_e2_agree_n8_eq_219": [],
+      "PnpLab.mod3_n6_nonsym_beats_sym": [],
+      "PnpLab.ramsey_k6_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.vdw_3_3_9_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.mutilated4_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.gt5_unsat": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "all_theorems_constructive_zero_choice": true,
+  "all_python_lean_cross_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-163",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 11 H-132 Unit-Integer Rank-8 Hamilton Quaternion Product",
+      "hypothesis": "Formally prove `\u2200 p q : Quat, quatFast8Unit p q = quatNaive p q` constructively using our Wave 11 (H-132) exact `{-1, 0, +1}` rank-8 quaternion scheme (`denom = 1, nnz = 54`), strictly improving `quat_fast9_correct` from rank 9 to exact optimal rank 8 with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.quat_fast8_unit_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 16,
+        "previous_lean_rank": 9,
+        "fast_muls": 8,
+        "denominator": 1,
+        "nnz": 54,
+        "exact_source_match_with_wave11": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.quat_fast8_unit_correct` universally proves our Wave 11 (H-132) unit-integer `{-1, 0, +1}` rank-8 Hamilton quaternion scheme (denom=1, nnz=54, 16 -> 8 muls, strictly improving `quat_fast9_correct`) over all `Quat` integers; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-164",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 11 H-123 nnz=147 Connected Rank-23 3x3 Scheme",
+      "hypothesis": "Formally prove `\u2200 A B : Mat3, connected147Mul3 A B = mul3Naive A B` constructively using our Wave 11 (H-123) Laderman-beating `nnz = 147, deg_Z = 5` connected rank-23 3x3 scheme with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.connected147_3x3_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 27,
+        "fast_muls": 23,
+        "nnz": 147,
+        "laderman_reference_nnz": 153,
+        "wave08_reference_nnz": 150,
+        "deg_Z_collinear": 5,
+        "exact_source_match_with_wave11": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.connected147_3x3_correct` universally proves our Wave 11 (H-123) Laderman-beating connected rank-23 3x3 scheme (nnz=147 < 150 < 153, deg_Z=5) via 9 coordinate lemmas over all `Mat3` integers; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-165",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 11 H-131 Rank-15 Sym3 x Sym3 Symmetric 3x3 Product",
+      "hypothesis": "Define `Sym3` (6 integer fields) and `sym3ToMat3 : Sym3 -> Mat3`, encode our Wave 11 (H-131) exact `{-1, 0, +1}` rank-15 `Sym3 x Sym3` algorithm (`nnz = 108`), and prove `\u2200 S T : Sym3, sym3Fast15 S T = mul3Naive (sym3ToMat3 S) (sym3ToMat3 T)` constructively with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.sym3_fast15_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 27,
+        "general_3x3_laderman_muls": 23,
+        "fast_muls": 15,
+        "savings_vs_laderman": 8,
+        "nnz": 108,
+        "exact_source_match_with_wave11": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.sym3_fast15_correct` universally proves our Wave 11 (H-131) exact `{-1, 0, +1}` rank-15 `Sym3 x Sym3` scheme (nnz=108, saving 8 products vs Laderman's 23) over all `Sym3` integer matrices; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-166",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 11 H-129 Rank-20 3x3 Matrix Commutator (sl_3)",
+      "hypothesis": "Define `comm3Naive (A B : Mat3) := sub3 (mul3Naive A B) (mul3Naive B A)`, encode our Wave 11 (H-129) exact `{-1, 0, +1}` rank-20 3x3 matrix commutator scheme (`nnz = 187`, `Tr = 0`), and prove `\u2200 A B : Mat3, comm3Fast20 A B = comm3Naive A B` constructively with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.comm3_fast20_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 54,
+        "fast_muls": 20,
+        "nnz": 187,
+        "trace_zero_sl3": true,
+        "exact_source_match_with_wave11": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.comm3_fast20_correct` universally proves our Wave 11 (H-129) exact `{-1, 0, +1}` rank-20 `sl_3` 3x3 commutator scheme (nnz=187, 54 -> 20 muls, using trace-zero `a33 = -(a11 + a22)`) over all `Mat3` integers; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-167",
+      "title": "General \u2200 n : Nat Constructive Lean 4.14.0 Proof of Huang's (2019) A_n^2 = n I Identity",
+      "hypothesis": "Define Huang's recursive signed hypercube matrix `huangEntry : Nat -> Nat -> Nat -> Int` (`A_0 = 0`, `A_{n+1} = [[A_n, I], [I, -A_n]]`) and prove constructively by induction on `n : Nat` both symmetry (`huangEntry_symm`) and `A_n^2 = n I` (`huangEntry_sq_eq_n_id`) for ALL `n : Nat` with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.huangEntry_symm": [
+            "propext"
+          ],
+          "PnpLab.huangEntry_sq_eq_n_id": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_n": true,
+        "python_sanity_verified_n0_to_5": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved both `PnpLab.huangEntry_symm` (`[propext]`) and `PnpLab.huangEntry_sq_eq_n_id` (`[propext, Quot.sound]`) universally for ALL `n : Nat` and all `u, v < 2^n` by constructive block induction \u2014 ZERO `Classical.choice`."
+    },
+    {
+      "id": "H-168",
+      "title": "General Constructive Lean 4.14.0 Communication Complexity Fooling-Set Lower Bound",
+      "hypothesis": "Define `MonoRect`, `IsMonoRect`, and `IsFoolingSet` for arbitrary `\u03b1, \u03b2 : Type` and `f : \u03b1 -> \u03b2 -> Bool`, and prove constructively both `fooling_set_rect_at_most_one` and `fooling_set_cover_lower_bound` (`S.length \u2264 R.length`) with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.fooling_set_rect_at_most_one": [],
+          "PnpLab.fooling_set_cover_lower_bound": [
+            "propext"
+          ]
+        },
+        "universally_quantified_types_and_f": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `PnpLab.fooling_set_rect_at_most_one` (0 axioms!) and `PnpLab.fooling_set_cover_lower_bound` (`[propext]` only!) for arbitrary types `\u03b1, \u03b2`, arbitrary `f`, and arbitrary fooling sets `S` and rectangle covers `R` \u2014 ZERO `Classical.choice`."
+    },
+    {
+      "id": "H-169",
+      "title": "General \u2200 n : Nat Constructive Lean 4.14.0 1D Sperner / PPAD Parity & Existence Theorems",
+      "hypothesis": "For ANY `n : Nat` and ANY coloring `f : Nat -> Bool`, prove constructively by induction on `n` both `sperner1d_parity` (`countBichrom f n % 2 = if f 0 != f n then 1 else 0`) and `sperner1d_exists` (`f 0 = false -> f n = true -> \u2203 i < n, f i = false \u2227 f (i+1) = true`) with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.sperner1d_parity": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.sperner1d_exists": []
+        },
+        "universally_quantified_n_and_f": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `PnpLab.sperner1d_parity` (`[propext, Quot.sound]`) and `PnpLab.sperner1d_exists` (0 axioms!) universally for ALL `n : Nat` and ALL `f : Nat -> Bool` by constructive induction."
+    },
+    {
+      "id": "H-170",
+      "title": "General \u2200 n : Nat Constructive Lean 4.14.0 Exact 7/8 3-SAT Probabilistic Method Theorem",
+      "hypothesis": "Prove constructively: (1) local 3-clause count = 7/8 (`clause3_distinct_sat_count_eq_7`), (2) general finite averaging (`exists_ge_of_sum_ge`), (3) exact `n`-variable hypercube count `8 * countSatClause3 n c = 7 * 2^n` (`clause3_sat_count_eq_7`), and (4) universal `\u2203 a : Assignment n, 8 * countSat3 cnf a \u2265 7 * cnf.length` (`exists_assignment_seven_eighths`) with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.clause3_distinct_sat_count_eq_7": [],
+          "PnpLab.exists_ge_of_sum_ge": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.clause3_sat_count_eq_7": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.exists_assignment_seven_eighths": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_n_and_cnf": true,
+        "exact_ratio": "7/8",
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved all four theorems (`clause3_distinct_sat_count_eq_7` [0 axioms], `exists_ge_of_sum_ge`, `clause3_sat_count_eq_7`, and `exists_assignment_seven_eighths`) universally for ALL `n : Nat` and ALL distinct-variable 3-CNF formulas; axioms strictly `\u2286 {propext, Quot.sound}`."
+    },
+    {
+      "id": "H-171",
+      "title": "Constructive Lean 4.14.0 Formalization of Wave 13 H-148 MOD_3 vs. e_2 Resonance & n=6 Separation",
+      "hypothesis": "Prove constructively: (1) period-3/period-4 layer resonance across `w \u2208 {3, 4, 5, 6}` (`mod3_e2_resonance_layers`), (2) exact `n = 8` hypercube count `e_2(x)` agrees with `MOD_3(x)` on `219/256` (`85.55%`) (`mod3_e2_agree_n8_eq_219`), and (3) explicit non-symmetric `n = 6` quadratic hits `54/64` (`84.38%`), strictly beating every symmetric `n = 6` degree-<=2 polynomial (`\u2264 50/64`) (`mod3_n6_nonsym_beats_sym`).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.mod3_e2_resonance_layers": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.mod3_e2_agree_n8_eq_219": [],
+          "PnpLab.mod3_n6_nonsym_beats_sym": []
+        },
+        "layers_3_to_6_exact_resonance": true,
+        "n8_e2_agree_count": 219,
+        "n8_e2_agree_rate": 0.855469,
+        "n6_nonsym_agree_count": 54,
+        "n6_nonsym_agree_rate": 0.84375,
+        "n6_sym_max_agree_count": 50,
+        "n6_sym_max_agree_rate": 0.78125,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `mod3_e2_resonance_layers` (`[propext, Quot.sound]`), `mod3_e2_agree_n8_eq_219` (0 axioms! exact 219/256 = 85.55%), and `mod3_n6_nonsym_beats_sym` (0 axioms! exact 54/64 > 50/64) constructively via depth-n binary-tree kernel evaluation."
+    },
+    {
+      "id": "H-172",
+      "title": "Live Lean 4.14.0 Kernel UNSAT Certification of Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, and GT_5",
+      "hypothesis": "Embed verified reverse-indexed Resolution refutations for Ramsey `K_6` (`R(3,3)=6`, 15 vars, 40 clauses), Van der Waerden `W(2;3,3)=9` (9 vars, 32 clauses), plus bonus Mutilated `4x4` (20 vars, 56 clauses) and St\u00e5lmarck `GT_5` (20 vars, 85 clauses), and kernel-certify all four UNSAT theorems via `checkRevTrace_sound` + `by decide` with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.ramsey_k6_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vdw_3_3_9_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.mutilated4_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.gt5_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "ramsey_k6": {
+          "cnf_def": "ramseyK6CNF",
+          "trace_def": "ramseyK6RevTrace",
+          "n_clauses": 40,
+          "n_steps": 71,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 15,
+          "isolated_lean_kernel_s": 18.758
+        },
+        "vdw_3_3_9": {
+          "cnf_def": "vdw339CNF",
+          "trace_def": "vdw339RevTrace",
+          "n_clauses": 32,
+          "n_steps": 52,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 9,
+          "isolated_lean_kernel_s": 2.421
+        },
+        "mutilated4": {
+          "cnf_def": "mutilated4CNF",
+          "trace_def": "mutilated4RevTrace",
+          "n_clauses": 56,
+          "n_steps": 34,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 20,
+          "isolated_lean_kernel_s": 1.846
+        },
+        "gt5": {
+          "cnf_def": "gt5CNF",
+          "trace_def": "gt5RevTrace",
+          "n_clauses": 85,
+          "n_steps": 40,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 20,
+          "isolated_lean_kernel_s": 2.644
+        },
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: All four combinatorial UNSAT theorems compiled and kernel-verified via `checkRevTrace_sound` + `by decide` with axioms `[propext, Quot.sound]`: `ramsey_k6_unsat` (71 steps, 18.758s), `vdw_3_3_9_unsat` (52 steps, 2.421s), `mutilated4_unsat` (34 steps, 1.846s), and `gt5_unsat` (40 steps, 2.644s)."
+    }
+  ]
+}

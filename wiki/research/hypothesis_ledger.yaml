@@ -1,8 +1,8 @@
 # Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
-# Tracks falsifiable hypotheses (H-001..H-122), empirical/formal verdicts, surprises,
+# Tracks falsifiable hypotheses (H-001..H-222), empirical/formal verdicts, surprises,
 # and earlier Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 8
+version: 9
 updated: '2026-11-25'
 hypotheses:
 - id: H-001
@@ -1050,3 +1050,733 @@ hypotheses:
   experiment: lean/PnpLab/CampaignTheorems.lean + tests/test_wave10_lean_campaign.py + data/campaign_100/wave_10.json
   outcome_summary: 'CONFIRMED: `PnpLab.php3_rev_unsat` (12 vars, 22 clauses, 40 steps) compiled and kernel-verified in 2.435s isolated via H-019''s O(1)-cons `checkRevTrace_sound` + `by decide`; axioms strictly `[propext, Quot.sound]`.'
   revisited_nodes: *id010
+- id: H-123
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 11] C99 Native Exact-Z {-1,0,+1} Flip-Graph Speedup & Sub-150 <3,3,3> Rank-23 Sparsity Hunt: Compile native C99 -O3 exact-Z {-1,0,+1} flip-graph + SA + 1-plus/2-plus engine achieving >= 50x speedup over Python exact-Z SA, run >= 10,000,000 exact-Z flips across >= 16 restarts, and smash below nnz=150 down to nnz <= 145 while keeping deg_Z > 0.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: C99 native exact-Z engine achieved 75.7x flips/sec speedup (21.33M flips/sec vs Python's 281.8k flips/sec; 76.1x steps/sec!) and evaluated 101,932,518 exact-Z flips (2,706 exact-Z 1-plus/2-plus escapes) across 16 restarts. Best verified connected exact-Z rank-23 scheme hit nnz=147 (deg_Z=5, ternary_flips=18, source=lifted_f2sa_15_nnz147, vs Laderman 153 and Wave 8's 150; beat_150=True, hit_le_145=False, 30/30 random int matmuls verified).
+  revisited_nodes: &id011
+  - omega-nine-fourths
+  - vp-vs-vnp
+  - linear-matmul
+- id: H-124
+  date: '2026-11-25'
+  status: refuted
+  hypothesis: '[Wave 11] Deep Multi-Million-Step <3,3,3> Rank-22 Hunt (C99 F_2 + Exact-Z With 1-Plus & 2-Plus): Running >= 15,000,000 C99 flip/plus steps over F_2 (30 restarts) and 3,000,000 steps over exact-Z {-1,0,+1} (15 restarts) with 1-plus & 2-plus escapes breaks the rank-23 barrier on <3,3,3> (achieving verified rank <= 22).'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'HONEST BARRIER AUDIT (RANK-23 FLOOR HELD 100%): Across 15,000,000 C99 F_2 steps (30 restarts, 1,662 1-plus/2-plus escapes in 3.20s) and 3,000,000 C99 exact-Z steps (15 restarts, 63,114,110 flips evaluated, 637 exact-Z plus escapes in 11.30s), best F_2 rank=23 (28/30 reached <=23, 0/30 broke 22) and best exact-Z rank=23 (from schoolbook 27 directly over Z: {23: 3, 24: 5}). All 45 restarts verified 100% entry-by-entry.'
+  revisited_nodes: *id011
+- id: H-125
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 11] Exact Optimal Rectangular <2,2,4> Rank-14 Discovery & Exact-Z {-1,0,+1} Lifting: C99 extended GF(2) flip-graph compresses <2,2,4> (4x8x8, schoolbook 16) to optimal rank 14 with >= 80% success rate, 0% reach rank <= 13, and Hensel/CDCL lifts cleanly to an exact {-1,0,+1} integer rank-14 scheme over Z.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'CONFIRMED: C99 GF(2) engine compressed <2,2,4> from 16 -> 14 on 40/40 restarts (100.0% >= 80%, pure flips alone hit 20/20!), with 0/40 reaching 13, and lifted 18/25 distinct rank-14 schemes cleanly to exact {-1,0,+1} over Z (best nnz=82, via=mod4_gauss_direct_Z, 30/30 random integer <2,2,4> matmuls verified)!'
+  revisited_nodes: *id011
+- id: H-126
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 11] Exact Optimal Rectangular <2,3,4> Rank-20 Discovery & Exact-Z {-1,0,+1} Lifting: Extended d<=31 C99 GF(2) flip-graph compresses <2,3,4> (6x12x8, schoolbook 24) to optimal rank 20 (comparing pure flips vs plus-transitions) and Hensel/CDCL lifts to an exact {-1,0,+1} integer rank-20 scheme over Z.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'CONFIRMED: Extended C99 GF(2) engine compressed <2,3,4> (6x12x8, schoolbook 24) down to optimal rank 20 (pure flips: 4/20 hit <=20; with plus-transitions: 3/20 hit <=20), finding 7 distinct rank-<=20 schemes. Hensel/CDCL lifted 3/7 to exact {-1,0,+1} rank-20 over Z (best nnz=154, via=mod4_gauss_direct_Z, 30/30 random integer <2,3,4> matmuls verified)!'
+  revisited_nodes: *id011
+- id: H-127
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 11] Larger Rectangular <2,4,4> (8x16x8, 32 -> <= 26) Compression & Exact-Z Lifting: Extended d<=31 C99 GF(2) engine compresses <2,4,4> (schoolbook 32, 4x Strassen 28) strictly below 28 down to <= 26 over F_2 and lifts to an exact {-1,0,+1} rank-<=26 scheme over Z.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'CONFIRMED: Extended C99 GF(2) engine compressed <2,4,4> (8x16x8, schoolbook 32, 4x Strassen 28) down to rank 26 over F_2 (from schoolbook: {28: 1, 29: 1, 30: 2, 32: 11}; from exact-Z 20+8=28 warm-start: {26: 14, 27: 9, 28: 2} in 22.11s) and achieved verified exact {-1,0,+1} rank 26 over Z (via=mod4_gauss_direct_Z, nnz=218, direct C99 Z best=26, 30/30 random integer <2,4,4> matmuls verified)!'
+  revisited_nodes: *id011
+- id: H-128
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 11] Frontier Rectangular <3,3,4> (9x12x12, 36 -> <= 30) Compression & Exact-Z Lifting: 25 C99 GF(2) restarts (300k steps each = 7.5M steps) compress <3,3,4> (schoolbook 36, Smirnov 2013 known best 29) strictly below 31 (<= 30) over F_2 and lift to exact {-1,0,+1} rank <= 30 over Z.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'CONFIRMED: Extended C99 GF(2) engine (25x300k = 7.5M steps in 22.79s) compressed <3,3,4> (9x12x12, schoolbook 36, Smirnov 29) down to rank 30 over F_2 ({30: 8, 31: 11, 32: 6}), and achieved verified exact {-1,0,+1} rank 30 over Z (via=mod4_gauss_direct_Z, nnz=300, direct C99 Z best=33, 30/30 random integer <3,3,4> matmuls verified)!'
+  revisited_nodes: *id011
+- id: H-129
+  date: '2026-11-25'
+  status: refuted
+  hypothesis: '[Wave 11] Push 3x3 Matrix Commutator [A, B] (sl_3) Below Rank 20 Over F_2 & Exact Z: 200 C99 F_2 + plus-transition restarts (>= 4,000,000 steps) plus C99 exact-Z search from Wave 9''s rank-20 champion compress 3x3 [A, B] (9x9x8) strictly below rank 20 (<= 19) over F_2 and/or exact {-1, 0, +1} Z.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'REFUTED: Across 200 C99 F_2 restarts (5,000,000 steps in 1.79s) and 16 C99 exact-Z restarts (2,400,000 steps, 29,824,060 flips in 5.39s), 3x3 [A,B] achieved best F_2 rank 20 (0 distinct <=19 F_2 schemes; 0/0 lifted to Z) and best verified exact-Z rank 20 (via=wave09_rank20_baseline, 30/30 random integer commutators verified)!'
+  revisited_nodes: *id011
+- id: H-130
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 11] Octonion O (8x8x8) Multiplication Bilinear Rank Over F_2, F_3 & Exact Z {-1,0,+1}: C99 flip-graphs compress the exact 8x8x8 Cayley-Dickson Octonion tensor T_O (schoolbook 64) to <= 27 over F_2 and F_3, and produce an exact {-1,0,+1} integer octonion multiplication algorithm using <= 27 multiplications.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'PARTIAL: Starting from 64-term Cayley-Dickson Octonion tensor T_O (Degen 8-square norm, alternativity & non-associativity verified!) + recursive Cayley-Dickson warm-starts, C99 SMASHED T_O down to rank 21 over F_2 (<= 27! 0/12 lifted due to F_2 commutative collapse) AND rank 27 over F_3 (<= 27! preserving exact Fano signs; 0/12 lifted to unit Z), while native C99 exact-Z compressed T_O to verified {-1,0,+1} rank 33 (beating 4xQuat9=36 by 3 multiplications!, nnz=257, via=c99_direct_exact_Z_from_CD36, 30/30 random integer octonion products + 8-square norm identity verified)!'
+  revisited_nodes: *id011
+- id: H-131
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 11] Symmetric x Symmetric 3x3 Matrix Product S_1 * S_2 Bilinear Rank (6x6x9): Input symmetry cuts 3x3 matrix multiplication (rank 23) for S_1 * S_2 (6x6x9, schoolbook 27) strictly below 18 (<= 17) multiplications over exact {-1, 0, +1} Z.'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'CONFIRMED: Input symmetry slashed 3x3 matrix multiplication from general rank 23 down to verified exact {-1,0,+1} rank 15 (saving 8 multiplications!; F_2 best=15, F_3 best=15, direct C99 Z best=15, nnz=108, via=c99_direct_exact_Z, 30/30 random integer symmetric 3x3 products verified)!'
+  revisited_nodes: *id011
+- id: H-132
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 11] Exact Half-Integer (1/2) Lifting on Quaternions H — Closing R_Q=8 vs R_{-1,0,+1}=9 Gap: Testing 40 C99 F_3 and 40 F_2 rank-8 Quaternion schemes (plus direct C99 exact-Z on 2*T_H) under exact 1/2-scaled W lifting (sum_r u_r v_r w_r == 2*T_H) recovers exact verified rank-8 Quaternion multiplication over Q (matching De Groote''s R_Q(H)=8).'
+  experiment: data/campaign_200/wave_11.json (C99 Native Exact-Z Tensor Flip-Graphs, Rectangular Matmul Ranks, Octonions & Half-Integer Lifting)
+  outcome_summary: 'SURPRISING TWIST (ZERO INTEGRALITY PENALTY — R_{-1,0,+1}(H) = 8!!): Not only did C99 native exact-Z on 2*T_H discover a strict {-1,0,+1} rank-8 decomposition summing to 2*T_H (W_Q strictly in {-1/2, 0, +1/2}, 30/30 random integer checks!), 1/40 distinct C99 F_3 rank-8 schemes lifted DIRECTLY to an EXACT unit-integer {-1,0,+1} rank-8 Hamilton Quaternion algorithm for T_H ITSELF (denom=1, nnz=54, 30/30 random integer checks verified!), closing the believed R_Q=8 vs R_{-1,0,+1}=9 gap completely and proving R_{-1,0,+1}(H) = R_Q(H) = 8! (Meanwhile 0/40 F_2 rank-8 schemes lifted to T_H or 2*T_H.)'
+  revisited_nodes: *id011
+- id: H-133
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 12] C99 -O3 1-UIP CDCL Parity & Speedup Benchmark vs. Python CDCL on PHP_6, PHP_7, and n=120/150 3-SAT: Compiled C99 -O3 2-WL 1-UIP CDCL achieves 100% (50/50) parity vs. Python solve_cdcl & solve_matmul, >= 30x wall-clock speedup on PHP_6/PHP_7/n=120..150 random 3-SAT, and 100% verify_resolution_trace-certified UNSAT proofs.'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: 50/50 parity with Python CDCL & Matmul (100% SAT witnesses & UNSAT Resolution traces verified); PHP_7 runs in 122.2679 ms vs 8258.034 ms in Python (67.54x speedup), with 27.51x overall median speedup (36.07x geometric mean) and PHP_6/PHP_7 Resolution traces 100% verified.
+  revisited_nodes: &id012
+  - cdcl-frontier
+  - php-tseitin-resolution-wall
+  - drat-encoding-design
+- id: H-134
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 12] Ramsey R(3, 4) = 9 Frontier — K_8 SAT Witness Discovery & K_9 UNSAT Star Symmetry Breaking: C99 CDCL finds a verified K_8 R(3,4) 2-coloring in < 10 ms and refutes K_9 with S_8 star lex breaking >= 5x faster than naive K_9 (with verified Resolution proofs).'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: K_8 verified R(3,4) 2-coloring found in 0.119 ms naive (0.0642 ms with S_7 star lex); K_9 UNSAT conflicts dropped from 13508 (naive, 113491 Res steps) to 193 (S_8 star lex, 1651 Res steps — 69.99x conflict / 205.13x time / 68.74x proof speedup), all Resolution traces 100% verified.
+  revisited_nodes: *id012
+- id: H-135
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 12] Van der Waerden W(2; 3, 6) = 32 — Blind 1-UIP Mirror-Pair Discovery on n=31 SAT vs. n=32 UNSAT: C99 CDCL finds a verified W(2;3,6,31) coloring, mirror-pair reflection breaking beats naive n=32 UNSAT by >= 1.5x, and 3-AP dominance pulls the optimal mirror pair to the center [16, 17].'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: W(2;3,6,31) verified SAT in 0.1614 ms; naive n=32 UNSAT takes 189 conflicts (1.36 ms, 1489 verified Res steps). Best mirror pair is (14, 19) at 137 conflicts (1.38x speedup), center (16, 17) gives 158 (1.2x), blind 1-UIP picked (14, 19) giving 137 (1.38x), and full lex reflection gives 193 conflicts.
+  revisited_nodes: *id012
+- id: H-136
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 12] Asymmetric Van der Waerden W(2; 3, 7) = 46 & W(2; 4, 5) = 55 — C99 Certification of SAT/UNSAT Frontiers: C99 CDCL certifies W(2; 3, 7, 45) SAT and refutes W(2; 3, 7, 46) UNSAT (plus tests W(2; 4, 5) = 55) in < 5s with verified reflection symmetry breaking.'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: 'W(2;3,7,45) verified SAT in 2.8436 ms naive; W(2;3,7,46) refuted UNSAT in 3.56 ms (553 confl, 4996 verified Res steps). Bonus W(2;4,5)=55 ALSO certified in milliseconds: n=54 SAT in 1.07 ms, n=55 UNSAT in 18.7356 ms (2222 confl vs 3238 naive, 17434 verified Res steps).'
+  revisited_nodes: *id012
+- id: H-137
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 12] Schur S(4) = 44 Frontier — C99 CDCL with S_4 Lex Breaking on n = 25, 30, 35, 40, 44: Valid S_4 first-use symmetry breaking lets C99 CDCL find verified sum-free 4-colorings up to n = 40 (and tests n = 44 within cap), beating naive baseline by >= 10x.'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: Verified sum-free 4-colorings found up to n=40 (0.2703 ms sym vs 0.4454 ms baseline, 6.57x conflict speedup) and n=44 sym=SAT (1943 confl, 17.5644 ms) vs baseline=SAT (30227 confl, 420.951 ms); peak conflict speedup=16.0x.
+  revisited_nodes: *id012
+- id: H-138
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 12] Scaling PHP_n (n = 4..8) — Exact Exponential Resolution Growth Curve in C99 CDCL: Empirical Haken growth ratio steps(n+1) / steps(n) exceeds 4.0x per hole across PHP_5 -> PHP_7 (empirical base c > 4.0) with 100% verify_resolution_trace-certified proofs.'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: Verified Resolution steps grow PHP_4=240 -> PHP_5=1316 -> PHP_6=5932 (4.508x) -> PHP_7=67692 (11.411x), yielding empirical Haken exponential base c = 7.172^n; PHP_8 status=UNSAT (26191 conflicts in 796.0849 ms).
+  revisited_nodes: *id012
+- id: H-139
+  date: '2026-11-25'
+  status: refuted
+  hypothesis: '[Wave 12] Automated Conflict-Cube Mining for Extension-Variable Discovery on Bit-PHP(2, 3) & PHP_4: Mining top-20 frequent 2/3-literal sub-cubes inside CDCL learned conflict clauses rediscovers same-pigeon hole-indicator bits p_(i,h) on Bit-PHP(2)/Bit-PHP(3) and cuts conflicts >= 1.5x via Tseitin extensions.'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: 'Bit-PHP(2): 6/20 top-20 mined 2-cubes are exact same-pigeon hole indicators (best conflict ratio=1.429x); Bit-PHP(3): 2/20 width-2 & 0/20 width-3 are same-pigeon indicators (best ratio=1.046x); PHP_4 best ratio=1.103x. SAT controls 100% verified.'
+  revisited_nodes: *id012
+- id: H-140
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 12] Random 3-SAT Critical Scaling (n = 80..200, alpha = 4.26) — Empirical 2^{gamma*n} Exponent in C99 CDCL: Across n = 80, 110, 140, 170, 200 (10 seeds each, alpha = 4.26), C99 CDCL follows a clean exponential scaling median_conflicts(n) ~ A * 2^{gamma * n} with R^2 >= 0.90 and practical exponent gamma in [0.03, 0.12] (well below PPSZ 0.386).'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: Log-linear fit across n=80..200 yields median_conflicts(n) ~ 2^(2.47 + 0.0557*n) (R^2 = 0.9646, geomean gamma = 0.0578, vs PPSZ 0.386), with all 29 SAT witnesses verified.
+  revisited_nodes: *id012
+- id: H-141
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 12] Exact GF(2)-Witness Reason-Learning CDCL(+) vs. Chronological XOR-Backtracking on Mixed Random+XOR (n=80): Extracting exact minimal GF(2)-witness reason clauses for 1-UIP backjumping cuts conflicts and runtime >= 2x below chronological XOR backtracking across 10 multi-guard mixed Random+XOR traps (n=80).'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: 30/30 parity + SAT control verified; across 10 n=80 multi-guard traps, exact GF(2)-witness reason-learning CDCL(+) averages 9.4 conflicts (11.98 ms) vs 811.0 conflicts (177.97 ms) for chronological XOR backtracking (86.28x fewer conflicts, 14.86x faster) and 440 conflicts for pure C99 CDCL.
+  revisited_nodes: *id012
+- id: H-142
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 12] k-DNF Resolution (Res(2)) vs. Ordinary 1-UIP Resolution (Res(1)) on Bit-PHP(2), Tseitin(K_4), and PHP_4: Verified Res(2) (width-2 conjunction clauses) produces strictly shorter refutations than ordinary 1-UIP Res(1) on Bit-PHP(2), Tseitin(K_4), or PHP_4.'
+  experiment: data/campaign_200/wave_12.json (Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2))
+  outcome_summary: 'All 3 Res(2) proofs verified syntactically (and truth-table sound on Bit-PHP(2) & Tseitin(K_4)): Bit-PHP(2) Res(2)=205 inf (245 tot, 160 width-2 cuts) vs C99 Res(1)=137 raw / 137 pruned; Tseitin(K_4) Res(2)=41 inf (57 tot) vs C99 Res(1)=32 raw / 32 pruned; PHP_4 Res(2)=160 inf (205 tot) vs C99 Res(1)=240 raw / 239 pruned.'
+  revisited_nodes: *id012
+- id: H-143
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Communication Complexity — Exact Matrix Rank & Verified Fooling Sets on EQ, DISJ, IP, GT (n = 2..6): For n = 2..6, exact rank_R(M_f) equals 2^n for EQ/DISJ/GT and 2^n - 1 for IP (DISJ triangular after complement), with verified fooling sets of size 2^n (EQ, DISJ) and >= 2^{n-1} (GT), establishing D(f) >= ceil(log2 rank_R(M_f)) = n.'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: '100% confirmed across n=2..6 (all 25 matrices cross-checked by dual-prime modular elimination & SVD): rank_R(EQ_n)=rank_R(DISJ_n)=rank_R(GT_n)=2^n, rank_R(IP_n)=2^n-1 (vs rank_F2(IP_n)=n), DISJ_n becomes unit-diagonal upper-triangular under column complement y''=(2^n-1)^y, and exhaustively verified 1-fooling sets attain size 2^n for EQ/DISJ/GT(>=) and 2^n-1 for GT_strict(>), certifying D_1(f) >= ceil(log2 rank_R(M_f)) = n.'
+  revisited_nodes: &id013
+  - pnp-three-barriers
+  - sunflower-monotone-circuits
+  - xor-gf2
+- id: H-144
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Lindsey''s Lemma Spectral Discrepancy & Deterministic vs. Randomized Separation (IP_n vs. EQ_n, n = 3..7): For sign matrices S_f = (-1)^{M_f} (n=3..7), IP_n is Hadamard with ||S_IP||_2 = 2^{n/2}, yielding Lindsey discrepancy <= 2^{-n/2} and linear randomized lower bound R(IP_n) >= n/2, whereas EQ_n has ||S_EQ||_2 = 2^n - 2 (discrepancy -> 1), matching O(1) randomized fingerprinting vs D(EQ_n) = n.'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: 'Confirmed across n=3..7: S_{IP_n}^T S_{IP_n} = 2^n I identically with ||S_{IP}||_2 = 2^{n/2} (disc <= 2^{-n/2}, log2(1/disc) = n/2 = 3.50 bits at n=7), whereas S_{EQ_n} = J - 2I has ||S_{EQ}||_2 = 2^n - 2 = 126 at n=7 (exact full-rectangle disc = 0.9844, log2(1/disc) = 0.0227 bits), matching live EQ_7 fingerprinting error 0.5^k (k=8 bits -> 0.0060 empirical vs 0.0039 theory).'
+  revisited_nodes: *id013
+- id: H-145
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Log-Rank Conjecture Empirical Stress-Test — Exact D_1 / D_mono vs. log2(rank_R) on Structured & GPW-Style Functions (n = 3, 4): Across 9 structured functions at n=3,4 (including EQ, DISJ, IP, AND-of-ORs, Tribes, Address, Triangle-Free, Sparse-XOR, GPW-MAJ3-AND), D(f) >= ceil(log2 rank_R(M_f)) holds on 100% AND a concrete n=4 function achieves strict gap D_1(f) > ceil(log2 rank_R(M_f)).'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: 'Confirmed (100% of 18 exact protocols verified on all 2^(2n) pairs): D_1(f) >= ceil(log2 rank_R(M_f)) holds on 100%, AND at n=4 (16x16), GPW-MAJ3-AND has exact rank_R=4 (ceil(log2 rank)=2) yet provably exact D_1=3 (ratio D_1/log2(rank)=1.5, D_mono=4, D_mono/log2(rank)=2.0).'
+  revisited_nodes: *id013
+- id: H-146
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Huang''s 2019 Sensitivity Theorem — Live Verification of A_n^2 = n I & s(f) >= sqrt(deg(f)) + bs(f) > s(f) Separation: Huang''s signed adjacency matrix satisfies A_n^2 = n I with spectrum +-sqrt(n) for n=1..8; across 10 canonical Boolean functions (n=6..8), s(f) >= sqrt(deg(f)) holds on 100%, with strict bs(f) > s(f) separation at n=8 and exact quadratic bs = s^2/2 on Rubinstein''s block gadget.'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: '100% confirmed: Huang''s A_n^2 = n I and spectrum +-sqrt(n) (max error < 1e-14) verified for n=1..8 with Cauchy interlacing on (2^{n-1}+1)-vertex subgraphs; s(f) >= sqrt(deg(f)) and s <= bs <= C <= D hold on all 10/10 canonical functions; Rubinstein_CycRun2_n8 achieves strict full-table separation bs=5 > s=4 (deg=8, C=5, D=8); and exhaustive inner-gadget verification certifies Rubinstein''s bs = s^2/2 quadratic separation at (s, bs) = (4, 8), (6, 18), (8, 32).'
+  revisited_nodes: *id013
+- id: H-147
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 13] Håstad''s Switching Lemma Live Empirical Verification — Random Restriction Depth Collapse on Width-3 DNF vs. PARITY_10 & MAJ_10: Under 200 p-random restrictions at n=10, at p=0.2 >= 85% of width-3 DNFs (m=12) collapse to exact DT depth <= 2, whereas PARITY_10 collapses to <= 2 on < 35% (surviving with DT = |stars|).'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: 'Partial (honest finite-n Binomial correction): At p=0.2, width-3 DNF collapses to DT<=2 on 89.5% (>=85% confirmed, mean DT=0.74) vs PARITY_10 mean DT=2.02 (2.736x higher); however, at n=10, p=0.2, exact Pr[Bin(10,0.2)<=2]=67.8% (empirical 69.5%), so PARITY_10 only crosses <35% collapse at p=0.35 (27.0% vs DNF 69.0%) and p=0.50 (5.5% vs DNF 31.5%).'
+  revisited_nodes: *id013
+- id: H-148
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 13] Razborov–Smolensky Low-Degree GF(2) & Real Polynomial Approximation (MOD_3 vs. PARITY at n = 8): Over GF(2) at n=8, degree 1 hits 100% on PARITY_8, yet degree <= 2 fails to exceed 75% agreement on MOD_3(x).'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: 'Surprising twist (finite-n period-3/period-4 binomial resonance): Over GF(2) at n=8, PARITY_8 hits exact 100% (256/256) at d=1 and MOD_3 hits only 66.80% (171/256, constant 0) at d=1; HOWEVER, at d=2 the explicit symmetric quadratic e_2(x)=sum_{i<j} x_i x_j mod 2 hits 219/256 = 85.55% (> 75%!), refuting the 75% bound at n=8 because period-4 (1,0,0,1) coincides with period-3 MOD_3 on all four central binomial layers w=3,4,5,6 (82% of hypercube mass). As n grows, the resonance dephases cleanly back to the trivial 66.67% baseline at n=24,32 — AND exact search over all 2^22 quadratics at n=6 reveals non-symmetric GF(2) quadratics (54/64 = 84.38%) strictly beat all symmetric ones (50/64 = 78.12%).'
+  revisited_nodes: *id013
+- id: H-149
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Expanded Razborov–Rudich Natural Proofs Lab at n = 10 (1,024-Bit Truth Tables) — 4-Property Distinguisher Suite: At n=10, AC^0 (width-3 DNF) and TC^0 (LTF/MAJ) are cleanly separated from random by low-degree Fourier weight W_{<=2}, total influence I(f), 0.5-noise stability, and 32x32 GF(2) rank, while r >= 4-round Feistel PRFs defeat ALL FOUR natural distinguishers simultaneously (|z| < 2.0).'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: '100% confirmed at n=10 (1,024-bit truth tables): AC^0 and TC^0 are separated by >20 sigma across all 4 properties (e.g. AC^0 W<=2=0.6746 vs Random 0.0557; TC^0 rk_F2=10.00 vs Random 31.25); Feistel r=1 (rk_F2=2.0) and r=2 (rk_F2=19.70, z=-21.541) are broken by GF(2) rank even as Fourier/influence stabilize, whereas r=4 and r=6 Feistel PRFs defeat ALL FOUR distinguishers simultaneously (max |z| at r=4: 1.19, at r=6: 0.78).'
+  revisited_nodes: *id013
+- id: H-150
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Karchmer–Wigderson Game & (Monotone) Formula Depth on PARITY_8, OR_8, MAJ_5, ST-CONN(K_4), and 3-CLIQUE(K_4): Compiled Karchmer–Wigderson protocols find a valid differing coordinate x_i != y_i (and x_i=1, y_i=0 for monotone formulas) on 100% of all (f^{-1}(1) x f^{-1}(0)) pairs, confirming exact depth(PARITY_8) = 6 vs depth(OR_8) = 3 and exact monotone depths on ST-CONN(K_4) & 3-CLIQUE(K_4).'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: '100% confirmed across all 6 functions (including all 16,384 pairs of PARITY_8 and all 255 pairs of OR_8): Khrapchenko''s bound certifies exact depth(PARITY_8)=6 (L>=64) vs depth(OR_8)=3 (L>=8), exact KW+ game search proves monotone depth(ST-CONN(K_4))=4 and monotone depth(3-CLIQUE(K_4))=4, and MAJ_5 has monotone depth 5 (Khrapchenko general lower bound = 4, L>=9).'
+  revisited_nodes: *id013
+- id: H-151
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Boolean Influence, KKL Theorem & Friedgut Junta Phenomenon at n = 12 (4,096-Point FWHT): Across Dictator_12, MAJ_12, Tribes_{3x4}, and PARITY_12 at n=12, KKL''s max_i Inf_i(f) >= c * Var(f) * log(n)/n holds on 100%, Tribes_{3x4} achieves near-minimal max influence (~log(n)/n), Dictator concentrates 100% of influence on 1 coordinate, and PARITY_12 hits I(f) = 12.0.'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: '100% confirmed (4,096-point FWHT agrees with direct hypercube boundary to < 1e-15): Tribes_{3x4} attains minimal max_i Inf_i = 0.167480 (= 343/2048, KKL ratio 0.8336x Var*ln(12)/12, I=2.0098) < MAJ_12 (0.225586, I=2.7070) < Dictator_12 (1.0000 on x_0, I=1.0, 0.0 error as 1-junta), while PARITY_12 hits max I(f)=12.0000 and Friedgut''s junta contrast is witnessed by MAJ3_Junta_12 (I=1.5, 0.0 error as 3-junta vs Tribes 3-junta err=0.2888).'
+  revisited_nodes: *id013
+- id: H-152
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 13] Exact Circuit Minimization — Provably Minimum Gate Count for All 256 n = 3 Boolean Functions (U_2 vs. ANF vs. Monotone): Exhaustive circuit-DAG BFS over all 256 n=3 functions confirms XOR_3 takes 2 gates in {AND, XOR, 1} vs >= 6 in {AND, OR, NOT} (U_2), exact Shannon worst-case complexity L(3) <= 7, and exact monotone-vs-general size ratio across all 20 monotone 3-var functions.'
+  experiment: data/campaign_200/wave_13.json (Communication Complexity, Huang's 2019 Sensitivity Conjecture, Håstad's Switching Lemma, Razborov–Smolensky, Expanded Natural Proofs, Karchmer–Wigderson Games, KKL Influence & Exact n=3 Circuit Minimization)
+  outcome_summary: '100% confirmed (all 256/256 n=3 functions solved provably exact in U_2 and ANF, plus all 20/20 monotone): XOR_3 takes exactly 2 gates in ANF {AND,XOR,1} vs 6 binary gates in U_2 ({AND,OR} + free NOT; >= 7 if NOT is counted), MAJ_3 = 4 in all three bases, MUX_3 = 3 in U_2 & ANF; worst-case Shannon complexity L_U2(3) = 6 (<= 7, achieved by 18 functions including XOR_3) and L_ANF(3) = 6; and ALL 20/20 monotone 3-var functions have exact monotone/U_2 ratio = 1.000 (negations give zero circuit-size savings at n = 3).'
+  revisited_nodes: *id013
+- id: H-153
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] PPAD Complexity: Exact 2D Sperner''s Lemma Path-Following vs. Full Grid Scan (N = 8, 16, 32, 64): On 100% of valid 2D Sperner grids, exact PPAD door-walking terminates at a verified panchromatic {0,1,2} triangle with 0 cycles, visiting < 5% of triangles on random colorings yet Theta(N^2) (> 40% of the grid) on adversarial snake-path colorings.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: 100% of 44 valid Sperner grids terminated at verified panchromatic triangles with 0 cycles and odd total panchromatic count. At N=64 (4096 triangles), random interior walks visit mean 2.0 triangles (0.049%), whereas the adversarial snake-path coloring forces 3786/4096 triangles (92.43%, 1893.0x longer).'
+  revisited_nodes: &id014
+  - lp-ilp-barrier
+  - phase-transition
+  - walksat-godsil-randomness
+- id: H-154
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] PPAD-Complete 2-Player Bimatrix Nash: Exact Fraction Lemke-Howson vs. Support Enumeration: Exact rational (Fraction) Lemke-Howson finds a 100% exact 0-regret Nash equilibrium on 15/15 random m x m games (m=3..6) plus 3 classic games, agreeing 100% with support enumeration while scaling cleanly to m=6..10 (>= 10x faster at m=6).'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: Exact Fraction Lemke-Howson achieved 0/1 regret on 15/15 random games + 3/3 classic games (100% parity with support enumeration: 15/15). At m=6, Lemke-Howson averaged 128.69x faster than support enumeration, and solved m=10 (where C(20,10)-1 = 184,755 equal-support systems exist) in 3.3598 ms (3 pivots) with exact 0 regret.'
+  revisited_nodes: *id014
+- id: H-155
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Zero-Sum Games in P (Minimax LP Duality) vs. General-Sum Bimatrix Games in PPAD: On 10 random 4x4 games of each type: (a) 100% of zero-sum games have 0.0 minimax duality gap and unique equilibrium value, while (b) >= 30% of general-sum games exhibit >= 3 distinct Nash equilibria with differing payoffs/social welfare.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: 10/10 zero-sum 4x4 games achieved verified 0.0 minimax duality gap (max gap 1.71e-13) and 100% unique equilibrium value. In sharp contrast, 4/10 (40%) general-sum 4x4 games had >= 3 distinct Nash equilibria (up to 5 equilibria) with 4/10 having multiple incomparable social-welfare values.'
+  revisited_nodes: *id014
+- id: H-156
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] PCP / Hastad''s 7/8 Max-3SAT & 1/2 Max-3XOR-SAT Inapproximability Threshold Lab: On n=16 over-constrained 3-SAT & 3-XOR-SAT (alpha=8, 12, 20), conditional-expectation greedy deterministically achieves >= 7/8 (3-SAT) and >= 1/2 (3-XOR) on 100% of instances, while exact OPT/m itself monotonically converges toward 7/8 and 1/2 as alpha -> 20.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: Conditional-expectation greedy beat 7/8 on 9/9 Max-3SAT instances (min 0.9250) and >= 1/2 on 9/9 Max-3XOR instances (min 0.5594). Exact OPT/m compressed monotonically: Max-3SAT 0.97656 -> 0.9566 -> 0.94062 (toward 0.875); Max-3XOR 0.68229 -> 0.6441 -> 0.61562 (toward 0.500).'
+  revisited_nodes: *id014
+- id: H-157
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Goemans-Williamson Random Hyperplane Rounding Empirical Ratio vs. Exact 0.87856 Bound: Across 10 graphs (C_5, K_5, K_6, Petersen, + 6 random 3-regular n=10..14), 200 random hyperplanes on dual-certified GW SDP matrices yield empirical mean cut/SDP >= 0.87856 on 10/10 graphs, and best-of-20 hits exact OPT on >= 8/10 graphs.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: All 10/10 GW SDP relaxations passed primal-dual certification. Empirical 200-hyperplane mean cut/SDP stayed >= 0.87920 (analytic min 0.87874 vs 0.87856 bound). Best-of-20 hyperplanes hit exact OPT on 10/10 graphs (best-of-200 hit exact OPT on 10/10 graphs).'
+  revisited_nodes: *id014
+- id: H-158
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Fine-Grained P: 4SUM MITM O(N^2) vs. O(N^3)/O(N^4) & (min, +)-Convolution vs. FFT: (a) 4SUM MITM O(N^2) achieves 100% parity vs. O(N^3)/O(N^4) and >= 20x speedup at N=80; (b) replacing (+,*) with (min,+) destroys FFT acceleration, creating a >= 50x speed chasm at N=1024 between O(N^2) (min,+)-convolution and O(N log N) FFT convolution.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: 4SUM MITM O(N^2) achieved 100% parity on YES/NO instances and 22.06x speedup over O(N^3) at N=80 (3.2052 ms vs 70.7126 ms). On N=1024 convolutions (both NumPy-vectorized!), O(N log N) FFT ran in 0.09569 ms while exact (min,+)-convolution took 5.07357 ms (53.02x slower).'
+  revisited_nodes: *id014
+- id: H-159
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Fine-Grained P: Graph Diameter 2 vs. 3 (SETH Barrier) & OMv Verification: 2-BFS runs >= 10x faster than exact APSP BFS and matches on >= 70% of 20 random graphs, yet fails on 100% (5/5) of constructed SETH-style diameter-3 traps where exact verification is required; OMv online sequential queries exhibit exact parity with batched matmul.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: 2-BFS ran 24.61x faster than exact APSP BFS and matched on 14/20 (70%) random graphs, yet underestimated diameter as 2 on 5/5 (100%) constructed diameter-3 traps (where only 2 of n vertices have eccentricity 3). OMv (n=64) confirmed exact parity (13.53x online overhead).'
+  revisited_nodes: *id014
+- id: H-160
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Quantum BQP vs. NP: Exact Statevector Grover O(2^{n/2}) Search on Unique-Solution 3-SAT: At exact optimal iterations k* = floor(pi/4 * sqrt(2^n)) ([12, 25, 50] queries vs [128, 512, 2048] classical mean queries), exact unitary Grover hits >= 99.0% success probability on n = 8, 10, 12 (>= 40x fewer queries at n=12) and matches sin^2((2k+1)theta) and ||psi||_2 = 1 to < 1e-12.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: Exact unitary statevector Grover on unique-solution 3-SAT achieved success probabilities [99.995, 99.946, 99.995]% at k*=[12, 25, 50] oracle queries (n=12 speedup 40.96x), with max unitarity error 7.33e-15 and max analytic error 8.66e-15.'
+  revisited_nodes: *id014
+- id: H-161
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Quantum Adiabatic Optimization vs. Hard 3-SAT: Exact Spectral Gap Collapse (n=8): Diagonalizing exact 256x256 Hamiltonians H(s) = (1-s) H_B + s H_P via np.linalg.eigh reveals sharp spectral-gap collapse (>= 2x smaller Delta_min) on hard critical unique-sol 3-SAT and constructed 2-valley local-minimum traps compared to easy alpha=2.5 SAT.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: Exact 256x256 eigh diagonalization shows mean excitation gap Delta_min = 0.7012 on easy alpha=2.5 SAT (and 0.7071 on unique-sol funnel), dropping to mean 0.1443 (min 0.0487, 4.86x smaller) on hard unique-sol alpha=4.26 3-SAT, and collapsing to 0.01528 at s*=0.550 on the 2-valley local-minimum trap (45.9x smaller gap -> ~2105x adiabatic runtime blowup!).'
+  revisited_nodes: *id014
+- id: H-162
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 14] Streaming Complexity Space Lower Bound: Exact F_0 vs. HyperLogLog & Count-Min Sketch: Exact 1-pass F_0 requires Omega(N) bits (verified exhaustively via 2^k Myhill-Nerode fooling-set pairs), while HyperLogLog (m=64, 256) estimates F_0 within < 10% error on length-100,000 streams with > 100x memory compression and Count-Min Sketch maintains 0 underestimates.'
+  experiment: data/campaign_200/wave_14.json (PPAD Complexity (Sperner & Exact Fraction Lemke-Howson Nash), PCP Hardness of Approximation (7/8 Max-3SAT & 1/2 Max-3XOR), GW Hyperplane Rounding, Fine-Grained P (4SUM, (min,+)-Conv, SETH Diameter 2 vs 3, OMv), Quantum Grover vs. Adiabatic Spectral Gap Collapse, & Streaming Space Lower Bounds)
+  outcome_summary: 'CONFIRMED: Fooling-set proof exhaustively distinguished all 32640/32640 subset pairs (proving >= k bits). On L=100,000 streams (F_0 up to 50,000), HyperLogLog m=256 (192 bytes) achieved mean error [2.53, 5.07, 4.17]% (< 10% everywhere) at 2083.3x memory compression (m=64: 48 bytes, errors [16.36, 12.39, 2.49]%). Count-Min Sketch verified 0 underestimates across 2991 unique items (top-10 heavy-hitter mean error 0.29%).'
+  revisited_nodes: *id014
+- id: H-163
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] Constructive Lean 4.14.0 Proof of Wave 11 H-132 Unit-Integer Rank-8 Hamilton Quaternion Product: Formally prove `∀ p q : Quat, quatFast8Unit p q = quatNaive p q` constructively using our Wave 11 (H-132) exact `{-1, 0, +1}` rank-8 quaternion scheme (`denom = 1, nnz = 54`), strictly improving `quat_fast9_correct` from rank 9 to exact optimal rank 8 with zero sorry and zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: `PnpLab.quat_fast8_unit_correct` universally proves our Wave 11 (H-132) unit-integer `{-1, 0, +1}` rank-8 Hamilton quaternion scheme (denom=1, nnz=54, 16 -> 8 muls, strictly improving `quat_fast9_correct`) over all `Quat` integers; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: &id015
+  - lean-algebraic-reduction-cert
+  - lean-resolution-phase2
+  - omega-nine-fourths
+- id: H-164
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] Constructive Lean 4.14.0 Proof of Wave 11 H-123 nnz=147 Connected Rank-23 3x3 Scheme: Formally prove `∀ A B : Mat3, connected147Mul3 A B = mul3Naive A B` constructively using our Wave 11 (H-123) Laderman-beating `nnz = 147, deg_Z = 5` connected rank-23 3x3 scheme with zero sorry and zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: `PnpLab.connected147_3x3_correct` universally proves our Wave 11 (H-123) Laderman-beating connected rank-23 3x3 scheme (nnz=147 < 150 < 153, deg_Z=5) via 9 coordinate lemmas over all `Mat3` integers; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id015
+- id: H-165
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] Constructive Lean 4.14.0 Proof of Wave 11 H-131 Rank-15 Sym3 x Sym3 Symmetric 3x3 Product: Define `Sym3` (6 integer fields) and `sym3ToMat3 : Sym3 -> Mat3`, encode our Wave 11 (H-131) exact `{-1, 0, +1}` rank-15 `Sym3 x Sym3` algorithm (`nnz = 108`), and prove `∀ S T : Sym3, sym3Fast15 S T = mul3Naive (sym3ToMat3 S) (sym3ToMat3 T)` constructively with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: `PnpLab.sym3_fast15_correct` universally proves our Wave 11 (H-131) exact `{-1, 0, +1}` rank-15 `Sym3 x Sym3` scheme (nnz=108, saving 8 products vs Laderman''s 23) over all `Sym3` integer matrices; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id015
+- id: H-166
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] Constructive Lean 4.14.0 Proof of Wave 11 H-129 Rank-20 3x3 Matrix Commutator (sl_3): Define `comm3Naive (A B : Mat3) := sub3 (mul3Naive A B) (mul3Naive B A)`, encode our Wave 11 (H-129) exact `{-1, 0, +1}` rank-20 3x3 matrix commutator scheme (`nnz = 187`, `Tr = 0`), and prove `∀ A B : Mat3, comm3Fast20 A B = comm3Naive A B` constructively with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: `PnpLab.comm3_fast20_correct` universally proves our Wave 11 (H-129) exact `{-1, 0, +1}` rank-20 `sl_3` 3x3 commutator scheme (nnz=187, 54 -> 20 muls, using trace-zero `a33 = -(a11 + a22)`) over all `Mat3` integers; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id015
+- id: H-167
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] General ∀ n : Nat Constructive Lean 4.14.0 Proof of Huang''s (2019) A_n^2 = n I Identity: Define Huang''s recursive signed hypercube matrix `huangEntry : Nat -> Nat -> Nat -> Int` (`A_0 = 0`, `A_{n+1} = [[A_n, I], [I, -A_n]]`) and prove constructively by induction on `n : Nat` both symmetry (`huangEntry_symm`) and `A_n^2 = n I` (`huangEntry_sq_eq_n_id`) for ALL `n : Nat` with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: Proved both `PnpLab.huangEntry_symm` (`[propext]`) and `PnpLab.huangEntry_sq_eq_n_id` (`[propext, Quot.sound]`) universally for ALL `n : Nat` and all `u, v < 2^n` by constructive block induction — ZERO `Classical.choice`.'
+  revisited_nodes: *id015
+- id: H-168
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] General Constructive Lean 4.14.0 Communication Complexity Fooling-Set Lower Bound: Define `MonoRect`, `IsMonoRect`, and `IsFoolingSet` for arbitrary `α, β : Type` and `f : α -> β -> Bool`, and prove constructively both `fooling_set_rect_at_most_one` and `fooling_set_cover_lower_bound` (`S.length ≤ R.length`) with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: Proved `PnpLab.fooling_set_rect_at_most_one` (0 axioms!) and `PnpLab.fooling_set_cover_lower_bound` (`[propext]` only!) for arbitrary types `α, β`, arbitrary `f`, and arbitrary fooling sets `S` and rectangle covers `R` — ZERO `Classical.choice`.'
+  revisited_nodes: *id015
+- id: H-169
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] General ∀ n : Nat Constructive Lean 4.14.0 1D Sperner / PPAD Parity & Existence Theorems: For ANY `n : Nat` and ANY coloring `f : Nat -> Bool`, prove constructively by induction on `n` both `sperner1d_parity` (`countBichrom f n % 2 = if f 0 != f n then 1 else 0`) and `sperner1d_exists` (`f 0 = false -> f n = true -> ∃ i < n, f i = false ∧ f (i+1) = true`) with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: Proved `PnpLab.sperner1d_parity` (`[propext, Quot.sound]`) and `PnpLab.sperner1d_exists` (0 axioms!) universally for ALL `n : Nat` and ALL `f : Nat -> Bool` by constructive induction.'
+  revisited_nodes: *id015
+- id: H-170
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] General ∀ n : Nat Constructive Lean 4.14.0 Exact 7/8 3-SAT Probabilistic Method Theorem: Prove constructively: (1) local 3-clause count = 7/8 (`clause3_distinct_sat_count_eq_7`), (2) general finite averaging (`exists_ge_of_sum_ge`), (3) exact `n`-variable hypercube count `8 * countSatClause3 n c = 7 * 2^n` (`clause3_sat_count_eq_7`), and (4) universal `∃ a : Assignment n, 8 * countSat3 cnf a ≥ 7 * cnf.length` (`exists_assignment_seven_eighths`) with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: Proved all four theorems (`clause3_distinct_sat_count_eq_7` [0 axioms], `exists_ge_of_sum_ge`, `clause3_sat_count_eq_7`, and `exists_assignment_seven_eighths`) universally for ALL `n : Nat` and ALL distinct-variable 3-CNF formulas; axioms strictly `⊆ {propext, Quot.sound}`.'
+  revisited_nodes: *id015
+- id: H-171
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] Constructive Lean 4.14.0 Formalization of Wave 13 H-148 MOD_3 vs. e_2 Resonance & n=6 Separation: Prove constructively: (1) period-3/period-4 layer resonance across `w ∈ {3, 4, 5, 6}` (`mod3_e2_resonance_layers`), (2) exact `n = 8` hypercube count `e_2(x)` agrees with `MOD_3(x)` on `219/256` (`85.55%`) (`mod3_e2_agree_n8_eq_219`), and (3) explicit non-symmetric `n = 6` quadratic hits `54/64` (`84.38%`), strictly beating every symmetric `n = 6` degree-<=2 polynomial (`≤ 50/64`) (`mod3_n6_nonsym_beats_sym`).'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: Proved `mod3_e2_resonance_layers` (`[propext, Quot.sound]`), `mod3_e2_agree_n8_eq_219` (0 axioms! exact 219/256 = 85.55%), and `mod3_n6_nonsym_beats_sym` (0 axioms! exact 54/64 > 50/64) constructively via depth-n binary-tree kernel evaluation.'
+  revisited_nodes: *id015
+- id: H-172
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 15] Live Lean 4.14.0 Kernel UNSAT Certification of Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, and GT_5: Embed verified reverse-indexed Resolution refutations for Ramsey `K_6` (`R(3,3)=6`, 15 vars, 40 clauses), Van der Waerden `W(2;3,3)=9` (9 vars, 32 clauses), plus bonus Mutilated `4x4` (20 vars, 56 clauses) and Stålmarck `GT_5` (20 vars, 85 clauses), and kernel-certify all four UNSAT theorems via `checkRevTrace_sound` + `by decide` with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_15.json (Constructive Lean 4.14.0 Formal Verification Sprint #1 (Wave 11 Bilinear Champions, Huang 2019 A_n^2=nI, Fooling-Set Lower Bound, 1D Sperner/PPAD, Exact 7/8 Max-3SAT, MOD_3 vs e_2, Ramsey K_6, W(2;3,3)=9, Mutilated 4x4, GT_5))'
+  outcome_summary: 'CONFIRMED: All four combinatorial UNSAT theorems compiled and kernel-verified via `checkRevTrace_sound` + `by decide` with axioms `[propext, Quot.sound]`: `ramsey_k6_unsat` (71 steps, 18.758s), `vdw_3_3_9_unsat` (52 steps, 2.421s), `mutilated4_unsat` (34 steps, 1.846s), and `gt5_unsat` (40 steps, 2.644s).'
+  revisited_nodes: *id015
+- id: H-173
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 16] Cayley-Dickson Unit-Z Rank-8 Warm-Start for Octonions O (< 30 Hunt): Plugging Wave 11 (H-132)''s exact unit-integer {-1,0,+1} rank-8 Quaternion scheme into Cayley-Dickson doubling yields an exact rank-32 unit-Z Octonion scheme (beating Wave 11''s 33 on step 0), and multi-restart C99 exact-Z / 2*T_O / F_3-lift search pushes O strictly below rank 30 over exact Z or Z[1/2].'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'PARTIAL: Plugging Wave 11 (H-132)''s exact unit-Z rank-8 Quaternion scheme into Cayley-Dickson doubling immediately delivered a 100%-verified exact {-1,0,+1} rank-32 Octonion scheme (beating Wave 11''s 33 on step 0, nnz=216, 30/30 random integer products + Degen 8-square norm checks!). However, because H-132''s rank-8 unit-Z Quaternion scheme is isolated over Z (deg_Z=0), all 9 C99 exact-Z restarts (33,151,784 flips) and 6 C99 2*T_O half-integer restarts stayed at rank Z=32 / Z[1/2]=32 (while F_3 hit rank 27 with 0 Q-lifts and 0 2*T_O-lifts).'
+  revisited_nodes: &id016
+  - omega-nine-fourths
+  - vp-vs-vnp
+  - asymptotic-spectrum-unification
+- id: H-174
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 16] Smirnov <3,3,4> Rank-29 Push via Structured Exact-Z Warm-Starts: Warm-starting C99 F_2, F_3, and exact-Z flip-graphs from structured exact-Z direct sums <3,3,2>_15 (+) <3,3,2>_15 (R=30), <2,3,4>_20 (+) <1,3,4>_12 (R=32), and <3,3,3>_23 (+) <3,3,1>_9 (R=32) reaches Smirnov''s rank 29 over F_2, F_3, or exact Z.'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'PARTIAL: Structured exact-Z warm-starts (<3,3,2>_15 (+) <3,3,2>_15 at R=30 with nnz=271, <2,3,4>_20 (+) <1,3,4>_12 at R=32, <3,3,3>_23 (+) <3,3,1>_9 at R=32, and Wave 11 H-128 R=30) achieved best ranks F_2=30, F_3=30, exact-Z=30 (best verified exact-Z nnz=225 vs Wave 11''s 300, via=c99_exact_Z_from_333_23_plus_331_9_R32, 30/30 random integer <3,3,4> matmuls verified). Smirnov''s R=29 basin remains isolated from unit-Z/F_2/F_3 flip-plus neighborhoods tested.'
+  revisited_nodes: *id016
+- id: H-175
+  date: '2026-11-25'
+  status: refuted
+  hypothesis: '[Wave 16] Sub-145 <3,3,3> Connected Rank-23 Sparsity Frontier: Warm-starting C99 exact-Z sparsity SA from Wave 11 (H-123)''s nnz=147, deg_Z=5 connected <3,3,3> rank-23 champion (plus transpose/cyclic symmetries, Z-plus hops, and 450 fresh F_2-SA lifted basins) breaks nnz <= 144 over exact {-1,0,+1} Z.'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'REFUTED: Across 9 C99 exact-Z SA+plus restarts (47,627,874 flips at 7.99M flips/s, 2,355 exact-Z plus hops) and 182 fresh F_2-SA lifted rank-23 basins (best F_2 nnz=153), best verified connected exact-Z rank-23 scheme achieved nnz=147 (deg_Z=5, ternary_flips=18, source=wave11_H123_nnz147, hit_le_144=False, 30/30 random integer 3x3 matmuls verified).'
+  revisited_nodes: *id016
+- id: H-176
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 16] Rectangular <2,2,5> Exact Optimal Rank 18 & <2,2,6> Rank 21: C99 F_2 + exact-Z flip-graphs verify exact {-1,0,+1} schemes achieving R(<2,2,5>) = 18 and R(<2,2,6>) = 21 (matching ceil(7n/2)), and probe whether F_2 ever drops below 18 or 21.'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'CONFIRMED: Verified exact {-1,0,+1} integer schemes achieving R(<2,2,5>) = 18 (nnz=94, via=exact_Z_block_direct_sum, F_2 best=18) and R(<2,2,6>) = 21 (nnz=120, via=exact_Z_block_direct_sum, F_2 best=21), matching ceil(7n/2) with 30/30 random integer matmuls verified on both and zero sub-bound drop over F_2.'
+  revisited_nodes: *id016
+- id: H-177
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 16] Frontier <3,4,4> (12x16x12, Schoolbook 48 -> <= 39 Compression): Warm-starting C99 F_2 and exact-Z flip-graphs on <3,4,4> (12x16x12, schoolbook 48) from <3,4,2>_20 (+) <3,4,2>_20 (R=40), <3,3,4>_30 (+) <3,1,4>_12 (R=42), and schoolbook breaks <= 38 over F_2 and <= 39 over exact {-1,0,+1} Z.'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'PARTIAL: Structured warm-starts compressed <3,4,4> (12x16x12, schoolbook 48) to best F_2 rank 40 and verified exact {-1,0,+1} rank 40 (saving 8 multiplications vs schoolbook, nnz=308, via=exact_Z_342_20_plus_342_20_R40, 30/30 random integer <3,4,4> matmuls verified; hit_le38_F2=False, hit_le39_Z=False).'
+  revisited_nodes: *id016
+- id: H-178
+  date: '2026-11-25'
+  status: refuted
+  hypothesis: '[Wave 16] 3x3 Matrix Commutator [A, B] (sl_3) Over F_3, F_5 & Half-Integer 2*T_comm3: Switching from char 2 (F_2) to char != 2 (F_3, F_5 where 2 is invertible) or half-integer 2*T_comm3 lifting unlocks rank <= 19 for the 3x3 commutator [A, B] (sl_3).'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'REFUTED: Across 34 C99 F_3 restarts (both 9x9x8 T_tz and kernel-reduced 8x8x8 sl_3 Lie bracket, 20.72s), 6 C99 F_5 restarts, and 10 C99 exact-Z restarts on half-integer 2*T_comm3 (6.98s), 3x3 commutator [A, B] achieved F_3 best=20, F_5 best=20, 2*T_comm3 exact-Z best=24 — confirming sl_3 holds firmly at rank 20 even when 2 is invertible (char != 2)!'
+  revisited_nodes: *id016
+- id: H-179
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 16] Skew-Symmetric Skew3 x Skew3 & Upper-Triangular UT3 x UT3 Exact Bilinear Rank: Compute exact flattening/substitution lower bounds and C99 minimal {-1,0,+1}/F_2/F_3 bilinear ranks for Skew3 x Skew3 (3x3x9) and UT3 x UT3 (6x6x6, schoolbook 10).'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'SURPRISING TWIST (TWO EXACT TIGHTNESS THEOREMS!): (1) Skew3 x Skew3 exhibits a provable characteristic-2 rank separation: over Q/Z/F_3 its 9x9 mode-3 flattening has EXACT rank 9 (det([[-1,-1,0],[-1,0,-1],[0,-1,-1]]) = -2 != 0), proving R_Q = R_Z = R_{F_3} = 9 is completely tight (zero compression below 9!), whereas over F_2 the diagonal trace relation C_00+C_11+C_22 = 0 (mod 2) drops mode-3 rank to 8 and C99 achieves exact R_{F_2} = 8! (2) UT3 x UT3 (schoolbook 10) beats Alder-Strassen (2*6-3=9) via a 3-step exact substitution proof (kill 3 via {a02,a12,a22}|_{b22=0} + kill 3 via {b00,b01,b02}|_{a00=0} + flattening rank 4 of residual <2,1,2> => R_F(UT3) >= 3+3+4 = 10 over EVERY field F!), confirmed by 36 C99 F_2/F_3/Z restarts all pinned at 10!'
+  revisited_nodes: *id016
+- id: H-180
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 16] Sym3 x Mat3 & 3x3 Jordan Product (AB + BA) Bilinear Rank: C99 compresses Sym3 x Mat3 (6x9x9, schoolbook 27) to <= 20 over exact {-1,0,+1} Z, and compresses 3x3 Jordan product AB + BA (9x9x9, schoolbook 54) strictly below 23 (<= 22 / <= 20) over F_2, F_3, Z, or Q.'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'SURPRISING_TWIST: (1) Sym3 x Mat3 SMASHED from schoolbook 27 down to exact {-1,0,+1} rank 18 (<= 20 confirmed! nnz=96, via=c99_direct_exact_Z, 30/30 verified). (2) 3x3 Jordan AB + BA exhibits exact char-2 collapse to [A, B] (rank 20 over F_2), compresses to rank 26 over strict unit {-1,0,+1} Z (because T_jor has diagonal entries 2*A_pp*B_pp!), AND BREAKTHROUGH over F_3 & Q: C99 F_3 + exact Fraction RREF W-lift discovered a 100%-verified EXACT Q scheme at rank 19 (W_denom=4, U,V strictly in {-1,0,+1}, 30/30 random integer AB+BA checks — strictly below 23 AND 20, beating general 3x3 matmul by 4 muls)!'
+  revisited_nodes: *id016
+- id: H-181
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 16] Systematic F_2-Mod-4 vs. F_3 vs. Native-Z Lift-Density Benchmark (5 Tensors x 25 Seeds): Benchmarking 5 tensors (<2,2,2>, <2,2,3>, Quaternions H, Sym3 x Sym3, <2,2,4>) across 25 independent seeds quantifies exact success rates and wall-clock time-to-optimal-Z for (a) F_2+lift, (b) F_3+lift, and (c) native C99 exact-Z, exposing sharp mod-4 obstruction regimes.'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'CONFIRMED: Across 5 tensors x 25 seeds (125 trials/method), exact-Z optimal success counts were F_2+lift=72, F_3+lift=8, native-Z=73. On unsigned positive tensors (<2,2,2>, <2,2,3>, <2,2,4>, Sym3xSym3), F_2+lift dominates speed; on signed non-commutative Quaternions H (opt=8), F_2+lift hits 0/25 exact-Z lifts (mod-4=0/25) due to char-2 commutative collapse, while F_3+lift achieves 0/25 and native-Z achieves 3/25!'
+  revisited_nodes: *id016
+- id: H-182
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 16] Exact Strassen / Schönhage Tau-Theorem Exponent Audit Across All Discovered Schemes: Audit exact single-tensor Strassen exponents 3*log(R)/log(n*m*p) across all 11 verified Campaigns 1 & 2 exact-Z rectangular schemes alongside exact Schönhage tau-theorem direct-sum equations, testing whether any discovered rectangular scheme beats Laderman (2.85405) or Strassen (2.80735).'
+  experiment: 'data/campaign_200/wave_16.json (Deep Tensor Frontier Follow-Ups: Octonions CD32, <3,3,4>/<3,4,4>, Sparsity, Skew3/UT3, Sym3xMat3, Jordan & Exponents)'
+  outcome_summary: 'CONFIRMED: Audited and live-verified all 11 exact {-1,0,+1} Campaign 1 & 2 matmul schemes. 4 discovered rectangular schemes STRICTLY BEAT Laderman''s log_3(23)=2.8540498 (<2,3,3>_15, <2,3,4>_20, <2,4,4>_26, <3,3,4>_30; best rectangular is <2,3,3> at omega=2.810763, within 0.0044 of Strassen!), while 0 beat Strassen''s log_2(7)=2.8073549 (confirming Strassen remains unbeaten by exact tensor rank at n,m,p <= 4, whereas Schönhage''s asymptotic border-rank tau-theorem reaches 2.548000).'
+  revisited_nodes: *id016
+- id: H-183
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 17] C99 -O3 In-Search CDCL(+) Engine (c_cdcl_xor.c) — 50-Seed Mixed CNF+XOR Parity & n=40..80 Speedup: Compiled C99 -O3 in-search CDCL(+) with dynamic multi-word bitset GF(2) elimination and minimal witness reason learning achieves 100% (50/50) parity vs. Python CDCL(+) on n=8..24 mixed CNF+XOR and >= 20x speedup on n=40..80 multi-guard XOR traps.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: 50/50 exact parity vs. Python CDCL(+) on n=8..24 mixed CNF+XOR (13 SAT witnesses verified for both CNF & GF(2) parity, 37 UNSAT); across 10 multi-guard traps (n=40..80), C99 c_cdcl_xor.c achieves 24.3x median (27.2x geomean, 39.5x at n=80) wall-clock speedup over Python CDCL(+).
+  revisited_nodes: &id017
+  - cdcl-frontier
+  - xor-gf2
+  - drat-encoding-design
+- id: H-184
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 17] High-n Expander Tseitin (30..200 Vertices) & Hybrid Random-3SAT+XOR (n=60..180) Scaling: c_cdcl_xor.c refutes 3-regular expander Tseitin UNSAT graphs (30..200 vertices, up to 300 vars) in 0 search conflicts and polynomial time while pure c_cdcl.c blows up exponentially, and delivers >= 5x speedup on hybrid Random-3SAT+XOR (n=60..180) with 100% SAT/UNSAT parity.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: All 5 expander Tseitin UNSAT graphs (30..200 vertices, 45..300 vars) refuted in 0 conflicts (n_v=200/300 vars in 0.3908 ms vs pure c_cdcl LIMIT at 30000 conflicts in 178.8969 ms, >=457.8x faster); all 3 even-charge SAT controls verified. On 16 hybrid Random-3SAT+XOR instances (n=60..180), c_cdcl_xor solved 16/16 vs pure 16/16 (16/16 exact parity, 1.2x median speedup).
+  revisited_nodes: *id017
+- id: H-185
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 17] Exact Clause-Delta Bounded Variable Addition (BVA) on PHP_4..PHP_7 & Bit-PHP(3, 4): Manthey-Heule-Biere exact clause-delta BVA (|M_lit|*|M_cls| > |M_lit|+|M_cls|) automatically discovers extension variables that shrink clauses and reduce CDCL conflicts on both PHP_4..PHP_7 and Bit-PHP(3, 4).'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: 'Surprising structural split: exact 1-literal BVA succeeds on EVERY unary PHP_4..PHP_7 (PHP_6: 133->97 cls, 12 ext vars, conflicts 974->370 [2.632x]; PHP_7: 204->134 cls, 21 ext vars, conflicts 7086->2533 [2.797x]), yet discovers ZERO 1-literal bicliques on Bit-PHP(3) & Bit-PHP(4) because Bit-PHP(k) clauses differ in k >= 3 literals simultaneously! Two-stage Block-BVA + 1-literal BVA unlocks Bit-PHP(3) clause/literal compression (lits 1728->624, final cls 240, bva1_ext=24). All SAT controls 100% verified.'
+  revisited_nodes: *id017
+- id: H-186
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 17] Ramsey R(3, 5) = 14 Frontier — Exact K_13 SAT Witness & K_14 Stabilizer-Lex UNSAT Certification: C99 CDCL discovers a verified R(3,5) 2-coloring of K_13 (proving R(3,5) > 13) and refutes K_14 UNSAT under valid vertex-lex symmetry breaking within 15s, with a machine-verified Resolution proof.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: R(3,5) = 14 CERTIFIED! K_13 verified 4-regular red coloring (26 red edges, zero red K_3 / blue K_5) found in 0.5227 ms naive and 0.5434 ms with v0+v5 stabilizer lex. K_14 naive hits 100000 conflict cap (2304.8192 ms); v0_star_lex refutes K_14 UNSAT in 14538 conflicts (195.829 ms); v0+v5 stabilizer lex collapses K_14 UNSAT to 293 conflicts (1.75 ms, 49.62x fewer conflicts than v0_star_lex, >=341.3x vs naive) with a 2446-step verified Resolution proof!
+  revisited_nodes: *id017
+- id: H-187
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 17] Schur S(3) = 13 -> 14 Certified Proof & S(4) = 44 -> 45 Boundary Probe: C99 CDCL with S_k lex symmetry breaking certifies S(3, 13) SAT, S(3, 14) UNSAT (with verified Resolution proof), and S(4, 44) SAT witness, and probes the S(4, 45) UNSAT frontier under a <= 15s budget.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: 'S(3)=13->14 CERTIFIED (S(3,13) SAT in 0.12 ms; S(3,14) UNSAT sym_broken in 22 confl / 326 verified Res steps vs baseline 148 confl / 1660 steps). S(4,44) sum-free 4-coloring CERTIFIED in 17.66 ms (1943 confl). S(4,45) UNSAT probe (3.92s budget): certified=True (monolithic UNSAT at 125377 confl; 6/6 (c3,c4)-cubes closed UNSAT; 251,162 total conflicts at 64,033 confl/s).'
+  revisited_nodes: *id017
+- id: H-188
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 17] Van der Waerden W(2; 4, 4) = 35 & W(2; 3, 8) = 58 — Certified SAT/UNSAT Frontiers: C99 CDCL with stabilizer-safe mirror-symmetry breaking certifies both W(2; 4, 4) = 35 (n=34 SAT + n=35 UNSAT) and W(2; 3, 8) = 58 (n=57 SAT + n=58 UNSAT) with machine-verified Resolution proofs.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: 'BOTH W(2;4,4)=35 AND W(2;3,8)=58 FULLY CERTIFIED! W(2;4,4): n=34 SAT in 0.2325 ms, n=35 UNSAT in 0.4293 ms (83 confl vs 209 naive [2.52x], 755 verified Res steps). W(2;3,8): n=57 SAT in 1.8144 ms, n=58 UNSAT (center_mirror_29_30) in 20.618 ms (2238 confl vs 3066 naive [1.37x], 21354 verified Res steps)!'
+  revisited_nodes: *id017
+- id: H-189
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 17] Large-n Res(2) vs. Res(1) Crossover on 2-Conjunction Tseitin (n = 6, 8, 10, 14, 18, 22, 26): On scalable 2-conjunction-lifted Tseitin formulas across n = 6..26, Res(2) setup overhead hurts at tiny n <= 8 (reproducing Wave 12 H-142) and crosses over sharply at n* to dominate pure Res(1) in both verified proof steps and wall-clock time.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: Sharp Res(2) vs Res(1) crossover pinpointed! At n=6, direct Res(2) total=25 vs Res(1) raw=14; crossover hits at n*=6 (inf steps) / n*=10 (total steps) / n*=6 (wall-clock). By n=26, Res(1) needs 1960 raw / 1887 trimmed steps (1.3248 ms) vs direct verified Res(2)=263 inf (7.17x shorter) and Res(2)-ext=188 trimmed steps (10.04x shorter, 0.0865 ms = 15.31x faster)!
+  revisited_nodes: *id017
+- id: H-190
+  date: '2026-11-25'
+  status: partial
+  hypothesis: '[Wave 17] Exact Backward-Reachability Resolution Proof Trimming on C99 CDCL Proofs (PHP, Ramsey, VdW, Schur): Exact backward-BFS trimming of C99 CDCL Resolution traces preserves 100% independent verification soundness across PHP_6/7, R(3,4)=9, W(2;3,7)=46, W(2;4,4)=35, and S(3,14) while removing >= 15% average dead-step waste.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: 8/8 raw AND trimmed Resolution proofs 100% independently verified! Mean dead-step waste removed = 5.5% (mean retention 0.945); highest compression on PHP_7 (67692->54261 steps, 19.84% waste trimmed), lowest on S(3,14)_sym_broken (326->326 steps, 0.0% waste).
+  revisited_nodes: *id017
+- id: H-191
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 17] Exact Clause Vivification & Blocked Clause Elimination (BCE) Preprocessor Impact: Sound clause vivification + BCE preserves 100% SAT/UNSAT equivalence (with reconstructed witnesses), removes redundant literals/clauses on critical alpha=4.26 Random 3-SAT (n=100..150) and structured UNSAT formulas, and cuts CDCL conflicts >= 1.15x.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: 100% (15/15 random + 3/3 structured) exact SAT/UNSAT equivalence with all 5 SAT witnesses reconstructed & verified. On critical alpha=4.26 Random 3-SAT (n=100..150), vivification strengthens 0.01% of literals, BCE eliminates 61 (61 post-vivify) blocked clauses, shifting total conflicts 15413 -> 15428 (viv) -> 15895 (viv+BCE, 0.970x). Structured UNSAT (PHP_6/R(3,4)/W(2;4,4)) has 0 vivified lits and 0 BCE deletions.
+  revisited_nodes: *id017
+- id: H-192
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 17] Glue-Clause (LBD <= 2) Phase-Transition Signature Across alpha = 3.5..5.0 (n = 110): Learned-clause LBD distributions measured via zero-overhead C99 histograms in c_cdcl_xor.c exhibit a sharp glue-clause (LBD <= 2) signature across the alpha_c ~= 4.26 phase transition at n = 110.'
+  experiment: data/campaign_200/wave_17.json (C99 In-Search CDCL(+), High-n Expander Tseitin, Exact BVA, Ramsey R(3,5)=14, Schur S(3)/S(4), VdW W(2;4,4)/W(2;3,8), Res(2) Crossover, Backward Proof Trimming, Vivification/BCE & LBD Glue Signature)
+  outcome_summary: All 36 SAT witnesses verified across 60 instances (n=110). Median conflicts peak sharply at alpha=4.26 (551.5 confl). Pooled glue-clause (LBD<=2) fraction spans 0.0258 (at alpha=3.8) to 0.1172 (at alpha=5.0, span=0.0914), with alpha=4.26 at 0.0510 (LBD=1:0.008, LBD=2:0.043, LBD=3:0.133, LBD>=4:0.816; mean conflict depth=6.56).
+  revisited_nodes: *id017
+- id: H-193
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 18] Non-Symmetric vs. Symmetric GF(2) Degree-<=2 Max Agreement on MOD_3 at n = 8 & Dephased n = 12 (Answering Q-W15-1): Across all structured graph families + multi-start FWHT-guided hill-climbing, 2-edge-flip search, and simulated annealing over all 1+n+C(n,2) GF(2) monomials, test whether non-symmetric quadratics beat symmetric e_2 (219/256) at n=8 and beat symmetric (2938/4096 = 71.73%) at dephased n=12.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: 'Surprising resonant-vs-dephased dichotomy (directly answering Wave 13 Q-W15-1): At resonant n=8 (37 monomials, 256 inputs), symmetric e_2(x)=K_8 holds UNBEATEN at 219/256 (85.55%) across all structured families, 40 hill-climb restarts, exhaustive 2-edge flips, and 1,500 SA steps; in sharp contrast, at dephased n=12 (79 monomials, 4,096 inputs), the explicit non-symmetric quadratic K_11 (55 edges, linear=[11], c0=0) reaches 3190/4096 (77.88%), strictly beating best symmetric e_2 (2938/4096 = 71.73%) by +252 inputs (+6.15 pp)!'
+  revisited_nodes: &id018
+  - pnp-three-barriers
+  - sunflower-monotone-circuits
+  - vp-vs-vnp
+- id: H-194
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 18] Crossing the n = 3 -> n = 4 Monotone-vs-General U_2 Circuit Threshold (All D(4) = 168 Dedekind Functions — Answering Q-W15-2): Enumerate all D(4)=168 monotone n=4 Boolean functions, compute exact L_mon vs L_{U_2} ({AND, OR} + free NOT), and check Markov/n=5 witnesses to determine whether L_{U_2}(f) < L_mon(f) already occurs at n=4 or strictly requires n >= 5.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: 'Surprising twist (provably exact across ALL D(4)=168 Dedekind n=4 monotone functions, answering Q-W15-2): Negations STILL give ZERO single-output U_2 gate savings at n=4! Exhaustive sym48 monotone DAG-BFS + exhaustive S_4-canonical U_2 search (7,743 step-4 states + exact step-5/step-6 inverse filter) proves L_{U_2}(f) == L_mon(f) for 168/168 monotone n=4 functions (exact histogram {''0'': 6, ''1'': 12, ''2'': 32, ''3'': 52, ''4'': 16, ''5'': 44, ''6'': 4, ''7'': 2}, max size 7 attained uniquely by T_2^4=0xfee8 & T_3^4=0xe880, with both T_2^4 and T_3^4 computed jointly in just 8 monotone gates -> giving verified 10-gate monotone MAJ_5 at n=5). Thus single-output L_{U_2} < L_mon strictly requires n >= 5 (while Markov''s multi-output 2-NOT inverter for (~x0,~x1,~x2) already saves a NOT gate at n=3, verified on 8/8 inputs).'
+  revisited_nodes: *id018
+- id: H-195
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 18] Exact LP Approximate Degree deg_{1/3}(f) — Quantum Polynomial Method Omega(sqrt(n)) Lower Bound & Minsky-Papert Symmetrization: Via exact minimax L_inf Linear Programming (with strong primal-dual certification), deg_{1/3}(OR_n) grows strictly as Theta(sqrt(n)) matching Chebyshev bounds and Beals et al. Q(OR_n) >= deg_{1/3}(OR_n)/2 = Omega(sqrt(n)), deg_{1/3}(PARITY_n) = n identically, and full 2^n multivariate LPs agree identically with Minsky-Papert symmetrization at n=4,5,6.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: '100% confirmed (every primal-dual LP gap < 1e-12; full 2^n multivariate LP agrees with Minsky-Papert symmetrization to 5.55e-16 across n=4,5,6): for {0,1}-valued OR_n (eps <= 1/3), exact deg_{1/3}(OR_n) = [(4, 2), (9, 2), (10, 2), (16, 3), (25, 4), (36, 4), (49, 5), (64, 6)] tracking arccosh(2)/2*sqrt(n) ≈ 0.6585*sqrt(n) (notably at n=9, d=2 achieves exact eps=8/25=0.320 < 1/3, hitting tight 1/3 at n=10 before jumping to d=3 at n=11, while {-1,+1} eps<=1/3 gives d=[2, 4, 4, 5, 6, 7, 8, 10] tracking 1.1462*sqrt(n)), certifying Beals et al. Q(OR_n) = Omega(sqrt(n)); meanwhile PARITY_n has exact eps*(n,n-1) = 0.500000 across n=4,6,8,10, proving deg_{1/3}(PARITY_n) = n identically.'
+  revisited_nodes: *id018
+- id: H-196
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 18] Super-1.5x Log-Rank & Query/Degree Separation via Kushilevitz''s K_6 Gadget & Block Composition (Answering Q-W18-1 Part 1): Kushilevitz''s n=6 RP^2 function K_6 achieves exact deg_R=3, D=s=6 (exponent log_3(6) ≈ 1.6309 > 1.50), flat 16-sparse Fourier spectrum (rank_R(S_{K_6 o XOR})=16, rank_R(M_{K_6 o XOR})=17, rank_R(M_{K_6 o AND})=31), and under 2-fold block composition breaks well past Wave 13''s 1.500 ratio.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: '100% confirmed: Kushilevitz''s n=6 RP^2 function K_6 has exact deg_R=3, s=bs=C=D=6 (exact exponent log_3(6)=1.6309 > 1.50) and an exact flat 16-term Fourier spectrum (6 linear + 10 cubic), giving dual-prime exact rank_R(S_{K_6 o XOR})=16 (log2=4.0), rank_R(M_{K_6 o XOR})=17, and rank_R(M_{K_6 o AND})=31 with exact 64=8x8 max monochromatic rectangle (chi >= 64, D_mono >= 6) and exact UDISJ_6 submatrix + size-32 verified 0-fooling set; 2-fold composition K_6^{\circ 2} (36 vars) jumps strictly past 1.50x to s_0/log2(rank_S) = 36/15.325 = 2.349x (and 36/18.254 = 1.972x for AND-lift), reaching 7.30x at k=4.'
+  revisited_nodes: *id018
+- id: H-197
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 18] Higher-Order Differential Cube Attack & Exact GF(2) ANF Degree on 1..6-Round Quadratic Feistel (Answering Q-W18-1 Part 2): On 10-bit (5+5) r-round Feistel networks with degree-2 round functions, exact Mobius ANF degree separates r=1,2,3 (sub-maximal degree) from random via live higher-order cube differential tests, while r=4,6 saturate full random degree.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: 'Surprising twist (Boura-Canteaut half-block degree cap + permutation parity ceiling!): Instead of naive 2^r growth (2,4,8,10), 5+5-bit quadratic Feistel grows strictly as exact r=1 (deg=2, 3-cube=0%), r=2 (deg<=4, 5-cube=0%), r=3 (deg=6, 7-cube=0%!), and EVEN r=4 stays strictly capped at deg=8 (9-cube=0.0% across all 200 tests vs Random 53.0%!), so higher-order 9-cube differentials STILL 100% CRACK r=4 where ALL FOUR of Wave 13''s natural distinguishers fail completely (max |z|=0.597)! Only at r=5 and r=6 does Feistel saturate the exact bijective permutation degree ceiling n-1=9 (9-cube nonzero=40.0% at r=5, 56.5% at r=6).'
+  revisited_nodes: *id018
+- id: H-198
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 18] 3-Party Number-On-Forehead GIP_3 vs. XOR_3 BNS Cube-Averaging Box Norm & Additive Gowers U^3 Discrepancy (n = 2, 3, 4): Across exact 2^{3n} 3-party sign tensors (up to 4,096 entries at n=4), XOR_3 attains exact BNS box^3 norm and Gowers U^3 norm = 1.000 (admitting a verified 2-bit O(1) NOF protocol), whereas GIP_3 decays exponentially as exact (3/4)^{n/8} with exponentially decaying Gowers U^3 norm.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: '100% confirmed (O(N^4) BNS box^3 contraction matches brute-force 6-loop to 0.00e+00): XOR_3 attains exact ||F||_{box^3} = ||F||_{U^3} = 1.000000 across n=2,3,4 with a verified 2-bit NOF protocol on all 4,096/4,096 triples at n=4; in contrast, GIP_3 matches exact BNS exponential decay (3/4)^{n/8} to <1e-12 (0.93060 -> 0.89773 -> 0.86603 at n=2,3,4, and additive Gowers U^3 decays 0.765704 -> 0.670025), certifying linear 3-party NOF complexity Omega(n).'
+  revisited_nodes: *id018
+- id: H-199
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 18] Bonami-Beckner Hypercontractivity ||T_{1/sqrt(3)} f||_4 <= ||f||_2 & Borell Majority-is-Stablest at n = 10, 12: Across 8 canonical Boolean functions (+ Constant_1 & balanced MAJ_{n-1}) via exact 2^n-point FWHT at n=10,12, ||T_{1/sqrt(3)} f||_4 / ||f||_2 <= 1.000 holds on 100% (both {-1,+1} and {0,1}), and balanced MAJ converges monotonically to Borell''s 2/pi*arcsin(rho) curve with ONLY high-influence Dictator (max_inf=1.0) exceeding it among balanced functions.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: '100% confirmed across all 20 function evaluations (n=10, 12; exact FWHT): Bonami-Beckner ||T_{1/sqrt(3)} f||_4 / ||f||_2 <= 1.000 holds on 100% in both {-1,+1} and {0,1} encodings (tight 1.000000 on Constant_1, 0.577350 on Dictator, 0.600041 on MAJ_12, 0.001372 on PARITY_12, 0.828212 on {0,1} AND_3); for Borell''s curve (2/pi*arcsin(0.5)=0.3333, arcsin(0.8)=0.5903), balanced MAJ_{5,7,9,11} converges monotonically from above (Stab_0.5: 0.3755->0.3510, Stab_0.8: 0.6886->0.6371), beating Tribes, Bent, Random, & PARITY, while ONLY high-influence Dictator (max_inf=1.0, Stab_0.5=0.5000, Stab_0.8=0.8000) exceeds MAJ.'
+  revisited_nodes: *id018
+- id: H-200
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 18] Exact Monotone Span Programs over GF(2), GF(3) & GF(5)/GF(7) — ST-CONN(K_4), MAJ_5 & Threshold_3^6 + Field-Size Obstruction: Explicit Monotone Span Programs verified on 100% of all 2^m inputs via exact modular Gaussian elimination achieve mSP(ST-CONN(K_4)) <= 6 over GF(2) and GF(3), and mSP(MAJ_5) <= 5 (testing finite-field dependence across GF(2), GF(3), and GF(5)).'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: 'Surprising finite-field separation (100% of all 9 MSPs exhaustively verified across 100% of 2^m inputs): ST-CONN(K_4) achieves exact linear size mSP=6 over BOTH GF(2) and GF(3) (and GF(5)) via graph incidence matrices (vs superlinear monotone formula size); HOWEVER, for MAJ_5, exhaustive PG(2,q) check proves NO size-5 MSP exists over GF(2) or GF(3) (max projective arc = 4 < 6), so mSP_{GF(5)}(MAJ_5) = 5 (Vandermonde MDS) and mSP_{GF(7)}(T_3^6) = 6, whereas over GF(2) and GF(3) companion-matrix field extensions (F_4, F_8, F_9) give verified size 10 for MAJ_5 (still beating its 17-leaf monotone formula!), and size 12 (GF(3)) / 18 (GF(2)) for Threshold_3^6.'
+  revisited_nodes: *id018
+- id: H-201
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 18] Exact 6-Measure Query Complexity Zoo & Snir''s Randomized Speedup on NAND_4 / NAND_8 via Exact Yao Minimax LP: Across 8 extremal functions, exact (D, C, s, bs, deg_R, fbs) obeys s <= bs <= fbs <= C <= D and deg_R <= D on 100%, exact Yao Minimax LP certifies R_0(NAND_4) = 3.0 < 4 = D(NAND_4) with zero primal-dual gap, and depth-3 NAND_8 randomized evaluation strictly beats D = 8.'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: '100% confirmed across all 8 extremal functions (s <= bs <= fbs <= C <= D & Huang s >= sqrt(deg_R) hold on 8/8, with Rubinstein_8 showing strict bs=5 > s=4 and NAND_4 showing deg_R=4 > R_0=3.0 > bs=2): exact Yao Minimax LP over all 24 non-dominated minimal decision trees for NAND_4 proves R_0(NAND_4) = 3.000000 < 4 = D(NAND_4) with duality gap 0.00e+00 (certified by uniform hard distribution over the 4 inputs {0101,0110,1001,1010}); and exact DP on all 256 inputs of depth-3 NAND_8 gives worst-case R_0 <= 5.5000 < 8 (tracking Snir''s ((1+sqrt(33))/4)^3 ≈ 4.794).'
+  revisited_nodes: *id018
+- id: H-202
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 18] Razborov-Smolensky GF(2) Polynomial-Method Dimension Witness on MOD_3 vs. PARITY Across n = 6, 8, 10, 12: For n=6,8,10,12 and d=1,2,3 (plus half-degree d=n/2), exact GF(2) subspace dimension dim(Span{f*m: deg<=d} + V_{<=d}) strictly separates MOD_3 (achieving 100% full doubling at n=10,12 d<=3 and >90% ambient space saturation at d=n/2) from PARITY (which adds exactly C(n-1, d) dimensions).'
+  experiment: data/campaign_200/wave_18.json (Deep Circuit Lower Bounds, Approximate Degree, Hypercontractivity, Monotone Span Programs, NOF Discrepancy, Query Complexity & Wave 13 Follow-Ups)
+  outcome_summary: '100% confirmed across all 15 (n, d) exact GF(2) rank evaluations: PARITY obeys the exact closed-form algebraic collapse dim(W_d(PARITY)) - dim(V_{<=d}) = C(n-1, d) identically on 100% of cases, whereas MOD_3 has ZERO low-degree annihilators — achieving 100% full doubling dim(W_d) = 2*dim(V_{<=d}) across all d=1,2,3 at n=10 (22, 112, 352) and n=12 (26, 158, 598 vs PARITY 464), and saturating 59/64 (92.2%), 248/256 (96.9%), and 979/1024 (95.6%) of the entire ambient F_2^{2^n} space at d=n/2 — directly witnessing the algebraic engine of Smolensky''s MOD_3 not in AC^0[2] proof.'
+  revisited_nodes: *id018
+- id: H-203
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Exponential Lemke-Howson Pivot Path: Savani-von Stengel Dual-Cyclic Polytope Games: Exact rational Savani-von Stengel dual-cyclic polytope bimatrix games (d = 2, 4, 6, 8) force exponentially growing Lemke-Howson pivot paths (matching F_{3d/2+2} - 1 ~ phi^{3d/2}) even in the best case across all 2d starting labels, with 100% exact Fraction 0/1 regret, dwarfing generic random games of the same dimensions.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: Exact Fraction Lemke-Howson verified 0/1 regret on 100% of Savani-von Stengel and random runs. Max pivot counts hit exact Savani-von Stengel Fibonacci numbers F_{3d/2+2} - 1: [4, 20, 88, 376] (min pivots also grew exponentially: [4, 8, 16, 40]), fitting base 2.1288^d (theory phi^{3/2} = 2.0582^d). At d=8, Savani-von Stengel takes up to 376 pivots (51.2x longer than generic random 8x8 games at mean 7.35 pivots).'
+  revisited_nodes: &id019
+  - lp-ilp-barrier
+  - phase-transition
+  - walksat-godsil-randomness
+- id: H-204
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] 3D Sperner''s Lemma PPAD Tetrahedral Path-Following & Odd-Parity Verification (N = 3..6): On 100% of valid 4-color 3D Freudenthal triangulations (6 N^3 tetrahedra, N = 3, 4, 5, 6), total panchromatic {0,1,2,3} count is strictly odd and 3D PPAD {0,1,2}-facet path-following terminates at a verified panchromatic tetrahedron with 0 cycles, while adversarial 3D boustrophedon colorings force systematically longer multi-layer paths (>= 5x at N = 6).'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: Across all 28 3D Freudenthal cubes (up to N=6 -> 1,296 tetrahedra), 100% exhibited odd total panchromatic count and 0-cycle verified PPAD termination. At N=6, random walks averaged 2.667 tetrahedral pivots vs. 91 pivots on the adversarial 3D snake coloring (34.12x longer, panchromatic total=1).'
+  revisited_nodes: *id019
+- id: H-205
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Matrix-Free Sparse Lanczos Adiabatic Gap Exponential Decay (n = 6..12) & Roland-Cerf Speedup: Matrix-free O(n 2^n) Lanczos up to 4096x4096 (n=12) resolves exact exponential gap collapse Delta_min(n) ~ c * 2^{-gamma n} (R^2 > 0.995) on 2-valley 3-CNF traps, and Roland-Cerf local-adiabatic scheduling achieves exact quadratic speedup T_local ~ O(1/Delta_min) yet STILL grows exponentially in n.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: Matrix-free Lanczos (dense n=8 parity err 0.00e+00, all residuals < 1e-9) measured exact exponential gap collapse across n=6,8,10,12: Delta_min = [0.0168235, 0.0019587, 0.000184, 1.45e-05] (2^{-1.697 n}, R^2=0.99864). Roland-Cerf T_local*Delta_min stayed O(1) ([1.6209, 1.3671, 1.2516, 1.1881]), delivering 57858x quadratic speedup at n=12 while T_local STILL grew exponentially (~2^{+1.623 n}). Wave 14''s unmodified O(n^3)-clause trap collapsed even faster (super-exponentially: 6.31e-04 -> 2.97e-07 -> 3.33e-11).'
+  revisited_nodes: *id019
+- id: H-206
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Exact Unitary Statevector QAOA (p = 1, 2, 3) vs. Goemans-Williamson SDP on Max-Cut: Exact unitary statevector QAOA (unitarity err < 1e-12) with exact adjoint-gradient BFGS monotonically improves <H_C>/OPT across p = 1 -> 2 -> 3 on 100% of test graphs (C_5, K_5, C_7, 3-regular n = 6, 8, 10), exceeding 0.90 mean ratio by p = 3.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: Exact unitary statevector QAOA (max unitarity error 1.78e-15) monotonically improved <H_C>/OPT on 6/6 graphs: mean ratio 0.8741 (p=1) -> 0.9462 (p=2) -> 0.9751 (p=3), compared against Goemans-Williamson analytic rounding mean 0.9832 (QAOA p=3 matched/beat GW rounding on 3/6 graphs).'
+  revisited_nodes: *id019
+- id: H-207
+  date: '2026-11-25'
+  status: surprising_twist
+  hypothesis: '[Wave 19] Degree-4 (& Degree-6) Sum-of-Squares / Lasserre Tightening vs. Degree-2 GW SDP: Degree-4 Lasserre/SoS moment-matrix SDP (1+n+C(n,2) variables, exact Boolean x_i^2=1) closes the Degree-2 GW integrality gap completely to exact OPT on C_5 (4.5225->4), K_5 (6.25->6), and C_7 (6.6534->6).'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'SURPRISING_TWIST (Laurent 2003 Theorem verified live!): On odd cycles C_5 (16x16) and C_7 (29x29), primal-dual certified SoS-4 completely closes the GW-2 integrality gap (C_5: 4.522542 -> 4.0 = OPT 4; C_7: 6.653391 -> 6.0 = OPT 6; gaps < 1e-8). HOWEVER, on K_5 (OPT=6), SoS-4 remains RIGOROUSLY stuck at 6.25 (primal-dual gap 1.73e-11) — confirming Laurent (2003)''s theorem that K_{2k+1} requires Lasserre rank k+1=3: indeed SoS-6 (26x26) immediately closes K_5 to 6.0 = exact OPT 6!'
+  revisited_nodes: *id019
+- id: H-208
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Planted Noisy 3-XOR / Hastad Completeness-Soundness Cliff (eps = 0.0 -> 0.50): On planted 3-XOR (n=14, m=112, alpha=8), GF(2) Gaussian elimination achieves 100% exact recovery at eps=0 (in P) yet collapses to 0% consistency for ALL eps > 0, while exact brute-force OPT recovers the planted secret at low noise and tracks 1 - eps toward the Hastad 1/2 random-assignment floor as eps -> 0.50.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: Sharp P-to-NP-hard cliff mapped cleanly across eps=0.0..0.50: GF(2) Gaussian elimination recovered 100% of planted secrets at eps=0.0, then dropped instantly to 0% consistency for all eps >= 0.05! Exact OPT/m tracked 1-eps ([1.0, 0.94286, 0.89107, 0.78929, 0.69286, 0.68571]) with 100% planted Hamming recovery at eps=0.05, whereas WalkSAT achieved ratio [1.0, 1.0, 1.0, 1.0, 0.997, 1.0] across the noise cliff.'
+  revisited_nodes: *id019
+- id: H-209
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Sherali-Adams LP Hierarchy (Level 1 -> 2 -> 3) Monotonic Tightening on C_5, K_4, K_5: Exact primal-dual verified Sherali-Adams LPs monotonically tighten toward exact OPT: K_5 IndSet 2.5 -> 1.6667 -> 1.25, K_4 IndSet 2.0 -> 1.3333 -> 1.0, C_5 IndSet 2.5 -> 2.0, C_5 Max-Cut 5.0 -> 4.0, and K_5 Max-Cut 10.0 -> 6.6667 -> 6.0.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: 100% of Sherali-Adams LPs passed exact primal-dual verification (duality gap < 1e-6). IndSet tightened monotonically: K_5 2.5 -> 1.666667 -> 1.25 (OPT=1), K_4 2.0 -> 1.333333 -> 1.0 (OPT=1), C_5 2.5 -> 2.0 (OPT=2). Max-Cut tightened: C_5 5.0 -> 4.0 (OPT=4), K_5 10.0 (k=2) -> 6.6667 (k=3,4 parity plateau) -> 6.0 (k=5, OPT=6).'
+  revisited_nodes: *id019
+- id: H-210
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Fine-Grained P: 3-Clique & 4-Clique Matrix-Multiplication Speedup & Sparsity Crossover: Algebraic matrix-multiplication reductions (tr(A^3)/6 for 3-Clique and sum_v tr(B_v^3)/6 for 4-Clique) maintain 100% exact count parity with combinatorial enumeration across G(n, p) (n = 40..200), accelerating 3-Clique at p=0.15 and dominating BOTH 3-Clique (> 10x) and 4-Clique (> 4x) above the density crossover (p=0.40).'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: 100% exact count parity verified across all 24 Erdős-Rényi graphs (n=40..200, p=0.15 & p=0.40). At sparse p=0.15 (n=200), tr(A^3)/6 ran 9.7x faster for 3-Clique while tiny ~15-vertex neighborhoods made adjacency intersection competitive for 4-Clique (0.64x); at denser p=0.40 (n=200, ~275k 4-cliques), algebraic matmul delivered 36.4x speedup for 3-Clique and 4.8x speedup for 4-Clique!'
+  revisited_nodes: *id019
+- id: H-211
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] Exact Unitary Statevector Bernstein-Vazirani & Simon''s Period-Finding Exponential Separation: Exact unitary statevector simulations (unitarity err < 1e-12) achieve 100% exact recovery in 1 query (Bernstein-Vazirani vs. n classical) and O(n) queries (Simon''s algorithm + GF(2) nullspace vs. Theta(2^{n/2}) classical birthday queries) across n = 6..12.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: Exact unitary statevector simulation (max norm err 1.55e-15) achieved 100% secret recovery on Bernstein-Vazirani (1 quantum vs n=6,8,10 classical queries) and 100% period recovery on Simon''s algorithm across n=6,8,10,12: quantum mean queries [6.4, 8.4, 10.9, 13.4] (linear ~n+1.6) vs. classical birthday [10.6, 23.6, 46.7, 75.8] (exponential Theta(2^{n/2})), reaching 5.66x query separation at n=12!'
+  revisited_nodes: *id019
+- id: H-212
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 19] GMW Interactive Zero-Knowledge 3-Coloring Soundness Decay & AMS F_2 4-Wise Independent Sketch: (a) GMW 3-Coloring ZK achieves 1.000 completeness on 3-colorable graphs (C_6, Petersen, random n=12) while soundness error on 4-chromatic K_4 and W_5 decays as (1 - 1/|E|)^t across t = 1..4|E|; (b) 4-wise independent polynomial-hash AMS F_2 sketch achieves < 10% mean relative error at k = 256 on N = 50,000 Zipf & Uniform streams.'
+  experiment: data/campaign_200/wave_19.json (Deep Optimization, SoS-4/SoS-6 & Sherali-Adams Hierarchies, Exponential Lemke-Howson (Savani-von Stengel), 3D Sperner PPAD, Matrix-Free Lanczos Adiabatic Scaling & Roland-Cerf Speedup, Statevector QAOA, Planted Noisy 3-XOR Cliff, Fine-Grained P Clique Matmul, Bernstein-Vazirani & Simon Separation, and GMW ZK + AMS F_2 Sketch)
+  outcome_summary: 'CONFIRMED: (a) GMW ZK verified 1.000 completeness across C_6, Petersen, and random 3-colorable n=12, while cheating soundness on K_4 & W_5 closely tracked (1 - 1/|E|)^t (max deviation 0.0171, dropping to 0.011 on K_4 and 0.013 on W_5 at t=4|E|). (b) 4-wise independent AMS F_2 sketch (k=256, 2048 bytes) achieved mean relative error 5.49% on Zipf (14.57x compression) and 8.00% on Uniform (39.06x compression).'
+  revisited_nodes: *id019
+- id: H-213
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] Constructive Lean 4.14.0 Proof of Wave 11 H-125 Rank-14 Rectangular <2,2,4> Matmul: Formally prove `∀ A : Mat2, ∀ B : Mat2x4, rect224Fast14 A B = rect224Naive A B` constructively using our Wave 11 (H-125) exact `{-1, 0, +1}` rank-14 rectangular `<2, 2, 4>` scheme (`nnz = 82`, beating schoolbook 16) with zero sorry and zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: `PnpLab.rect224_fast14_correct` universally certifies our Wave 11 (H-125) exact `{-1, 0, +1}` rank-14 `<2, 2, 4>` rectangular matrix multiplication scheme (`nnz = 82`, 16 -> 14 muls) over all integer matrices; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: &id020
+  - lean-algebraic-reduction-cert
+  - lean-resolution-phase2
+  - vp-vs-vnp
+- id: H-214
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] Constructive Lean 4.14.0 Proof of Wave 16 H-180 Rank-18 Sym3 x Mat3 Scheme: Formally prove `∀ S : Sym3Mat, ∀ B : Mat3, sym3Mat3Fast18 S B = mul3Naive (sym3MatToMat3 S) B` constructively using our Wave 16 (H-180) exact `{-1, 0, +1}` rank-18 `Sym3 x Mat3` scheme (`nnz = 96`, beating schoolbook 27 by 9 and Laderman 23 by 5) with zero sorry and zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: `PnpLab.sym3_mat3_fast18_correct` universally certifies our Wave 16 (H-180) breakthrough exact `{-1, 0, +1}` rank-18 `Sym3 x Mat3` scheme (`nnz = 96`, saving 9 muls vs schoolbook and 5 vs Laderman); axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id020
+- id: H-215
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] Constructive Lean 4.14.0 Proof of Wave 16 H-180 Exact-Q Rank-19 3x3 Jordan Anti-Commutator: Formally prove `∀ A B : Mat3, jordan3Fast19Scaled A B = scale3 4 (jordan3Naive A B)` constructively via exact polarization-quadruple decomposition for our Wave 16 (H-180) rank-19 3x3 Jordan anti-commutator (`4*(AB+BA)`, beating general 3x3 matmul 23 by 4 muls) with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: `PnpLab.jordan3_fast19_scaled_correct` universally certifies our Wave 16 (H-180) rank-19 exact-Q 3x3 Jordan anti-commutator `4 * (AB + BA)` (`U = V in {-1, 0, +1}`, `W_scaled in Z`, `nnz = 297`, beating general 3x3 rank 23 by 4 muls) via 4 exact polarization-quadruple lemmas; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id020
+- id: H-216
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] Constructive Lean 4.14.0 Proof of Wave 16 H-179 Characteristic-2 Rank Separation on Skew3 x Skew3: Formally certify: (1) our Wave 16 exact 8-product `GF(2)` scheme matches naive `Skew3 x Skew3` mod 2 on all 64 inputs (`skew3_char2_rank8_correct`), (2) over `Int` the diagonal trace-relation matrix `[[-1,-1,0],[-1,0,-1],[0,-1,-1]]` has trivial kernel (`skew3_diag_linear_indep_int`, certifying full mode-3 rank 9 over `Z`/`Q`), and (3) over `GF(2)` `(true, true, true)` is a nonzero kernel vector yielding `Tr(AB) = 0 mod 2` (`skew3_diag_kernel_mod2`).'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: Proved `skew3_char2_rank8_correct` (0 axioms!), `skew3_diag_linear_indep_int` (`[propext, Quot.sound]`), and `skew3_diag_kernel_mod2` (0 axioms!), constructively formalizing Wave 16 H-179''s field-characteristic rank drop `9 -> 8` in `GF(2)`.'
+  revisited_nodes: *id020
+- id: H-217
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] Constructive Lean 4.14.0 Proof of 2x2 Cayley-Hamilton & Division-Free Berkowitz 3x3 Det: Formally prove two core `VP` algebraic complexity theorems universally for ALL integer matrices: (1) `cayley_hamilton_2x2` (`A^2 - tr(A)*A + det(A)*I = 0`) and (2) `berkowitz_det3_divfree` (`berkowitzDet3 A = det3Naive A` via Berkowitz''s 1984 Toeplitz chain `C_1 * (C_2 * C_3)` with ZERO division).'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: Proved both `PnpLab.cayley_hamilton_2x2` and `PnpLab.berkowitz_det3_divfree` universally over all integer matrices using strictly ring additions/multiplications (zero division); axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id020
+- id: H-218
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] General Constructive Lean 4.14.0 Soundness of Manthey-Heule-Biere BVA (Wave 17 H-185): For ANY `n`, CNF `F`, literal list `lits`, tail list `tails`, and fresh variable `v` not occurring in `F`, `lits`, or `tails`, prove constructively BOTH directions of equisatisfiability between `F ++ bvaBiclique lits tails` and `F ++ bvaReplacement v lits tails` with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: `PnpLab.bva_extension_equisat` proves BOTH directions of Manthey-Heule-Biere BVA equisatisfiability universally for arbitrary `n`, `F`, `lits`, `tails`, and fresh `v`, using decidable witness assignment `updateAssign a v (!lits.all (evalLit a))` — zero `Classical.choice`.'
+  revisited_nodes: *id020
+- id: H-219
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] General Constructive Lean 4.14.0 Soundness of Blocked Clause Elimination (BCE, Wave 17 H-191): Define `HasCompLit` and `IsBlockedClause` and prove constructively `(∃ a, evalCNF a (C :: F) = true) ↔ (∃ a, evalCNF a F = true)` for ANY `n`, CNF `F`, blocked clause `C`, and blocking literal `l` by explicitly constructing the single-variable flipped assignment `updateAssign a l.1 l.2`.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: `PnpLab.bce_elimination_equisat` proves universal BCE equisatisfiability for arbitrary `n`, `F`, `C`, `l` via constructive single-variable flip `updateAssign a l.1 l.2` — zero `Classical.choice`.'
+  revisited_nodes: *id020
+- id: H-220
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] General ∀ n : Nat Constructive Lean 4.14.0 Proof of Bernstein-Vazirani Walsh-Hadamard Orthogonality: Define `bitDot (n s x : Nat) : Bool` and `walshSum (n s t : Nat) : Int`, and prove constructively by induction on `∀ n : Nat` that for ALL `s, t < 2^n`, `walshSum n s t = if s = t then (2^n : Int) else 0` (exact core of H-211) with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: `PnpLab.bv_walsh_orthogonality` proves `walshSum n s t = if s = t then 2^n else 0` universally for ALL `n : Nat` and ALL `s, t < 2^n` by constructive hypercube-splitting induction; axioms strictly `[propext, Quot.sound]`.'
+  revisited_nodes: *id020
+- id: H-221
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] General ∀ n : Nat Graph Handshaking Lemma (PPAD/Sperner) & Tropical (min, +) Non-Cancellativity: Prove constructively by induction on `∀ n : Nat` for ANY simple undirected graph (`adj i j = adj j i`, `adj i i = false`) both `handshaking_sum_even` (`sumDeg adj n % 2 = 0`) and `odd_degree_count_even` (`countOddDeg adj n % 2 = 0`), plus Tropical `(min, +)` `minplus_noncancellative` and `minplus_distrib`.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: Proved universal `handshaking_sum_even`, `odd_degree_count_even`, `minplus_noncancellative` (0 axioms!), and `minplus_distrib` constructively; axioms strictly `⊆ {propext, Quot.sound}`.'
+  revisited_nodes: *id020
+- id: H-222
+  date: '2026-11-25'
+  status: confirmed
+  hypothesis: '[Wave 20] Live Lean 4.14.0 Kernel UNSAT Certification of W(2; 3, 4) = 18 & Schur(3, 14) (S_3-Sym): Generate compact backward-BFS trimmed Resolution refutations for Van der Waerden `W(2; 3, 4) = 18` (18 vars, 117 clauses, 155 steps via `c_cdcl` + H-190 trimming) and `Schur(3, 14)` with `S_3` symmetry breaking (42 vars, 219 clauses, 247 trimmed steps), and kernel-certify both full UNSAT theorems via `checkRevTrace_sound` + `by decide` with zero Classical.choice.'
+  experiment: 'data/campaign_200/wave_20.json (Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT))'
+  outcome_summary: 'CONFIRMED: Both full combinatorial UNSAT theorems compiled and kernel-verified via `checkRevTrace_sound` + chunked `by decide` + `unsat_of_selectChunked` with axioms `[propext, Quot.sound]`: `vdw_3_4_18_unsat` (18 vars, 117 clauses, 78 core, 155 steps) and `schur3_14_sym_unsat` (42 vars, 219 clauses, 77 core, 247 steps).'
+  revisited_nodes: *id020

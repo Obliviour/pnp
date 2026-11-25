@@ -18,6 +18,8 @@ import PnpLab.NextFrontiers
 import PnpLab.CertifiedExtResPHP2
 import PnpLab.LadermanFastCert
 import PnpLab.CampaignTheorems
+import PnpLab.Campaign2Part1
+import PnpLab.Campaign2Part2
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -120,4 +122,45 @@ import PnpLab.CampaignTheorems
 #print axioms PnpLab.gt4_unsat
 #print axioms PnpLab.schur2_5_unsat
 #print axioms PnpLab.php3_rev_unsat
+#print axioms PnpLab.quat_fast8_unit_correct
+#print axioms PnpLab.connected147_3x3_correct
+#print axioms PnpLab.sym3_fast15_correct
+#print axioms PnpLab.comm3_fast20_correct
+#print axioms PnpLab.huangEntry_symm
+#print axioms PnpLab.huangEntry_sq_eq_n_id
+#print axioms PnpLab.fooling_set_rect_at_most_one
+#print axioms PnpLab.fooling_set_cover_lower_bound
+#print axioms PnpLab.sperner1d_parity
+#print axioms PnpLab.sperner1d_exists
+#print axioms PnpLab.clause3_distinct_sat_count_eq_7
+#print axioms PnpLab.exists_ge_of_sum_ge
+#print axioms PnpLab.clause3_sat_count_eq_7
+#print axioms PnpLab.exists_assignment_seven_eighths
+#print axioms PnpLab.mod3_e2_resonance_layers
+#print axioms PnpLab.mod3_e2_agree_n8_eq_219
+#print axioms PnpLab.mod3_n6_nonsym_beats_sym
+#print axioms PnpLab.ramsey_k6_unsat
+#print axioms PnpLab.vdw_3_3_9_unsat
+#print axioms PnpLab.mutilated4_unsat
+#print axioms PnpLab.gt5_unsat
+#print axioms PnpLab.rect224_fast14_correct
+#print axioms PnpLab.sym3_mat3_fast18_correct
+#print axioms PnpLab.jordan3_fast19_scaled_correct
+#print axioms PnpLab.skew3_char2_rank8_correct
+#print axioms PnpLab.skew3_diag_linear_indep_int
+#print axioms PnpLab.skew3_diag_kernel_mod2
+#print axioms PnpLab.cayley_hamilton_2x2
+#print axioms PnpLab.berkowitz_det3_divfree
+#print axioms PnpLab.bva_extension_equisat
+#print axioms PnpLab.bce_elimination_equisat
+#print axioms PnpLab.bv_walsh_orthogonality
+#print axioms PnpLab.handshaking_sum_even
+#print axioms PnpLab.odd_degree_count_even
+#print axioms PnpLab.minplus_noncancellative
+#print axioms PnpLab.minplus_distrib
+#print axioms PnpLab.checkRevTraceAux_append
+#print axioms PnpLab.unsat_of_selectChunked
+#print axioms PnpLab.vdw_3_4_18_unsat
+#print axioms PnpLab.schur3_14_sym_unsat
+
 

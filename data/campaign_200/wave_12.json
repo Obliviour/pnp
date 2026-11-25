@@ -1,0 +1,1580 @@
+{
+  "wave": "wave_12",
+  "campaign": "campaign_200",
+  "title": "Compiled C99 (-O3) 1-UIP CDCL + Proof Logger, Hard Combinatorial SAT Frontiers (Ramsey/VdW/Schur/PHP), Automated Cube Mining, CDCL(+) Reason Learning & Res(2)",
+  "hypothesis_range": "H-133 .. H-142",
+  "generated_at_utc": "2026-11-25T14:09:10.090341+00:00",
+  "total_elapsed_s": 29.6337,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "partial": 2,
+    "confirmed": 6,
+    "refuted": 1,
+    "surprising_twist": 1
+  },
+  "all_sat_witnesses_verified": true,
+  "all_resolution_traces_verified": true,
+  "all_res2_proofs_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-133",
+      "title": "C99 -O3 1-UIP CDCL Parity & Speedup Benchmark vs. Python CDCL on PHP_6, PHP_7, and n=120/150 3-SAT",
+      "hypothesis": "Compiled C99 -O3 2-WL 1-UIP CDCL achieves 100% (50/50) parity vs. Python solve_cdcl & solve_matmul, >= 30x wall-clock speedup on PHP_6/PHP_7/n=120..150 random 3-SAT, and 100% verify_resolution_trace-certified UNSAT proofs.",
+      "status": "partial",
+      "metrics": {
+        "parity_matches": 50,
+        "parity_total": 50,
+        "sat_witnesses_verified": 35,
+        "unsat_proofs_verified": 15,
+        "php_benchmarks": [
+          {
+            "instance": "PHP_6",
+            "n_vars": 42,
+            "n_clauses": 133,
+            "py_cdcl_ms": 183.777,
+            "py_cdcl_conflicts": 723,
+            "c_fast_ms": 8.3402,
+            "c_fast_total_ms": 8.4961,
+            "c_fast_conflicts": 974,
+            "c_proof_ms": 7.5456,
+            "c_proof_conflicts": 820,
+            "c_proof_steps": 5932,
+            "c_proof_verified": true,
+            "speedup_fast_x": 22.04,
+            "speedup_total_x": 21.63
+          },
+          {
+            "instance": "PHP_7",
+            "n_vars": 56,
+            "n_clauses": 204,
+            "py_cdcl_ms": 8258.034,
+            "py_cdcl_conflicts": 6135,
+            "c_fast_ms": 122.2679,
+            "c_fast_total_ms": 122.5017,
+            "c_fast_conflicts": 7086,
+            "c_proof_ms": 238.3125,
+            "c_proof_conflicts": 8114,
+            "c_proof_steps": 67692,
+            "c_proof_verified": true,
+            "speedup_fast_x": 67.54,
+            "speedup_total_x": 67.41
+          }
+        ],
+        "random_3sat_benchmarks": [
+          {
+            "n_vars": 120,
+            "seed": 14550,
+            "result": "UNSAT",
+            "py_cdcl_ms": 227.495,
+            "py_cdcl_conflicts": 1071,
+            "c_fast_ms": 11.5881,
+            "c_fast_conflicts": 1217,
+            "speedup_x": 19.63,
+            "proof_steps": 13472,
+            "proof_verified": true
+          },
+          {
+            "n_vars": 120,
+            "seed": 14551,
+            "result": "UNSAT",
+            "py_cdcl_ms": 171.526,
+            "py_cdcl_conflicts": 921,
+            "c_fast_ms": 7.4545,
+            "c_fast_conflicts": 1010,
+            "speedup_x": 23.01,
+            "proof_steps": 11793,
+            "proof_verified": true
+          },
+          {
+            "n_vars": 120,
+            "seed": 14552,
+            "result": "SAT",
+            "py_cdcl_ms": 73.137,
+            "py_cdcl_conflicts": 420,
+            "c_fast_ms": 2.7847,
+            "c_fast_conflicts": 439,
+            "speedup_x": 26.26,
+            "proof_steps": null,
+            "proof_verified": null
+          },
+          {
+            "n_vars": 120,
+            "seed": 14553,
+            "result": "SAT",
+            "py_cdcl_ms": 129.918,
+            "py_cdcl_conflicts": 685,
+            "c_fast_ms": 4.2623,
+            "c_fast_conflicts": 626,
+            "speedup_x": 30.48,
+            "proof_steps": null,
+            "proof_verified": null
+          },
+          {
+            "n_vars": 120,
+            "seed": 14554,
+            "result": "SAT",
+            "py_cdcl_ms": 4.792,
+            "py_cdcl_conflicts": 17,
+            "c_fast_ms": 0.3252,
+            "c_fast_conflicts": 22,
+            "speedup_x": 14.73,
+            "proof_steps": null,
+            "proof_verified": null
+          },
+          {
+            "n_vars": 150,
+            "seed": 14850,
+            "result": "UNSAT",
+            "py_cdcl_ms": 904.914,
+            "py_cdcl_conflicts": 2811,
+            "c_fast_ms": 33.7351,
+            "c_fast_conflicts": 3242,
+            "speedup_x": 26.82,
+            "proof_steps": 33061,
+            "proof_verified": true
+          },
+          {
+            "n_vars": 150,
+            "seed": 14851,
+            "result": "SAT",
+            "py_cdcl_ms": 1561.833,
+            "py_cdcl_conflicts": 3951,
+            "c_fast_ms": 8.3232,
+            "c_fast_conflicts": 1038,
+            "speedup_x": 187.65,
+            "proof_steps": null,
+            "proof_verified": null
+          },
+          {
+            "n_vars": 150,
+            "seed": 14852,
+            "result": "SAT",
+            "py_cdcl_ms": 175.417,
+            "py_cdcl_conflicts": 791,
+            "c_fast_ms": 1.1655,
+            "c_fast_conflicts": 142,
+            "speedup_x": 150.51,
+            "proof_steps": null,
+            "proof_verified": null
+          },
+          {
+            "n_vars": 150,
+            "seed": 14853,
+            "result": "UNSAT",
+            "py_cdcl_ms": 212.518,
+            "py_cdcl_conflicts": 1004,
+            "c_fast_ms": 7.5398,
+            "c_fast_conflicts": 1041,
+            "speedup_x": 28.19,
+            "proof_steps": 14282,
+            "proof_verified": true
+          },
+          {
+            "n_vars": 150,
+            "seed": 14854,
+            "result": "UNSAT",
+            "py_cdcl_ms": 939.302,
+            "py_cdcl_conflicts": 2978,
+            "c_fast_ms": 32.7248,
+            "c_fast_conflicts": 3294,
+            "speedup_x": 28.7,
+            "proof_steps": 38398,
+            "proof_verified": true
+          }
+        ],
+        "php7_speedup_x": 67.54,
+        "n150_median_speedup_x": 28.7,
+        "overall_median_speedup_x": 27.51,
+        "overall_geomean_speedup_x": 36.07
+      },
+      "conclusion": "50/50 parity with Python CDCL & Matmul (100% SAT witnesses & UNSAT Resolution traces verified); PHP_7 runs in 122.2679 ms vs 8258.034 ms in Python (67.54x speedup), with 27.51x overall median speedup (36.07x geometric mean) and PHP_6/PHP_7 Resolution traces 100% verified.",
+      "elapsed_s": 16.8937
+    },
+    {
+      "id": "H-134",
+      "title": "Ramsey R(3, 4) = 9 Frontier \u2014 K_8 SAT Witness Discovery & K_9 UNSAT Star Symmetry Breaking",
+      "hypothesis": "C99 CDCL finds a verified K_8 R(3,4) 2-coloring in < 10 ms and refutes K_9 with S_8 star lex breaking >= 5x faster than naive K_9 (with verified Resolution proofs).",
+      "status": "confirmed",
+      "metrics": {
+        "k8_sat_controls": {
+          "naive": {
+            "n_vars": 28,
+            "n_clauses": 126,
+            "status": "SAT",
+            "c_solve_ms": 0.119,
+            "conflicts": 10,
+            "decisions": 30,
+            "red_edges": 11,
+            "blue_edges": 17,
+            "v0_red_degree": 3,
+            "semantic_verified": true
+          },
+          "s_star_lex": {
+            "n_vars": 28,
+            "n_clauses": 132,
+            "status": "SAT",
+            "c_solve_ms": 0.0642,
+            "conflicts": 3,
+            "decisions": 14,
+            "red_edges": 12,
+            "blue_edges": 16,
+            "v0_red_degree": 3,
+            "semantic_verified": true
+          },
+          "s_star_lex_deg": {
+            "n_vars": 28,
+            "n_clauses": 133,
+            "status": "SAT",
+            "c_solve_ms": 0.0493,
+            "conflicts": 3,
+            "decisions": 12,
+            "red_edges": 12,
+            "blue_edges": 16,
+            "v0_red_degree": 3,
+            "semantic_verified": true
+          }
+        },
+        "k9_unsat_results": {
+          "naive": {
+            "n_vars": 36,
+            "n_clauses": 210,
+            "status": "UNSAT",
+            "c_solve_ms": 161.0466,
+            "conflicts": 13508,
+            "decisions": 15665,
+            "proof_steps": 113491,
+            "proof_conflicts": 13735,
+            "proof_verified": true
+          },
+          "s_star_lex": {
+            "n_vars": 36,
+            "n_clauses": 217,
+            "status": "UNSAT",
+            "c_solve_ms": 0.7851,
+            "conflicts": 193,
+            "decisions": 257,
+            "proof_steps": 1651,
+            "proof_conflicts": 210,
+            "proof_verified": true
+          },
+          "s_star_lex_deg": {
+            "n_vars": 36,
+            "n_clauses": 218,
+            "status": "UNSAT",
+            "c_solve_ms": 0.8959,
+            "conflicts": 244,
+            "decisions": 285,
+            "proof_steps": 1790,
+            "proof_conflicts": 202,
+            "proof_verified": true
+          }
+        },
+        "s8_star_lex_conflict_reduction_x": 69.99,
+        "s8_star_lex_time_speedup_x": 205.13,
+        "s8_star_lex_proof_step_reduction_x": 68.74,
+        "s8_star_lex_deg_conflict_reduction_x": 55.36,
+        "s8_star_lex_deg_time_speedup_x": 179.76
+      },
+      "conclusion": "K_8 verified R(3,4) 2-coloring found in 0.119 ms naive (0.0642 ms with S_7 star lex); K_9 UNSAT conflicts dropped from 13508 (naive, 113491 Res steps) to 193 (S_8 star lex, 1651 Res steps \u2014 69.99x conflict / 205.13x time / 68.74x proof speedup), all Resolution traces 100% verified.",
+      "elapsed_s": 1.6903
+    },
+    {
+      "id": "H-135",
+      "title": "Van der Waerden W(2; 3, 6) = 32 \u2014 Blind 1-UIP Mirror-Pair Discovery on n=31 SAT vs. n=32 UNSAT",
+      "hypothesis": "C99 CDCL finds a verified W(2;3,6,31) coloring, mirror-pair reflection breaking beats naive n=32 UNSAT by >= 1.5x, and 3-AP dominance pulls the optimal mirror pair to the center [16, 17].",
+      "status": "partial",
+      "metrics": {
+        "n31_sat_controls": {
+          "naive": {
+            "n_clauses": 306,
+            "c_solve_ms": 0.1614,
+            "conflicts": 18,
+            "color1_count": 22,
+            "semantic_verified": true
+          },
+          "edge_mirror_1_31": {
+            "n_clauses": 307,
+            "c_solve_ms": 0.1455,
+            "conflicts": 18,
+            "color1_count": 22,
+            "semantic_verified": true
+          },
+          "center_mirror_15_17": {
+            "n_clauses": 307,
+            "c_solve_ms": 0.1362,
+            "conflicts": 18,
+            "color1_count": 22,
+            "semantic_verified": true
+          }
+        },
+        "n32_naive": {
+          "n_clauses": 327,
+          "conflicts": 189,
+          "c_solve_ms": 1.3554,
+          "proof_steps": 1489,
+          "proof_verified": true
+        },
+        "blind_uip_selected_pair": [
+          14,
+          19
+        ],
+        "blind_uip_top5_pairs": [
+          [
+            14,
+            19,
+            294
+          ],
+          [
+            16,
+            17,
+            266
+          ],
+          [
+            15,
+            18,
+            245
+          ],
+          [
+            13,
+            20,
+            215
+          ],
+          [
+            12,
+            21,
+            198
+          ]
+        ],
+        "blind_uip_conflicts": 137,
+        "blind_uip_speedup_x": 1.38,
+        "center_pair_16_17_conflicts": 158,
+        "center_pair_16_17_speedup_x": 1.2,
+        "best_mirror_pair": [
+          14,
+          19
+        ],
+        "best_mirror_conflicts": 137,
+        "best_mirror_speedup_x": 1.38,
+        "best_mirror_proof_steps": 1232,
+        "best_mirror_proof_verified": true,
+        "full_lex_reflection_n32": {
+          "n_vars": 47,
+          "conflicts": 193,
+          "c_solve_ms": 1.3999,
+          "speedup_vs_naive_x": 0.98,
+          "proof_steps": 1606,
+          "proof_verified": true
+        },
+        "all_16_mirror_pairs": [
+          {
+            "mirror_a": 1,
+            "mirror_b": 32,
+            "conflicts": 196,
+            "c_solve_ms": 0.8552,
+            "conflict_speedup_vs_naive_x": 0.96,
+            "uip_profile_weight": 1,
+            "ap3_degree": 15,
+            "ap6_degree": 6
+          },
+          {
+            "mirror_a": 2,
+            "mirror_b": 31,
+            "conflicts": 196,
+            "c_solve_ms": 0.8614,
+            "conflict_speedup_vs_naive_x": 0.96,
+            "uip_profile_weight": 2,
+            "ap3_degree": 16,
+            "ap6_degree": 7
+          },
+          {
+            "mirror_a": 3,
+            "mirror_b": 30,
+            "conflicts": 208,
+            "c_solve_ms": 0.8884,
+            "conflict_speedup_vs_naive_x": 0.91,
+            "uip_profile_weight": 4,
+            "ap3_degree": 17,
+            "ap6_degree": 8
+          },
+          {
+            "mirror_a": 4,
+            "mirror_b": 29,
+            "conflicts": 176,
+            "c_solve_ms": 0.7767,
+            "conflict_speedup_vs_naive_x": 1.07,
+            "uip_profile_weight": 7,
+            "ap3_degree": 18,
+            "ap6_degree": 10
+          },
+          {
+            "mirror_a": 5,
+            "mirror_b": 28,
+            "conflicts": 187,
+            "c_solve_ms": 0.8383,
+            "conflict_speedup_vs_naive_x": 1.01,
+            "uip_profile_weight": 11,
+            "ap3_degree": 19,
+            "ap6_degree": 13
+          },
+          {
+            "mirror_a": 6,
+            "mirror_b": 27,
+            "conflicts": 204,
+            "c_solve_ms": 0.9059,
+            "conflict_speedup_vs_naive_x": 0.93,
+            "uip_profile_weight": 24,
+            "ap3_degree": 20,
+            "ap6_degree": 15
+          },
+          {
+            "mirror_a": 7,
+            "mirror_b": 26,
+            "conflicts": 212,
+            "c_solve_ms": 0.9512,
+            "conflict_speedup_vs_naive_x": 0.89,
+            "uip_profile_weight": 28,
+            "ap3_degree": 21,
+            "ap6_degree": 18
+          },
+          {
+            "mirror_a": 8,
+            "mirror_b": 25,
+            "conflicts": 200,
+            "c_solve_ms": 0.8645,
+            "conflict_speedup_vs_naive_x": 0.94,
+            "uip_profile_weight": 39,
+            "ap3_degree": 22,
+            "ap6_degree": 17
+          },
+          {
+            "mirror_a": 9,
+            "mirror_b": 24,
+            "conflicts": 171,
+            "c_solve_ms": 0.7417,
+            "conflict_speedup_vs_naive_x": 1.11,
+            "uip_profile_weight": 30,
+            "ap3_degree": 23,
+            "ap6_degree": 18
+          },
+          {
+            "mirror_a": 10,
+            "mirror_b": 23,
+            "conflicts": 192,
+            "c_solve_ms": 0.8596,
+            "conflict_speedup_vs_naive_x": 0.98,
+            "uip_profile_weight": 62,
+            "ap3_degree": 24,
+            "ap6_degree": 19
+          },
+          {
+            "mirror_a": 11,
+            "mirror_b": 22,
+            "conflicts": 168,
+            "c_solve_ms": 0.7187,
+            "conflict_speedup_vs_naive_x": 1.12,
+            "uip_profile_weight": 102,
+            "ap3_degree": 25,
+            "ap6_degree": 21
+          },
+          {
+            "mirror_a": 12,
+            "mirror_b": 21,
+            "conflicts": 159,
+            "c_solve_ms": 0.713,
+            "conflict_speedup_vs_naive_x": 1.19,
+            "uip_profile_weight": 198,
+            "ap3_degree": 26,
+            "ap6_degree": 21
+          },
+          {
+            "mirror_a": 13,
+            "mirror_b": 20,
+            "conflicts": 185,
+            "c_solve_ms": 0.7863,
+            "conflict_speedup_vs_naive_x": 1.02,
+            "uip_profile_weight": 215,
+            "ap3_degree": 27,
+            "ap6_degree": 22
+          },
+          {
+            "mirror_a": 14,
+            "mirror_b": 19,
+            "conflicts": 137,
+            "c_solve_ms": 0.6063,
+            "conflict_speedup_vs_naive_x": 1.38,
+            "uip_profile_weight": 294,
+            "ap3_degree": 28,
+            "ap6_degree": 22
+          },
+          {
+            "mirror_a": 15,
+            "mirror_b": 18,
+            "conflicts": 151,
+            "c_solve_ms": 0.6738,
+            "conflict_speedup_vs_naive_x": 1.25,
+            "uip_profile_weight": 245,
+            "ap3_degree": 29,
+            "ap6_degree": 21
+          },
+          {
+            "mirror_a": 16,
+            "mirror_b": 17,
+            "conflicts": 158,
+            "c_solve_ms": 0.7082,
+            "conflict_speedup_vs_naive_x": 1.2,
+            "uip_profile_weight": 266,
+            "ap3_degree": 30,
+            "ap6_degree": 23
+          }
+        ]
+      },
+      "conclusion": "W(2;3,6,31) verified SAT in 0.1614 ms; naive n=32 UNSAT takes 189 conflicts (1.36 ms, 1489 verified Res steps). Best mirror pair is (14, 19) at 137 conflicts (1.38x speedup), center (16, 17) gives 158 (1.2x), blind 1-UIP picked (14, 19) giving 137 (1.38x), and full lex reflection gives 193 conflicts.",
+      "elapsed_s": 0.0746
+    },
+    {
+      "id": "H-136",
+      "title": "Asymmetric Van der Waerden W(2; 3, 7) = 46 & W(2; 4, 5) = 55 \u2014 C99 Certification of SAT/UNSAT Frontiers",
+      "hypothesis": "C99 CDCL certifies W(2; 3, 7, 45) SAT and refutes W(2; 3, 7, 46) UNSAT (plus tests W(2; 4, 5) = 55) in < 5s with verified reflection symmetry breaking.",
+      "status": "confirmed",
+      "metrics": {
+        "n45_sat_results": {
+          "naive": {
+            "n_vars": 45,
+            "n_clauses": 631,
+            "status": "SAT",
+            "conflicts": 455,
+            "c_solve_ms": 2.8436,
+            "semantic_verified": true
+          },
+          "center_mirror_22_24": {
+            "n_vars": 45,
+            "n_clauses": 632,
+            "status": "SAT",
+            "conflicts": 211,
+            "c_solve_ms": 1.2648,
+            "semantic_verified": true
+          },
+          "full_lex_reflection": {
+            "n_vars": 66,
+            "n_clauses": 695,
+            "status": "SAT",
+            "conflicts": 34,
+            "c_solve_ms": 0.336,
+            "semantic_verified": true
+          }
+        },
+        "n46_unsat_results": {
+          "naive": {
+            "n_vars": 46,
+            "n_clauses": 660,
+            "status": "UNSAT",
+            "conflicts": 683,
+            "decisions": 775,
+            "c_solve_ms": 4.4215
+          },
+          "edge_mirror_1_46": {
+            "n_vars": 46,
+            "n_clauses": 661,
+            "status": "UNSAT",
+            "conflicts": 699,
+            "decisions": 795,
+            "c_solve_ms": 4.4237
+          },
+          "center_mirror_23_24": {
+            "n_vars": 46,
+            "n_clauses": 661,
+            "status": "UNSAT",
+            "conflicts": 553,
+            "decisions": 635,
+            "c_solve_ms": 3.56
+          },
+          "full_lex_reflection": {
+            "n_vars": 68,
+            "n_clauses": 727,
+            "status": "UNSAT",
+            "conflicts": 703,
+            "decisions": 788,
+            "c_solve_ms": 4.6207
+          }
+        },
+        "best_n46_unsat_encoding": "center_mirror_23_24",
+        "reflection_conflict_speedup_x": 1.24,
+        "n46_proof_verification": {
+          "attempted": true,
+          "encoding": "center_mirror_23_24",
+          "status": "UNSAT",
+          "proof_steps": 4996,
+          "proof_verified": true,
+          "c_solve_ms": 5.8945
+        },
+        "w45_n54_sat": {
+          "n_vars": 54,
+          "n_clauses": 797,
+          "status": "SAT",
+          "conflicts": 144,
+          "c_solve_ms": 1.0707,
+          "semantic_verified": true
+        },
+        "w45_n55_unsat": {
+          "naive": {
+            "n_vars": 55,
+            "n_clauses": 828,
+            "status": "UNSAT",
+            "conflicts": 3238,
+            "c_solve_ms": 29.7654
+          },
+          "center_mirror_27_29": {
+            "n_vars": 55,
+            "n_clauses": 829,
+            "status": "UNSAT",
+            "conflicts": 2222,
+            "c_solve_ms": 18.7356
+          },
+          "full_lex_reflection": {
+            "n_vars": 81,
+            "n_clauses": 907,
+            "status": "UNSAT",
+            "conflicts": 3024,
+            "c_solve_ms": 28.6608
+          }
+        },
+        "w45_n55_proof_verification": {
+          "encoding": "center_mirror_27_29",
+          "status": "UNSAT",
+          "proof_steps": 17434,
+          "proof_verified": true,
+          "c_solve_ms": 29.842
+        }
+      },
+      "conclusion": "W(2;3,7,45) verified SAT in 2.8436 ms naive; W(2;3,7,46) refuted UNSAT in 3.56 ms (553 confl, 4996 verified Res steps). Bonus W(2;4,5)=55 ALSO certified in milliseconds: n=54 SAT in 1.07 ms, n=55 UNSAT in 18.7356 ms (2222 confl vs 3238 naive, 17434 verified Res steps).",
+      "elapsed_s": 0.374
+    },
+    {
+      "id": "H-137",
+      "title": "Schur S(4) = 44 Frontier \u2014 C99 CDCL with S_4 Lex Breaking on n = 25, 30, 35, 40, 44",
+      "hypothesis": "Valid S_4 first-use symmetry breaking lets C99 CDCL find verified sum-free 4-colorings up to n = 40 (and tests n = 44 within cap), beating naive baseline by >= 10x.",
+      "status": "confirmed",
+      "metrics": {
+        "conflict_cap": 400000,
+        "reached_n40_verified": true,
+        "reached_n44_verified": true,
+        "max_conflict_speedup_x": 16.0,
+        "frontier_rows": [
+          {
+            "n_max": 25,
+            "n_vars": 100,
+            "baseline_clauses": 649,
+            "sym_clauses": 851,
+            "baseline_status": "SAT",
+            "baseline_conflicts": 2,
+            "baseline_ms": 0.2311,
+            "baseline_verified": true,
+            "sym_status": "SAT",
+            "sym_conflicts": 1,
+            "sym_ms": 0.1788,
+            "sym_verified": true,
+            "sym_color_counts": {
+              "0": 3,
+              "1": 7,
+              "2": 9,
+              "3": 6
+            },
+            "conflict_speedup_x": 2.0,
+            "time_speedup_x": 1.29
+          },
+          {
+            "n_max": 30,
+            "n_vars": 120,
+            "baseline_clauses": 930,
+            "sym_clauses": 1172,
+            "baseline_status": "SAT",
+            "baseline_conflicts": 16,
+            "baseline_ms": 0.2502,
+            "baseline_verified": true,
+            "sym_status": "SAT",
+            "sym_conflicts": 1,
+            "sym_ms": 0.1983,
+            "sym_verified": true,
+            "sym_color_counts": {
+              "0": 4,
+              "1": 8,
+              "2": 12,
+              "3": 6
+            },
+            "conflict_speedup_x": 16.0,
+            "time_speedup_x": 1.26
+          },
+          {
+            "n_max": 35,
+            "n_vars": 140,
+            "baseline_clauses": 1259,
+            "sym_clauses": 1541,
+            "baseline_status": "SAT",
+            "baseline_conflicts": 16,
+            "baseline_ms": 0.275,
+            "baseline_verified": true,
+            "sym_status": "SAT",
+            "sym_conflicts": 3,
+            "sym_ms": 0.2621,
+            "sym_verified": true,
+            "sym_color_counts": {
+              "0": 7,
+              "1": 10,
+              "2": 10,
+              "3": 8
+            },
+            "conflict_speedup_x": 5.33,
+            "time_speedup_x": 1.05
+          },
+          {
+            "n_max": 40,
+            "n_vars": 160,
+            "baseline_clauses": 1640,
+            "sym_clauses": 1962,
+            "baseline_status": "SAT",
+            "baseline_conflicts": 46,
+            "baseline_ms": 0.4454,
+            "baseline_verified": true,
+            "sym_status": "SAT",
+            "sym_conflicts": 7,
+            "sym_ms": 0.2703,
+            "sym_verified": true,
+            "sym_color_counts": {
+              "0": 9,
+              "1": 10,
+              "2": 10,
+              "3": 11
+            },
+            "conflict_speedup_x": 6.57,
+            "time_speedup_x": 1.65
+          },
+          {
+            "n_max": 44,
+            "n_vars": 176,
+            "baseline_clauses": 1980,
+            "sym_clauses": 2334,
+            "baseline_status": "SAT",
+            "baseline_conflicts": 30227,
+            "baseline_ms": 420.951,
+            "baseline_verified": true,
+            "sym_status": "SAT",
+            "sym_conflicts": 1943,
+            "sym_ms": 17.5644,
+            "sym_verified": true,
+            "sym_color_counts": {
+              "0": 11,
+              "1": 11,
+              "2": 11,
+              "3": 11
+            },
+            "conflict_speedup_x": 15.56,
+            "time_speedup_x": 23.97
+          }
+        ]
+      },
+      "conclusion": "Verified sum-free 4-colorings found up to n=40 (0.2703 ms sym vs 0.4454 ms baseline, 6.57x conflict speedup) and n=44 sym=SAT (1943 confl, 17.5644 ms) vs baseline=SAT (30227 confl, 420.951 ms); peak conflict speedup=16.0x.",
+      "elapsed_s": 0.4828
+    },
+    {
+      "id": "H-138",
+      "title": "Scaling PHP_n (n = 4..8) \u2014 Exact Exponential Resolution Growth Curve in C99 CDCL",
+      "hypothesis": "Empirical Haken growth ratio steps(n+1) / steps(n) exceeds 4.0x per hole across PHP_5 -> PHP_7 (empirical base c > 4.0) with 100% verify_resolution_trace-certified proofs.",
+      "status": "confirmed",
+      "metrics": {
+        "php_scaling_rows": [
+          {
+            "n_holes": 4,
+            "n_pigeons": 5,
+            "n_vars": 20,
+            "n_clauses": 45,
+            "fast_status": "UNSAT",
+            "fast_conflicts": 32,
+            "fast_decisions": 43,
+            "fast_ms": 0.1205,
+            "proof_conflicts": 32,
+            "proof_steps": 240,
+            "proof_ms": 0.2341,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 5,
+            "n_pigeons": 6,
+            "n_vars": 30,
+            "n_clauses": 81,
+            "fast_status": "UNSAT",
+            "fast_conflicts": 157,
+            "fast_decisions": 188,
+            "fast_ms": 0.5357,
+            "proof_conflicts": 155,
+            "proof_steps": 1316,
+            "proof_ms": 0.9274,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 6,
+            "n_pigeons": 7,
+            "n_vars": 42,
+            "n_clauses": 133,
+            "fast_status": "UNSAT",
+            "fast_conflicts": 974,
+            "fast_decisions": 1180,
+            "fast_ms": 7.2391,
+            "proof_conflicts": 820,
+            "proof_steps": 5932,
+            "proof_ms": 7.176,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 7,
+            "n_pigeons": 8,
+            "n_vars": 56,
+            "n_clauses": 204,
+            "fast_status": "UNSAT",
+            "fast_conflicts": 7086,
+            "fast_decisions": 8760,
+            "fast_ms": 120.2413,
+            "proof_conflicts": 8114,
+            "proof_steps": 67692,
+            "proof_ms": 201.8225,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 8,
+            "n_pigeons": 9,
+            "n_vars": 72,
+            "n_clauses": 297,
+            "fast_status": "UNSAT",
+            "fast_conflicts": 26191,
+            "fast_decisions": 32693,
+            "fast_ms": 796.0849,
+            "proof_conflicts": null,
+            "proof_steps": null,
+            "proof_ms": null,
+            "proof_verified": null
+          }
+        ],
+        "step_growth_ratios": {
+          "PHP_5/PHP_4": 5.483,
+          "PHP_6/PHP_5": 4.508,
+          "PHP_7/PHP_6": 11.411
+        },
+        "conflict_growth_ratios": {
+          "PHP_5/PHP_4": 4.906,
+          "PHP_6/PHP_5": 6.204,
+          "PHP_7/PHP_6": 7.275,
+          "PHP_8/PHP_7": 3.696
+        },
+        "fitted_haken_base_c_5_to_7": 7.172,
+        "php8_completed": true
+      },
+      "conclusion": "Verified Resolution steps grow PHP_4=240 -> PHP_5=1316 -> PHP_6=5932 (4.508x) -> PHP_7=67692 (11.411x), yielding empirical Haken exponential base c = 7.172^n; PHP_8 status=UNSAT (26191 conflicts in 796.0849 ms).",
+      "elapsed_s": 1.927
+    },
+    {
+      "id": "H-139",
+      "title": "Automated Conflict-Cube Mining for Extension-Variable Discovery on Bit-PHP(2, 3) & PHP_4",
+      "hypothesis": "Mining top-20 frequent 2/3-literal sub-cubes inside CDCL learned conflict clauses rediscovers same-pigeon hole-indicator bits p_(i,h) on Bit-PHP(2)/Bit-PHP(3) and cuts conflicts >= 1.5x via Tseitin extensions.",
+      "status": "refuted",
+      "metrics": {
+        "best_bit_php2_ratio_x": 1.429,
+        "best_bit_php3_ratio_x": 1.046,
+        "best_php4_ratio_x": 1.103,
+        "bit_php2_top20_hole_indicator_count": 6,
+        "bit_php3_top20_w2_same_pigeon_count": 2,
+        "bit_php3_top20_w3_hole_indicator_count": 0,
+        "instances": {
+          "Bit-PHP(2)": {
+            "base_conflicts": 60,
+            "base_learned_logged": 59,
+            "top20_same_pigeon_hole_indicators": 6,
+            "top5_mined_cubes": [
+              [
+                [
+                  1,
+                  2
+                ],
+                11
+              ],
+              [
+                [
+                  1,
+                  -2
+                ],
+                10
+              ],
+              [
+                [
+                  -9,
+                  -10
+                ],
+                8
+              ],
+              [
+                [
+                  -3,
+                  -9
+                ],
+                8
+              ],
+              [
+                [
+                  1,
+                  3
+                ],
+                7
+              ]
+            ],
+            "sat_control_verified": true,
+            "trials": [
+              {
+                "mode": "pure_append",
+                "top_k": 4,
+                "n_vars": 14,
+                "n_clauses": 52,
+                "conflicts": 54,
+                "ratio_vs_base_x": 1.111
+              },
+              {
+                "mode": "pure_append",
+                "top_k": 8,
+                "n_vars": 18,
+                "n_clauses": 64,
+                "conflicts": 54,
+                "ratio_vs_base_x": 1.111
+              },
+              {
+                "mode": "pure_append",
+                "top_k": 12,
+                "n_vars": 22,
+                "n_clauses": 76,
+                "conflicts": 44,
+                "ratio_vs_base_x": 1.364
+              },
+              {
+                "mode": "pure_append",
+                "top_k": 20,
+                "n_vars": 30,
+                "n_clauses": 100,
+                "conflicts": 50,
+                "ratio_vs_base_x": 1.2
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 4,
+                "n_vars": 14,
+                "n_clauses": 52,
+                "conflicts": 42,
+                "ratio_vs_base_x": 1.429
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 8,
+                "n_vars": 18,
+                "n_clauses": 64,
+                "conflicts": 45,
+                "ratio_vs_base_x": 1.333
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 12,
+                "n_vars": 22,
+                "n_clauses": 76,
+                "conflicts": 44,
+                "ratio_vs_base_x": 1.364
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 20,
+                "n_vars": 30,
+                "n_clauses": 100,
+                "conflicts": 49,
+                "ratio_vs_base_x": 1.224
+              }
+            ]
+          },
+          "Bit-PHP(3)": {
+            "base_conflicts": 4288,
+            "base_ms": 22.2621,
+            "top20_w2_same_pigeon_pairs": 2,
+            "top20_w3_same_pigeon_hole_indicators": 0,
+            "top5_w3_mined_cubes": [
+              [
+                [
+                  1,
+                  4,
+                  19
+                ],
+                243
+              ],
+              [
+                [
+                  7,
+                  -8,
+                  10
+                ],
+                228
+              ],
+              [
+                [
+                  7,
+                  10,
+                  -11
+                ],
+                220
+              ],
+              [
+                [
+                  1,
+                  22,
+                  -23
+                ],
+                218
+              ],
+              [
+                [
+                  4,
+                  19,
+                  -20
+                ],
+                214
+              ]
+            ],
+            "sat_control_verified": true,
+            "trials": [
+              {
+                "cube_width": "w2",
+                "mode": "pure_append",
+                "top_k": 8,
+                "n_vars": 35,
+                "status": "UNSAT",
+                "conflicts": 4099,
+                "c_solve_ms": 20.6506,
+                "ratio_vs_base_x": 1.046
+              },
+              {
+                "cube_width": "w2",
+                "mode": "pure_append",
+                "top_k": 20,
+                "n_vars": 47,
+                "status": "UNSAT",
+                "conflicts": 4444,
+                "c_solve_ms": 23.5125,
+                "ratio_vs_base_x": 0.965
+              },
+              {
+                "cube_width": "w2",
+                "mode": "bva_rewrite",
+                "top_k": 8,
+                "n_vars": 35,
+                "status": "UNSAT",
+                "conflicts": 6373,
+                "c_solve_ms": 36.241,
+                "ratio_vs_base_x": 0.673
+              },
+              {
+                "cube_width": "w2",
+                "mode": "bva_rewrite",
+                "top_k": 20,
+                "n_vars": 47,
+                "status": "UNSAT",
+                "conflicts": 5293,
+                "c_solve_ms": 28.3417,
+                "ratio_vs_base_x": 0.81
+              },
+              {
+                "cube_width": "w3",
+                "mode": "pure_append",
+                "top_k": 8,
+                "n_vars": 35,
+                "status": "UNSAT",
+                "conflicts": 4438,
+                "c_solve_ms": 24.1516,
+                "ratio_vs_base_x": 0.966
+              },
+              {
+                "cube_width": "w3",
+                "mode": "pure_append",
+                "top_k": 20,
+                "n_vars": 47,
+                "status": "UNSAT",
+                "conflicts": 4432,
+                "c_solve_ms": 23.8124,
+                "ratio_vs_base_x": 0.968
+              },
+              {
+                "cube_width": "w3",
+                "mode": "bva_rewrite",
+                "top_k": 8,
+                "n_vars": 35,
+                "status": "UNSAT",
+                "conflicts": 4408,
+                "c_solve_ms": 22.4337,
+                "ratio_vs_base_x": 0.973
+              },
+              {
+                "cube_width": "w3",
+                "mode": "bva_rewrite",
+                "top_k": 20,
+                "n_vars": 47,
+                "status": "UNSAT",
+                "conflicts": 4792,
+                "c_solve_ms": 25.3598,
+                "ratio_vs_base_x": 0.895
+              }
+            ]
+          },
+          "PHP_4": {
+            "base_conflicts": 32,
+            "top5_mined_cubes": [
+              [
+                [
+                  -10,
+                  -15
+                ],
+                8
+              ],
+              [
+                [
+                  -8,
+                  -17
+                ],
+                6
+              ],
+              [
+                [
+                  -8,
+                  -15
+                ],
+                6
+              ],
+              [
+                [
+                  -3,
+                  -19
+                ],
+                6
+              ],
+              [
+                [
+                  -9,
+                  -13
+                ],
+                5
+              ]
+            ],
+            "trials": [
+              {
+                "mode": "pure_append",
+                "top_k": 4,
+                "n_vars": 24,
+                "conflicts": 29,
+                "ratio_vs_base_x": 1.103
+              },
+              {
+                "mode": "pure_append",
+                "top_k": 8,
+                "n_vars": 28,
+                "conflicts": 31,
+                "ratio_vs_base_x": 1.032
+              },
+              {
+                "mode": "pure_append",
+                "top_k": 16,
+                "n_vars": 36,
+                "conflicts": 32,
+                "ratio_vs_base_x": 1.0
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 4,
+                "n_vars": 24,
+                "conflicts": 29,
+                "ratio_vs_base_x": 1.103
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 8,
+                "n_vars": 28,
+                "conflicts": 31,
+                "ratio_vs_base_x": 1.032
+              },
+              {
+                "mode": "bva_rewrite",
+                "top_k": 16,
+                "n_vars": 36,
+                "conflicts": 32,
+                "ratio_vs_base_x": 1.0
+              }
+            ]
+          }
+        }
+      },
+      "conclusion": "Bit-PHP(2): 6/20 top-20 mined 2-cubes are exact same-pigeon hole indicators (best conflict ratio=1.429x); Bit-PHP(3): 2/20 width-2 & 0/20 width-3 are same-pigeon indicators (best ratio=1.046x); PHP_4 best ratio=1.103x. SAT controls 100% verified.",
+      "elapsed_s": 0.653
+    },
+    {
+      "id": "H-140",
+      "title": "Random 3-SAT Critical Scaling (n = 80..200, alpha = 4.26) \u2014 Empirical 2^{gamma*n} Exponent in C99 CDCL",
+      "hypothesis": "Across n = 80, 110, 140, 170, 200 (10 seeds each, alpha = 4.26), C99 CDCL follows a clean exponential scaling median_conflicts(n) ~ A * 2^{gamma * n} with R^2 >= 0.90 and practical exponent gamma in [0.03, 0.12] (well below PPSZ 0.386).",
+      "status": "confirmed",
+      "metrics": {
+        "conflict_cap": 200000,
+        "total_sat_witnesses_verified": 29,
+        "fitted_gamma_median": 0.05572,
+        "fitted_gamma_geomean": 0.05777,
+        "fitted_log2_A_median": 2.472,
+        "r_squared_median": 0.9646,
+        "ppsz_theoretical_gamma": 0.386,
+        "scaling_rows": [
+          {
+            "n_vars": 80,
+            "n_clauses": 341,
+            "seeds": 10,
+            "sat_count": 6,
+            "unsat_count": 4,
+            "limit_count": 0,
+            "median_conflicts": 140.5,
+            "geomean_conflicts": 100.3,
+            "median_ms": 0.676,
+            "min_conflicts": 24,
+            "max_conflicts": 204
+          },
+          {
+            "n_vars": 110,
+            "n_clauses": 469,
+            "seeds": 10,
+            "sat_count": 6,
+            "unsat_count": 4,
+            "limit_count": 0,
+            "median_conflicts": 258.5,
+            "geomean_conflicts": 207.6,
+            "median_ms": 1.443,
+            "min_conflicts": 40,
+            "max_conflicts": 744
+          },
+          {
+            "n_vars": 140,
+            "n_clauses": 596,
+            "seeds": 10,
+            "sat_count": 5,
+            "unsat_count": 5,
+            "limit_count": 0,
+            "median_conflicts": 1364.0,
+            "geomean_conflicts": 1137.3,
+            "median_ms": 10.477,
+            "min_conflicts": 331,
+            "max_conflicts": 3018
+          },
+          {
+            "n_vars": 170,
+            "n_clauses": 724,
+            "seeds": 10,
+            "sat_count": 5,
+            "unsat_count": 5,
+            "limit_count": 0,
+            "median_conflicts": 6247.5,
+            "geomean_conflicts": 2982.7,
+            "median_ms": 74.422,
+            "min_conflicts": 304,
+            "max_conflicts": 12589
+          },
+          {
+            "n_vars": 200,
+            "n_clauses": 852,
+            "seeds": 10,
+            "sat_count": 7,
+            "unsat_count": 3,
+            "limit_count": 0,
+            "median_conflicts": 9379.0,
+            "geomean_conflicts": 10740.7,
+            "median_ms": 133.021,
+            "min_conflicts": 1841,
+            "max_conflicts": 39392
+          }
+        ]
+      },
+      "conclusion": "Log-linear fit across n=80..200 yields median_conflicts(n) ~ 2^(2.47 + 0.0557*n) (R^2 = 0.9646, geomean gamma = 0.0578, vs PPSZ 0.386), with all 29 SAT witnesses verified.",
+      "elapsed_s": 4.0328
+    },
+    {
+      "id": "H-141",
+      "title": "Exact GF(2)-Witness Reason-Learning CDCL(+) vs. Chronological XOR-Backtracking on Mixed Random+XOR (n=80)",
+      "hypothesis": "Extracting exact minimal GF(2)-witness reason clauses for 1-UIP backjumping cuts conflicts and runtime >= 2x below chronological XOR backtracking across 10 multi-guard mixed Random+XOR traps (n=80).",
+      "status": "confirmed",
+      "metrics": {
+        "parity_matches": 30,
+        "parity_total": 30,
+        "sat_control_verified": true,
+        "n_traps": 10,
+        "mean_pure_c_cdcl_conflicts": 440.5,
+        "mean_chrono_xor_conflicts": 811.0,
+        "mean_reason_cdcl_xor_conflicts": 9.4,
+        "mean_chrono_xor_ms": 177.965,
+        "mean_reason_cdcl_xor_ms": 11.975,
+        "conflict_reduction_vs_chrono_x": 86.28,
+        "runtime_speedup_vs_chrono_x": 14.86,
+        "trap_rows": [
+          {
+            "seed": 14100,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 366,
+            "pure_c_cdcl_ms": 1.032,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 1437,
+            "chrono_xor_ms": 306.325,
+            "chrono_avg_reason_len": 6.76,
+            "reason_cdcl_xor_conflicts": 10,
+            "reason_cdcl_xor_backjumps": 3,
+            "reason_cdcl_xor_ms": 12.183,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 143.7,
+            "speedup_vs_chrono_x": 25.14
+          },
+          {
+            "seed": 14119,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 509,
+            "pure_c_cdcl_ms": 1.235,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 227,
+            "chrono_xor_ms": 40.846,
+            "chrono_avg_reason_len": 4.37,
+            "reason_cdcl_xor_conflicts": 8,
+            "reason_cdcl_xor_backjumps": 4,
+            "reason_cdcl_xor_ms": 11.316,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 28.38,
+            "speedup_vs_chrono_x": 3.61
+          },
+          {
+            "seed": 14138,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 512,
+            "pure_c_cdcl_ms": 1.321,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 563,
+            "chrono_xor_ms": 104.919,
+            "chrono_avg_reason_len": 7.96,
+            "reason_cdcl_xor_conflicts": 7,
+            "reason_cdcl_xor_backjumps": 3,
+            "reason_cdcl_xor_ms": 10.76,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 80.43,
+            "speedup_vs_chrono_x": 9.75
+          },
+          {
+            "seed": 14157,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 406,
+            "pure_c_cdcl_ms": 1.232,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 58,
+            "chrono_xor_ms": 13.222,
+            "chrono_avg_reason_len": 4.0,
+            "reason_cdcl_xor_conflicts": 8,
+            "reason_cdcl_xor_backjumps": 3,
+            "reason_cdcl_xor_ms": 11.172,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 7.25,
+            "speedup_vs_chrono_x": 1.18
+          },
+          {
+            "seed": 14176,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 373,
+            "pure_c_cdcl_ms": 1.031,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 1878,
+            "chrono_xor_ms": 421.427,
+            "chrono_avg_reason_len": 7.12,
+            "reason_cdcl_xor_conflicts": 11,
+            "reason_cdcl_xor_backjumps": 4,
+            "reason_cdcl_xor_ms": 12.761,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 170.73,
+            "speedup_vs_chrono_x": 33.02
+          },
+          {
+            "seed": 14195,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 406,
+            "pure_c_cdcl_ms": 1.126,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 364,
+            "chrono_xor_ms": 64.275,
+            "chrono_avg_reason_len": 4.76,
+            "reason_cdcl_xor_conflicts": 7,
+            "reason_cdcl_xor_backjumps": 3,
+            "reason_cdcl_xor_ms": 12.718,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 52.0,
+            "speedup_vs_chrono_x": 5.05
+          },
+          {
+            "seed": 14214,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 503,
+            "pure_c_cdcl_ms": 1.187,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 447,
+            "chrono_xor_ms": 84.597,
+            "chrono_avg_reason_len": 6.57,
+            "reason_cdcl_xor_conflicts": 12,
+            "reason_cdcl_xor_backjumps": 4,
+            "reason_cdcl_xor_ms": 13.467,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 37.25,
+            "speedup_vs_chrono_x": 6.28
+          },
+          {
+            "seed": 14233,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 504,
+            "pure_c_cdcl_ms": 1.155,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 1159,
+            "chrono_xor_ms": 231.64,
+            "chrono_avg_reason_len": 6.56,
+            "reason_cdcl_xor_conflicts": 7,
+            "reason_cdcl_xor_backjumps": 3,
+            "reason_cdcl_xor_ms": 11.659,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 165.57,
+            "speedup_vs_chrono_x": 19.87
+          },
+          {
+            "seed": 14252,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 460,
+            "pure_c_cdcl_ms": 1.273,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 1915,
+            "chrono_xor_ms": 498.488,
+            "chrono_avg_reason_len": 7.55,
+            "reason_cdcl_xor_conflicts": 15,
+            "reason_cdcl_xor_backjumps": 4,
+            "reason_cdcl_xor_ms": 12.209,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 127.67,
+            "speedup_vs_chrono_x": 40.83
+          },
+          {
+            "seed": 14271,
+            "n_vars": 80,
+            "n_clauses": 248,
+            "pure_c_cdcl_status": "UNSAT",
+            "pure_c_cdcl_conflicts": 366,
+            "pure_c_cdcl_ms": 1.025,
+            "chrono_xor_hit_limit": false,
+            "chrono_xor_conflicts": 62,
+            "chrono_xor_ms": 13.916,
+            "chrono_avg_reason_len": 3.86,
+            "reason_cdcl_xor_conflicts": 9,
+            "reason_cdcl_xor_backjumps": 3,
+            "reason_cdcl_xor_ms": 11.507,
+            "reason_avg_reason_len": 2.0,
+            "conflict_reduction_vs_chrono_x": 6.89,
+            "speedup_vs_chrono_x": 1.21
+          }
+        ]
+      },
+      "conclusion": "30/30 parity + SAT control verified; across 10 n=80 multi-guard traps, exact GF(2)-witness reason-learning CDCL(+) averages 9.4 conflicts (11.98 ms) vs 811.0 conflicts (177.97 ms) for chronological XOR backtracking (86.28x fewer conflicts, 14.86x faster) and 440 conflicts for pure C99 CDCL.",
+      "elapsed_s": 2.0036
+    },
+    {
+      "id": "H-142",
+      "title": "k-DNF Resolution (Res(2)) vs. Ordinary 1-UIP Resolution (Res(1)) on Bit-PHP(2), Tseitin(K_4), and PHP_4",
+      "hypothesis": "Verified Res(2) (width-2 conjunction clauses) produces strictly shorter refutations than ordinary 1-UIP Res(1) on Bit-PHP(2), Tseitin(K_4), or PHP_4.",
+      "status": "surprising_twist",
+      "metrics": {
+        "all_res2_proofs_verified": true,
+        "any_shorter_than_c_res1_raw": true,
+        "any_shorter_than_c_res1_pruned": true,
+        "comparisons": [
+          {
+            "instance": "Bit-PHP(2)",
+            "n_vars": 10,
+            "n_clauses": 40,
+            "res2_total_steps": 245,
+            "res2_inference_steps": 205,
+            "res2_width2_cuts": 160,
+            "res2_and_intros": 20,
+            "res2_verified": true,
+            "res2_truth_table_sound": true,
+            "c_res1_raw_steps": 137,
+            "c_res1_pruned_steps": 137,
+            "py_res1_raw_steps": 137,
+            "py_res1_pruned_steps": 137,
+            "res2_total_vs_c_res1_raw_x": 0.559,
+            "res2_inf_vs_c_res1_pruned_x": 0.668,
+            "strictly_shorter_than_c_res1_raw": false,
+            "strictly_shorter_than_c_res1_pruned": false
+          },
+          {
+            "instance": "Tseitin(K_4)",
+            "n_vars": 6,
+            "n_clauses": 16,
+            "res2_total_steps": 57,
+            "res2_inference_steps": 41,
+            "res2_width2_cuts": 12,
+            "res2_and_intros": 8,
+            "res2_verified": true,
+            "res2_truth_table_sound": true,
+            "c_res1_raw_steps": 32,
+            "c_res1_pruned_steps": 32,
+            "py_res1_raw_steps": 32,
+            "py_res1_pruned_steps": 32,
+            "res2_total_vs_c_res1_raw_x": 0.561,
+            "res2_inf_vs_c_res1_pruned_x": 0.78,
+            "strictly_shorter_than_c_res1_raw": false,
+            "strictly_shorter_than_c_res1_pruned": false
+          },
+          {
+            "instance": "PHP_4",
+            "n_vars": 20,
+            "n_clauses": 45,
+            "res2_total_steps": 205,
+            "res2_inference_steps": 160,
+            "res2_width2_cuts": 0,
+            "res2_and_intros": 0,
+            "res2_verified": true,
+            "res2_truth_table_sound": null,
+            "c_res1_raw_steps": 240,
+            "c_res1_pruned_steps": 239,
+            "py_res1_raw_steps": 240,
+            "py_res1_pruned_steps": 239,
+            "res2_total_vs_c_res1_raw_x": 1.171,
+            "res2_inf_vs_c_res1_pruned_x": 1.494,
+            "strictly_shorter_than_c_res1_raw": true,
+            "strictly_shorter_than_c_res1_pruned": true
+          }
+        ]
+      },
+      "conclusion": "All 3 Res(2) proofs verified syntactically (and truth-table sound on Bit-PHP(2) & Tseitin(K_4)): Bit-PHP(2) Res(2)=205 inf (245 tot, 160 width-2 cuts) vs C99 Res(1)=137 raw / 137 pruned; Tseitin(K_4) Res(2)=41 inf (57 tot) vs C99 Res(1)=32 raw / 32 pruned; PHP_4 Res(2)=160 inf (205 tot) vs C99 Res(1)=240 raw / 239 pruned.",
+      "elapsed_s": 1.4995
+    }
+  ],
+  "spawned_questions": [
+    "Q-W14-1 (C99 In-Search CDCL(+) & Dynamic XOR Clause Extraction): Porting our exact GF(2)-witness reason-learning CDCL(+) engine directly into C99 (-O3) with bitset row-provenance \u2014 can it crack n=200..500 mixed Random+XOR cryptographic benchmarks and Tseitin(expander) instances in < 10 ms?",
+    "Q-W14-2 (Ramsey R(4,4)=18 & Schur S(4)=44/45 Exact Frontier with C99 Cube-and-Conquer + Lex-Leader Symmetry Breaking): Can C99 CDCL augmented with full S_n lex-leader predicates (or iterative proof-guided unit-probe clauses) cross Schur(4, 44) SAT and attack Schur(4, 45) UNSAT or VdW W(2;4,5)=55?",
+    "Q-W17-1 (Automated Proof-Driven BVA / Extended Resolution vs. Res(2) Compression): Why did naive greedy conflict-cube mining differ from structured Res(2) / Extended Resolution on Bit-PHP(k) \u2014 and can exact Bounded Variable Addition (BVA) maximizing clause-reduction delta automatically rediscover the exponential Bit-PHP(k) / PHP_n compression?"
+  ]
+}

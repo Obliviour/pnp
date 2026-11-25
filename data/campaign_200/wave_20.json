@@ -1,0 +1,374 @@
+{
+  "wave": "wave_20",
+  "campaign": "campaign_200",
+  "arc": "Arc E \u2014 Lean 4.14.0 Formal Verification Sprint #2",
+  "title": "Constructive Lean 4.14.0 Formal Verification Sprint #2 (<2,2,4> Rank-14, Sym3xMat3 Rank-18, Jordan 3x3 Rank-19, Skew3 GF(2) Rank Separation, Cayley-Hamilton & Division-Free Berkowitz 3x3 Det, BVA & BCE Equisat, Bernstein-Vazirani Walsh Orthogonality, Handshaking & Tropical, W(2;3,4)=18 & Schur(3,14) UNSAT)",
+  "hypothesis_range": "H-213..H-222",
+  "generated_at_utc": "2026-11-25T16:40:29Z",
+  "total_elapsed_s": 128.336,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "lean_file": "lean/PnpLab/Campaign2Part2.lean",
+  "lean_file_sha256": "737e50f7ea39b13a9fae875d8eff796fb0b095b1162a0ed8c44d0aa03fb00aa0",
+  "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+  "full_compile_elapsed_s": 62.438,
+  "full_compile_zero_warnings": true,
+  "tcb_scan_errors": [],
+  "exported_theorems_count": 19,
+  "exported_theorems": [
+    "PnpLab.rect224_fast14_correct",
+    "PnpLab.sym3_mat3_fast18_correct",
+    "PnpLab.jordan3_fast19_scaled_correct",
+    "PnpLab.skew3_char2_rank8_correct",
+    "PnpLab.skew3_diag_linear_indep_int",
+    "PnpLab.skew3_diag_kernel_mod2",
+    "PnpLab.cayley_hamilton_2x2",
+    "PnpLab.berkowitz_det3_divfree",
+    "PnpLab.bva_extension_equisat",
+    "PnpLab.bce_elimination_equisat",
+    "PnpLab.bv_walsh_orthogonality",
+    "PnpLab.handshaking_sum_even",
+    "PnpLab.odd_degree_count_even",
+    "PnpLab.minplus_noncancellative",
+    "PnpLab.minplus_distrib",
+    "PnpLab.checkRevTraceAux_append",
+    "PnpLab.unsat_of_selectChunked",
+    "PnpLab.vdw_3_4_18_unsat",
+    "PnpLab.schur3_14_sym_unsat"
+  ],
+  "axiom_audit": {
+    "audit_elapsed_s": 64.786,
+    "audited_count": 19,
+    "expected_count": 19,
+    "missing_theorems": [],
+    "disallowed_axioms": {},
+    "zero_classical_choice": true,
+    "all_purely_constructive": true,
+    "axioms_by_theorem": {
+      "PnpLab.rect224_fast14_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sym3_mat3_fast18_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.jordan3_fast19_scaled_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.skew3_char2_rank8_correct": [],
+      "PnpLab.skew3_diag_linear_indep_int": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.skew3_diag_kernel_mod2": [],
+      "PnpLab.cayley_hamilton_2x2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.berkowitz_det3_divfree": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.bva_extension_equisat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.bce_elimination_equisat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.bv_walsh_orthogonality": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.handshaking_sum_even": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.odd_degree_count_even": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.minplus_noncancellative": [],
+      "PnpLab.minplus_distrib": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.checkRevTraceAux_append": [
+        "propext"
+      ],
+      "PnpLab.unsat_of_selectChunked": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.vdw_3_4_18_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.schur3_14_sym_unsat": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "all_theorems_constructive_zero_choice": true,
+  "all_python_lean_cross_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-213",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 11 H-125 Rank-14 Rectangular <2,2,4> Matmul",
+      "hypothesis": "Formally prove `\u2200 A : Mat2, \u2200 B : Mat2x4, rect224Fast14 A B = rect224Naive A B` constructively using our Wave 11 (H-125) exact `{-1, 0, +1}` rank-14 rectangular `<2, 2, 4>` scheme (`nnz = 82`, beating schoolbook 16) with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.rect224_fast14_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 16,
+        "fast_muls": 14,
+        "nnz": 82,
+        "exact_source_match_with_wave11": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.rect224_fast14_correct` universally certifies our Wave 11 (H-125) exact `{-1, 0, +1}` rank-14 `<2, 2, 4>` rectangular matrix multiplication scheme (`nnz = 82`, 16 -> 14 muls) over all integer matrices; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-214",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 16 H-180 Rank-18 Sym3 x Mat3 Scheme",
+      "hypothesis": "Formally prove `\u2200 S : Sym3Mat, \u2200 B : Mat3, sym3Mat3Fast18 S B = mul3Naive (sym3MatToMat3 S) B` constructively using our Wave 16 (H-180) exact `{-1, 0, +1}` rank-18 `Sym3 x Mat3` scheme (`nnz = 96`, beating schoolbook 27 by 9 and Laderman 23 by 5) with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.sym3_mat3_fast18_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 27,
+        "laderman_reference_muls": 23,
+        "fast_muls": 18,
+        "savings_vs_schoolbook": 9,
+        "savings_vs_laderman": 5,
+        "nnz": 96,
+        "exact_source_match_with_wave16": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.sym3_mat3_fast18_correct` universally certifies our Wave 16 (H-180) breakthrough exact `{-1, 0, +1}` rank-18 `Sym3 x Mat3` scheme (`nnz = 96`, saving 9 muls vs schoolbook and 5 vs Laderman); axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-215",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 16 H-180 Exact-Q Rank-19 3x3 Jordan Anti-Commutator",
+      "hypothesis": "Formally prove `\u2200 A B : Mat3, jordan3Fast19Scaled A B = scale3 4 (jordan3Naive A B)` constructively via exact polarization-quadruple decomposition for our Wave 16 (H-180) rank-19 3x3 Jordan anti-commutator (`4*(AB+BA)`, beating general 3x3 matmul 23 by 4 muls) with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.jordan3_fast19_scaled_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 54,
+        "general_3x3_laderman_muls": 23,
+        "fast_muls": 19,
+        "w_denominator": 4,
+        "nnz": 297,
+        "exact_source_match_with_wave16": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.jordan3_fast19_scaled_correct` universally certifies our Wave 16 (H-180) rank-19 exact-Q 3x3 Jordan anti-commutator `4 * (AB + BA)` (`U = V in {-1, 0, +1}`, `W_scaled in Z`, `nnz = 297`, beating general 3x3 rank 23 by 4 muls) via 4 exact polarization-quadruple lemmas; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-216",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 16 H-179 Characteristic-2 Rank Separation on Skew3 x Skew3",
+      "hypothesis": "Formally certify: (1) our Wave 16 exact 8-product `GF(2)` scheme matches naive `Skew3 x Skew3` mod 2 on all 64 inputs (`skew3_char2_rank8_correct`), (2) over `Int` the diagonal trace-relation matrix `[[-1,-1,0],[-1,0,-1],[0,-1,-1]]` has trivial kernel (`skew3_diag_linear_indep_int`, certifying full mode-3 rank 9 over `Z`/`Q`), and (3) over `GF(2)` `(true, true, true)` is a nonzero kernel vector yielding `Tr(AB) = 0 mod 2` (`skew3_diag_kernel_mod2`).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.skew3_char2_rank8_correct": [],
+          "PnpLab.skew3_diag_linear_indep_int": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.skew3_diag_kernel_mod2": []
+        },
+        "char_ne2_mode3_rank": 9,
+        "char2_rank": 8,
+        "exact_source_match_with_wave16": true,
+        "python_64x_exhaustive_GF2_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `skew3_char2_rank8_correct` (0 axioms!), `skew3_diag_linear_indep_int` (`[propext, Quot.sound]`), and `skew3_diag_kernel_mod2` (0 axioms!), constructively formalizing Wave 16 H-179's field-characteristic rank drop `9 -> 8` in `GF(2)`."
+    },
+    {
+      "id": "H-217",
+      "title": "Constructive Lean 4.14.0 Proof of 2x2 Cayley-Hamilton & Division-Free Berkowitz 3x3 Det",
+      "hypothesis": "Formally prove two core `VP` algebraic complexity theorems universally for ALL integer matrices: (1) `cayley_hamilton_2x2` (`A^2 - tr(A)*A + det(A)*I = 0`) and (2) `berkowitz_det3_divfree` (`berkowitzDet3 A = det3Naive A` via Berkowitz's 1984 Toeplitz chain `C_1 * (C_2 * C_3)` with ZERO division).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.cayley_hamilton_2x2": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.berkowitz_det3_divfree": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "division_free_berkowitz": true,
+        "python_50x_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved both `PnpLab.cayley_hamilton_2x2` and `PnpLab.berkowitz_det3_divfree` universally over all integer matrices using strictly ring additions/multiplications (zero division); axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-218",
+      "title": "General Constructive Lean 4.14.0 Soundness of Manthey-Heule-Biere BVA (Wave 17 H-185)",
+      "hypothesis": "For ANY `n`, CNF `F`, literal list `lits`, tail list `tails`, and fresh variable `v` not occurring in `F`, `lits`, or `tails`, prove constructively BOTH directions of equisatisfiability between `F ++ bvaBiclique lits tails` and `F ++ bvaReplacement v lits tails` with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.bva_extension_equisat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_cnf_and_biclique": true,
+        "both_directions_proved": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.bva_extension_equisat` proves BOTH directions of Manthey-Heule-Biere BVA equisatisfiability universally for arbitrary `n`, `F`, `lits`, `tails`, and fresh `v`, using decidable witness assignment `updateAssign a v (!lits.all (evalLit a))` \u2014 zero `Classical.choice`."
+    },
+    {
+      "id": "H-219",
+      "title": "General Constructive Lean 4.14.0 Soundness of Blocked Clause Elimination (BCE, Wave 17 H-191)",
+      "hypothesis": "Define `HasCompLit` and `IsBlockedClause` and prove constructively `(\u2203 a, evalCNF a (C :: F) = true) \u2194 (\u2203 a, evalCNF a F = true)` for ANY `n`, CNF `F`, blocked clause `C`, and blocking literal `l` by explicitly constructing the single-variable flipped assignment `updateAssign a l.1 l.2`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.bce_elimination_equisat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_cnf_and_clause": true,
+        "constructive_single_var_flip_witness": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.bce_elimination_equisat` proves universal BCE equisatisfiability for arbitrary `n`, `F`, `C`, `l` via constructive single-variable flip `updateAssign a l.1 l.2` \u2014 zero `Classical.choice`."
+    },
+    {
+      "id": "H-220",
+      "title": "General \u2200 n : Nat Constructive Lean 4.14.0 Proof of Bernstein-Vazirani Walsh-Hadamard Orthogonality",
+      "hypothesis": "Define `bitDot (n s x : Nat) : Bool` and `walshSum (n s t : Nat) : Int`, and prove constructively by induction on `\u2200 n : Nat` that for ALL `s, t < 2^n`, `walshSum n s t = if s = t then (2^n : Int) else 0` (exact core of H-211) with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.bv_walsh_orthogonality": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_n": true,
+        "python_exact_verified_n0_to_5": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.bv_walsh_orthogonality` proves `walshSum n s t = if s = t then 2^n else 0` universally for ALL `n : Nat` and ALL `s, t < 2^n` by constructive hypercube-splitting induction; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-221",
+      "title": "General \u2200 n : Nat Graph Handshaking Lemma (PPAD/Sperner) & Tropical (min, +) Non-Cancellativity",
+      "hypothesis": "Prove constructively by induction on `\u2200 n : Nat` for ANY simple undirected graph (`adj i j = adj j i`, `adj i i = false`) both `handshaking_sum_even` (`sumDeg adj n % 2 = 0`) and `odd_degree_count_even` (`countOddDeg adj n % 2 = 0`), plus Tropical `(min, +)` `minplus_noncancellative` and `minplus_distrib`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.handshaking_sum_even": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.odd_degree_count_even": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.minplus_noncancellative": [],
+          "PnpLab.minplus_distrib": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_n_and_graph": true,
+        "python_40x_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved universal `handshaking_sum_even`, `odd_degree_count_even`, `minplus_noncancellative` (0 axioms!), and `minplus_distrib` constructively; axioms strictly `\u2286 {propext, Quot.sound}`."
+    },
+    {
+      "id": "H-222",
+      "title": "Live Lean 4.14.0 Kernel UNSAT Certification of W(2; 3, 4) = 18 & Schur(3, 14) (S_3-Sym)",
+      "hypothesis": "Generate compact backward-BFS trimmed Resolution refutations for Van der Waerden `W(2; 3, 4) = 18` (18 vars, 117 clauses, 155 steps via `c_cdcl` + H-190 trimming) and `Schur(3, 14)` with `S_3` symmetry breaking (42 vars, 219 clauses, 247 trimmed steps), and kernel-certify both full UNSAT theorems via `checkRevTrace_sound` + `by decide` with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.checkRevTraceAux_append": [
+            "propext"
+          ],
+          "PnpLab.unsat_of_selectChunked": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vdw_3_4_18_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.schur3_14_sym_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "vdw_3_4_18": {
+          "prefix": "vdw3418",
+          "n_clauses_full": 117,
+          "n_clauses_core": 78,
+          "n_steps": 155,
+          "n_cnf_chunks": 5,
+          "n_trace_chunks": 7,
+          "used_clause_indices_count": 78,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 18,
+          "raw_steps": 155,
+          "generator": "c_cdcl + H-190 backward-BFS trimming",
+          "trim_retention_ratio": 1.0
+        },
+        "schur3_14_sym": {
+          "prefix": "schur314Sym",
+          "n_clauses_full": 219,
+          "n_clauses_core": 77,
+          "n_steps": 247,
+          "n_cnf_chunks": 9,
+          "n_trace_chunks": 10,
+          "used_clause_indices_count": 77,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 42,
+          "raw_steps": 257,
+          "generator": "CDCL proof_bridge + H-190 backward-BFS trimming",
+          "trim_retention_ratio": 0.9611
+        },
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Both full combinatorial UNSAT theorems compiled and kernel-verified via `checkRevTrace_sound` + chunked `by decide` + `unsat_of_selectChunked` with axioms `[propext, Quot.sound]`: `vdw_3_4_18_unsat` (18 vars, 117 clauses, 78 core, 155 steps) and `schur3_14_sym_unsat` (42 vars, 219 clauses, 77 core, 247 steps)."
+    }
+  ]
+}
