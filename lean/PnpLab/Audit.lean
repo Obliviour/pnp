@@ -16,6 +16,7 @@ import PnpLab.CertifiedPHP2
 import PnpLab.FrontierTracks
 import PnpLab.NextFrontiers
 import PnpLab.CertifiedExtResPHP2
+import PnpLab.LadermanFastCert
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -91,3 +92,10 @@ import PnpLab.CertifiedExtResPHP2
 #print axioms PnpLab.tilted_midpoint_breaks_lp_illusion
 #print axioms PnpLab.Generated.php2_ext_unsat
 #print axioms PnpLab.Generated.cook_php2_unsat
+#print axioms PnpLab.laderman_3x3_correct
+#print axioms PnpLab.laderman_beats_schoolbook
+#print axioms PnpLab.laderman_rank_pow_bound
+#print axioms PnpLab.checkRevStep_sound
+#print axioms PnpLab.checkRevTraceAux_sound
+#print axioms PnpLab.checkRevTrace_sound
+#print axioms PnpLab.verified_demo_rev_unsat

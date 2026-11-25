@@ -326,6 +326,34 @@ sources:
     ingested_on: "2026-11-25"
     status: ingested
 
+  - id: laderman-1976-3x3
+    title: "A Noncommutative Algorithm for Multiplying 3×3 Matrices Using 23 Multiplications"
+    author: "Julian D. Laderman"
+    kind: external_reference
+    venue: "Bull. Amer. Math. Soc. 82(1), 126-128"
+    published: "1976"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: kauers-moosbauer-2023-flip-graph
+    title: "Flip Graphs for Matrix Multiplication (Algebraic Search over F_2 for Bilinear Tensor Rank)"
+    author: "Manuel Kauers, Jakob Moosbauer"
+    kind: external_reference
+    venue: "ISSAC 2023"
+    published: "2023"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: heule-2018-schur5
+    title: "Schur Number Five (SAT Solving & Cube-and-Conquer on Ramsey/Schur Combinatorics)"
+    author: "Marijn J. H. Heule"
+    kind: external_reference
+    venue: "AAAI 2018"
+    published: "2018"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+
 
 
 

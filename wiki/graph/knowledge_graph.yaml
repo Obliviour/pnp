@@ -3,7 +3,7 @@
 # Edges = Driving Questions connecting nodes (`answered`, `partial`, `open`).
 # `revisited_on` & `revisit_notes` record when new experiments forced us to revisit an earlier node!
 
-version: 7
+version: 8
 updated: "2026-11-25"
 
 nodes:
@@ -250,11 +250,11 @@ nodes:
     kind: solver
     depth: deep
     revisited_on: "2026-11-25"
-    revisit_notes: "REVISITED (Track 4 Built & Surprising Twist!): Built `cdcl_proof_logger.py` logging 100% verified 1-UIP Resolution traces across PHP_2..6 & 50/50 seeds! SURPRISE on PHP_6: Sinz sequential AMO cut conflicts 2.15x (934->435) yet barely moved proof length (7,029->6,970), while valid S_n hole-ordering symmetry breaking collapsed PHP_6 to 63 verified steps (111.57x proof compression, 147.7x speedup)! On Grotzsch M_4 3-Coloring, S_3 breaking gave 5.80x fewer conflicts & 4.74x shorter proofs."
-    summary: "Live 1-UIP CDCL Resolution proof logging + proof-guided encoding redesigns (`cdcl_proof_logger.py`) testing Sinz AMO and symmetry breaking on PHP_n & Grötzsch M_4."
-    key_takeaway: "Measured: PHP_6 proof dropped 111.57x (7,029 -> 63 verified steps, 147.7x faster) via valid S_n symmetry breaking; Sinz AMO alone stayed trapped by Haken's wall!"
-    wiki_page: "wiki/research/five-tracks-exploration-2026.md"
-    code_ref: "src/pnp_lab/case_studies/sat3/cdcl_proof_logger.py"
+    revisit_notes: "REVISITED (Track 4 + Path #1 Combinatorial Surprise!): On PHP_6, S_n breaking gave 111.57x proof compression (7,029->63). Then Path #1 (`schur_vdw_encodings.py`) applied our blind 1-UIP bottleneck profiler to Van der Waerden VdW(2;4,4,35) and discovered the 1/3-2/3 AP-degree peak at mirror pair (13,23) (28 APs vs 26 at center 18), cutting conflicts 2.82x (206->73) & proofs 2.55x (1,778->697)! On Schur(3,14), proof-guided redesign cut conflicts 7.26x (138->19), proofs 8.34x (1,627->195), and runtime 31.5x (145.67->4.63 ms)!"
+    summary: "Live 1-UIP CDCL Resolution proof logging + automated bottleneck profiling (`cdcl_proof_logger.py` & `schur_vdw_encodings.py`) across PHP_n, Grötzsch M_4, Schur(3,14), and VdW(2;4,4,35)."
+    key_takeaway: "Measured: PHP_6 dropped 111.57x via S_n breaking; Schur(3,14) dropped 31.5x (8.34x shorter proof); blind UIP profiler discovered VdW 1/3-2/3 mirror pair (13,23) beating center-pinning!"
+    wiki_page: "wiki/research/three-novelty-paths-2026.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/schur_vdw_encodings.py"
     x: 0.17
     y: 0.84
 
@@ -335,8 +335,10 @@ nodes:
     area: p-vs-np
     kind: formal_proof
     depth: deep
-    summary: "Two-part frontier: Oct 2 upper bound ω <= 9/4 (independently exposed by Pass / Doğan / Zuiddam) + Nov 24 OpenAI claimed matching lower bound ω = 9/4 & α = 1/2 (disputed / unreviewed)."
-    key_takeaway: "Lean 4 proved Strassen rank-7 (`strassen_2x2_correct`); verbatim audit of `MatrixExponent.lean` found 4 caveats; pins P-side linear algebra at n^2.25 while leaving 3-SAT >= m*2^n."
+    revisited_on: "2026-11-25"
+    revisit_notes: "REVISITED (Path #2 Forensic Audit + Path #3 <3,3,3> Flip-Graph & Laderman Lean 4!): Forensic audit of `MatrixExponent.lean` verified 0 loopholes yet caught formal `MvPolynomial` division-free scope (forbidding GF(2) x^2=x, omitting finite-n floor). Meanwhile Path #3 proved Laderman's 23-mul scheme in Lean 4 (`laderman_3x3_correct`) and ran a bitmask GF(2) flip-graph hunt compressing <3,3,3> 27->23 in 546ms (1,896 rank-23 schemes; Laderman has flip-degree 0!)"
+    summary: "Two-part frontier: Oct 2 upper bound ω <= 9/4 + Nov 24 OpenAI claimed matching lower bound ω = 9/4 & α = 1/2 (disputed / unreviewed), paired with our Lean 4 Strassen & Laderman proofs + <3,3,3> flip-graph hunt."
+    key_takeaway: "Lean 4 proved Strassen 7 (`strassen_2x2_correct`) & Laderman 23 (`laderman_3x3_correct`); forensic audit of 5 OpenAI Lean files found 0 loopholes & 4 scope deltas; <3,3,3> rank 19..23 remains open."
     wiki_page: "wiki/research/omega-nine-fourths-2026-analysis.md"
     code_ref: "src/pnp_lab/case_studies/algebraic/matmul_exponent.py"
     x: 0.75
@@ -418,16 +420,16 @@ nodes:
     y: 0.72
 
   - id: lean-algebraic-reduction-cert
-    label: "Lean 4 Kernel: 74 Constructive Theorems"
+    label: "Lean 4 Kernel: 81 Constructive Theorems"
     area: cs06-eth-lean-frontier
     kind: formal_proof
     depth: deep
     revisited_on: "2026-11-25"
-    revisit_notes: "REVISITED (74 Theorems, 0 Classical.choice!): Permanently wired Cook's Extended Resolution PHP_2 proof (`CertifiedExtResPHP2.cook_php2_unsat`, 2.51s) AND live-verified Pudlák `CC(2,2,1)` (4.25s) across 10 clean zero-Mathlib Lean 4.14.0 modules!"
-    summary: "Live-compiled 10-file Lean 4.14.0 library (74 constructive theorems): Basic, Resolution, Algebraic, Reduction, ProofCert, CertifiedPHP2, FrontierTracks, NextFrontiers, CertifiedExtResPHP2, Audit."
-    key_takeaway: "74 constructive theorems live-verified by `lake build` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice!"
+    revisit_notes: "REVISITED (81 Theorems across 11 Modules, 0 Classical.choice!): Added `LadermanFastCert.lean` proving Laderman's 1976 23-multiplication 3x3 scheme (`laderman_3x3_correct`, `laderman_rank_pow_bound`) AND closing H-019 (`checkRevTrace_sound` + structural `listGet?`), accelerating PHP_3 Lean kernel verification 2.91x (2,920 ms -> 1,003 ms; 439 ms inside `by decide`)!"
+    summary: "Live-compiled 11-file Lean 4.14.0 library (81 constructive theorems): Basic, Resolution, Algebraic, Reduction, ProofCert, CertifiedPHP2, FrontierTracks, NextFrontiers, CertifiedExtResPHP2, LadermanFastCert, Audit."
+    key_takeaway: "81 constructive theorems live-verified by `lake build` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice — including Strassen 2x2, Laderman 3x3, Cook PHP_2, and 2.91x faster H-019 `checkRevTrace`!"
     wiki_page: "lean/ANALYSIS.md"
-    code_ref: "lean/PnpLab/CertifiedExtResPHP2.lean"
+    code_ref: "lean/PnpLab/LadermanFastCert.lean"
     x: 0.63
     y: 0.75
 
@@ -549,10 +551,46 @@ nodes:
     kind: concept
     depth: medium
     summary: "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): machine-verified AI proofs can be bloated/unreadable, obscuring mathematical intuition and reproducible agent workflows."
-    key_takeaway: "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (72 readable theorems!) with visual human intuition and transparent agent protocols."
+    key_takeaway: "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (81 readable theorems!) with visual human intuition and transparent agent protocols."
     wiki_page: "wiki/research/community-and-frontier-3sat-study.md"
     x: 0.56
     y: 0.92
+
+  - id: schur-vdw-proof-guided
+    label: "Path #1: Schur & VdW Proof-Guided Discovery"
+    area: cs01-3sat
+    kind: solver
+    depth: deep
+    summary: "Automated 1-UIP Resolution bottleneck profiler (`schur_vdw_encodings.py`) on Ramsey/combinatorial benchmarks Schur(2,4/5), Schur(3,13/14), VdW(2;3,3,9), and VdW(2;4,4,35)."
+    key_takeaway: "Blind UIP profiler discovered VdW(2;4,4,35)'s 1/3-2/3 AP-degree peak at mirror pair (13,23) (2.82x fewer conflicts, 2.55x shorter proofs) and cut Schur(3,14) 31.5x (145.67->4.63 ms, 8.34x shorter proof)!"
+    wiki_page: "wiki/research/three-novelty-paths-2026.md"
+    code_ref: "src/pnp_lab/case_studies/sat3/schur_vdw_encodings.py"
+    x: 0.11
+    y: 0.91
+
+  - id: openai-nov24-forensic-audit
+    label: "Path #2: Forensic Audit of 5 OpenAI Lean Files"
+    area: cs06-eth-lean-frontier
+    kind: formal_proof
+    depth: deep
+    summary: "Verbatim line-by-line TCB audit of 5 unreviewed Nov 24 OpenAI Lean 4 Comparator statements (`MatrixExponent`, `VPVNP`+`Separation`, `FixedBase`, `LinearProgramming`, `Hirsch`) + reproducible GF(2) audit script."
+    key_takeaway: "0 definition loopholes across all 5 files, yet caught 4 exact prose-vs.-Lean scope deltas (e.g., Separation.lean proves only m^C without VPBar/exp rate; MatrixExponent forbids GF(2) x^2=x)."
+    wiki_page: "wiki/research/openai-nov24-forensic-lean-audit.md"
+    code_ref: "scripts/audit_openai_math_claims.py"
+    x: 0.90
+    y: 0.31
+
+  - id: tensor-rank-3x3-flipgraph
+    label: "Path #3: <3,3,3> Tensor Rank Flip-Graph Hunt"
+    area: p-vs-np
+    kind: open_frontier
+    depth: deep
+    summary: "Kauers–Moosbauer bitmask GF(2) Flip-Graph search + continuous CP-ALS over R (`tensor_rank_3x3.py`) & Lean 4 `laderman_3x3_correct` probing the open <3,3,3> matrix multiplication rank (19 <= R <= 23)."
+    key_takeaway: "Rediscovered Strassen (8->7 in 24ms) & <3,3,3> (27->23 in 546ms, 1,896 distinct rank-23 GF(2) schemes); SURPRISE: Laderman (1976) is an isolated vertex (flip-degree 0)! Rank < 23 remains honestly open."
+    wiki_page: "wiki/research/three-novelty-paths-2026.md"
+    code_ref: "src/pnp_lab/case_studies/algebraic/tensor_rank_3x3.py"
+    x: 0.87
+    y: 0.42
 
 edges:
   - id: q-root-to-3sat
@@ -1083,6 +1121,50 @@ edges:
     status: answered
     discovered_in: survey-propagation-mezard-2002
 
+  - id: q-drat-to-schur-vdw
+    from: drat-encoding-design
+    to: schur-vdw-proof-guided
+    question: "Can a blind 1-UIP conflict-bottleneck profiler autonomously discover non-obvious symmetry-breaking encodings on real combinatorial benchmarks like Schur(3,14) and VdW(2;4,4,35)?"
+    answer_summary: "YES! On VdW(2;4,4,35), the blind profiler surfaced mirror pair (13,23) (28 APs vs 26 at center 18!), cutting conflicts 2.82x (206->73) & proofs 2.55x; on Schur(3,14), redesign cut runtime 31.5x (145.67->4.63 ms) & proofs 8.34x!"
+    status: answered
+    discovered_in: heule-2018-schur5
 
+  - id: q-omega-to-openai-audit
+    from: omega-nine-fourths
+    to: openai-nov24-forensic-audit
+    question: "Does a verbatim line-by-line TCB audit of OpenAI's Nov 24 MatrixExponent.lean and FixedBase.lean uncover hidden definition loopholes or prose-vs.-Lean scope gaps?"
+    answer_summary: "0 definition loopholes found, yet caught exact scope deltas: MatrixExponent formalizes asymptotic division-free MvPolynomial programs (forbidding GF(2) x^2=x, omitting finite-n floor), and FixedBase omits quantitative log B_r."
+    status: partial
+    discovered_in: openai-family380-lp-hirsch-2026
 
+  - id: q-vpvnp-to-openai-audit
+    from: vp-vs-vnp
+    to: openai-nov24-forensic-audit
+    question: "How does OpenAI's Nov 24 VPVNP/Separation.lean compare line-for-line against Anthropic's Nov 23 Statement.lean?"
+    answer_summary: "Surprising scope gap: OpenAI's Separation.lean proves only exact polynomial m^C lower bounds (VP != VNP) — omitting BOTH border circuits (VPBar) AND the exp(c(log N)^2/(log log N)^2) rate, whereas Anthropic formalized VPBar + m^(c(log m)^(1/3))!"
+    status: answered
+    discovered_in: openai-family379-vp-sunflowers-2026
 
+  - id: q-lp-to-openai-audit
+    from: lp-ilp-family380
+    to: openai-nov24-forensic-audit
+    question: "Does OpenAI's Nov 24 LinearProgramming.lean truly prohibit cheat RAM ops and bit-length blowup in its Strongly Polynomial LP claim?"
+    answer_summary: "Verbatim audit confirmed clean elementary rational RAM (zero cheat ops, explicit `scalarBound` polynomial bit-length caps at every step), while omitting arbitrary real R inputs, convex QP, and mean-payoff games."
+    status: answered
+    discovered_in: openai-family380-lp-hirsch-2026
+
+  - id: q-omega-to-tensor-3x3
+    from: omega-nine-fourths
+    to: tensor-rank-3x3-flipgraph
+    question: "Can a bitmask GF(2) Flip-Graph search + continuous CP-ALS push past Laderman's 1976 bound of 23 multiplications on the open <3,3,3> matrix multiplication tensor?"
+    answer_summary: "Compressed 27->23 in 546ms & explored 1,896 distinct rank-23 GF(2) schemes (discovering Laderman has flip-degree 0!), plus exposed the exact 1.000 Frobenius barrier at rank 22 in CP-ALS; 19 <= R(<3,3,3>) <= 23 remains honestly open."
+    status: open
+    discovered_in: kauers-moosbauer-2023-flip-graph
+
+  - id: q-tensor-3x3-to-lean-cert
+    from: tensor-rank-3x3-flipgraph
+    to: lean-algebraic-reduction-cert
+    question: "Can we formally verify Laderman's 23-multiplication 3x3 scheme AND close H-019's O(1)-cons reverse-indexed ProofCert checker in Lean 4.14.0 without Mathlib?"
+    answer_summary: "YES! `LadermanFastCert.lean` proved `laderman_3x3_correct`, `laderman_rank_pow_bound`, and `checkRevTrace_sound` (with structural `listGet?`), cutting PHP_3 Lean verification 2.91x (2,920->1,003 ms) for 81 total constructive theorems!"
+    status: answered
+    discovered_in: laderman-1976-3x3

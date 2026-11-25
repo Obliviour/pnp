@@ -77,6 +77,14 @@
 - **Level-2 Verbatim OpenAI Audits:** Audited `OAI/Combinatorics/Sunflower/FixedBase.lean` (0 loopholes; existential `C_r` formalized vs. quantitative $B_r^k$ unformalized) and `ComparatorChallenges/Hirsch.lean` (0 loopholes across `Polytope`, `IsCompact`, `Simple`, `not_polynomialHirsch`).
 - **Knowledge Graph v7:** Upgraded `wiki/graph/knowledge_graph.yaml` to **44 nodes / 66 driving questions** (adding `pudlak-clique-coloring` and `backbone-tilted-hybrid`), synced to `dashboard/knowledge_graph.html` and `pnp_knowledge_graph.html`.
 
+## [2026-11-25] benchmark | Three Novelty Paths Sprint: Schur/VdW Discovery, OpenAI Forensic Lean Audit, <3,3,3> Flip-Graph Hunt & 81 Lean Theorems
+- **Path #1 (Schur & Van der Waerden Proof-Guided Discovery):** Built `schur_vdw_encodings.py` (`22/22` tests PASS). `center_pin` (`x_18=T`) beat edge-pinning on `VdW(2;4,4,35)` across every metric (`109` vs `137` confl.), and our blind 1-UIP profiler discovered the 1/3–2/3 max-AP-degree mirror pair `(13, 23)` (`28` APs vs `26` at `18`), cutting conflicts **`2.82x`** (`206 -> 73`) and proofs **`2.55x`** (`1,780 -> 697`). On `Schur(3,14)`, proof-guided redesign cut proofs **`8.34x`** (`1,627 -> 195`) and runtime **`31.5x`** (`145.7 -> 4.63 ms`).
+- **Path #2 (Forensic Audit of OpenAI Nov 24 Lean Releases):** Authored `wiki/research/openai-nov24-forensic-lean-audit.md` + `scripts/audit_openai_math_claims.py`. Verified `0` definition loopholes across 5 Comparator statements (`MatrixExponent`, `VPVNP`/`Separation`, `FixedBase`, `LinearProgramming` RAM, `Hirsch`) while documenting 4 exact prose-vs.-Lean scope deltas (notably `Separation.lean` omitting `VPBar` & quantitative rate; `LinearProgramming.lean` omitting $\mathbb{R}$, QP & mean-payoff games).
+- **Path #3 (`<3,3,3>` Tensor Rank Flip-Graph & ALS Hunt):** Built `tensor_rank_3x3.py` (`12/12` tests PASS). Bitmask $\mathbb{F}_2$ Flip-Graph autonomously rediscovered Strassen `8->7` (`24.3 ms`) and `<3,3,3>` `27->26->25->24->23` (`546.7 ms`), exploring `1,896` distinct rank-23 schemes in a connected degree-7 component — while discovering that **Laderman (1976) is an isolated degree-0 vertex** in the $\mathbb{F}_2$ flip graph! Honest result: no rank `< 23` found (`19 ≤ R ≤ 23` remains open).
+- **Lean 4.14.0 (`LadermanFastCert.lean` — `H-019` + Laderman):** Added **7 constructive theorems** (`laderman_3x3_correct`, `laderman_rank_pow_bound`, `checkRevTrace_sound`, `verified_demo_rev_unsat`, etc.) — **81 total constructive theorems across 11 files, `0` `Classical.choice`!** `checkRevTrace` + structural `listGet?` verified `PHP_3` **`2.91x` faster** (`1,003 ms` vs `2,920 ms`).
+- **Knowledge Graph v8:** Upgraded `wiki/graph/knowledge_graph.yaml` to **47 nodes / 72 driving questions** (adding `schur-vdw-proof-guided`, `openai-nov24-forensic-audit`, `tensor-rank-3x3-flipgraph`), synced to `dashboard/knowledge_graph.html` and `pnp_knowledge_graph.html`.
+
+
 
 
 
