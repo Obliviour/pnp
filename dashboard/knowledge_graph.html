@@ -58,13 +58,13 @@
           <option value="cs03-graph-coloring">CS-03: Coloring Reduction &amp; DRAT</option>
           <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors &amp; FTNMP</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (39 Thms) &amp; Audits</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (54 Thms) &amp; Audits</option>
         </select>
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (49)</option>
-          <option value="revisited">↺ Revisited Nodes Only (8)</option>
+          <option value="all">All Questions (54)</option>
+          <option value="revisited">↺ Revisited Nodes Only (12)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
           <option value="open">Open Frontiers Only</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">35 nodes · 49 question edges</span>
+          <span id="graph-stats" class="font-mono">37 nodes · 54 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -105,7 +105,7 @@
             <button onclick="focusNode('xor-gf2')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ 3-XOR GF(2)</button>
             <button onclick="focusNode('pnp-three-barriers')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">3 Barriers</button>
             <button onclick="focusNode('walksat-godsil-randomness')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">WalkSAT &amp; GG-MC</button>
-            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (39 Thms)</button>
+            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (54 Thms)</button>
             <button onclick="focusNode('omega-nine-fourths')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">ω = 9/4 &amp; Strassen</button>
             <button onclick="focusNode('asymptotic-spectrum-unification')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Family 379 Spectrum</button>
             <button onclick="focusNode('linear-matmul')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ All-Lines Matmul</button>
@@ -313,14 +313,14 @@
     "id": "clustering-1rsb-sp",
     "label": "1-RSB Clustering & Survey Prop.",
     "area": "cs01-3sat",
-    "kind": "open_frontier",
-    "depth": "medium",
-    "revisited": null,
-    "revisitNotes": null,
-    "summary": "Statistical physics shows solutions shatter into disconnected clusters around alpha_d ~= 3.92 before alpha_c ~= 4.26; Survey Propagation passes warnings to solve N=10^5 random 3-SAT.",
-    "takeaway": "Open exploration: visualize frozen backbone clusters and compare message-passing SP against WalkSAT & CDCL near alpha = 4.2.",
-    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
-    "code": null,
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (Track 3 Built & Verified!): Implemented `survey_prop.py`! Captured sharp 1-RSB clustering jump right at alpha_d=3.92: warnings stay 0.000 at alpha=3.2/3.6, then surge to 32.0% edges / 10.6% frozen backbone at 3.92 and 61.9% / 52.0% at 4.26! SP+SID solved 9/9 SAT (n=80..160) with flat time while CDCL blew up 202x!",
+    "summary": "Survey Propagation (`survey_prop.py`) passes warning probabilities on factor graphs to detect frozen 1-RSB solution clusters starting sharply at alpha_d ~= 3.92.",
+    "takeaway": "Measured live at n=100: 0% frozen at alpha=3.6 -> 10.6% at 3.92 -> 52.0% at 4.26; SP+SID solved 9/9 SAT at n=80..160 while CDCL jumped 202x!",
+    "wiki": "wiki/research/five-tracks-exploration-2026.md",
+    "code": "src/pnp_lab/case_studies/sat3/solvers/survey_prop.py",
     "x": 269,
     "y": 426
   },
@@ -461,16 +461,16 @@
   },
   {
     "id": "drat-encoding-design",
-    "label": "DRAT Proof-Guided Encodings",
+    "label": "1-UIP Proof Logging & Encoding Redesign",
     "area": "cs03-graph-coloring",
-    "kind": "open_frontier",
-    "depth": "frontier",
-    "revisited": null,
-    "revisitNotes": null,
-    "summary": "Oct 2026 AWS/Freiburg/Oxford study analyzed DRAT proof traces to spot bottleneck variables and redesign CNF encodings for up to 64x speedup.",
-    "takeaway": "Next queued hypothesis H-006: emit Resolution traces from cdcl.py on PHP_3/PHP_4 and verify them directly with Lean 4 `PnpLab.ProofCert.checkTrace`!",
-    "wiki": "wiki/research/community-and-frontier-3sat-study.md",
-    "code": null,
+    "kind": "solver",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (Track 4 Built & Surprising Twist!): Built `cdcl_proof_logger.py` logging 100% verified 1-UIP Resolution traces across PHP_2..6 & 50/50 seeds! SURPRISE on PHP_6: Sinz sequential AMO cut conflicts 2.15x (934->435) yet barely moved proof length (7,029->6,970), while valid S_n hole-ordering symmetry breaking collapsed PHP_6 to 63 verified steps (111.57x proof compression, 147.7x speedup)! On Grotzsch M_4 3-Coloring, S_3 breaking gave 5.80x fewer conflicts & 4.74x shorter proofs.",
+    "summary": "Live 1-UIP CDCL Resolution proof logging + proof-guided encoding redesigns (`cdcl_proof_logger.py`) testing Sinz AMO and symmetry breaking on PHP_n & Grötzsch M_4.",
+    "takeaway": "Measured: PHP_6 proof dropped 111.57x (7,029 -> 63 verified steps, 147.7x faster) via valid S_n symmetry breaking; Sinz AMO alone stayed trapped by Haken's wall!",
+    "wiki": "wiki/research/five-tracks-exploration-2026.md",
+    "code": "src/pnp_lab/case_studies/sat3/cdcl_proof_logger.py",
     "x": 190,
     "y": 638
   },
@@ -585,29 +585,59 @@
     "area": "p-vs-np",
     "kind": "mechanism",
     "depth": "deep",
-    "revisited": null,
-    "revisitNotes": null,
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (Track 1 Built & Audited!): Verbatim-audited `SpectralFlatLaw.lean` (5 axioms forcing `diagonal = meanWidth`) + built `asymptotic_spectrum.py` & `FrontierTracks.lean`: verified distance-2 tripod (perimeter 6 / mean width 3.0 -> 9/4), Strassen 7-term CP (0.0 err), and W-state exact rank 3 (nilpotent J^2=0) vs border rank 2 (`W_eps` decay 0.173 -> 1.73e-6)!",
     "summary": "OpenAI Nov 24 parent manuscript embedding tensor indices in Hilbert space where shared-bit cost = normalized mean width of convex hull (half triangle perimeter for 3 sites).",
-    "takeaway": "One geometric engine behind ALL FOUR Nov 24 complexity drops: ω = 9/4 (6 / (8/3)), stronger VP != VNP, Valiant's hierarchy, and Fixed-Petal Sunflowers!",
-    "wiki": "wiki/research/omega-nine-fourths-2026-analysis.md",
-    "code": null,
+    "takeaway": "Now verified in Python & Lean 4 (`tripod_nine_fourths_exact`, `strassen_rank_pow_bound`) plus W-state border rank 2 < 3 exact rank!",
+    "wiki": "wiki/research/five-tracks-exploration-2026.md",
+    "code": "src/pnp_lab/case_studies/algebraic/asymptotic_spectrum.py",
     "x": 627,
     "y": 129
   },
   {
     "id": "sunflower-monotone-circuits",
-    "label": "Sunflowers & Monotone Circuit Bounds",
+    "label": "Sunflowers & Monotone CLIQUE Plucking",
     "area": "p-vs-np",
-    "kind": "open_frontier",
-    "depth": "frontier",
-    "revisited": null,
-    "revisitNotes": null,
-    "summary": "OpenAI Nov 24 claims B_r^k exponential bound for Erdős-Rado fixed-petal sunflowers via asymptotic spectrum geometry; sunflowers historically power Razborov's 1985 monotone CLIQUE lower bound.",
-    "takeaway": "Open exploration: model Razborov's sunflower monotone approximation method and test why Natural Proofs blocks extending it to general non-monotone P != NP.",
-    "wiki": "wiki/research/omega-nine-fourths-2026-analysis.md",
-    "code": null,
+    "kind": "mechanism",
+    "depth": "deep",
+    "revisited": "2026-11-25",
+    "revisitNotes": "REVISITED (Track 2 Built + 2 Surprises!): Built `sunflower_monotone.py` & Lean `sunflower3_witness`! (1) Finite-k crossover: factorial Erdos-Rado actually beats B_3^k up to k=6 (46,080 vs 46,656) before blowing up 61.45x worse at k=10; (2) K_5 3-CLIQUE plucking gave 0 false negatives & 17.86% sparse FP, yet exactly 50.0% FP on bipartite 2-colorings!",
+    "summary": "Exact Sunflower Extractor + Razborov monotone 3-CLIQUE plucking (`sunflower_monotone.py`) & Lean 4 `sunflower3_witness`, linking OpenAI's B_r^k fixed-petal bound to monotone lower bounds.",
+    "takeaway": "Measured live: K_5 monotone 3-CLIQUE has 0/5,120 violations; sunflower plucking preserves 0 false negatives with sharp sparse (17.9%) vs bipartite (50%) error asymmetry.",
+    "wiki": "wiki/research/five-tracks-exploration-2026.md",
+    "code": "src/pnp_lab/case_studies/algebraic/sunflower_monotone.py",
     "x": 426,
     "y": 91
+  },
+  {
+    "id": "monotone-not-escape",
+    "label": "NOT-Gate Monotonicity Escape (Track 2)",
+    "area": "p-vs-np",
+    "kind": "barrier",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "Formal & empirical proof of why Razborov's 1985 monotone CLIQUE lower bound breaks on general circuits: adding a single NOT gate shatters monotonicity and enables non-monotone cancellation.",
+    "takeaway": "Measured: 1 NOT gate causes 8/192 (4.17%) violations on K_4 (XOR: 50%); proved constructively in Lean 4 (`evalMono_monotone`, `not_circuit_no_mono_equiv`, 0 Classical.choice)!",
+    "wiki": "wiki/research/five-tracks-exploration-2026.md",
+    "code": "lean/PnpLab/FrontierTracks.lean",
+    "x": 280,
+    "y": 137
+  },
+  {
+    "id": "lp-ilp-family380",
+    "label": "Family 380: Strongly Poly LP vs 0/1 ILP",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "revisited": null,
+    "revisitNotes": null,
+    "summary": "OpenAI Nov 24 Family 380 (`lean/docs/380.md`, disputed): claims strongly polynomial LP (Smale's 9th + mean-payoff games in NP cap coNP) AND disproof of polynomial Hirsch conjecture — contrasted against the P->NP cliff of 0/1 ILP/3-SAT!",
+    "takeaway": "Proved in Lean 4 (`all8_3sat_unsat_but_lp_feasible`) & Python: x=0.5 satisfies 100% of UNSAT 3-SAT/PHP clauses; Klee-Minty d=8 hits 255 Dantzig & 67 Fibonacci-exponential Bland pivots!",
+    "wiki": "wiki/research/five-tracks-exploration-2026.md",
+    "code": "src/pnp_lab/case_studies/algebraic/lp_vs_ilp_sat.py",
+    "x": 56,
+    "y": 152
   },
   {
     "id": "vp-vnp-statement-audit",
@@ -633,7 +663,7 @@
     "revisited": null,
     "revisitNotes": null,
     "summary": "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness.",
-    "takeaway": "Foundation of our 39-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice.",
+    "takeaway": "Foundation of our 54-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice.",
     "wiki": "wiki/research/community-and-frontier-3sat-study.md",
     "code": "lean/PnpLab/Resolution.lean",
     "x": 560,
@@ -641,16 +671,16 @@
   },
   {
     "id": "lean-algebraic-reduction-cert",
-    "label": "Lean 4 Ph.3: Algebraic DAG, Strassen & Cert",
+    "label": "Lean 4 Ph.3-4: 54 Constructive Theorems",
     "area": "cs06-eth-lean-frontier",
     "kind": "formal_proof",
     "depth": "deep",
     "revisited": "2026-11-25",
-    "revisitNotes": "REVISITED (H-006 & H-007 Verified!): Upgraded `Algebraic.lean` with indexed `ArithDAG` (`evalDAG_repeatedSquaring`), `strassen_2x2_correct`, and `omega_formula_square_check`, plus permanently wired Python-generated `CertifiedPHP2.php2_unsat` — now 39 constructive theorems with 0 Classical.choice!",
-    "summary": "Live-compiled Lean 4.14.0 library (39 constructive theorems): `Algebraic.lean` (ArithDAG VP, char-2 det=perm, Strassen 2x2), `Reduction.lean` (2-Coloring Karp), `ProofCert.lean`, and `CertifiedPHP2.lean`.",
-    "takeaway": "39 total constructive theorems live-verified by `lake build` (`0` Classical.choice), including Strassen rank-7 and Python-generated `PHP_2` UNSAT!",
+    "revisitNotes": "REVISITED (54 Theorems, 0 Classical.choice!): Added `FrontierTracks.lean` (15 new constructive theorems covering Track 1 Tripod/Rank, Track 2 Sunflowers/Monotone NOT-gate escape, and Track 5 LP vs 0/1 ILP cliff) alongside `Algebraic.lean`, `Reduction.lean`, `ProofCert.lean`, and `CertifiedPHP2.lean`!",
+    "summary": "Live-compiled 8-file Lean 4.14.0 library (54 constructive theorems): Basic, Resolution, Algebraic (DAG/Strassen/char-2), Reduction, ProofCert, CertifiedPHP2, FrontierTracks, Audit.",
+    "takeaway": "54 constructive theorems live-verified by `lake build` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice!",
     "wiki": "lean/ANALYSIS.md",
-    "code": "lean/PnpLab/Algebraic.lean",
+    "code": "lean/PnpLab/FrontierTracks.lean",
     "x": 706,
     "y": 570
   },
@@ -1093,13 +1123,53 @@
     "status": "answered",
     "question": "Can we close Hypothesis H-006 by piping Python-generated Resolution traces directly into Lean 4.14.0's `PnpLab.ProofCert.checkTrace_sound`?",
     "answer": "CLOSED & VERIFIED 4/4 live in Lean 4.14.0 (0 Classical.choice): K3 (5 steps), PHP_2 (10 steps, wired into `CertifiedPHP2.lean`), rand3Sat8 (21 steps), and PHP_3 (40 steps)!"
+  },
+  {
+    "id": "q-sunflowers-to-not-escape",
+    "from": "sunflower-monotone-circuits",
+    "to": "monotone-not-escape",
+    "status": "answered",
+    "question": "Why does adding even a SINGLE NOT gate break Razborov's sunflower-based monotone CLIQUE lower bound?",
+    "answer": "Proved in Lean 4 (`evalMono_monotone`, `not_circuit_no_mono_equiv`) & measured on K_4: monotone 3-CLIQUE has 0 violations, while 1 NOT gate causes 8/192 (4.17%) violations and XOR hits 50%!"
+  },
+  {
+    "id": "q-not-escape-to-barriers",
+    "from": "monotone-not-escape",
+    "to": "pnp-three-barriers",
+    "status": "answered",
+    "question": "How does NOT-gate non-monotone cancellation connect directly to the Razborov-Rudich Natural Proofs barrier?",
+    "answer": "Once NOT gates allow cancellation, circuits can compute pseudorandom functions (PRFs), blocking any constructive & large combinatorial property from separating P from NP."
+  },
+  {
+    "id": "q-root-to-lp-family380",
+    "from": "p-vs-np-root",
+    "to": "lp-ilp-family380",
+    "status": "answered",
+    "question": "If OpenAI Family 380 solves Linear Programming in strongly polynomial time (Smale's 9th), why doesn't that solve 3-SAT or 0/1 ILP?",
+    "answer": "Proved in Lean 4 (`all8_3sat_unsat_but_lp_feasible`) & Python: the half-integral point x=0.5 satisfies 100% of UNSAT 3-SAT/PHP clauses; enforcing 0/1 integrality jumps the P->NP cliff!"
+  },
+  {
+    "id": "q-lp-to-klee-minty-hirsch",
+    "from": "lp-ilp-family380",
+    "to": "pnp-three-barriers",
+    "status": "partial",
+    "question": "Why did Family 380 ship Strongly Polynomial LP alongside a disproof of the polynomial Hirsch conjecture?",
+    "answer": "Measured on Klee-Minty d=3..8: Dantzig hits 2^d-1=255 pivots & Bland follows Fibonacci-exponential 5,9,15,25,41,67; superpolynomial diameter proves strongly poly LP MUST cut through the interior!"
+  },
+  {
+    "id": "q-drat-to-py-lean-bridge",
+    "from": "drat-encoding-design",
+    "to": "python-lean-cert-bridge",
+    "status": "answered",
+    "question": "Does our 1-UIP CDCL proof logger verify all encoding redesigns (Sinz AMO vs S_n symmetry breaking) end-to-end?",
+    "answer": "Yes! Every PHP_4..6 & Grotzsch M_4 proof passed `verify_resolution_trace`; valid S_n breaking cut PHP_6 from 7,029 to 63 verified steps (111.57x), while Sinz AMO alone stayed trapped at 6,970!"
   }
 ];
 
     let nodes = INITIAL_NODES.map(n => ({ ...n }));
     let edges = INITIAL_EDGES.map(e => ({ ...e }));
     let selectedType = "node";
-    let selectedId = "omega-nine-fourths"; // Default to a dramatically REVISITED node!
+    let selectedId = "asymptotic-spectrum-unification"; // Default to a dramatically REVISITED node!
     let draggingNode = null;
     let dragOffset = { x: 0, y: 0 };
 

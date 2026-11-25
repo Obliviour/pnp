@@ -13,6 +13,7 @@ import PnpLab.Algebraic
 import PnpLab.Reduction
 import PnpLab.ProofCert
 import PnpLab.CertifiedPHP2
+import PnpLab.FrontierTracks
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -53,3 +54,18 @@ import PnpLab.CertifiedPHP2
 #print axioms PnpLab.checkTrace_sound
 #print axioms PnpLab.verified_unsat_by_checker
 #print axioms PnpLab.Generated.php2_unsat
+#print axioms PnpLab.tripod_nine_fourths_exact
+#print axioms PnpLab.triangle_perimeter_nonneg
+#print axioms PnpLab.rank_submultiplicative_pow
+#print axioms PnpLab.strassen_rank_pow_bound
+#print axioms PnpLab.sunflower3_witness
+#print axioms PnpLab.evalMono_monotone
+#print axioms PnpLab.not_gate_breaks_monotonicity
+#print axioms PnpLab.not_circuit_no_mono_equiv
+#print axioms PnpLab.halfAssign_isHalfBounded
+#print axioms PnpLab.litHalfVal_halfAssign
+#print axioms PnpLab.half_assign_satisfies_every_3clause
+#print axioms PnpLab.boolToHalf_isHalfBounded
+#print axioms PnpLab.lp_relaxation_sound
+#print axioms PnpLab.all8CNF_is_3cnf
+#print axioms PnpLab.all8_3sat_unsat_but_lp_feasible

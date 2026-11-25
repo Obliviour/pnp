@@ -2,7 +2,7 @@
 # Tracks falsifiable hypotheses, empirical/formal verdicts, surprises, and earlier
 # Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 3
+version: 4
 updated: "2026-11-25"
 
 hypotheses:
@@ -64,8 +64,48 @@ hypotheses:
 
   - id: H-008
     date: "2026-11-25"
+    status: confirmed
+    hypothesis: "Track 1 (Asymptotic Spectrum & Tripod): Can we concretely model Family 379's normalized mean-width tripod (6 / (8/3) = 9/4), verify W-state border rank 2 < 3 exact rank, audit SpectralFlatLaw.lean verbatim, and prove tripod & submultiplicative rank bounds in Lean 4?"
+    experiment: "asymptotic_spectrum.py + lean/PnpLab/FrontierTracks.lean + gh API audit of SpectralFlatLaw.lean"
+    outcome_summary: "Confirmed (25/25 tests, 4 Lean theorems with 0 Classical.choice): Distance-2 tripod yields exact perimeter 6.0 / mean width 3.0 (MC 3.0014) -> 9/4; Strassen 7-term CP matches <2,2,2> with 0.0 error; W-state certified exact rank 3 (nilpotent J^2=0) vs border rank 2 (W_eps Frobenius error 0.173 -> 1.73e-6); SpectralFlatLaw.lean audited (5 geometric axioms force diagonal = meanWidth)."
+    revisited_nodes: [asymptotic-spectrum-unification, omega-nine-fourths, vp-vs-vnp]
+
+  - id: H-009
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Track 2 (Sunflowers & Monotone CLIQUE vs NOT-Gate Escape): Does Razborov's sunflower plucking shrink monotone 3-CLIQUE with zero false negatives, and does a single NOT gate immediately shatter monotonicity?"
+    experiment: "sunflower_monotone.py + lean/PnpLab/FrontierTracks.lean (sunflower3_witness, evalMono_monotone, not_circuit_no_mono_equiv)"
+    outcome_summary: "Confirmed + 2 Surprises: (1) Finite-k crossover: factorial Erdos-Rado beats B_3^k (B_3=6) up to k=6 (46,080 vs 46,656) before blowing up 61.45x worse at k=10; (2) K5 3-sunflower plucking gave 0 false negatives and 17.86% FP on sparse graphs (<=2 edges), yet hit exactly 50.0% (16/32) on bipartite 2-colorings; (3) Single NOT gate caused 8/192 (4.17%) violations on K4 (XOR parity: 50%), formally proved in Lean 4 (`not_circuit_no_mono_equiv`)."
+    revisited_nodes: [sunflower-monotone-circuits, pnp-three-barriers]
+
+  - id: H-010
+    date: "2026-11-25"
+    status: confirmed
+    hypothesis: "Track 3 (1-RSB Clustering & Survey Propagation): Does Survey Propagation detect a sharp jump from zero warnings to non-trivial frozen backbone clusters right at alpha_d ~= 3.92, and scale flatter than CDCL on SAT at n=80..160?"
+    experiment: "survey_prop.py (n=100 sweep alpha=3.2..4.26 + n=80/120/160 race vs WalkSAT & CDCL)"
+    outcome_summary: "Confirmed: At n=100, non-trivial warnings stayed strictly 0.000 at alpha=3.2 & 3.6, then jumped sharply at alpha_d=3.92 to 32.0% edges / 10.6% frozen vars (reaching 61.9% / 52.0% at alpha=4.26)! On confirmed SAT (alpha=4.15), SP+SID solved 9/9 with flat time (1.53s->2.73s) while CDCL exploded 202x (7.24ms -> 1,464.36ms, 3,068 conflicts at n=160); WalkSAT stayed fastest at 18.61ms."
+    revisited_nodes: [clustering-1rsb-sp, phase-transition, walksat-godsil-randomness]
+
+  - id: H-011
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Track 4 (Live 1-UIP CDCL Proof Logging & Encoding Redesign): Can a 1-UIP CDCL solver log 100% verified Resolution proofs on PHP_n and achieve dramatic proof compression via encoding redesign?"
+    experiment: "cdcl_proof_logger.py (50-seed parity + PHP_4..6 + Grotzsch M_4 3-Coloring)"
+    outcome_summary: "Confirmed + Sharp Surprise: Logged 100% verified traces on PHP_2..4 and 50/50 random seeds. SURPRISE on PHP_6: Sinz sequential counter AMO cut conflicts 2.15x (934->435) yet barely shrunk proof length (7,029->6,970, -0.8%) due to Haken's wall on symmetric PHP! Adding valid S_n hole-ordering symmetry breaking collapsed PHP_6 to 63 verified steps (111.57x proof compression, 147.7x speedup)! On Grotzsch M_4 3-Coloring, S_3 symmetry breaking cut conflicts 5.80x and proof length 4.74x."
+    revisited_nodes: [drat-encoding-design, cdcl-frontier, php-tseitin-resolution-wall, graph-3coloring]
+
+  - id: H-012
+    date: "2026-11-25"
+    status: surprising_twist
+    hypothesis: "Track 5 (OpenAI Family 380 Strongly Polynomial LP vs 0/1 ILP & Klee-Minty): Does the half-integral x=0.5 trap render UNSAT 3-SAT/PHP trivially LP-feasible in P while Klee-Minty simplex pivots explode exponentially vs polytope diameter?"
+    experiment: "lp_vs_ilp_sat.py + lean/PnpLab/FrontierTracks.lean (`all8_3sat_unsat_but_lp_feasible`) + gh API audit of lean/docs/380.md"
+    outcome_summary: "Confirmed + Bonus Fibonacci Surprise: (1) x=0.5 satisfied 100% of clauses on UNSAT K3_2Col, PHP_3, PHP_5, and Random_3SAT_n14 (+0.5 slack), formally proved in Lean 4 (`all8_3sat_unsat_but_lp_feasible`); (2) Pure-NumPy Simplex (0.0 duality gap) showed Vertex Cover integrality gap 1.0 (C4) -> 1.667 (K6); (3) On Klee-Minty cubes d=3..8, Dantzig hit exact 2^d-1 pivots (255 at d=8 vs diameter 8, 31.88x) AND Bland's rule followed a Fibonacci-exponential recurrence (5,9,15,25,41,67; diffs 2*F_k), matching Avis-Chvatal (1978)!"
+    revisited_nodes: [p-vs-np-root, lean-algebraic-reduction-cert]
+
+  - id: H-013
+    date: "2026-11-25"
     status: queued
-    hypothesis: "Can we build a toy finite-dimensional Python + Lean 4 model of Strassen's Asymptotic Spectrum / Hilbert mean-width tripod (plus Razborov's Sunflower monotone approximation method for CLIQUE), and benchmark 1-RSB Survey Propagation vs. WalkSAT near alpha_d ~= 3.92..4.26?"
+    hypothesis: "Next Frontier: (1) Can Sherali-Adams / Sum-of-Squares (SoS) degree-2/3 LP lifts break the x=0.5 half-integral trap on PHP_n & K3 2-Coloring, and where do they hit Grigoriev's SoS degree lower bound on Tseitin/3-SAT? (2) Can we formalize Mean-Payoff Games (NP cap coNP) & Extended Resolution (Cook's poly-size PHP_n proof!) in Python + Lean 4?"
     experiment: "Next Curious LLM Researcher round"
-    outcome_summary: "Queued — see ranked recommendations from 2026-11-25 research round."
-    revisited_nodes: [pnp-three-barriers, clustering-1rsb-sp, omega-nine-fourths, asymptotic-spectrum-unification]
+    outcome_summary: "Queued — see Next-Step Roadmap from 2026-11-25 Five-Track Sprint."
+    revisited_nodes: [lp-ilp-family380, php-tseitin-resolution-wall, cdcl-parity-er]

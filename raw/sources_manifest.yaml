@@ -244,3 +244,31 @@ sources:
     ingested_on: "2026-11-25"
     status: ingested
 
+  - id: openai-family380-lp-hirsch-2026
+    title: "Strongly polynomial linear programming & Superpolynomial graph diameter of simple polytopes (OpenAI Family 380 & Lean Scope #380)"
+    author: "OpenAI Internal Research Model"
+    kind: external_reference
+    url: "https://github.com/openai/math/blob/main/lean/docs/380.md"
+    published: "2026-11-24"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: razborov-1985-monotone-clique
+    title: "Lower Bounds for the Monotone Complexity of Some Boolean Functions (Sunflower Approximation Method for CLIQUE)"
+    author: "Alexander A. Razborov"
+    kind: external_reference
+    venue: "Soviet Math. Dokl. 31 (1985), 354-357"
+    published: "1985"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+  - id: klee-minty-1972
+    title: "How Good is the Simplex Algorithm? (Exponential 2^d - 1 Vertex Path on Perturbed Cubes)"
+    author: "Victor Klee, George J. Minty"
+    kind: external_reference
+    venue: "Inequalities III (1972), 159-175"
+    published: "1972"
+    ingested_on: "2026-11-25"
+    status: ingested
+
+

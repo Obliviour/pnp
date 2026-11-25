@@ -22,6 +22,7 @@
 - [VP ≠ VNP (Nov 2026 Anthropic & OpenAI Claims)](research/vp-vs-vnp-2026-analysis.md) — Plain-English breakdown of Valiant's algebraic P vs. NP conjecture (Determinant vs. Permanent), `Statement.lean` audit, and why it leaves P vs. NP open.
 - [VP ≠ VNP `Statement.lean` Line-by-Line TCB Audit](research/vp-vnp-statement-audit.md) — Verbatim audit of Anthropic's 98-line `Statement.lean` (commit `918c8e2`): 0 definition loopholes found, plus 4 open review caveats.
 - [OpenAI's ω = 9/4 Preprint (Nov 24, 2026) & Euclidean Tensor Geometry](research/omega-nine-fourths-2026-analysis.md) — Two-part verification analysis (verified Oct upper bound vs. unverified Nov lower bound), verbatim `MatrixExponent.lean` audit, Family 379 asymptotic spectrum unification (`ω=9/4`, `VP≠VNP`, Sunflowers), and All-Lines 3-SAT rectangular floor proof.
+- [Five-Track P vs. NP Frontier Sprint (Spectrum, Sunflowers, 1-RSB SP, Certified CDCL & LP/ILP)](research/five-tracks-exploration-2026.md) — Plain-English guide, live Python benchmarks, and 15 new constructive Lean 4.14.0 theorems across all five research tracks.
 - [The Three P ≠ NP Barriers & Claim Audit Rubric](research/p-vs-np-barriers-rubric.md) — Visual models of Relativization (1975), Natural Proofs (1997), and Algebrization (2009), randomness (`BPP`/`RP`/PIT), and why `VP ≠ VNP` sidesteps Algebraic Natural Proofs without breaking Boolean `P ≠ NP`.
 - [LLM Wiki Architecture Research](research/llm-wiki-architecture.md) — How Karpathy's LLM Wiki, MindBase, Link, and OKF inform our persistent research knowledge base.
 
