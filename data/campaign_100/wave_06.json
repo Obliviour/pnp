@@ -1,0 +1,1053 @@
+{
+  "wave": "wave_06",
+  "title": "Algebraic Complexity (VP vs. VNP, Division-Free Berkowitz, Glynn/Ryser, PIT, Waring/Quaternion/Commutator Rank) & Connected Integer <3,3,3> Rank-23 Flip-Graph Follow-Ups",
+  "hypothesis_range": "H-073..H-082",
+  "generated_at_utc": "2026-11-25T12:27:36Z",
+  "total_elapsed_s": 22.929,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "surprising_twist": 3,
+    "confirmed": 6,
+    "partial": 1
+  },
+  "all_tensor_lifts_verified_over_Z": true,
+  "all_det_perm_verified_exact": true,
+  "hypotheses": [
+    {
+      "id": "H-073",
+      "title": "100-Scheme Hensel Mod-4 vs. Exact-Z Sign-Lifting Census (<3,3,3> R=23 & <2,3,3> R=15)",
+      "hypothesis": "Scale Wave 4 H-058's sign-lifting census to 100 distinct C99 F_2 rank-23 <3,3,3> schemes and 30 distinct C99 F_2 rank-15 <2,3,3> schemes: measure the exact mod-4 lift fraction and test whether ANY mod-4-liftable scheme hits a higher-order Z-obstruction or requires CDCL backtracking beyond a single GF(2) mod-4 solution.",
+      "status": "surprising_twist",
+      "metrics": {
+        "tensor_333": {
+          "schemes_tested": 100,
+          "mod4_liftable_count": 74,
+          "mod4_obstructed_count": 26,
+          "mod4_lift_fraction": 0.74,
+          "z_liftable_count": 74,
+          "z_lift_fraction_given_mod4": 1.0,
+          "z_obstructed_despite_mod4_sat": 0,
+          "required_cdcl_beyond_single_gf2_sol": 3,
+          "lifted_via_counts": {
+            "mod4_gauss_direct_Z": 71,
+            "obstructed_at_mod4_gf2": 26,
+            "exact_Z_cdcl": 3
+          },
+          "family_breakdown": {
+            "connected_flipgraph": {
+              "total": 60,
+              "mod4_liftable": 49,
+              "z_liftable": 49,
+              "exact_Z_cdcl": 2
+            },
+            "sa_sparse_polished": {
+              "total": 20,
+              "mod4_liftable": 9,
+              "z_liftable": 9,
+              "exact_Z_cdcl": 0
+            },
+            "laderman_2plus_escaped": {
+              "total": 20,
+              "mod4_liftable": 16,
+              "z_liftable": 16,
+              "exact_Z_cdcl": 1
+            }
+          },
+          "min_z_lifted_nnz": 157,
+          "mean_z_lifted_nnz": 194.84,
+          "mean_obstructed_nnz": 220.54,
+          "cdcl_backtracking_cases": [
+            {
+              "scheme_idx": 33,
+              "family": "connected_flipgraph",
+              "nnz": 196,
+              "deg_f2": 4,
+              "max_entry_multiplicity": 4,
+              "cdcl_vars": 555,
+              "cdcl_clauses": 3014,
+              "cdcl_conflicts": 1,
+              "elapsed_ms": 37.166
+            },
+            {
+              "scheme_idx": 54,
+              "family": "connected_flipgraph",
+              "nnz": 184,
+              "deg_f2": 5,
+              "max_entry_multiplicity": 4,
+              "cdcl_vars": 412,
+              "cdcl_clauses": 2033,
+              "cdcl_conflicts": 2,
+              "elapsed_ms": 25.469
+            },
+            {
+              "scheme_idx": 90,
+              "family": "laderman_2plus_escaped",
+              "nnz": 165,
+              "deg_f2": 8,
+              "max_entry_multiplicity": 4,
+              "cdcl_vars": 318,
+              "cdcl_clauses": 1446,
+              "cdcl_conflicts": 0,
+              "elapsed_ms": 19.411
+            }
+          ]
+        },
+        "tensor_233": {
+          "schemes_tested": 30,
+          "mod4_liftable_count": 25,
+          "mod4_obstructed_count": 5,
+          "mod4_lift_fraction": 0.8333,
+          "z_liftable_count": 25,
+          "z_lift_fraction_given_mod4": 1.0,
+          "z_obstructed_despite_mod4_sat": 0,
+          "required_cdcl_beyond_single_gf2_sol": 0,
+          "lifted_via_counts": {
+            "mod4_gauss_direct_Z": 25,
+            "obstructed_at_mod4_gf2": 5
+          },
+          "cdcl_backtracking_cases": []
+        },
+        "all_z_lifts_verified_exact": true,
+        "all_mod4_unsat_witnesses_verified": true
+      },
+      "verdict_explanation": "Across 100 distinct <3,3,3> F_2 rank-23 schemes, 74/100 (74.0%) lifted to mod 4 and ALL 74/74 (100%) lifted to exact {-1, 0, +1} over Z (0 higher-order Z-obstructions!), BUT 3/74 schemes required genuine CDCL backtracking beyond the particular GF(2) RREF mod-4 solution (via={'mod4_gauss_direct_Z': 71, 'obstructed_at_mod4_gf2': 26, 'exact_Z_cdcl': 3}). On 30 distinct <2,3,3> F_2 rank-15 schemes, 25/30 (83.3%) lifted to mod 4 and ALL 25/25 lifted to exact Z (via={'mod4_gauss_direct_Z': 25, 'obstructed_at_mod4_gf2': 5}).",
+      "elapsed_s": 7.335
+    },
+    {
+      "id": "H-074",
+      "title": "Exploring the Connected Exact-Z Rank-23 <3,3,3> Component via F_3 & Z Flip-Graph + Sparsity Walk",
+      "hypothesis": "Starting from our Wave 4 lifted deg_Z=7, nnz=164 exact {-1, 0, +1} integer rank-23 <3,3,3> scheme, walking inside this connected interior component (C99 F_3 + exact-Z random & SA sparsity walks) visits >= 200 distinct verified exact-Z rank-23 schemes and beats nnz=164; test whether it beats Laderman's nnz=153 or reaches rank 22.",
+      "status": "confirmed",
+      "metrics": {
+        "initial_scheme": {
+          "seed": 5200,
+          "initial_nnz": 164,
+          "initial_deg_f2": 7,
+          "initial_deg_Z": 7
+        },
+        "c99_f3_runs": 50,
+        "c99_f3_total_steps": 1000000,
+        "c99_f3_best_rank": 23,
+        "c99_f3_new_distinct_exact_Z_endpoints": 28,
+        "c99_f3_min_exact_Z_nnz": 159,
+        "random_walk_distinct_exact_Z": 785,
+        "sa_walks_count": 4,
+        "sa_total_distinct_across_restarts": 170,
+        "total_distinct_exact_Z_schemes_verified": 932,
+        "best_rank_over_Z": 23,
+        "min_nnz_over_Z": 155,
+        "best_scheme_flip_degree_Z": 9,
+        "nnz_distribution_summary": {
+          "min": 155,
+          "median": 169.0,
+          "max": 184
+        },
+        "visited_ge_200_exact_Z": true,
+        "beat_initial_nnz_164": true,
+        "beat_laderman_nnz_153": false,
+        "reached_rank_22_over_Z": false,
+        "all_discovered_schemes_verified_over_Z": true,
+        "best_scheme_20x_int_matmul_verified": true
+      },
+      "verdict_explanation": "Starting from the connected deg_Z=7, nnz=164 exact-Z rank-23 vertex, our exploration discovered and verified 932 distinct exact {-1, 0, +1} integer rank-23 schemes over Z (>= 200: True)! Sparsity dropped from nnz=164 -> 159 (C99 F_3) -> 155 (exact-Z SA walk, retaining deg_Z=9, verified on 20 random 3x3 integer matmuls) \u2014 beating 164 by 9 nonzeros and coming within 2 of Laderman's isolated nnz=153, while best rank remained 23 over Z and 23 over F_3.",
+      "elapsed_s": 7.5
+    },
+    {
+      "id": "H-075",
+      "title": "Algebraic Inequivalence Audit of Laderman's 7 F_3 1-Plus Neighbor Islands",
+      "hypothesis": "Compute exact GL_3^3-invariant 3x3 slice-matrix rank-triple multisets (over Q, F_2, F_3), mode-rank distributions, and nonzero-per-term profiles for Laderman vs. all 7 F_3 1-plus neighbors from Wave 4 H-059: test whether all 7 lie in Laderman's symmetry orbit or represent algebraically inequivalent nnz=153 rank-23 integer schemes.",
+      "status": "surprising_twist",
+      "metrics": {
+        "neighbors_reproduced": 7,
+        "laderman_Q_ordered_rank_triples": {
+          "(1, 1, 1)": 13,
+          "(1, 1, 3)": 2,
+          "(1, 3, 1)": 2,
+          "(2, 2, 2)": 4,
+          "(3, 1, 1)": 2
+        },
+        "laderman_Q_sorted_rank_triples": {
+          "(1, 1, 1)": 13,
+          "(1, 1, 3)": 6,
+          "(2, 2, 2)": 4
+        },
+        "laderman_mode_rank_distributions_Q": {
+          "U": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "V": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "W": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        "distinct_ordered_Q_rank_multisets": 1,
+        "distinct_sorted_Q_rank_multisets": 1,
+        "distinct_ordered_F2_rank_multisets": 1,
+        "distinct_ordered_F3_rank_multisets": 1,
+        "distinct_nnz_per_term_profiles": 1,
+        "neighbors_with_identical_23_of_23_F2_support": 7,
+        "laderman_f2_support_perm_transpose_automorphisms": 5,
+        "laderman_monomial_transpose_orbit_size_on_support": 64,
+        "neighbors_in_laderman_monomial_orbit": 0,
+        "all_neighbors_verified_over_Z": true,
+        "neighbors": [
+          {
+            "neighbor_id": 1,
+            "trial_idx": 9,
+            "seed": 59333,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 18,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          },
+          {
+            "neighbor_id": 2,
+            "trial_idx": 11,
+            "seed": 59407,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 17,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          },
+          {
+            "neighbor_id": 3,
+            "trial_idx": 29,
+            "seed": 60073,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 18,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          },
+          {
+            "neighbor_id": 4,
+            "trial_idx": 33,
+            "seed": 60221,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 18,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          },
+          {
+            "neighbor_id": 5,
+            "trial_idx": 57,
+            "seed": 61109,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 18,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          },
+          {
+            "neighbor_id": 6,
+            "trial_idx": 60,
+            "seed": 61220,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 18,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          },
+          {
+            "neighbor_id": 7,
+            "trial_idx": 93,
+            "seed": 62441,
+            "nnz": 153,
+            "flip_degree_Z": 0,
+            "matches_laderman_ordered_Q_ranks": true,
+            "matches_laderman_sorted_Q_ranks": true,
+            "matches_laderman_ordered_F2_ranks": true,
+            "matches_laderman_nnz_profile": true,
+            "common_exact_Z_terms_with_laderman": 18,
+            "common_F2_support_terms_with_laderman": 23,
+            "in_laderman_monomial_transpose_orbit": false
+          }
+        ]
+      },
+      "verdict_explanation": "SURPRISING STRUCTURAL TWIST: All 7/7 F_3 1-plus neighbors share Laderman's EXACT GL_3^3 slice-rank triple multiset over Q, F_2, and F_3 ({'(1, 1, 1)': 13, '(1, 1, 3)': 2, '(1, 3, 1)': 2, '(2, 2, 2)': 4, '(3, 1, 1)': 2}), exact per-term nnz profile (nnz=153), AND 23/23 identical F_2 support (7/7) \u2014 YET 0/7 lie inside Laderman's 64-element signed-permutation+transpose monomial orbit! Instead, each 1-plus hop flipped signs on only 5\u20136 of the 23 terms (non-gauge sign-liftings inside Laderman's 12D mod-4 nullspace vs. 6D diagonal sign-gauge orbit).",
+      "elapsed_s": 5.708
+    },
+    {
+      "id": "H-076",
+      "title": "True Division-Free det in VP: Live Berkowitz (1984) Over Z, F_2, F_3, F_5",
+      "hypothesis": "Berkowitz's (1984) purely division-free (+, -, * only; zero divisions, zero pivot branching) determinant algorithm matches exact Bareiss/cofactor ground truth 100% across m=2..8 over Z, F_2, F_3, F_5 with O(m^4) ring multiplications and satisfies det == perm (mod 2) identically over F_2.",
+      "status": "confirmed",
+      "metrics": {
+        "sizes_tested": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "rings_tested": [
+          "Z",
+          "F_2",
+          "F_3",
+          "F_5"
+        ],
+        "trials_per_size_ring": 10,
+        "total_matrices_verified": 280,
+        "exact_matches": 280,
+        "exact_match_rate": 1.0,
+        "total_ring_divisions": 0,
+        "nodiv_ring_guard_verified": true,
+        "f2_det_eq_perm_checked": 70,
+        "f2_det_eq_perm_matches": 70,
+        "ring_multiplication_scaling": {
+          "m_2": {
+            "m": 2,
+            "exact_ring_muls": 4,
+            "exact_ring_adds": 6,
+            "m4": 16,
+            "muls_over_m4": 0.25
+          },
+          "m_3": {
+            "m": 3,
+            "exact_ring_muls": 18,
+            "exact_ring_adds": 23,
+            "m4": 81,
+            "muls_over_m4": 0.2222
+          },
+          "m_4": {
+            "m": 4,
+            "exact_ring_muls": 55,
+            "exact_ring_adds": 64,
+            "m4": 256,
+            "muls_over_m4": 0.2148
+          },
+          "m_5": {
+            "m": 5,
+            "exact_ring_muls": 134,
+            "exact_ring_adds": 148,
+            "m4": 625,
+            "muls_over_m4": 0.2144
+          },
+          "m_6": {
+            "m": 6,
+            "exact_ring_muls": 280,
+            "exact_ring_adds": 300,
+            "m4": 1296,
+            "muls_over_m4": 0.216
+          },
+          "m_7": {
+            "m": 7,
+            "exact_ring_muls": 524,
+            "exact_ring_adds": 551,
+            "m4": 2401,
+            "muls_over_m4": 0.2182
+          },
+          "m_8": {
+            "m": 8,
+            "exact_ring_muls": 903,
+            "exact_ring_adds": 938,
+            "m4": 4096,
+            "muls_over_m4": 0.2205
+          }
+        }
+      },
+      "verdict_explanation": "100% exact equality across all 280/280 random matrices (m=2..8 over Z, F_2, F_3, F_5) with literally 0 ring divisions (enforced by _NoDivRingInt guard), O(m^4) scaling (m=8: 903 muls = 0.2205*m^4), and 70/70 (100%) det == perm (mod 2) parity.",
+      "elapsed_s": 0.057
+    },
+    {
+      "id": "H-077",
+      "title": "Glynn's \u00b11 Formula vs. Ryser's Formula for Exact Permanent with Gray-Code Updates",
+      "hypothesis": "Exact integer Gray-code Glynn and Gray-code Ryser agree 100% with independent permanent ground truth across m=3..14 and achieve >= 2.5x speedup over naive non-Gray Ryser at m=14.",
+      "status": "confirmed",
+      "metrics": {
+        "parity_sizes": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "total_parity_matrices_verified": 48,
+        "all_exact_integer_equal": true,
+        "m14_gray_ryser_speedup_x": 3.22,
+        "m14_gray_glynn_speedup_x": 5.62,
+        "m14_glynn_vs_gray_ryser_speedup_x": 1.75,
+        "speedup_ge_2.5x_at_m14": true,
+        "benchmarks": {
+          "m_10": {
+            "m": 10,
+            "exact_permanent": -909296,
+            "naive_non_gray_ryser_ms": 4.209,
+            "gray_ryser_ms": 1.485,
+            "gray_glynn_ms": 0.823,
+            "gray_ryser_vs_naive_speedup_x": 2.84,
+            "gray_glynn_vs_naive_speedup_x": 5.11,
+            "gray_glynn_vs_gray_ryser_speedup_x": 1.8
+          },
+          "m_12": {
+            "m": 12,
+            "exact_permanent": 4971132,
+            "naive_non_gray_ryser_ms": 17.154,
+            "gray_ryser_ms": 6.094,
+            "gray_glynn_ms": 3.671,
+            "gray_ryser_vs_naive_speedup_x": 2.82,
+            "gray_glynn_vs_naive_speedup_x": 4.67,
+            "gray_glynn_vs_gray_ryser_speedup_x": 1.66
+          },
+          "m_14": {
+            "m": 14,
+            "exact_permanent": -4757278552,
+            "naive_non_gray_ryser_ms": 85.338,
+            "gray_ryser_ms": 26.505,
+            "gray_glynn_ms": 15.181,
+            "gray_ryser_vs_naive_speedup_x": 3.22,
+            "gray_glynn_vs_naive_speedup_x": 5.62,
+            "gray_glynn_vs_gray_ryser_speedup_x": 1.75
+          }
+        }
+      },
+      "verdict_explanation": "100% exact integer agreement across all 48 signed matrices (m=3..14). At m=14, naive non-Gray Ryser took 85.338 ms, Gray-code Ryser took 26.505 ms (3.22x speedup), and Gray-code Glynn (half the iterations: 2^13 vs 2^14) took 15.181 ms (5.62x vs naive, 1.75x faster than Gray Ryser).",
+      "elapsed_s": 0.498
+    },
+    {
+      "id": "H-078",
+      "title": "Schwartz-Zippel PIT Exact Failure Threshold Over Small Finite Fields (F_2..F_11)",
+      "hypothesis": "Nonzero Frobenius vanishing polynomials f_p(x1,x2) = (x1^p - x1) + (x2^p - x2) suffer 100% PIT false-negative failure when |F|=p=d across p in {2,3,5,7,11}, while det3(X) - perm3(X) vanishes identically mod 2 and obeys Schwartz-Zippel's <= 3/p root bound cleanly for all odd primes p >= 3.",
+      "status": "confirmed",
+      "metrics": {
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "frobenius_fp_all_100pct_pit_failure": true,
+        "fixed_f2_recovers_for_p_gt_2": true,
+        "det3_minus_perm3_identically_zero_mod2": true,
+        "det3_minus_perm3_obeys_sz_for_all_odd_p": true,
+        "det3_minus_perm3_formula_cross_checked": true,
+        "frobenius_fp_over_Fp": {
+          "F_2": {
+            "p": 2,
+            "degree": 2,
+            "points_evaluated_exhaustive": 4,
+            "zero_evaluations": 4,
+            "root_fraction": 1.0,
+            "sz_bound_d_over_p": 1.0,
+            "pit_false_negative_100pct": true
+          },
+          "F_3": {
+            "p": 3,
+            "degree": 3,
+            "points_evaluated_exhaustive": 9,
+            "zero_evaluations": 9,
+            "root_fraction": 1.0,
+            "sz_bound_d_over_p": 1.0,
+            "pit_false_negative_100pct": true
+          },
+          "F_5": {
+            "p": 5,
+            "degree": 5,
+            "points_evaluated_exhaustive": 25,
+            "zero_evaluations": 25,
+            "root_fraction": 1.0,
+            "sz_bound_d_over_p": 1.0,
+            "pit_false_negative_100pct": true
+          },
+          "F_7": {
+            "p": 7,
+            "degree": 7,
+            "points_evaluated_exhaustive": 49,
+            "zero_evaluations": 49,
+            "root_fraction": 1.0,
+            "sz_bound_d_over_p": 1.0,
+            "pit_false_negative_100pct": true
+          },
+          "F_11": {
+            "p": 11,
+            "degree": 11,
+            "points_evaluated_exhaustive": 121,
+            "zero_evaluations": 121,
+            "root_fraction": 1.0,
+            "sz_bound_d_over_p": 1.0,
+            "pit_false_negative_100pct": true
+          }
+        },
+        "fixed_f2_across_Fp": {
+          "F_2": {
+            "p": 2,
+            "degree": 2,
+            "points_evaluated_exhaustive": 4,
+            "zero_evaluations": 4,
+            "root_fraction": 1.0,
+            "sz_bound_2_over_p": 1.0,
+            "obeys_sz_bound": true
+          },
+          "F_3": {
+            "p": 3,
+            "degree": 2,
+            "points_evaluated_exhaustive": 9,
+            "zero_evaluations": 4,
+            "root_fraction": 0.4444,
+            "sz_bound_2_over_p": 0.6667,
+            "obeys_sz_bound": true
+          },
+          "F_5": {
+            "p": 5,
+            "degree": 2,
+            "points_evaluated_exhaustive": 25,
+            "zero_evaluations": 4,
+            "root_fraction": 0.16,
+            "sz_bound_2_over_p": 0.4,
+            "obeys_sz_bound": true
+          },
+          "F_7": {
+            "p": 7,
+            "degree": 2,
+            "points_evaluated_exhaustive": 49,
+            "zero_evaluations": 8,
+            "root_fraction": 0.1633,
+            "sz_bound_2_over_p": 0.2857,
+            "obeys_sz_bound": true
+          },
+          "F_11": {
+            "p": 11,
+            "degree": 2,
+            "points_evaluated_exhaustive": 121,
+            "zero_evaluations": 12,
+            "root_fraction": 0.0992,
+            "sz_bound_2_over_p": 0.1818,
+            "obeys_sz_bound": true
+          }
+        },
+        "det3_minus_perm3_across_Fp": {
+          "F_2": {
+            "p": 2,
+            "degree": 3,
+            "evaluation_mode": "exhaustive",
+            "samples": 512,
+            "zero_evaluations": 512,
+            "empirical_root_fraction": 1.0,
+            "exact_theoretical_root_fraction": 1.0,
+            "sz_bound_3_over_p": 1.5,
+            "obeys_sz_bound": true
+          },
+          "F_3": {
+            "p": 3,
+            "degree": 3,
+            "evaluation_mode": "exhaustive",
+            "samples": 19683,
+            "zero_evaluations": 8811,
+            "empirical_root_fraction": 0.4476,
+            "exact_theoretical_root_fraction": 0.4476,
+            "sz_bound_3_over_p": 1.0,
+            "obeys_sz_bound": true
+          },
+          "F_5": {
+            "p": 5,
+            "degree": 3,
+            "evaluation_mode": "monte_carlo_3000",
+            "samples": 3000,
+            "zero_evaluations": 727,
+            "empirical_root_fraction": 0.2423,
+            "exact_theoretical_root_fraction": 0.2373,
+            "sz_bound_3_over_p": 0.6,
+            "obeys_sz_bound": true
+          },
+          "F_7": {
+            "p": 7,
+            "degree": 3,
+            "evaluation_mode": "monte_carlo_3000",
+            "samples": 3000,
+            "zero_evaluations": 461,
+            "empirical_root_fraction": 0.1537,
+            "exact_theoretical_root_fraction": 0.1589,
+            "sz_bound_3_over_p": 0.4286,
+            "obeys_sz_bound": true
+          },
+          "F_11": {
+            "p": 11,
+            "degree": 3,
+            "evaluation_mode": "monte_carlo_3000",
+            "samples": 3000,
+            "zero_evaluations": 300,
+            "empirical_root_fraction": 0.1,
+            "exact_theoretical_root_fraction": 0.0957,
+            "sz_bound_3_over_p": 0.2727,
+            "obeys_sz_bound": true
+          }
+        }
+      },
+      "verdict_explanation": "Frobenius vanishing polynomials f_p suffered 100.0% PIT false-negative failure at |F|=p=d for ALL 5 primes ([2, 3, 5, 7, 11]), while fixed degree-2 f_2 dropped strictly below 2/p once p >= 3. Meanwhile det3-perm3 vanished on 512/512 (100%) matrices over F_2 (formal mod-2 identity) and obeyed <= 3/p for all odd primes (F_3: 0.4476 <= 1.0, F_5: 0.2423 <= 0.6, F_7: 0.1537 <= 0.4286, F_11: 0.1 <= 0.2727).",
+      "elapsed_s": 0.01
+    },
+    {
+      "id": "H-079",
+      "title": "Exact det == perm (mod p) Collision Rate Scaling Across Primes (p = 2, 3, 5, 7, 11)",
+      "hypothesis": "Across 500 uniform random m x m matrices (m=3, 4) over F_p for p in {2, 3, 5, 7, 11}, Pr[det(A) == perm(A) (mod p)] is 100% at p=2 and drops cleanly to within +-0.05 of 1/p for all odd primes p >= 3.",
+      "status": "partial",
+      "metrics": {
+        "samples_per_cell": 500,
+        "sizes": [
+          3,
+          4
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "p2_collision_100pct_all_m": true,
+        "all_odd_primes_within_0.05_of_inv_p": false,
+        "primes_ge_5_within_0.05_of_inv_p": true,
+        "p3_zero_monomial_excess_cases": [
+          "m=3: 0.4740 vs 1/3=0.3333 (diff=+0.1407)",
+          "m=4: 0.4040 vs 1/3=0.3333 (diff=+0.0707)"
+        ],
+        "by_size": {
+          "m_3": {
+            "F_2": {
+              "m": 3,
+              "p": 2,
+              "samples": 500,
+              "collisions": 500,
+              "collision_rate": 1.0,
+              "inv_p": 0.5,
+              "diff_from_inv_p": 0.5,
+              "within_0.05_of_inv_p": false
+            },
+            "F_3": {
+              "m": 3,
+              "p": 3,
+              "samples": 500,
+              "collisions": 237,
+              "collision_rate": 0.474,
+              "inv_p": 0.3333,
+              "diff_from_inv_p": 0.1407,
+              "within_0.05_of_inv_p": false,
+              "exact_theoretical_rate_m3": 0.4476
+            },
+            "F_5": {
+              "m": 3,
+              "p": 5,
+              "samples": 500,
+              "collisions": 115,
+              "collision_rate": 0.23,
+              "inv_p": 0.2,
+              "diff_from_inv_p": 0.03,
+              "within_0.05_of_inv_p": true,
+              "exact_theoretical_rate_m3": 0.2373
+            },
+            "F_7": {
+              "m": 3,
+              "p": 7,
+              "samples": 500,
+              "collisions": 75,
+              "collision_rate": 0.15,
+              "inv_p": 0.1429,
+              "diff_from_inv_p": 0.0071,
+              "within_0.05_of_inv_p": true,
+              "exact_theoretical_rate_m3": 0.1589
+            },
+            "F_11": {
+              "m": 3,
+              "p": 11,
+              "samples": 500,
+              "collisions": 54,
+              "collision_rate": 0.108,
+              "inv_p": 0.0909,
+              "diff_from_inv_p": 0.0171,
+              "within_0.05_of_inv_p": true,
+              "exact_theoretical_rate_m3": 0.0957
+            }
+          },
+          "m_4": {
+            "F_2": {
+              "m": 4,
+              "p": 2,
+              "samples": 500,
+              "collisions": 500,
+              "collision_rate": 1.0,
+              "inv_p": 0.5,
+              "diff_from_inv_p": 0.5,
+              "within_0.05_of_inv_p": false
+            },
+            "F_3": {
+              "m": 4,
+              "p": 3,
+              "samples": 500,
+              "collisions": 202,
+              "collision_rate": 0.404,
+              "inv_p": 0.3333,
+              "diff_from_inv_p": 0.0707,
+              "within_0.05_of_inv_p": false
+            },
+            "F_5": {
+              "m": 4,
+              "p": 5,
+              "samples": 500,
+              "collisions": 97,
+              "collision_rate": 0.194,
+              "inv_p": 0.2,
+              "diff_from_inv_p": -0.006,
+              "within_0.05_of_inv_p": true
+            },
+            "F_7": {
+              "m": 4,
+              "p": 7,
+              "samples": 500,
+              "collisions": 73,
+              "collision_rate": 0.146,
+              "inv_p": 0.1429,
+              "diff_from_inv_p": 0.0031,
+              "within_0.05_of_inv_p": true
+            },
+            "F_11": {
+              "m": 4,
+              "p": 11,
+              "samples": 500,
+              "collisions": 60,
+              "collision_rate": 0.12,
+              "inv_p": 0.0909,
+              "diff_from_inv_p": 0.0291,
+              "within_0.05_of_inv_p": true
+            }
+          }
+        }
+      },
+      "verdict_explanation": "Char-2 collapse confirmed 100% (500/500 at p=2 for m=3 and m=4), and ALL primes p >= 5 fell cleanly within +-0.05 of 1/p (m=3: p=5:0.23, p=7:0.15, p=11:0.108; m=4: p=5:0.194, p=7:0.146, p=11:0.12). However, at p=3 BOTH m=3 and m=4 exceeded 1/3 + 0.05 (m=3: 0.4740 vs 1/3=0.3333 (diff=+0.1407); m=4: 0.4040 vs 1/3=0.3333 (diff=+0.0707)) due to genuine small-field zero-monomial concentration (exact analytical rate for m=3, p=3 is 1/3 + (2/3)*(5/9)^3 = 0.4476).",
+      "elapsed_s": 0.317
+    },
+    {
+      "id": "H-080",
+      "title": "Symmetric Waring Rank vs. Ordinary Tensor Rank on Monomials & det2/perm2",
+      "hypothesis": "Construct exact symbolic Waring decompositions over Q (Fraction) for x1*x2 (rank 2), x1*x2*x3 (rank 4), perm2=ad+bc (rank 4), and det2=ad-bc (rank 4), and prove via exact Catalecticant + Apolarity Lemma over Q that WaringRank(x1*x2*x3) >= 4 (matching Fischer's 2^(d-1)=4 vs. ordinary non-symmetric tensor rank 1).",
+      "status": "confirmed",
+      "metrics": {
+        "decompositions_verified_exact_Q": {
+          "x1_x2": {
+            "waring_rank": 2,
+            "ordinary_tensor_rank": 1,
+            "verified": true
+          },
+          "x1_x2_x3": {
+            "waring_rank": 4,
+            "ordinary_tensor_rank": 1,
+            "fischer_2_pow_d_minus_1": 4,
+            "separation_ratio": 4.0,
+            "verified": true
+          },
+          "perm2_ad_plus_bc": {
+            "waring_rank": 4,
+            "symmetric_matrix_rank_lower_bound": 4,
+            "verified": true
+          },
+          "det2_ad_minus_bc": {
+            "waring_rank": 4,
+            "symmetric_matrix_rank_lower_bound": 4,
+            "verified": true
+          }
+        },
+        "x1_x2_x3_apolarity_lower_bound_proof": {
+          "deg1_basis": [
+            "x1",
+            "x2",
+            "x3"
+          ],
+          "deg2_diff_basis": [
+            "d1^2",
+            "d2^2",
+            "d3^2",
+            "d1*d2",
+            "d1*d3",
+            "d2*d3"
+          ],
+          "rank_C12_catalecticant": 3,
+          "rank_C21_catalecticant": 3,
+          "apolar_deg2_nullity": 3,
+          "apolar_deg2_basis": [
+            [
+              "d1^2"
+            ],
+            [
+              "d2^2"
+            ],
+            [
+              "d3^2"
+            ]
+          ],
+          "kernel_is_exact_span_d1sq_d2sq_d3sq": true,
+          "common_zero_locus_trivial_only": true,
+          "waring_rank_lower_bound_proved": 4,
+          "apolarity_proof_valid": true
+        },
+        "all_verified_exact_Q": true
+      },
+      "verdict_explanation": "All 4 exact rational Waring decompositions verified symbol-for-symbol over Q: rk(x1*x2)=2, rk(x1*x2*x3)=4 (vs. ordinary tensor rank 1 = 4x separation), rk(perm2)=4 (tight via symmetric matrix rank 4), rk(det2)=4 (tight via rank 4). Exact Fraction Catalecticant C_1,2 (rank 3) + apolar kernel F^perp_2 = span(d1^2, d2^2, d3^2) (trivial zero locus {0}) rigorously proves WaringRank_C(x1*x2*x3) >= 4 (tight with polarization rank 4).",
+      "elapsed_s": 0.002
+    },
+    {
+      "id": "H-081",
+      "title": "Bilinear Rank of Complex C & Quaternion H Multiplication via C99 Flip-Graph",
+      "hypothesis": "C99 flip-graph compresses Complex multiplication T_C (2x2x2, schoolbook 4) to exact rank 3 over F_2, F_3, Z, and compresses Quaternion multiplication T_H (4x4x4, schoolbook 16) to <= 8 over F_2 and F_3; test exact Z lifting of discovered schemes.",
+      "status": "surprising_twist",
+      "metrics": {
+        "complex_C": {
+          "schoolbook_rank": 4,
+          "best_rank_F2": 3,
+          "best_rank_F3": 3,
+          "f2_lifted_to_exact_Z_rank3": true,
+          "f3_direct_exact_Z_rank3": true
+        },
+        "quaternion_H": {
+          "schoolbook_rank": 16,
+          "best_rank_F2": 8,
+          "best_rank_F3": 7,
+          "f3_rank_7_hits": 15,
+          "f3_runs": 15,
+          "best_rank_F5": 7,
+          "f2_rank8_distinct_tested_for_Z_lift": 60,
+          "f2_rank8_mod4_liftable": 0,
+          "f2_rank8_z_unit_liftable": 0,
+          "best_exact_Z_unit_coeff_rank_from_F2": 10,
+          "howell_lafon_rank8_verified_over_Q": true,
+          "howell_lafon_2TH_rank8_verified_over_Z": true,
+          "requires_half_denominator_at_rank8_over_Q": true
+        }
+      },
+      "verdict_explanation": "DOUBLE ALGEBRAIC SURPRISE: Complex T_C compressed 4 -> 3 cleanly over F_2, F_3, and exact Z (Gauss 3-mul verified). For Quaternion T_H (schoolbook 16): (1) over F_3 and F_5, C99 autonomously discovered RANK 7 (15/15 F_3 runs!), empirically witnessing Wedderburn's splitting H(F_p) ~= M_2(F_p) (Strassen rank 7!); (2) over F_2, C99 compressed 16 -> 8, yet 0/60 distinct F_2 rank-8 schemes lifted to {-1,0,+1} over Z (100% mod-4 obstructed!), explained by exact Howell-Lafon/De Groote rank-8 over Q requiring 1/2 entries in W (verified exact over Q & 2*T_H over Z), while {-1,0,+1} Z-lifting succeeded at rank 10!",
+      "elapsed_s": 0.785
+    },
+    {
+      "id": "H-082",
+      "title": "Discovering Exact Minimal Bilinear Rank of the 2x2 Matrix Commutator [A, B] = AB - BA",
+      "hypothesis": "Starting from the 4x4x4 (12-term / 16-schoolbook) 2x2 commutator tensor [A,B]=AB-BA, our C99 flip-graph + exact-Z sign-lifter autonomously discovers a verified exact-Z bilinear scheme using strictly fewer than 7 multiplications (hitting exact minimal rank 5).",
+      "status": "confirmed",
+      "metrics": {
+        "schoolbook_AB_minus_BA_muls": 16,
+        "naive_strassen_twice_muls": 14,
+        "nonzero_tensor_entries_4x4x4": 12,
+        "nonzero_tensor_entries_4x4x3_trace_zero": 10,
+        "best_rank_F2_4x4x4": 5,
+        "best_rank_F3_4x4x4": 5,
+        "best_rank_F3_4x4x3_trace_zero": 5,
+        "discovered_exact_Z_rank": 5,
+        "strictly_fewer_than_7_muls": true,
+        "f2_lifted_to_Z_via": "mod4_gauss_direct_Z",
+        "f3_direct_Z_valid": false,
+        "exact_Z_source": "F2_to_Z_mod4_gauss_direct_Z",
+        "exact_Z_nnz": 32,
+        "exact_Z_tensor_verified": true,
+        "exact_Z_50x_random_int_commutator_verified": true,
+        "output_slice_ranks_Q": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "discovered_exact_Z_scheme": {
+          "U": [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "V": [
+            [
+              1,
+              -1,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0,
+              -1
+            ],
+            [
+              1,
+              0,
+              1,
+              -1
+            ]
+          ],
+          "W": [
+            [
+              1,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            [
+              -1,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "verdict_explanation": "CONFIRMED: C99 flip-graph autonomously compressed the 2x2 commutator [A,B]=AB-BA (16 schoolbook / 14 naive Strassen / 12 nonzero entries) down to exact minimal rank 5 (< 7!) over BOTH F_2 and F_3 (and trace-zero 4x4x3), lifting cleanly to exact {-1, 0, +1} over Z (nnz=32, verified entry-by-entry over Z and on 50 random integer 2x2 commutators \u2014 matching the exact Lie bracket rank of sl_2 / 3D cross product = 5).",
+      "elapsed_s": 0.716
+    }
+  ]
+}

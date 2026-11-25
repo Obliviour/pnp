@@ -1,0 +1,370 @@
+{
+  "wave": "wave_10",
+  "title": "Grand Finale Constructive Lean 4.14.0 Formal Verification Campaign (Wave 6/8 Bilinear Champions, Res(\u2295), 2-SAT SCC, Williams k-SAT\u2192OV, Frobenius PIT, Cutting Planes, GT_4, Schur(2,5), PHP_3)",
+  "hypothesis_range": "H-113..H-122",
+  "generated_at_utc": "2026-11-25T12:59:41Z",
+  "total_elapsed_s": 34.757,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "lean_file": "lean/PnpLab/CampaignTheorems.lean",
+  "lean_file_sha256": "231502322043b4d81ccec30c466724349be7c276417ef7d5d9940ed46fab578e",
+  "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+  "full_compile_elapsed_s": 14.204,
+  "full_compile_zero_warnings": true,
+  "tcb_scan_errors": [],
+  "exported_theorems_count": 20,
+  "exported_theorems": [
+    "PnpLab.comm2_fast5_correct",
+    "PnpLab.quat_fast9_correct",
+    "PnpLab.connected150_3x3_correct",
+    "PnpLab.xorAddEq_sound",
+    "PnpLab.xorDeriv_sound",
+    "PnpLab.unsat_of_xorDeriv_contradiction",
+    "PnpLab.impPath_sound",
+    "PnpLab.unsat_of_dual_imp_cycle",
+    "PnpLab.williams_split_ov_iff_sat",
+    "PnpLab.frobenius_mod2_vanishes",
+    "PnpLab.frobenius_mod3_vanishes",
+    "PnpLab.frobenius2_nonzero_mod3",
+    "PnpLab.frobenius_mod2_mod3_and_sep",
+    "PnpLab.addLinIneq_sound",
+    "PnpLab.scaleLinIneq_sound",
+    "PnpLab.linDeriv_sound",
+    "PnpLab.unsat_of_linIneq_contradiction",
+    "PnpLab.gt4_unsat",
+    "PnpLab.schur2_5_unsat",
+    "PnpLab.php3_rev_unsat"
+  ],
+  "axiom_audit": {
+    "audit_elapsed_s": 13.926,
+    "audited_count": 20,
+    "expected_count": 20,
+    "missing_theorems": [],
+    "disallowed_axioms": {},
+    "zero_classical_choice": true,
+    "all_purely_constructive": true,
+    "axioms_by_theorem": {
+      "PnpLab.comm2_fast5_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.quat_fast9_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.connected150_3x3_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.xorAddEq_sound": [
+        "propext"
+      ],
+      "PnpLab.xorDeriv_sound": [
+        "propext"
+      ],
+      "PnpLab.unsat_of_xorDeriv_contradiction": [
+        "propext"
+      ],
+      "PnpLab.impPath_sound": [],
+      "PnpLab.unsat_of_dual_imp_cycle": [
+        "propext"
+      ],
+      "PnpLab.williams_split_ov_iff_sat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.frobenius_mod2_vanishes": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.frobenius_mod3_vanishes": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.frobenius2_nonzero_mod3": [],
+      "PnpLab.frobenius_mod2_mod3_and_sep": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.addLinIneq_sound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.scaleLinIneq_sound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.linDeriv_sound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.unsat_of_linIneq_contradiction": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.gt4_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.schur2_5_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.php3_rev_unsat": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "all_theorems_constructive_zero_choice": true,
+  "all_python_lean_cross_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-113",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 6 H-082 5-Mul 2x2 Commutator [A,B] = AB - BA",
+      "hypothesis": "Formally prove `comm2Fast5 A B = comm2Naive A B` constructively for ALL integer 2x2 matrices using the exact rank-5 {-1,0,+1} scheme from Wave 6 (H-082), with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.comm2_fast5_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 16,
+        "fast_muls": 5,
+        "nnz": 32,
+        "exact_source_match_with_wave06": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.comm2_fast5_correct` universally proves our Wave 6 (H-082) 5-multiplication {-1,0,+1} 2x2 commutator scheme (nnz=32, 16 -> 5 muls) over all `Mat2` integers; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-114",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 8 H-101 9-Mul Integer Hamilton Quaternion Product",
+      "hypothesis": "Formally prove `mulQuatFast9 p q = mulQuatNaive p q` constructively for ALL integer Hamilton quaternions using the exact newly discovered rank-9 {-1,0,+1} scheme from Wave 8 (H-101), with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.quat_fast9_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 16,
+        "fast_muls": 9,
+        "nnz": 58,
+        "exact_source_match_with_wave08": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.quat_fast9_correct` universally proves our Wave 8 (H-101) newly discovered 9-multiplication {-1,0,+1} integer Hamilton quaternion product (nnz=58, 16 -> 9 muls) over all `Quat` integers; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-115",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 8 H-098 nnz=150 Connected Rank-23 3x3 Scheme",
+      "hypothesis": "Formally prove `mul3Connected150 A B = mul3Naive A B` constructively for ALL integer 3x3 matrices using the exact Laderman-beating nnz=150, deg_Z=8 rank-23 scheme from Wave 8 (H-098), with zero sorry and zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.connected150_3x3_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 27,
+        "fast_muls": 23,
+        "nnz": 150,
+        "laderman_reference_nnz": 153,
+        "deg_Z": 8,
+        "exact_source_match_with_wave08": true,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.connected150_3x3_correct` universally proves our Wave 8 (H-098) Laderman-beating connected rank-23 3x3 scheme (nnz=150 < 153, deg_Z=8) via 9 coordinate lemmas over all `Mat3` integers; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-116",
+      "title": "Constructive Lean 4.14.0 Soundness of Res(\u2295) / GF(2) Linear-Combination Refutations",
+      "hypothesis": "Define `XorEq`, `evalXorEq`, `xorAddEq`, and inductive `XorDeriv` (`init`, `add`, `cancel`), and prove `xorAddEq_sound`, `xorDeriv_sound`, and `unsat_of_xorDeriv_contradiction` universally for ALL n and ALL GF(2) systems.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.xorAddEq_sound": [
+            "propext"
+          ],
+          "PnpLab.xorDeriv_sound": [
+            "propext"
+          ],
+          "PnpLab.unsat_of_xorDeriv_contradiction": [
+            "propext"
+          ]
+        },
+        "universally_quantified_n_and_sys": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `xorAddEq_sound`, `xorDeriv_sound`, and `unsat_of_xorDeriv_contradiction` universally over all `n` and `sys` using only `[propext]` (zero `Classical.choice`)."
+    },
+    {
+      "id": "H-117",
+      "title": "Constructive Lean 4.14.0 Soundness of 2-SAT Implication Graphs & Contradictory SCC Cycles",
+      "hypothesis": "Define `ImpEdge` and inductive `ImpPath`, and prove `impPath_sound` and `unsat_of_dual_imp_cycle` universally for ALL n, \u03c6, and literal l without Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.impPath_sound": [],
+          "PnpLab.unsat_of_dual_imp_cycle": [
+            "propext"
+          ]
+        },
+        "universally_quantified_n_phi_l": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `impPath_sound` (0 axioms!) and `unsat_of_dual_imp_cycle` (`[propext]` only) universally for all `n`, `\u03c6`, and `l` via constructive Bool case analysis."
+    },
+    {
+      "id": "H-118",
+      "title": "Constructive Lean 4.14.0 Soundness of Williams (2005) k-SAT -> Orthogonal Vectors Split-and-List",
+      "hypothesis": "Define `combineAssign`, `clauseLeftFails`, `clauseRightFails`, and prove `williams_split_ov_iff_sat` establishing exact bidirectional equivalence between CNF satisfaction and OV coordinate orthogonality for ALL n\u2081, n\u2082, \u03c6, aL, aR.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.williams_split_ov_iff_sat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_split": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `williams_split_ov_iff_sat` universally for all `n\u2081, n\u2082, \u03c6, aL, aR` with exact iff orthogonality equivalence; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-119",
+      "title": "Constructive Lean 4.14.0 Proof of Frobenius Mod-2/Mod-3 Collapse & Char-3 PIT Separation",
+      "hypothesis": "Prove universally for all `x : Int` that `(x*x - x) % 2 = 0` and `(x*x*x - x) % 3 = 0`, paired with the constructive witness `\u2203 x : Int, (x*x - x) % 3 \u2260 0`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.frobenius_mod2_vanishes": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.frobenius_mod3_vanishes": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.frobenius2_nonzero_mod3": [],
+          "PnpLab.frobenius_mod2_mod3_and_sep": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "char3_witness_x": 2,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `frobenius_mod2_vanishes`, `frobenius_mod3_vanishes`, `frobenius2_nonzero_mod3` (0 axioms!), and `frobenius_mod2_mod3_and_sep` universally over all `Int`."
+    },
+    {
+      "id": "H-120",
+      "title": "Constructive Lean 4.14.0 Soundness of Zero-Float Integer Cutting Planes Linear Combinations",
+      "hypothesis": "Define `LinIneq`, `evalLin`, `SatLin`, `addLinIneq`, `scaleLinIneq`, and inductive `LinDeriv`, and prove `addLinIneq_sound`, `scaleLinIneq_sound`, `linDeriv_sound`, and `unsat_of_linIneq_contradiction` universally for ALL n and ALL systems.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.addLinIneq_sound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.scaleLinIneq_sound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.linDeriv_sound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.unsat_of_linIneq_contradiction": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_n_and_sys": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Proved `addLinIneq_sound`, `scaleLinIneq_sound`, `linDeriv_sound`, and `unsat_of_linIneq_contradiction` universally for all `n` and `sys`; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-121",
+      "title": "Live Lean 4.14.0 Kernel Certification of St\u00e5lmarck GT_4 (20 Steps) & Schur(2,5) (18 Steps)",
+      "hypothesis": "Export verified Python Resolution traces for GT_4 (12 vars, 40 clauses, 20 steps) and Schur(2,5) (10 vars, 17 clauses, 18 steps) and kernel-certify both UNSAT theorems via `checkRevTrace_sound` + `by decide` with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.gt4_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.schur2_5_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "gt4": {
+          "cnf_def": "gt4CNF",
+          "trace_def": "gt4RevTrace",
+          "n_clauses": 40,
+          "n_steps": 20,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 12,
+          "isolated_lean_kernel_s": 1.994
+        },
+        "schur2_5": {
+          "cnf_def": "schur25CNF",
+          "trace_def": "schur25RevTrace",
+          "n_clauses": 17,
+          "n_steps": 18,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 10,
+          "isolated_lean_kernel_s": 1.375
+        },
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Both `PnpLab.gt4_unsat` (12 vars, 40 clauses, 20 steps, 1.994s isolated) and `PnpLab.schur2_5_unsat` (10 vars, 17 clauses, 18 steps, 1.375s isolated) compiled and kernel-verified via `checkRevTrace_sound` + `by decide` with axioms `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-122",
+      "title": "Live Lean 4.14.0 Kernel Certification of PHP_3 (12 Vars, 22 Clauses, 40 Steps) via H-019",
+      "hypothesis": "Export the verified Python Resolution refutation of PHP_3 (12 vars, 22 clauses, 40 steps) into reverse-indexed `RevResStep 12` format and kernel-certify `php3_rev_unsat` via `checkRevTrace_sound` + `by decide` with zero Classical.choice.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.php3_rev_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "php3": {
+          "cnf_def": "php3CNF",
+          "trace_def": "php3RevTrace",
+          "n_clauses": 22,
+          "n_steps": 40,
+          "python_forward_verified": true,
+          "python_reverse_verified": true,
+          "exact_source_match": true,
+          "n_vars": 12,
+          "isolated_lean_kernel_s": 2.435
+        },
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.php3_rev_unsat` (12 vars, 22 clauses, 40 steps) compiled and kernel-verified in 2.435s isolated via H-019's O(1)-cons `checkRevTrace_sound` + `by decide`; axioms strictly `[propext, Quot.sound]`."
+    }
+  ]
+}

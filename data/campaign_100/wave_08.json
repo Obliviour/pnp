@@ -1,0 +1,2699 @@
+{
+  "wave": "wave_08",
+  "title": "Fine-Grained Complexity Inside P (SETH/OV, 3SUM, APSP/Seidel/NegTri, A^3 vs Sparse Triangles, Banded Edit Distance, 3-Sparse vs Dense BLAS) & Wave 6 Tensor Follow-Ups (Connected Z Rank-23 Sparsity, Laderman 12D Nullspace Cosets, 3x3 Commutator Rank, Quaternion Rank-9 Exact-Z)",
+  "hypothesis_range": "H-093..H-102",
+  "generated_at_utc": "2026-11-25T12:46:57Z",
+  "total_elapsed_s": 31.082,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "partial": 2,
+    "confirmed": 7,
+    "surprising_twist": 1
+  },
+  "all_finegrained_parity_exact": true,
+  "all_tensor_lifts_verified_over_Z": true,
+  "hypotheses": [
+    {
+      "id": "H-093",
+      "title": "Williams (2005) k-SAT -> Orthogonal Vectors Reduction Parity & Sparse vs. Dense OV Scaling",
+      "hypothesis": "Williams's split-and-list k-SAT->OV reduction achieves 30/30 exact SAT/UNSAT parity vs. CDCL across n=6..12, and trie-pruned OV beats naive O(N^2) by >= 3x on sparse low-d (p=0.1, d=16) inputs while losing its edge on dense high-d (p=0.5, d=64) inputs.",
+      "status": "partial",
+      "metrics": {
+        "williams_reduction_instances": 30,
+        "williams_cdcl_exact_parity": 30,
+        "sat_instances": 25,
+        "unsat_instances": 5,
+        "all_ov_sat_witnesses_verified": true,
+        "all_bench_counts_exact_parity": true,
+        "sparse_low_d_speedup_vs_coords": 13.43,
+        "sparse_low_d_speedup_vs_bitset": 1.93,
+        "dense_high_d_speedup_vs_coords": 5.33,
+        "dense_high_d_speedup_vs_bitset": 1.59,
+        "benchmark_cells": {
+          "p0.1_d16": {
+            "N": 256,
+            "d": 16,
+            "p": 0.1,
+            "mean_unique_B": 133.7,
+            "mean_ortho_pairs": 55316.7,
+            "naive_coords_ms": 46.877,
+            "naive_bitset_ms": 6.725,
+            "trie_pruned_ms": 3.491,
+            "speedup_trie_vs_coords": 13.43,
+            "speedup_trie_vs_bitset": 1.93
+          },
+          "p0.1_d32": {
+            "N": 256,
+            "d": 32,
+            "p": 0.1,
+            "mean_unique_B": 236,
+            "mean_ortho_pairs": 47221,
+            "naive_coords_ms": 73.591,
+            "naive_bitset_ms": 7.388,
+            "trie_pruned_ms": 15.042,
+            "speedup_trie_vs_coords": 4.89,
+            "speedup_trie_vs_bitset": 0.49
+          },
+          "p0.1_d64": {
+            "N": 256,
+            "d": 64,
+            "p": 0.1,
+            "mean_unique_B": 256,
+            "mean_ortho_pairs": 34256.3,
+            "naive_coords_ms": 113.059,
+            "naive_bitset_ms": 8.73,
+            "trie_pruned_ms": 30.005,
+            "speedup_trie_vs_coords": 3.77,
+            "speedup_trie_vs_bitset": 0.29
+          },
+          "p0.5_d16": {
+            "N": 256,
+            "d": 16,
+            "p": 0.5,
+            "mean_unique_B": 255.3,
+            "mean_ortho_pairs": 589,
+            "naive_coords_ms": 23.602,
+            "naive_bitset_ms": 4.769,
+            "trie_pruned_ms": 4.182,
+            "speedup_trie_vs_coords": 5.64,
+            "speedup_trie_vs_bitset": 1.14
+          },
+          "p0.5_d32": {
+            "N": 256,
+            "d": 32,
+            "p": 0.5,
+            "mean_unique_B": 256,
+            "mean_ortho_pairs": 3.7,
+            "naive_coords_ms": 23.161,
+            "naive_bitset_ms": 6.844,
+            "trie_pruned_ms": 4.246,
+            "speedup_trie_vs_coords": 5.45,
+            "speedup_trie_vs_bitset": 1.61
+          },
+          "p0.5_d64": {
+            "N": 256,
+            "d": 64,
+            "p": 0.5,
+            "mean_unique_B": 256,
+            "mean_ortho_pairs": 0,
+            "naive_coords_ms": 23.82,
+            "naive_bitset_ms": 7.12,
+            "trie_pruned_ms": 4.47,
+            "speedup_trie_vs_coords": 5.33,
+            "speedup_trie_vs_bitset": 1.59
+          }
+        }
+      },
+      "verdict_explanation": "Williams's k-SAT->OV reduction achieved 30/30 (100%) exact SAT/UNSAT parity vs. CDCL (25 SAT, 5 UNSAT; all witnesses verified). On N=256 exact #OV: at sparse low-d (p=0.1, d=16), trie pruning crushed naive O(N^2 d) by 13.43x and O(N^2) bitset by 1.93x (3.491ms vs 46.877ms / 6.725ms); at dense high-d (p=0.5, d=64), trie pruning collapsed to 1.59x vs bitset (4.47ms vs 7.12ms) and 5.33x vs coords.",
+      "elapsed_s": 1.342
+    },
+    {
+      "id": "H-094",
+      "title": "3SUM Quadratic Barrier vs. Bounded-Universe FFT Convolution Escape",
+      "hypothesis": "Exact O(N^2) hash-set 3SUM and exact O(U log U) FFT convolution 3SUM agree 20/20 on mixed instances; FFT beats quadratic by >= 2x at N=800, U=500 yet is >= 5x slower when U=500,000.",
+      "status": "partial",
+      "metrics": {
+        "parity_instances": 20,
+        "parity_matches": 20,
+        "yes_instances": 10,
+        "no_instances": 10,
+        "all_witnesses_verified": true,
+        "fft_speedup_at_N800_U500": 124.36,
+        "fft_slowdown_at_N800_U500000": 2.3,
+        "fft_slowdown_at_N200_U500000": 35.34,
+        "benchmarks": {
+          "U_500": {
+            "N_200": {
+              "N": 200,
+              "U": 500,
+              "quad_ms": 3.087,
+              "fft_ms": 0.146,
+              "fft_speedup_over_quad": 21.18,
+              "fft_slowdown_vs_quad": 0.05
+            },
+            "N_400": {
+              "N": 400,
+              "U": 500,
+              "quad_ms": 13.441,
+              "fft_ms": 0.226,
+              "fft_speedup_over_quad": 59.54,
+              "fft_slowdown_vs_quad": 0.02
+            },
+            "N_800": {
+              "N": 800,
+              "U": 500,
+              "quad_ms": 48.03,
+              "fft_ms": 0.386,
+              "fft_speedup_over_quad": 124.36,
+              "fft_slowdown_vs_quad": 0.01
+            }
+          },
+          "U_500000": {
+            "N_200": {
+              "N": 200,
+              "U": 500000,
+              "quad_ms": 3.003,
+              "fft_ms": 106.117,
+              "fft_speedup_over_quad": 0.03,
+              "fft_slowdown_vs_quad": 35.34
+            },
+            "N_400": {
+              "N": 400,
+              "U": 500000,
+              "quad_ms": 11.291,
+              "fft_ms": 105.577,
+              "fft_speedup_over_quad": 0.11,
+              "fft_slowdown_vs_quad": 9.35
+            },
+            "N_800": {
+              "N": 800,
+              "U": 500000,
+              "quad_ms": 47.624,
+              "fft_ms": 109.38,
+              "fft_speedup_over_quad": 0.44,
+              "fft_slowdown_vs_quad": 2.3
+            }
+          }
+        }
+      },
+      "verdict_explanation": "Exact 20/20 parity confirmed (10 YES, 10 NO, all witnesses verified). At small universe U=500, N=800: FFT crushed O(N^2) by 124.36x (0.386ms vs 48.03ms). At large universe U=500,000: FFT took 109.38ms vs 47.624ms at N=800 (2.3x slower) and vs 3.003ms at N=200 (35.34x slower).",
+      "elapsed_s": 1.512
+    },
+    {
+      "id": "H-095",
+      "title": "APSP Min-Plus Tropical Matmul vs. Seidel Unweighted Ring Matmul & Negative-Triangle Equivalence",
+      "hypothesis": "Floyd-Warshall, Min-Plus Tropical Squaring, and Seidel's A^2 unweighted APSP agree 100% across 15 random graphs (n=10..24), Negative-Triangle <-> Min-Plus <-> APSP reductions achieve 15/15 exact parity, and (min, +) breaks Strassen subtraction.",
+      "status": "confirmed",
+      "metrics": {
+        "unweighted_graphs_tested": 15,
+        "apsp_3way_exact_matches": 15,
+        "negtri_instances_tested": 15,
+        "negtri_minplus_exact_matches": 15,
+        "negtri_yes_count": 7,
+        "negtri_no_count": 8,
+        "minplus_to_apsp_exact_matches": 15,
+        "tropical_strassen_counterexample": {
+          "scalar_non_cancellative_witness": {
+            "a1": 5,
+            "a2": 10,
+            "b": 2,
+            "min_a1_b": 2,
+            "min_a2_b": 2,
+            "information_destroyed": true
+          },
+          "no_additive_inverse_witness": {
+            "equation": "min(1, x) == 6",
+            "lhs_upper_bound_for_all_x": 1,
+            "target_rhs": 6,
+            "has_solution_in_Z_union_inf": false
+          },
+          "matrix_A": [
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "matrix_B": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "exact_tropical_AB": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "strassen_subtraction_impossible": true
+        }
+      },
+      "verdict_explanation": "CONFIRMED: 100% (15/15) exact distance-matrix parity across Floyd-Warshall, Min-Plus Tropical Squaring, and Seidel's (1995) ring-matmul A^2 APSP for n=10..24, plus 15/15 exact Negative-Triangle <-> Min-Plus parity (7 YES, 8 NO) and 15/15 Min-Plus -> 3n x 3n APSP equivalence. Explicit tropical witness confirms min(5,2)==min(10,2)==2 and min(1,x)==6 has no solution in Z U {+inf}, blocking Strassen subtraction.",
+      "elapsed_s": 0.04
+    },
+    {
+      "id": "H-096",
+      "title": "Dense BLAS A^3 vs. Sparse Chiba-Nishizeki O(m^{3/2}) Triangle Counting Across Densities",
+      "hypothesis": "At n=120 across p in {0.03, 0.15, 0.50}, dense Tr(A^3)/6 and sparse Chiba-Nishizeki achieve 100% exact parity; sparse beats dense at p=0.03 while dense BLAS A^3 beats sparse by >= 5x at p=0.50.",
+      "status": "confirmed",
+      "metrics": {
+        "n": 120,
+        "trials_per_density": 5,
+        "all_triangle_counts_exact_parity": true,
+        "sparse_wins_at_p_0.03": true,
+        "sparse_speedup_at_p_0.03": 1.34,
+        "dense_speedup_at_p_0.50": 39.85,
+        "by_density": {
+          "p_0.03": {
+            "n": 120,
+            "p": 0.03,
+            "mean_edges": 218,
+            "mean_triangles": 9.6,
+            "dense_a3_ms": 0.3911,
+            "sparse_cn_ms": 0.2912,
+            "sparse_speedup_over_dense": 1.34,
+            "dense_speedup_over_sparse": 0.74
+          },
+          "p_0.15": {
+            "n": 120,
+            "p": 0.15,
+            "mean_edges": 1081.2,
+            "mean_triangles": 973.4,
+            "dense_a3_ms": 0.3501,
+            "sparse_cn_ms": 1.6721,
+            "sparse_speedup_over_dense": 0.21,
+            "dense_speedup_over_sparse": 4.78
+          },
+          "p_0.50": {
+            "n": 120,
+            "p": 0.5,
+            "mean_edges": 3585,
+            "mean_triangles": 35534,
+            "dense_a3_ms": 0.3066,
+            "sparse_cn_ms": 12.2171,
+            "sparse_speedup_over_dense": 0.03,
+            "dense_speedup_over_sparse": 39.85
+          }
+        }
+      },
+      "verdict_explanation": "100% exact triangle-count parity across all 15 graphs (n=120). At sparse p=0.03 (mean 218 edges): sparse Chiba-Nishizeki took 0.2912ms vs dense A^3 0.3911ms (1.34x speedup). At dense p=0.50 (mean 3585 edges): dense BLAS A^3 took 0.3066ms vs sparse 12.2171ms (39.85x speedup for dense A^3!).",
+      "elapsed_s": 0.725
+    },
+    {
+      "id": "H-097",
+      "title": "SETH Edit Distance Quadratic Barrier vs. Banded Ukkonen O(N*d) Escape",
+      "hypothesis": "Full O(N^2) Wagner-Fischer DP and exact doubling-band Ukkonen O(N*d) DP agree 20/20 on N=250 string pairs; Ukkonen beats full DP by >= 4x at 2% mutation rate while losing its speedup (< 1.5x) at 50% divergence.",
+      "status": "confirmed",
+      "metrics": {
+        "total_pairs_verified": 20,
+        "exact_parity_20_of_20": true,
+        "low_2pct_speedup": 6.57,
+        "high_50pct_speedup": 0.82,
+        "regimes": {
+          "low_2pct": {
+            "N": 250,
+            "mutation_rate": 0.02,
+            "pairs_tested": 10,
+            "mean_edit_distance": 5.9,
+            "mean_final_band_k": 5.9,
+            "wagner_fischer_ms": 13.907,
+            "ukkonen_banded_ms": 2.116,
+            "ukkonen_speedup": 6.57
+          },
+          "high_50pct": {
+            "N": 250,
+            "mutation_rate": 0.5,
+            "pairs_tested": 10,
+            "mean_edit_distance": 94.2,
+            "mean_final_band_k": 75.6,
+            "wagner_fischer_ms": 14.264,
+            "ukkonen_banded_ms": 17.477,
+            "ukkonen_speedup": 0.82
+          }
+        }
+      },
+      "verdict_explanation": "Exact 20/20 edit-distance parity verified on N=250 pairs. At 2% divergence (mean d=5.9, mean band k=5.9): banded Ukkonen crushed full O(N^2) DP by 6.57x (2.116ms vs 13.907ms). At 50% divergence (mean d=94.2, band k=75.6): Ukkonen speedup collapsed to 0.82x (17.477ms vs 14.264ms).",
+      "elapsed_s": 0.504
+    },
+    {
+      "id": "H-098",
+      "title": "Multi-Seed Connected Exact-Z Rank-23 <3,3,3> Sparsity Hunt (nnz <= 153?)",
+      "hypothesis": "Starting from the 8 sparsest distinct connected lifted exact-Z rank-23 <3,3,3> seeds and testing >= 100,000 exact-Z {-1,0,+1} flips via bitmask SA + greedy descent, test whether ANY connected (deg_Z > 0) scheme ties or beats Laderman's nnz=153.",
+      "status": "confirmed",
+      "metrics": {
+        "seeds_tested": 8,
+        "total_sa_steps": 120000,
+        "total_exact_Z_flips_evaluated": 2408014,
+        "total_exact_Z_flips_accepted": 30765,
+        "best_connected_min_nnz": 150,
+        "best_connected_deg_Z": 8,
+        "laderman_nnz_reference": 153,
+        "wave6_h074_best_nnz_reference": 155,
+        "tied_or_beat_laderman_153": true,
+        "strictly_beat_laderman_153": true,
+        "beat_wave6_155": true,
+        "all_final_schemes_verified_over_Z": true,
+        "champion_20x_int_matmul_verified": true,
+        "per_seed_results": [
+          {
+            "seed_idx": 0,
+            "source": "laderman_2plus_escaped",
+            "initial_nnz": 153,
+            "initial_deg_Z": 9,
+            "final_nnz": 150,
+            "final_deg_Z": 8,
+            "flips_evaluated": 416594,
+            "flips_accepted": 1603
+          },
+          {
+            "seed_idx": 1,
+            "source": "wave4_seed5200",
+            "initial_nnz": 164,
+            "initial_deg_Z": 7,
+            "final_nnz": 155,
+            "final_deg_Z": 9,
+            "flips_evaluated": 366902,
+            "flips_accepted": 6201
+          },
+          {
+            "seed_idx": 2,
+            "source": "sa_sparse_polished",
+            "initial_nnz": 173,
+            "initial_deg_Z": 8,
+            "final_nnz": 173,
+            "final_deg_Z": 8,
+            "flips_evaluated": 297306,
+            "flips_accepted": 5431
+          },
+          {
+            "seed_idx": 3,
+            "source": "sa_sparse_polished",
+            "initial_nnz": 173,
+            "initial_deg_Z": 8,
+            "final_nnz": 173,
+            "final_deg_Z": 8,
+            "flips_evaluated": 397962,
+            "flips_accepted": 5456
+          },
+          {
+            "seed_idx": 4,
+            "source": "laderman_2plus_escaped",
+            "initial_nnz": 176,
+            "initial_deg_Z": 6,
+            "final_nnz": 161,
+            "final_deg_Z": 6,
+            "flips_evaluated": 232438,
+            "flips_accepted": 1865
+          },
+          {
+            "seed_idx": 5,
+            "source": "sa_sparse_polished",
+            "initial_nnz": 176,
+            "initial_deg_Z": 5,
+            "final_nnz": 176,
+            "final_deg_Z": 5,
+            "flips_evaluated": 296684,
+            "flips_accepted": 810
+          },
+          {
+            "seed_idx": 6,
+            "source": "sa_sparse_polished",
+            "initial_nnz": 179,
+            "initial_deg_Z": 6,
+            "final_nnz": 179,
+            "final_deg_Z": 6,
+            "flips_evaluated": 292290,
+            "flips_accepted": 1547
+          },
+          {
+            "seed_idx": 7,
+            "source": "sa_sparse_polished",
+            "initial_nnz": 186,
+            "initial_deg_Z": 4,
+            "final_nnz": 186,
+            "final_deg_Z": 4,
+            "flips_evaluated": 107838,
+            "flips_accepted": 7852
+          }
+        ],
+        "champion_exact_Z_scheme": {
+          "U": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              1,
+              -1,
+              0,
+              -1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              -1,
+              0
+            ],
+            [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              -1,
+              1
+            ],
+            [
+              1,
+              1,
+              -1,
+              0,
+              -1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "V": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              -1,
+              1,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -1
+            ],
+            [
+              1,
+              0,
+              0,
+              -1,
+              -1,
+              0,
+              -1,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "W": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              1,
+              1,
+              0,
+              1,
+              -1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "verdict_explanation": "Across 8 distinct sparse connected lifted exact-Z rank-23 seeds (120,000 SA steps, 2,408,014 exact-Z flips evaluated, 30,765 accepted; 100% verified over Z), the sparsest connected scheme discovered hit nnz=150 with deg_Z=8 (vs. Laderman's isolated nnz=153, deg_Z=0 and Wave 6 H-074's nnz=155, deg_Z=9; tied_or_beat_153=True, verified on 20/20 random 3x3 integer matmuls).",
+      "elapsed_s": 11.614
+    },
+    {
+      "id": "H-099",
+      "title": "Exact Audit of Laderman's 12D Mod-4 Nullspace & Non-Gauge Exact-Z Cosets",
+      "hypothesis": "Compute Laderman's exact GF(2) mod-4 nullspace dimension d_null vs. diagonal sign-gauge dimension d_gauge, enumerate 64 non-gauge coset representatives, and test whether >= 4 distinct non-gauge cosets yield exact {-1, 0, +1} Z schemes, all with nnz=153 and deg_Z=0.",
+      "status": "surprising_twist",
+      "metrics": {
+        "sign_vars_gauge_fixed": 107,
+        "mod4_equations": 119,
+        "mod4_gf2_rank": 95,
+        "d_null_mod4": 12,
+        "d_gauge_diagonal_3x3": 6,
+        "d_quotient_non_gauge": 6,
+        "gauge_subspace_inside_mod4_nullspace": true,
+        "total_mod4_solutions_on_support": 4096,
+        "total_non_gauge_cosets": 64,
+        "cosets_tested": 64,
+        "exhaustive_over_all_cosets": true,
+        "mod4_valid_cosets": 64,
+        "exact_Z_valid_non_gauge_cosets": 64,
+        "distinct_f3_signatures_among_valid_cosets": 64,
+        "total_exact_Z_schemes_on_laderman_support": 4096,
+        "all_valid_cosets_nnz_153": true,
+        "all_valid_cosets_deg_Z_0": true,
+        "gauge_invariance_verified": true,
+        "valid_coset_details": [
+          {
+            "coset_mask": 0,
+            "is_laderman_coset": true,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 0
+          },
+          {
+            "coset_mask": 1,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 16
+          },
+          {
+            "coset_mask": 2,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 16
+          },
+          {
+            "coset_mask": 3,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 4,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 12
+          },
+          {
+            "coset_mask": 5,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 6,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 12
+          },
+          {
+            "coset_mask": 7,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 8,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 12
+          },
+          {
+            "coset_mask": 9,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 28
+          },
+          {
+            "coset_mask": 10,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 28
+          },
+          {
+            "coset_mask": 11,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 36
+          },
+          {
+            "coset_mask": 12,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 13,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 36
+          },
+          {
+            "coset_mask": 14,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 15,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 36
+          },
+          {
+            "coset_mask": 16,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 16
+          },
+          {
+            "coset_mask": 17,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 32
+          },
+          {
+            "coset_mask": 18,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 32
+          },
+          {
+            "coset_mask": 19,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 40
+          },
+          {
+            "coset_mask": 20,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 28
+          },
+          {
+            "coset_mask": 21,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 40
+          },
+          {
+            "coset_mask": 22,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 28
+          },
+          {
+            "coset_mask": 23,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 40
+          },
+          {
+            "coset_mask": 24,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 12
+          },
+          {
+            "coset_mask": 25,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 28
+          },
+          {
+            "coset_mask": 26,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 28
+          },
+          {
+            "coset_mask": 27,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 36
+          },
+          {
+            "coset_mask": 28,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 29,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 36
+          },
+          {
+            "coset_mask": 30,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 24
+          },
+          {
+            "coset_mask": 31,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 36
+          },
+          {
+            "coset_mask": 32,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 14
+          },
+          {
+            "coset_mask": 33,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 26
+          },
+          {
+            "coset_mask": 34,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 30
+          },
+          {
+            "coset_mask": 35,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 34
+          },
+          {
+            "coset_mask": 36,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 26
+          },
+          {
+            "coset_mask": 37,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 34
+          },
+          {
+            "coset_mask": 38,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 26
+          },
+          {
+            "coset_mask": 39,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 34
+          },
+          {
+            "coset_mask": 40,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 26
+          },
+          {
+            "coset_mask": 41,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 38
+          },
+          {
+            "coset_mask": 42,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 42
+          },
+          {
+            "coset_mask": 43,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          },
+          {
+            "coset_mask": 44,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 38
+          },
+          {
+            "coset_mask": 45,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          },
+          {
+            "coset_mask": 46,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 38
+          },
+          {
+            "coset_mask": 47,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          },
+          {
+            "coset_mask": 48,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 30
+          },
+          {
+            "coset_mask": 49,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 42
+          },
+          {
+            "coset_mask": 50,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          },
+          {
+            "coset_mask": 51,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 50
+          },
+          {
+            "coset_mask": 52,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 42
+          },
+          {
+            "coset_mask": 53,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 50
+          },
+          {
+            "coset_mask": 54,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 42
+          },
+          {
+            "coset_mask": 55,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 50
+          },
+          {
+            "coset_mask": 56,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 26
+          },
+          {
+            "coset_mask": 57,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 38
+          },
+          {
+            "coset_mask": 58,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 42
+          },
+          {
+            "coset_mask": 59,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          },
+          {
+            "coset_mask": 60,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 38
+          },
+          {
+            "coset_mask": 61,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          },
+          {
+            "coset_mask": 62,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 38
+          },
+          {
+            "coset_mask": 63,
+            "is_laderman_coset": false,
+            "nnz": 153,
+            "deg_Z": 0,
+            "hamming_sign_flips_from_laderman": 46
+          }
+        ]
+      },
+      "verdict_explanation": "SURPRISING ALGEBRAIC CENSUS: Laderman's mod-4 system (n_sign=107, rank=95) has exact nullspace dimension d_null=12 (4096 mod-4 solutions) and diagonal sign-gauge dimension d_gauge=6 (size 64), leaving EXACTLY 2^6 = 64 non-gauge cosets! Exhaustively auditing all 64/64 cosets revealed that ALL 64/64 (100%, ZERO higher-order Z-obstructions!) lift to distinct exact-Z schemes (4096 total exact {-1,0,+1} lifts on Laderman's F_2 support) \u2014 ALL 64/64 have nnz=153 and deg_Z=0 (isolated islands!), revealing that Wave 6 H-075's 7 non-monomial F_3 1-plus neighbors were just the tip of a 63-coset iceberg!",
+      "elapsed_s": 0.508
+    },
+    {
+      "id": "H-100",
+      "title": "Minimal Bilinear Rank of the 3x3 Matrix Commutator [A, B] = AB - BA (sl_3 Lie Bracket)",
+      "hypothesis": "C99 flip-graph + exact-Z sign-lifting compresses the 9x9x8 trace-zero 3x3 commutator [A, B] = AB - BA (54 schoolbook / 46 two-Ladermans / 44 nonzeros) strictly below 23 multiplications over F_2 AND lifts to exact {-1, 0, +1} over Z, passing 30/30 random integer 3x3 commutator checks.",
+      "status": "confirmed",
+      "metrics": {
+        "schoolbook_AB_minus_BA_muls": 54,
+        "two_ladermans_muls": 46,
+        "nonzero_entries_9x9x9_full": 48,
+        "nonzero_entries_9x9x8_trace_zero": 44,
+        "f2_runs": 100,
+        "f2_best_rank": 20,
+        "f2_rank_histogram": {
+          "20": 3,
+          "21": 7,
+          "22": 23,
+          "23": 35,
+          "24": 23,
+          "25": 8,
+          "26": 1
+        },
+        "f3_runs": 16,
+        "f3_best_rank": 24,
+        "f3_direct_Z_best_rank": null,
+        "f3_rank_histogram": {
+          "24": 5,
+          "25": 6,
+          "26": 3,
+          "27": 1,
+          "28": 1
+        },
+        "lift_audit_by_rank": {
+          "rank_20": {
+            "distinct_F2_tested": 3,
+            "mod4_liftable": 0,
+            "exact_Z_liftable": 0
+          },
+          "rank_21": {
+            "distinct_F2_tested": 7,
+            "mod4_liftable": 1,
+            "exact_Z_liftable": 1
+          },
+          "rank_22": {
+            "distinct_F2_tested": 23,
+            "mod4_liftable": 6,
+            "exact_Z_liftable": 6
+          }
+        },
+        "best_exact_Z_rank": 21,
+        "best_exact_Z_lifted_via": "mod4_gauss_direct_Z",
+        "best_exact_Z_nnz": 190,
+        "strictly_below_23_muls": true,
+        "exact_Z_tensor_verified": true,
+        "random_30x_int_commutator_passed": 30,
+        "champion_exact_Z_scheme": {
+          "U": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              -1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              -1,
+              -1,
+              1,
+              -1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ]
+          ],
+          "V": [
+            [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              -1,
+              -1,
+              1,
+              -1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              -1,
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              -1,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          ],
+          "W": [
+            [
+              1,
+              0,
+              1,
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              -1,
+              -1,
+              1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              -1,
+              0
+            ],
+            [
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              -1,
+              1,
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            [
+              -1,
+              -1,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              -1,
+              -1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "verdict_explanation": "BREAKTHROUGH CONFIRMED: C99 flip-graph compressed the 3x3 commutator [A,B]=AB-BA (54 schoolbook / 46 two-Ladermans / 44 trace-zero nonzeros) down to rank 20 over F_2 (and 24 over F_3), AND lifted cleanly to an EXACT {-1, 0, +1} integer scheme of rank 21 (< 23 \u2014 beating even a SINGLE 3x3 Laderman matrix product by 2 multiplications!, nnz=190, via=mod4_gauss_direct_Z), verified entry-by-entry over Z and on 30/30 random integer 3x3 commutators!",
+      "elapsed_s": 9.369
+    },
+    {
+      "id": "H-101",
+      "title": "Quaternion H {-1, 0, +1} Exact-Integer Rank-9 Hunt (80 Distinct F_2 Schemes)",
+      "hypothesis": "Collect 80 distinct rank-9 F_2 schemes of Hamilton quaternion multiplication T_H via C99 flip-graph and run Hensel mod-4 + exact-Z CDCL sign-lifting on all 80 to determine whether T_H admits an exact {-1, 0, +1} integer scheme of rank 9 (narrowing Wave 6's unit-integer rank bound from 10 down to 9).",
+      "status": "confirmed",
+      "metrics": {
+        "f2_search_attempts": 80,
+        "distinct_rank9_f2_tested": 80,
+        "mod4_liftable_count": 1,
+        "mod4_obstructed_count": 79,
+        "exact_Z_unit_liftable_count": 1,
+        "lifted_via_counts": {
+          "obstructed_at_mod4_gf2": 79,
+          "mod4_gauss_direct_Z": 1
+        },
+        "all_mod4_unsat_witnesses_verified": true,
+        "narrowed_unit_int_rank_from_10_to_9": true,
+        "random_30x_int_quaternion_passed": 30,
+        "discovered_rank9_exact_Z_scheme": {
+          "rank": 9,
+          "nnz": 58,
+          "lifted_via": "mod4_gauss_direct_Z",
+          "U": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              -1,
+              -1
+            ],
+            [
+              0,
+              1,
+              0,
+              -1
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "V": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              -1,
+              0,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              -1,
+              -1
+            ],
+            [
+              0,
+              1,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "W": [
+            [
+              -1,
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              -1,
+              -1
+            ],
+            [
+              0,
+              0,
+              0,
+              -1
+            ],
+            [
+              1,
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "verdict_explanation": "CONFIRMED (NEEDLE IN A HAYSTACK!): Out of 80 distinct rank-9 F_2 quaternion schemes, 79/80 were mod-4 obstructed (all UNSAT witnesses verified), yet 1/80 LIFTED TO AN EXACT {-1, 0, +1} INTEGER RANK-9 QUATERNION ALGORITHM OVER Z (nnz=58, via=mod4_gauss_direct_Z, verified entry-by-entry over Z and on 30/30 random integer quaternion products) \u2014 narrowing the exact {-1,0,+1} integer rank of Hamilton's quaternions strictly from 10 down to 9!",
+      "elapsed_s": 0.158
+    },
+    {
+      "id": "H-102",
+      "title": "3-Sparse A @ B Gather vs. Dense BLAS GEMM Across n = 8, 12, 16, 18",
+      "hypothesis": "Despite 3-sparse index-gather executing 12x fewer literal terms (24x fewer FLOPs) than dense A @ B at n=18, dense BLAS SIMD beats naive NumPy 3-sparse gather in wall-clock time while maintaining 100% exact C_sparse == C_dense matrix equality.",
+      "status": "confirmed",
+      "metrics": {
+        "ns_tested": [
+          8,
+          12,
+          16,
+          18
+        ],
+        "all_exact_matrix_equal": true,
+        "n18_dense_blas_ms": 38.527,
+        "n18_sparse_row_loop_ms": 49.618,
+        "n18_sparse_fancy_vec_ms": 283.413,
+        "n18_dense_speedup_over_row_loop": 1.29,
+        "n18_dense_speedup_over_fancy_vec": 7.36,
+        "n18_literal_term_ratio_2n_over_3": 12.0,
+        "by_n": {
+          "n_8": {
+            "n": 8,
+            "m": 34,
+            "n_lines": 256,
+            "dense_flops": 278528,
+            "sparse_gather_ops": 26112,
+            "literal_term_ratio_2n_over_3": 5.33,
+            "flop_to_sparse_op_ratio": 10.67,
+            "dense_blas_ms": 0.029,
+            "sparse_row_loop_ms": 0.188,
+            "sparse_fancy_vec_ms": 0.043,
+            "dense_speedup_over_row_loop": 6.58,
+            "dense_speedup_over_fancy_vec": 1.51,
+            "exact_matrix_equal": true
+          },
+          "n_12": {
+            "n": 12,
+            "m": 51,
+            "n_lines": 4096,
+            "dense_flops": 10027008,
+            "sparse_gather_ops": 626688,
+            "literal_term_ratio_2n_over_3": 8.0,
+            "flop_to_sparse_op_ratio": 16.0,
+            "dense_blas_ms": 0.243,
+            "sparse_row_loop_ms": 0.311,
+            "sparse_fancy_vec_ms": 0.403,
+            "dense_speedup_over_row_loop": 1.28,
+            "dense_speedup_over_fancy_vec": 1.66,
+            "exact_matrix_equal": true
+          },
+          "n_16": {
+            "n": 16,
+            "m": 68,
+            "n_lines": 65536,
+            "dense_flops": 285212672,
+            "sparse_gather_ops": 13369344,
+            "literal_term_ratio_2n_over_3": 10.67,
+            "flop_to_sparse_op_ratio": 21.33,
+            "dense_blas_ms": 9.376,
+            "sparse_row_loop_ms": 11.564,
+            "sparse_fancy_vec_ms": 26.262,
+            "dense_speedup_over_row_loop": 1.23,
+            "dense_speedup_over_fancy_vec": 2.8,
+            "exact_matrix_equal": true
+          },
+          "n_18": {
+            "n": 18,
+            "m": 77,
+            "n_lines": 262144,
+            "dense_flops": 1453326336,
+            "sparse_gather_ops": 60555264,
+            "literal_term_ratio_2n_over_3": 12.0,
+            "flop_to_sparse_op_ratio": 24.0,
+            "dense_blas_ms": 38.527,
+            "sparse_row_loop_ms": 49.618,
+            "sparse_fancy_vec_ms": 283.413,
+            "dense_speedup_over_row_loop": 1.29,
+            "dense_speedup_over_fancy_vec": 7.36,
+            "exact_matrix_equal": true
+          }
+        }
+      },
+      "verdict_explanation": "100% exact matrix equality C_sparse == C_dense verified across n=[8, 12, 16, 18]. At n=18 (m=77, 2^18=262,144), dense BLAS A @ B performs 12.0x more literal terms (24.0x more scalar ops), YET finishes in 38.527ms \u2014 beating BOTH in-place row-loop 3-sparse gather (49.618ms, 1.29x faster) AND vectorized fancy-index gather (283.413ms, 7.36x faster)!",
+      "elapsed_s": 5.31
+    }
+  ]
+}

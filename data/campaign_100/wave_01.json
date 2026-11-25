@@ -1,0 +1,669 @@
+{
+  "wave": "wave_01",
+  "title": "C99-Accelerated Multi-Field Bilinear Tensor-Rank Flip-Graphs (F_2, F_3, F_5)",
+  "hypothesis_range": "H-023..H-032",
+  "backend": "c99_gcc_O3",
+  "total_elapsed_s": 38.96,
+  "verdict_counts": {
+    "confirmed": 7,
+    "partial": 1,
+    "refuted": 1,
+    "surprising_twist": 1
+  },
+  "hypotheses": [
+    {
+      "id": "H-023",
+      "title": "C99 Speedup & Deep <3,3,3> F_2 Search",
+      "hypothesis": "Compiling bitmask F_2 flip-graph + plus-transitions to C99 -O3 achieves >=50x higher flips/sec than Python, enabling >=2M steps across 20 restarts on <3,3,3> in <10s; test whether any restart breaks rank 23 (R < 23).",
+      "status": "confirmed",
+      "metrics": {
+        "python_steps": 15000,
+        "python_flips": 14989,
+        "python_elapsed_ms": 445.82,
+        "python_flips_per_sec": 33621.5,
+        "python_steps_per_sec": 33646.2,
+        "c99_restarts": 20,
+        "c99_total_steps": 3000000,
+        "c99_total_flips": 2998543,
+        "c99_total_plus_transitions": 374,
+        "c99_total_elapsed_s": 0.761,
+        "c99_flips_per_sec": 3941258.7,
+        "c99_steps_per_sec": 3943173.7,
+        "speedup_flips_per_sec": 117.22,
+        "restarts_reaching_rank_23": 12,
+        "ranks_per_restart": [
+          23,
+          23,
+          23,
+          24,
+          24,
+          24,
+          24,
+          23,
+          24,
+          24,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          24,
+          24,
+          23,
+          23
+        ],
+        "best_rank_found": 23,
+        "below_23_found": false,
+        "all_20_restarts_verified_exact_mod2": true
+      },
+      "verdict_explanation": "C99 -O3 achieved 3,941,259 flips/s vs Python's 33,622 flips/s (117.2x speedup), completing 3,000,000 steps across 20 restarts in 0.76s. 12/20 restarts reached verified rank 23; 0/20 broke below rank 23 (honest best rank = 23)."
+    },
+    {
+      "id": "H-024",
+      "title": "Laderman Isolation Across Fields F_2, F_3, F_5, and Z",
+      "hypothesis": "Laderman (1976) has flip-degree 0 over F_2; test whether it remains a flip-degree 0 isolated vertex over F_3, F_5, and Z/Q as well.",
+      "status": "confirmed",
+      "metrics": {
+        "laderman_rank": 23,
+        "max_abs_entry": 1,
+        "all_fields_isolated_degree_0": true,
+        "fields": {
+          "F_2": {
+            "field": "F_2",
+            "rank": 23,
+            "total_flip_degree": 0,
+            "collinear_pairs_by_mode": {
+              "U": 0,
+              "V": 0,
+              "W": 0
+            },
+            "distinct_projective_vectors": {
+              "U": 23,
+              "V": 23,
+              "W": 23
+            },
+            "linear_rank_by_mode": {
+              "U": 9,
+              "V": 9,
+              "W": 9
+            },
+            "productive_plus_pairs": 80,
+            "c99_flip_degree_parity_check": 0,
+            "verified_exact": true
+          },
+          "F_3": {
+            "field": "F_3",
+            "rank": 23,
+            "total_flip_degree": 0,
+            "collinear_pairs_by_mode": {
+              "U": 0,
+              "V": 0,
+              "W": 0
+            },
+            "distinct_projective_vectors": {
+              "U": 23,
+              "V": 23,
+              "W": 23
+            },
+            "linear_rank_by_mode": {
+              "U": 9,
+              "V": 9,
+              "W": 9
+            },
+            "productive_plus_pairs": 80,
+            "c99_flip_degree_parity_check": 0,
+            "verified_exact": true
+          },
+          "F_5": {
+            "field": "F_5",
+            "rank": 23,
+            "total_flip_degree": 0,
+            "collinear_pairs_by_mode": {
+              "U": 0,
+              "V": 0,
+              "W": 0
+            },
+            "distinct_projective_vectors": {
+              "U": 23,
+              "V": 23,
+              "W": 23
+            },
+            "linear_rank_by_mode": {
+              "U": 9,
+              "V": 9,
+              "W": 9
+            },
+            "productive_plus_pairs": 80,
+            "c99_flip_degree_parity_check": 0,
+            "verified_exact": true
+          },
+          "Z": {
+            "field": "Z/Q",
+            "rank": 23,
+            "total_flip_degree": 0,
+            "collinear_pairs_by_mode": {
+              "U": 0,
+              "V": 0,
+              "W": 0
+            },
+            "distinct_projective_vectors": {
+              "U": 23,
+              "V": 23,
+              "W": 23
+            },
+            "linear_rank_by_mode": {
+              "U": 9,
+              "V": 9,
+              "W": 9
+            },
+            "productive_plus_pairs": null,
+            "verified_exact": true
+          }
+        }
+      },
+      "verdict_explanation": "Laderman (1976) has exact flip-degree 0 (23 distinct projective vectors in each of U, V, W) over F_2, F_3, F_5, AND Z/Q. Mathematically, because every Laderman entry lies in {-1, 0, +1}, collinearity over any odd prime F_p or Q forces identical nonzero support, hence collinearity over F_2; thus F_2 isolation strictly implies isolation over every field of characteristic != 2 as well."
+    },
+    {
+      "id": "H-025",
+      "title": "Plus-Transition Escape From Laderman over F_2 vs F_3",
+      "hypothesis": "Multi-step plus-transitions (23->24 with 60 mixing flips, or 23->25 with 100 mixing flips) can escape Laderman's degree-0 isolated vertex into a higher-degree rank-23 component over F_2 and F_3.",
+      "status": "partial",
+      "metrics": {
+        "F_2": {
+          "1_plus_mix60": {
+            "trials": 25,
+            "initial_plus_steps": 1,
+            "mixing_cooldown_flips": 60,
+            "steps_per_trial": 20000,
+            "returned_to_rank_23": 25,
+            "escaped_to_distinct_rank_23": 0,
+            "escaped_to_higher_degree_rank_23": 0,
+            "escape_rate": 0.0,
+            "higher_degree_escape_rate": 0.0,
+            "distinct_escaped_schemes": 0,
+            "escaped_degree_min": null,
+            "escaped_degree_median": null,
+            "escaped_degree_max": null,
+            "below_23_found": 0,
+            "all_verified": true
+          },
+          "2_plus_mix100": {
+            "trials": 25,
+            "initial_plus_steps": 2,
+            "mixing_cooldown_flips": 100,
+            "steps_per_trial": 40000,
+            "returned_to_rank_23": 25,
+            "escaped_to_distinct_rank_23": 7,
+            "escaped_to_higher_degree_rank_23": 7,
+            "escape_rate": 0.28,
+            "higher_degree_escape_rate": 0.28,
+            "distinct_escaped_schemes": 7,
+            "escaped_degree_min": 4,
+            "escaped_degree_median": 7,
+            "escaped_degree_max": 8,
+            "below_23_found": 0,
+            "all_verified": true
+          }
+        },
+        "F_3": {
+          "1_plus_mix60": {
+            "trials": 25,
+            "initial_plus_steps": 1,
+            "mixing_cooldown_flips": 60,
+            "steps_per_trial": 20000,
+            "returned_to_rank_23": 25,
+            "escaped_to_distinct_rank_23": 1,
+            "escaped_to_higher_degree_rank_23": 0,
+            "escape_rate": 0.04,
+            "higher_degree_escape_rate": 0.0,
+            "distinct_escaped_schemes": 1,
+            "escaped_degree_min": 0,
+            "escaped_degree_median": 0,
+            "escaped_degree_max": 0,
+            "below_23_found": 0,
+            "all_verified": true
+          },
+          "2_plus_mix100": {
+            "trials": 25,
+            "initial_plus_steps": 2,
+            "mixing_cooldown_flips": 100,
+            "steps_per_trial": 40000,
+            "returned_to_rank_23": 25,
+            "escaped_to_distinct_rank_23": 0,
+            "escaped_to_higher_degree_rank_23": 0,
+            "escape_rate": 0.0,
+            "higher_degree_escape_rate": 0.0,
+            "distinct_escaped_schemes": 0,
+            "escaped_degree_min": null,
+            "escaped_degree_median": null,
+            "escaped_degree_max": null,
+            "below_23_found": 0,
+            "all_verified": true
+          }
+        }
+      },
+      "verdict_explanation": "F_2: 1-plus escaped 0%, while 2-plus escaped 28% into higher-degree rank-23 schemes (deg 4-8). F_3: 1-plus hopped to a distinct degree-0 isolated vertex on 4% of trials (0% higher-degree), and 2-plus escaped 0%."
+    },
+    {
+      "id": "H-026",
+      "title": "Rectangular <2,2,3> Exact Optimal Rank 11 Discovery",
+      "hypothesis": "C99 flip-graph compresses <2,2,3> from schoolbook 12 -> 11 over F_2 and F_3 with 100% success across 20 seeds, and 0/20 ever reach rank 10.",
+      "status": "confirmed",
+      "metrics": {
+        "tensor_shape": [
+          4,
+          6,
+          6
+        ],
+        "all_verified": true,
+        "fields": {
+          "F_2": {
+            "seeds": 20,
+            "max_steps": 60000,
+            "schoolbook_rank": 12,
+            "known_exact_rank": 11,
+            "success_rate_rank_11": 1.0,
+            "success_rate_within_15k_steps": 1.0,
+            "restarts_reaching_10": 0,
+            "best_rank": 11,
+            "worst_rank": 11,
+            "median_steps_to_11": 527.0,
+            "max_steps_to_11": 1904,
+            "median_rank11_flip_degree": 6.0
+          },
+          "F_3": {
+            "seeds": 20,
+            "max_steps": 60000,
+            "schoolbook_rank": 12,
+            "known_exact_rank": 11,
+            "success_rate_rank_11": 1.0,
+            "success_rate_within_15k_steps": 0.8,
+            "restarts_reaching_10": 0,
+            "best_rank": 11,
+            "worst_rank": 11,
+            "median_steps_to_11": 6315.0,
+            "max_steps_to_11": 27884,
+            "median_rank11_flip_degree": 6.0
+          }
+        }
+      },
+      "verdict_explanation": "F_2 reached rank 11 on 100% of 20 seeds (median 527.0 steps, 0 reached 10); F_3 reached rank 11 on 100% of 20 seeds (within 15k: 80%, median 6315.0 steps, 0 reached 10). All exact-verified."
+    },
+    {
+      "id": "H-027",
+      "title": "Rectangular <2,3,3> Exact Optimal Rank 15 Discovery (Flip-Only vs Flip+Plus)",
+      "hypothesis": "Test whether C99 flip-graph compresses <2,3,3> from schoolbook 18 -> 15 over F_2 without plus-transitions, or gets stuck at 16 without plus-transitions.",
+      "status": "confirmed",
+      "metrics": {
+        "tensor_shape": [
+          6,
+          9,
+          6
+        ],
+        "schoolbook_rank": 18,
+        "known_exact_rank": 15,
+        "all_verified": true,
+        "modes": {
+          "flip_only": {
+            "seeds": 20,
+            "max_steps": 200000,
+            "success_rate_rank_15": 0.8,
+            "success_rate_rank_le_16": 1.0,
+            "restarts_reaching_14": 0,
+            "best_rank": 15,
+            "worst_rank": 16,
+            "rank_counts": {
+              "15": 16,
+              "16": 4
+            },
+            "median_steps_to_15": 16214.5
+          },
+          "flip_plus": {
+            "seeds": 20,
+            "max_steps": 200000,
+            "success_rate_rank_15": 0.7,
+            "success_rate_rank_le_16": 1.0,
+            "restarts_reaching_14": 0,
+            "best_rank": 15,
+            "worst_rank": 16,
+            "rank_counts": {
+              "15": 14,
+              "16": 6
+            },
+            "median_steps_to_15": 52412.0
+          }
+        }
+      },
+      "verdict_explanation": "On <2,3,3> over F_2 (20 seeds x 200,000 steps): flip-only compresses 18->15 WITHOUT plus-transitions on 80% of seeds (median steps=16214.5), vs flip+plus 70% (median steps=52412.0); 0 seeds reached 14 (consistent with exact optimality R=15)."
+    },
+    {
+      "id": "H-028",
+      "title": "Field Dependence of <3,3,3> Pure Flip-Graph Compression (F_2 vs F_3 vs F_5)",
+      "hypothesis": "Because collinearity probability drops as 1/p^(d-1), pure flip-graph compression from 27 -> 23 on <3,3,3> succeeds at a significantly lower rate (or takes >5x more steps) over F_3 and F_5 than over F_2.",
+      "status": "confirmed",
+      "metrics": {
+        "all_verified": true,
+        "fields": {
+          "F_2": {
+            "p": 2,
+            "seeds": 20,
+            "max_steps": 80000,
+            "success_rate_rank_23": 0.5,
+            "success_rate_rank_le_24": 1.0,
+            "best_rank": 23,
+            "median_best_rank": 23.5,
+            "mean_best_rank": 23.5,
+            "rank_counts": {
+              "23": 10,
+              "24": 10
+            },
+            "median_steps_to_23": 37690.0,
+            "median_final_flip_degree": 8.0,
+            "mean_elapsed_ms": 188.18
+          },
+          "F_3": {
+            "p": 3,
+            "seeds": 20,
+            "max_steps": 80000,
+            "success_rate_rank_23": 0.0,
+            "success_rate_rank_le_24": 0.0,
+            "best_rank": 25,
+            "median_best_rank": 26.5,
+            "mean_best_rank": 26.35,
+            "rank_counts": {
+              "25": 3,
+              "26": 7,
+              "27": 10
+            },
+            "median_steps_to_23": null,
+            "median_final_flip_degree": 51.5,
+            "mean_elapsed_ms": 454.49
+          },
+          "F_5": {
+            "p": 5,
+            "seeds": 20,
+            "max_steps": 80000,
+            "success_rate_rank_23": 0.0,
+            "success_rate_rank_le_24": 0.0,
+            "best_rank": 27,
+            "median_best_rank": 27.0,
+            "mean_best_rank": 27,
+            "rank_counts": {
+              "27": 20
+            },
+            "median_steps_to_23": null,
+            "median_final_flip_degree": 81.0,
+            "mean_elapsed_ms": 634.0
+          }
+        }
+      },
+      "verdict_explanation": "Pure-flip 27->23 success rates (20 seeds x 80,000 steps): F_2=50% (median steps=37690.0, mean best rank=23.5), F_3=0% (median steps=None, mean best rank=26.35), F_5=0% (median steps=None, mean best rank=27)."
+    },
+    {
+      "id": "H-029",
+      "title": "Flip-Graph Degree Distribution & Trap Basins at Rank 24 vs 23 (F_2)",
+      "hypothesis": "Along <3,3,3> F_2 walks, rank-23 schemes have strictly lower mean flip-degree than rank-24 schemes, and some rank-23 schemes hit dead-end degree 0 or <=2 basins.",
+      "status": "confirmed",
+      "metrics": {
+        "rank_24": {
+          "distinct_schemes": 600,
+          "mean_degree": 9.418,
+          "std_degree": 1.954,
+          "median_degree": 9.0,
+          "q25_degree": 8.0,
+          "q75_degree": 11.0,
+          "min_degree": 5,
+          "max_degree": 17,
+          "count_degree_0": 0,
+          "count_degree_le_2": 0,
+          "count_degree_le_5": 9,
+          "frac_degree_le_2": 0.0
+        },
+        "rank_23": {
+          "distinct_schemes": 600,
+          "mean_degree": 4.7,
+          "std_degree": 1.03,
+          "median_degree": 5.0,
+          "q25_degree": 4.0,
+          "q75_degree": 5.0,
+          "min_degree": 2,
+          "max_degree": 8,
+          "count_degree_0": 0,
+          "count_degree_le_2": 5,
+          "count_degree_le_5": 487,
+          "frac_degree_le_2": 0.0083
+        },
+        "mean_nnz_rank_24": 221.7,
+        "mean_nnz_rank_23": 224.17,
+        "mean_degree_drop_24_to_23": 4.718,
+        "welch_t_statistic": 52.32
+      },
+      "verdict_explanation": "Across 600 distinct rank-24 schemes and 600 distinct rank-23 schemes: mean flip-degree drops from 9.42 (rank 24, min 5) to 4.70 (rank 23, min 2, Welch t=52.3). Rank-23 schemes hitting deg<=2: 5 (deg=0: 0)."
+    },
+    {
+      "id": "H-030",
+      "title": "Sparsity / Addition-Count Tradeoff in <3,3,3> Rank-23 F_2 Schemes",
+      "hypothesis": "Within the connected F_2 rank-23 component discovered by the flip-graph, simulated-annealing + greedy sparsity flip walks can beat Laderman's exact mod-2 total nonzero count (nnz).",
+      "status": "refuted",
+      "metrics": {
+        "laderman_mod2_nnz_total": 153,
+        "laderman_mod2_nnz_breakdown": {
+          "U": 51,
+          "V": 51,
+          "W": 51
+        },
+        "sa_starts": 12,
+        "sa_steps_per_start": 150000,
+        "initial_rank23_nnz_mean": 216.17,
+        "initial_rank23_nnz_min": 171,
+        "sa_best_nnz_mean": 204.25,
+        "sa_best_nnz_min": 168,
+        "sa_best_nnz_breakdown": {
+          "U": 54,
+          "V": 52,
+          "W": 62
+        },
+        "sa_best_rank": 23,
+        "sa_best_flip_degree": 7,
+        "beat_laderman_nnz": false,
+        "nnz_delta_vs_laderman": 15,
+        "all_verified_mod2": true
+      },
+      "verdict_explanation": "Laderman mod-2 nnz = 153 (U=51, V=51, W=51). SA + greedy polish across 12 flip-graph rank-23 starts (150,000 steps each) compressed mean nnz from 216.2 down to min nnz = 168 (U=54, V=52, W=62, delta vs Laderman = +15)."
+    },
+    {
+      "id": "H-031",
+      "title": "Symmetry & Flip-Graph Connectivity on <2,2,2> Strassen Rank-7 Schemes (F_2)",
+      "hypothesis": "Does the F_2 flip-graph at rank 7 on <2,2,2> explore a single connected component sharing Strassen's factor-matrix rank multiset, or multiple disconnected components?",
+      "status": "surprising_twist",
+      "metrics": {
+        "strassen_flip_degree_f2": 0,
+        "strassen_rank_signature": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "theoretical_gl2_orbit_size": 36,
+        "distinct_rank7_schemes_discovered": 36,
+        "orbit_saturated_exact": true,
+        "distinct_rank_signatures_observed": 1,
+        "all_match_strassen_rank_signature": true,
+        "rank7_flip_degree_min": 0,
+        "rank7_flip_degree_max": 0,
+        "all_rank7_schemes_isolated_degree_0": true,
+        "all_verified_mod2": true
+      },
+      "verdict_explanation": "Surprising twist confirming de Groote's theorem AND revealing total rank-7 disconnection: our flip-graph + plus-hops saturated the EXACT GL_2(F_2)^3 Strassen orbit (36/36 distinct schemes), ALL sharing the identical matrix-rank signature (one (2,2,2) + six (1,1,1)), AND EVERY SINGLE ONE has flip-degree 0! Thus rank 7 is a 36-vertex empty graph (0 edges), connected strictly through rank-8 plus-transitions."
+    },
+    {
+      "id": "H-032",
+      "title": "Border-Rank vs Exact-Rank Tensor Verification (W-State, Nilpotent Pencil, Poly mod x^3, GHZ)",
+      "hypothesis": "Over F_2 and F_3, the C99 flip-graph respects exact algebraic rank barriers (R(W_2)=3 despite border rank 2; nilpotent 3x3 pencil >=4 despite border rank 3; poly mod x^3 >=5; GHZ D_r=r) with zero false reductions while still compressing redundant decompositions.",
+      "status": "confirmed",
+      "metrics": {
+        "zero_false_reductions": true,
+        "positive_control_compressed": true,
+        "all_verified": true,
+        "cases": {
+          "W2_state_F_2": {
+            "shape": [
+              2,
+              2,
+              2
+            ],
+            "border_rank": 2,
+            "known_exact_rank": 3,
+            "initial_rank": 3,
+            "best_rank_across_10_seeds": 3,
+            "false_reduction_occurred": false
+          },
+          "W2_state_F_3": {
+            "shape": [
+              2,
+              2,
+              2
+            ],
+            "border_rank": 2,
+            "known_exact_rank": 3,
+            "initial_rank": 3,
+            "best_rank_across_10_seeds": 3,
+            "false_reduction_occurred": false
+          },
+          "nilpotent_pencil_3x3_F_2": {
+            "shape": [
+              2,
+              3,
+              3
+            ],
+            "border_rank": 3,
+            "theoretical_lower_bound": 4,
+            "initial_rank": 5,
+            "best_rank_across_10_seeds": 4,
+            "false_reduction_occurred": false
+          },
+          "nilpotent_pencil_3x3_F_3": {
+            "shape": [
+              2,
+              3,
+              3
+            ],
+            "border_rank": 3,
+            "theoretical_lower_bound": 4,
+            "initial_rank": 5,
+            "best_rank_across_10_seeds": 4,
+            "false_reduction_occurred": false
+          },
+          "poly_mod_x3_F_2": {
+            "shape": [
+              3,
+              3,
+              3
+            ],
+            "border_rank": 3,
+            "theoretical_lower_bound": 5,
+            "initial_rank": 6,
+            "best_rank_across_10_seeds": 5,
+            "false_reduction_occurred": false
+          },
+          "poly_mod_x3_F_3": {
+            "shape": [
+              3,
+              3,
+              3
+            ],
+            "border_rank": 3,
+            "theoretical_lower_bound": 5,
+            "initial_rank": 6,
+            "best_rank_across_10_seeds": 5,
+            "false_reduction_occurred": false
+          },
+          "GHZ_D2_F_2": {
+            "shape": [
+              2,
+              2,
+              2
+            ],
+            "exact_rank": 2,
+            "initial_rank": 2,
+            "best_rank_across_5_seeds": 2,
+            "false_reduction_occurred": false
+          },
+          "GHZ_D3_F_2": {
+            "shape": [
+              3,
+              3,
+              3
+            ],
+            "exact_rank": 3,
+            "initial_rank": 3,
+            "best_rank_across_5_seeds": 3,
+            "false_reduction_occurred": false
+          },
+          "GHZ_D4_F_2": {
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "exact_rank": 4,
+            "initial_rank": 4,
+            "best_rank_across_5_seeds": 4,
+            "false_reduction_occurred": false
+          },
+          "GHZ_D5_F_2": {
+            "shape": [
+              5,
+              5,
+              5
+            ],
+            "exact_rank": 5,
+            "initial_rank": 5,
+            "best_rank_across_5_seeds": 5,
+            "false_reduction_occurred": false
+          },
+          "positive_control_D3_split_r5_to_r3": {
+            "initial_rank": 5,
+            "exact_rank": 3,
+            "best_rank_found": 3,
+            "compressed_to_exact_rank": true,
+            "verified": true
+          }
+        }
+      },
+      "verdict_explanation": "Zero false reductions across all border-rank-gap and diagonal tensors (W_2 stayed at 3 over F_2/F_3; 3x3 nilpotent pencil compressed 5->4 (F_2) and 5->4 (F_3); poly mod x^3 compressed 6->5 (F_2) and 6->5 (F_3); GHZ D_2..D_5 held exact ranks 2..5; positive control D_3 compressed 5->3)."
+    }
+  ]
+}

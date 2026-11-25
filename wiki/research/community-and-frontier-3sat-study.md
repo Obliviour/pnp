@@ -79,7 +79,7 @@ This study synthesizes discussions across Reddit (`r/computerscience`, `r/AskCom
   1. **Machine-Verified Bloat ("Lean full of garbage") vs. Mathematical Intuition:** A Lean kernel can certify 17M lines of AI-generated code as logically valid even when the proof is bloated with redundancy and practically unreadable by humans. Historically, proofs teach *why* a theorem is true so others can build on it—not merely *that* a type-checker returned exit code 0.
   2. **Multi-Agent Swarm Steering Matters as Much as Raw Models:** Commenters (noting Tristan Buckmaster's remarks on Navier-Stokes and Alpöge's workflows) highlighted that neither raw compute nor human expertise alone produced these results; rather, **domain experts architecting disciplined multi-agent steering workflows** drove the breakthroughs—and opaque, unreleased prompts leave the wider community unable to reproduce or learn from the process.
 - **Direct Takeaway for `pnp-lab`:** This thread strongly validates our three architectural guardrails:
-  - Keep `lean/PnpLab/` **minimal, modular, and human-auditable** (currently 81 exported / 108 total constructive theorems across 11 small modules, zero bloat).
+  - Keep `lean/PnpLab/` **minimal, modular, and human-auditable** (currently 101 exported / 152 total constructive theorems across 12 small modules, zero bloat).
   - Always pair formal proofs with **visual-first intuition and question-driven trails** in `wiki/` and `wiki/graph/knowledge_graph.yaml`.
   - Keep our **multi-agent workflows, ADRs, and `agent_gate.py` checks 100% open and reproducible** in Git.
 

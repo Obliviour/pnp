@@ -20,5 +20,6 @@ lean_lib «PnpLab» where
     `PnpLab.NextFrontiers,
     `PnpLab.CertifiedExtResPHP2,
     `PnpLab.LadermanFastCert,
+    `PnpLab.CampaignTheorems,
     `PnpLab.Audit
   ]

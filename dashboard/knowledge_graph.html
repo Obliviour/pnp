@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v8 (47 Nodes · 72 Questions · 16 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v9 (53 Nodes · 84 Questions · 19 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v8</span>
+          <span>Inquiry Knowledge Graph v9</span>
           <span>•</span>
-          <span>47 Nodes · 72 Questions · 16 Revisited ↺</span>
+          <span>53 Nodes · 84 Questions · 19 Revisited ↺</span>
           <span>•</span>
-          <span>411+ Tests · 81 Exported (108 Total) Lean 4.14.0 Theorems</span>
+          <span>490+ Tests · 101 Exported (152 Total) Lean 4.14.0 Theorems · 122 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -32,7 +32,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button onclick="showRevisited()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--warning)] text-black hover:opacity-90">
-          ↺ Show Revisited (16)
+          ↺ Show Revisited (19)
         </button>
         <button onclick="showOpenFrontiers()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--background)] text-[var(--error)] hover:opacity-90">
           Open Frontiers
@@ -51,20 +51,20 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (47 nodes)</option>
+          <option value="all">All Areas (53 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
           <option value="cs03-graph-coloring">CS-03: Coloring Reduction &amp; DRAT</option>
           <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors &amp; FTNMP</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (81 Thms) &amp; Audits</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (101 Thms) &amp; Audits</option>
         </select>
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (72)</option>
-          <option value="revisited">↺ Revisited Nodes Only (16)</option>
+          <option value="all">All Questions (84)</option>
+          <option value="revisited">↺ Revisited Nodes Only (19)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
           <option value="open">Open Frontiers Only</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">47 nodes · 72 question edges</span>
+          <span id="graph-stats" class="font-mono">53 nodes · 84 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -105,7 +105,7 @@
             <button onclick="focusNode('xor-gf2')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ 3-XOR GF(2)</button>
             <button onclick="focusNode('pnp-three-barriers')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">3 Barriers</button>
             <button onclick="focusNode('walksat-godsil-randomness')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">WalkSAT &amp; GG-MC</button>
-            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (81 Thms)</button>
+            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (101 Thms)</button>
             <button onclick="focusNode('omega-nine-fourths')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">ω = 9/4 &amp; Strassen</button>
             <button onclick="focusNode('asymptotic-spectrum-unification')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Family 379 Spectrum</button>
             <button onclick="focusNode('linear-matmul')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ All-Lines Matmul</button>
@@ -113,6 +113,10 @@
             <button onclick="focusNode('schur-vdw-proof-guided')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Path #1: Schur/VdW</button>
             <button onclick="focusNode('openai-nov24-forensic-audit')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">Path #2: OpenAI Audit</button>
             <button onclick="focusNode('tensor-rank-3x3-flipgraph')" class="px-2 py-1 rounded border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">Path #3: &lt;3,3,3&gt; Flip-Graph</button>
+            <button onclick="focusNode('c99-integer-tensor-lifting')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C99→ℤ nnz=150</button>
+            <button onclick="focusNode('insearch-cdcl-xor-torus')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">In-Search CDCL(⊕)</button>
+            <button onclick="focusNode('fpt-natural-proofs-lab')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">Natural Proofs Lab</button>
+            <button onclick="focusNode('lean-101-campaign-kernel')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Lean 4 (101 Thms)</button>
           </div>
         </div>
       </aside>
@@ -199,7 +203,9 @@
     "key_takeaway": "Anthropic's VP != VNP sidesteps Algebraic Natural Proofs via Strassen's spectrum (Zorn + diagonalization), yet Boolean PRFs keep Natural Proofs intact for P != NP.",
     "wiki_page": "wiki/research/p-vs-np-barriers-rubric.md",
     "x": 0.27,
-    "y": 0.07
+    "y": 0.07,
+    "revisited_on": "2026-11-25",
+    "revisit_notes": "REVISITED (H-106 Empirical Razborov-Rudich Natural Proofs Lab!): Exact n=8 Walsh-Hadamard FWT showed low-degree Fourier energy W_{<=2} cleanly separates AC^0 DNFs (0.723) from random (0.141) and XOR (0.000), while 3+ rounds of a reversible Feistel PRF collapse onto the random floor (0.159/0.123)!"
   },
   {
     "id": "randomness-pit-bpp",
@@ -431,7 +437,9 @@
     "wiki_page": "wiki/research/community-and-frontier-3sat-study.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/solvers/hybrid_parity.py",
     "x": 0.12,
-    "y": 0.68
+    "y": 0.68,
+    "revisited_on": "2026-11-25",
+    "revisit_notes": "REVISITED (H-105 True In-Search CDCL(⊕) Built!): Closed the root-preprocessor gap by adding incremental GF(2) consistency checking inside the CDCL search loop (`wave09_fpt_barriers_and_champions.py`). On conditional-parity 3x4 torus Tseitin traps, 1-shot root preprocessing failed (1,301.2 conflicts) while true in-search CDCL(⊕) refuted every trap in 2.0 conflicts (650.6x reduction, 27.8x faster)!"
   },
   {
     "id": "drat-encoding-design",
@@ -624,16 +632,16 @@
   },
   {
     "id": "lean-algebraic-reduction-cert",
-    "label": "Lean 4 Kernel: 81 Constructive Theorems",
+    "label": "Lean 4 Kernel: 101 Constructive Theorems",
     "area": "cs06-eth-lean-frontier",
     "kind": "formal_proof",
     "depth": "deep",
     "revisited_on": "2026-11-25",
-    "revisit_notes": "REVISITED (81 Theorems across 11 Modules, 0 Classical.choice!): Added `LadermanFastCert.lean` proving Laderman's 1976 23-multiplication 3x3 scheme (`laderman_3x3_correct`, `laderman_rank_pow_bound`) AND closing H-019 (`checkRevTrace_sound` + structural `listGet?`), accelerating PHP_3 Lean kernel verification 2.91x (2,920 ms -> 1,003 ms; 439 ms inside `by decide`)!",
-    "summary": "Live-compiled 11-file Lean 4.14.0 library (81 constructive theorems): Basic, Resolution, Algebraic, Reduction, ProofCert, CertifiedPHP2, FrontierTracks, NextFrontiers, CertifiedExtResPHP2, LadermanFastCert, Audit.",
-    "key_takeaway": "81 constructive theorems live-verified by `lake build` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice — including Strassen 2x2, Laderman 3x3, Cook PHP_2, and 2.91x faster H-019 `checkRevTrace`!",
+    "revisit_notes": "REVISITED (101 Exported / 152 Total Theorems across 12 Modules, 0 Classical.choice!): Wave 10 (`CampaignTheorems.lean`) added 20 substantive zero-vacuity constructive theorems formally certifying our own newly discovered `nnz=150` `<3,3,3>` scheme (`connected150_3x3_correct`), 9-mul integer Quaternion product (`quat_fast9_correct`), 5-mul 2x2 commutator (`comm2_fast5_correct`), universal soundness of Res(XOR), 2-SAT SCC cycles, Williams k-SAT->OV, Frobenius PIT, integer Cutting Planes, and live kernel-verified `gt4_unsat`, `schur2_5_unsat`, & `php3_rev_unsat`!",
+    "summary": "Live-compiled 12-file Lean 4.14.0 library (101 exported / 152 total constructive theorems): Basic (SHA-256 frozen), Resolution, Algebraic, Reduction, ProofCert, CertifiedPHP2, FrontierTracks, NextFrontiers, CertifiedExtResPHP2, LadermanFastCert, CampaignTheorems, Audit.",
+    "key_takeaway": "101 exported (152 total) constructive theorems live-verified by `lake build` + `#print axioms` with ZERO sorry, ZERO custom axioms, and ZERO Classical.choice!",
     "wiki_page": "lean/ANALYSIS.md",
-    "code_ref": "lean/PnpLab/LadermanFastCert.lean",
+    "code_ref": "lean/PnpLab/CampaignTheorems.lean",
     "x": 0.63,
     "y": 0.75
   },
@@ -765,7 +773,7 @@
     "kind": "concept",
     "depth": "medium",
     "summary": "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): machine-verified AI proofs can be bloated/unreadable, obscuring mathematical intuition and reproducible agent workflows.",
-    "key_takeaway": "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (81 exported / 108 total readable theorems!) with visual human intuition and transparent agent protocols.",
+    "key_takeaway": "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (101 exported / 152 total readable theorems!) with visual human intuition and transparent agent protocols.",
     "wiki_page": "wiki/research/community-and-frontier-3sat-study.md",
     "x": 0.56,
     "y": 0.92
@@ -803,11 +811,91 @@
     "kind": "open_frontier",
     "depth": "deep",
     "summary": "Kauers–Moosbauer bitmask GF(2) Flip-Graph search + continuous CP-ALS over R (`tensor_rank_3x3.py`) & Lean 4 `laderman_3x3_correct` probing the open <3,3,3> matrix multiplication rank (19 <= R <= 23).",
-    "key_takeaway": "Rediscovered Strassen (8->7 in 24ms) & <3,3,3> (27->23 in 546ms, 1,896 distinct rank-23 GF(2) schemes); SURPRISE: Laderman (1976) is an isolated vertex (flip-degree 0)! Rank < 23 remains honestly open.",
+    "key_takeaway": "C99 117x speedup + Hensel/CDCL lifter beat Laderman's nnz=153 with connected exact-Z `nnz=150, deg_Z=8` (Lean 4 certified!), mapped all 64/64 Laderman mod-4 cosets, and hit rank 20 on 3x3 commutator & rank 9 on Quaternions!",
     "wiki_page": "wiki/research/three-novelty-paths-2026.md",
     "code_ref": "src/pnp_lab/case_studies/algebraic/tensor_rank_3x3.py",
     "x": 0.87,
-    "y": 0.42
+    "y": 0.42,
+    "revisited_on": "2026-11-25",
+    "revisit_notes": "REVISITED (100-Hypothesis Breakthroughs H-023/H-058/H-073/H-098/H-109/H-115!): C99 -O3 engine hit 117.2x speedup (3.94M flips/s); GF(2) Hensel mod-4 + CDCL sign-lifting lifted 74/100 F_2 rank-23 schemes directly to a connected exact-Z integer component (deg_Z=2..8), beating Laderman's nnz=153 with an orbit-inequivalent connected champion `nnz=150, deg_Z=8` (formally verified in Lean 4 as `connected150_3x3_correct`)! Best rank stays honestly 23 (19<=R<=23 open)."
+  },
+  {
+    "id": "c99-integer-tensor-lifting",
+    "label": "C99 Flip-Graph → Exact-ℤ Tensor Lifting",
+    "area": "p-vs-np",
+    "kind": "solver",
+    "depth": "deep",
+    "summary": "117x-faster C99 -O3 bitmask/F_p Flip-Graph + 2-stage GF(2) Hensel mod-4 & CDCL exact-Z sign-lifter (`c_flipgraph.c`, `wave04/06/08/09`), discovering exact {-1,0,+1} integer bilinear algorithms.",
+    "key_takeaway": "Beat Laderman's nnz=153 with connected orbit-inequivalent `<3,3,3>` rank-23 `nnz=150, deg_Z=8` (Lean 4 proved!), 3x3 commutator rank 20, 2x2 commutator rank 5, and Quaternion rank 9!",
+    "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/c_flipgraph.c",
+    "x": 0.92,
+    "y": 0.49
+  },
+  {
+    "id": "stalmarck-gt-and-bitphp",
+    "label": "Proof Separations: GT_n, Mutilated Board & Bit-PHP",
+    "area": "cs01-3sat",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "summary": "Five-system verified proof-complexity matrix (Resolution, Cutting Planes, Extended Resolution, Res(⊕), Polynomial Calculus) across GT_n, Mutilated Chessboards, Bit-PHP, and Tseitin (`wave03/05`).",
+    "key_takeaway": "Exact closed forms: Stålmarck GT_n = (n^3-n)/3 Res steps (8.27x < CDCL); CP Mutilated Board = 2N^2-4N+3 (12x12 in 15.2ms); PC Tseitin(K_4) deg 1 over F_2 vs deg 4 over F_3/F_5!",
+    "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/sat3/wave03_proof_complexity.py",
+    "x": 0.19,
+    "y": 0.96
+  },
+  {
+    "id": "insearch-cdcl-xor-torus",
+    "label": "True In-Search CDCL(⊕) & Torus Tseitin Wall",
+    "area": "cs02-tractable-twins",
+    "kind": "solver",
+    "depth": "deep",
+    "summary": "High-treewidth 2D torus Tseitin Urquhart wall (`wave05`, >=274x CDCL blowup vs |V|-1 Res(⊕)) paired with genuine in-search CDCL(⊕) (`wave09`) defeating conditional-parity traps.",
+    "key_takeaway": "On conditional-parity 3x4 torus traps, 1-shot root GF(2) failed (1,301.2 conflicts) while true in-search CDCL(⊕) refuted every trap in 2.0 conflicts (650.6x reduction)!",
+    "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/sat3/wave09_fpt_barriers_and_champions.py",
+    "x": 0.08,
+    "y": 0.48
+  },
+  {
+    "id": "finegrained-seth-ov-apsp",
+    "label": "Fine-Grained P: SETH, OV, 3SUM & Tropical APSP",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Inner geography of P (`wave08`): Williams k-SAT->OV (30/30), 3SUM vs bounded-universe FFT, Min-Plus Tropical APSP vs Seidel ring-matmul A^2, sparse vs dense A^3 triangles, and Ukkonen Edit Distance.",
+    "key_takeaway": "Verified 100% parity across all 5 fine-grained reductions; showed why tropical (min,+) non-cancellativity blocks Strassen while FFT/Ukkonen escape quadratic barriers only on small U/d!",
+    "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave08_finegrained_and_tensors.py",
+    "x": 0.68,
+    "y": 0.25
+  },
+  {
+    "id": "fpt-natural-proofs-lab",
+    "label": "FPT Kernelization & Natural Proofs Fourier Lab",
+    "area": "p-vs-np",
+    "kind": "barrier",
+    "depth": "deep",
+    "summary": "Parameterized complexity (Buss Vertex-Cover kernelization 4.17x shrinkage + treewidth tensor-rank 409.6x RAM split) & empirical Razborov–Rudich Walsh–Hadamard FWT lab (`wave09`).",
+    "key_takeaway": "Low-degree Fourier energy W_{<=2} separates AC^0 DNFs (0.723) from random (0.141) & XOR (0.0), yet 3-round Feistel PRFs collapse onto random (0.159) — visualizing Natural Proofs live!",
+    "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/sat3/wave09_fpt_barriers_and_champions.py",
+    "x": 0.34,
+    "y": 0.04
+  },
+  {
+    "id": "lean-101-campaign-kernel",
+    "label": "Lean 4 CampaignTheorems (101 Exported Thms)",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "summary": "Wave 10 formalization (`CampaignTheorems.lean`): 20 substantive zero-vacuity constructive theorems machine-certifying Waves 1–9 discoveries with 0 Classical.choice and SHA-256 frozen Basic.lean.",
+    "key_takeaway": "Formally proved our own connected nnz=150 `<3,3,3>` scheme, 9-mul integer Quaternions, 5-mul 2x2 commutator, Res(⊕)/2-SAT/OV/CP/Frobenius soundness, and live `GT_4`, `Schur(2,5)`, `PHP_3` UNSAT!",
+    "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
+    "code_ref": "lean/PnpLab/CampaignTheorems.lean",
+    "x": 0.67,
+    "y": 0.87
   }
 ];
 
@@ -1459,6 +1547,114 @@
     "answer_summary": "YES! `LadermanFastCert.lean` proved `laderman_3x3_correct`, `laderman_rank_pow_bound`, and `checkRevTrace_sound` (with structural `listGet?`), cutting PHP_3 Lean verification 2.91x (2,920->1,003 ms) for 81 total constructive theorems!",
     "status": "answered",
     "discovered_in": "laderman-1976-3x3"
+  },
+  {
+    "id": "q-tensor-3x3-to-c99-lifting",
+    "from": "tensor-rank-3x3-flipgraph",
+    "to": "c99-integer-tensor-lifting",
+    "question": "Can a 117x-faster C99 Flip-Graph + GF(2) Hensel mod-4 & CDCL sign-lifter lift F_2 rank-23 `<3,3,3>` schemes to exact {-1,0,+1} integers and beat Laderman's nnz = 153?",
+    "answer_summary": "YES (H-058/H-073/H-098/H-109)! 74/100 lifted to a connected exact-Z component, yielding orbit-inequivalent `nnz=150, deg_Z=8` (< Laderman's 153), plus 3x3 commutator rank 20 & Quaternion rank 9!",
+    "status": "answered",
+    "discovered_in": "kauers-moosbauer-2023-flip-graph"
+  },
+  {
+    "id": "q-c99-lifting-to-lean101",
+    "from": "c99-integer-tensor-lifting",
+    "to": "lean-101-campaign-kernel",
+    "question": "Can we formally machine-certify our autonomously discovered exact-Z tensor algorithms (nnz=150 `<3,3,3>`, 9-mul Quaternions, 5-mul 2x2 commutator) over ALL integers in Lean 4?",
+    "answer_summary": "YES (H-113..H-115)! `connected150_3x3_correct`, `quat_fast9_correct`, and `comm2_fast5_correct` all live-compiled in Lean 4.14.0 with 0 sorry and 0 Classical.choice!",
+    "status": "answered",
+    "discovered_in": "laderman-1976-3x3"
+  },
+  {
+    "id": "q-cp-to-stalmarck-bitphp",
+    "from": "cutting-planes-probe-net",
+    "to": "stalmarck-gt-and-bitphp",
+    "question": "How do zero-float Cutting Planes, Stålmarck Resolution, and Polynomial Calculus separate Mutilated Chessboards, GT_n, Bit-PHP, and Tseitin?",
+    "answer_summary": "Mutilated Board CP = exact 2N^2-4N+3 (12x12 in 15.2ms vs 12.1x Res blowup); Stålmarck GT_n = exact (n^3-n)/3 (8.27x < CDCL); Extended CP crushed Bit-PHP(4) in 5,836 steps; PC Tseitin(K_4) deg 1 (F_2) vs deg 4 (F_3/F_5)!",
+    "status": "answered",
+    "discovered_in": "cook-1976-extended-resolution"
+  },
+  {
+    "id": "q-stalmarck-to-lean101",
+    "from": "stalmarck-gt-and-bitphp",
+    "to": "lean-101-campaign-kernel",
+    "question": "Can Lean 4.14.0 prove general soundness of zero-float Cutting Planes and kernel-certify our Python Stålmarck GT_4, Schur(2,5), and PHP_3 traces via `checkRevTrace_sound`?",
+    "answer_summary": "YES (H-120..H-122)! Proved `unsat_of_linIneq_contradiction` universally + live kernel-certified `gt4_unsat` (20 steps), `schur2_5_unsat` (18 steps), and `php3_rev_unsat` (40 steps)!",
+    "status": "answered",
+    "discovered_in": "heule-2018-schur5"
+  },
+  {
+    "id": "q-parity-to-insearch-torus",
+    "from": "cdcl-parity-er",
+    "to": "insearch-cdcl-xor-torus",
+    "question": "When high-treewidth 2D torus Tseitin cores are hidden behind 3-SAT guard clauses, can true in-search CDCL(⊕) defeat traps that break 1-shot root GF(2) preprocessing?",
+    "answer_summary": "YES (H-063/H-105)! 4x4 torus Tseitin caused >=274x CDCL blowup vs 15 Res(⊕) steps; on conditional-parity traps, root GF(2) took 1,301.2 conflicts while true in-search CDCL(⊕) took 2.0 conflicts (650.6x)!",
+    "status": "answered",
+    "discovered_in": "cdcl-parity-2026"
+  },
+  {
+    "id": "q-insearch-to-lean101",
+    "from": "insearch-cdcl-xor-torus",
+    "to": "lean-101-campaign-kernel",
+    "question": "Can we formally prove universal soundness of GF(2) XOR linear-combination refutations (`Res(⊕)`) for all n in Lean 4?",
+    "answer_summary": "YES (H-116)! `xorAddEq_sound`, `xorDeriv_sound`, and `unsat_of_xorDeriv_contradiction` proved constructively with only `[propext]`!",
+    "status": "answered",
+    "discovered_in": "cdcl-parity-2026"
+  },
+  {
+    "id": "q-root-to-finegrained",
+    "from": "p-vs-np-root",
+    "to": "finegrained-seth-ov-apsp",
+    "question": "Even inside P, what conditional quadratic/cubic barriers (SETH -> OV, 3SUM, Tropical APSP, Edit Distance) organize polynomial-time complexity?",
+    "answer_summary": "Verified 100% parity on Williams k-SAT->OV (30/30), 3SUM vs FFT (124x small U / 35x loss large U), Seidel APSP vs tropical non-cancellativity, A^3 triangles (39.9x dense), and Ukkonen Edit Distance!",
+    "status": "answered",
+    "discovered_in": "impagliazzo-paturi-2001"
+  },
+  {
+    "id": "q-finegrained-to-lean101",
+    "from": "finegrained-seth-ov-apsp",
+    "to": "lean-101-campaign-kernel",
+    "question": "Can we formally verify Williams's k-SAT -> Orthogonal Vectors split-orthogonality equivalence in Lean 4?",
+    "answer_summary": "YES (H-118)! `williams_split_ov_iff_sat` proves exact universal iff equivalence between split satisfaction and OV vector orthogonality!",
+    "status": "answered",
+    "discovered_in": "impagliazzo-paturi-2001"
+  },
+  {
+    "id": "q-barriers-to-fpt-natural",
+    "from": "pnp-three-barriers",
+    "to": "fpt-natural-proofs-lab",
+    "question": "Can an empirical Walsh–Hadamard Fourier lab directly visualize why Razborov–Rudich Natural Proofs separate AC^0 yet fail against cryptographic PRFs?",
+    "answer_summary": "YES (H-106)! Low-degree weight W_{<=2} cleanly separates width-3 DNFs (0.723) from random (0.141) & XOR (0.000), while 3-round Feistel PRFs collapse onto the random floor (0.159)!",
+    "status": "answered",
+    "discovered_in": "razborov-rudich-1997"
+  },
+  {
+    "id": "q-tensors-to-fpt-treewidth",
+    "from": "tensor-sharp3sat",
+    "to": "fpt-natural-proofs-lab",
+    "question": "How sharply does graph treewidth control #3-SAT tensor-contraction RAM at fixed (n, m), and how well does FPT Buss kernelization compress hub Vertex Cover?",
+    "answer_summary": "At identical (n=16, m=48), peak rank climbed monotonically chain(3) < grid(6) < banded(7) < random(11.6) (409.6x RAM split, H-104); Buss kernelization shrank n=50 hub graphs 4.17x in 0.137ms (H-103)!",
+    "status": "answered",
+    "discovered_in": "session-2026-11-25"
+  },
+  {
+    "id": "q-lean-cert-to-lean101",
+    "from": "lean-algebraic-reduction-cert",
+    "to": "lean-101-campaign-kernel",
+    "question": "How does our hardened `agent_gate.py` + `CampaignTheorems.lean` scale constructive verification past 100 theorems with zero vacuous checks?",
+    "answer_summary": "101 exported (152 total) theorems across 12 modules, SHA-256 frozen Basic.lean, single-pass comment lexer blocking `-- /-` attacks, and live `#print axioms` verification of all 101 theorems (0 Classical.choice)!",
+    "status": "answered",
+    "discovered_in": "session-2026-11-25"
+  },
+  {
+    "id": "q-sos-to-gw-triangle",
+    "from": "sherali-adams-sos",
+    "to": "mean-payoff-np-conp",
+    "question": "How do combined GW SDP + Triangle cuts, Steepest-Edge Simplex, and Strategy Improvement unify our convex-relaxation and NP cap coNP game frontiers?",
+    "answer_summary": "GW+Triangle hit exact 1.000x on C_5/K_6/Petersen (H-107); Steepest-Edge solved Klee-Minty d=8 in 1 pivot (255x, H-085); exact Fraction Strategy Improvement beat Energy Progress 215.3x & matched Zielonka Parity Games 15/15 (H-086/H-087)!",
+    "status": "answered",
+    "discovered_in": "zwick-paterson-1996-mean-payoff"
   }
 ];
 

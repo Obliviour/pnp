@@ -68,7 +68,7 @@ From Anthropic's README summary, the engine behind the $2^{o(n)}$ `#3-SAT` contr
 
 ## 3. Code Analysis of Our `lean/PnpLab/` Testbed (Live-Verified on Lean 4.14.0)
 
-Our local Lean 4 library spans **11 modules** (`Basic`, `Resolution`, `Algebraic`, `Reduction`, `ProofCert`, `CertifiedPHP2`, `FrontierTracks`, `NextFrontiers`, `CertifiedExtResPHP2`, `LadermanFastCert`, and `Audit`) and is **live-compiled via `lake build` + `#print axioms` on Lean 4.14.0** (enforced automatically by `scripts/agent_gate.py`):
+Our local Lean 4 library spans **12 modules** (`Basic`, `Resolution`, `Algebraic`, `Reduction`, `ProofCert`, `CertifiedPHP2`, `FrontierTracks`, `NextFrontiers`, `CertifiedExtResPHP2`, `LadermanFastCert`, `CampaignTheorems`, and `Audit`) and is **live-compiled via `lake build` + `#print axioms` on Lean 4.14.0** (enforced automatically by `scripts/agent_gate.py`):
 
 1. **Strict Compiler Hygiene (`lakefile.lean`):** Sets `autoImplicit := false` and `relaxedAutoImplicit := false`. This prevents silent typos from being turned into universally quantified ghost variables — a classic source of vacuous Lean proofs.
 2. **Frozen Core Specification (`Basic.lean`, SHA-256 pinned in `agent_gate.py`):**
@@ -80,7 +80,7 @@ Our local Lean 4 library spans **11 modules** (`Basic`, `Resolution`, `Algebraic
    - `ProofCert.lean`, `CertifiedPHP2.lean`, `CertifiedExtResPHP2.lean`, `LadermanFastCert.lean`: executable arbitrary-position Resolution & Extended Resolution trace checkers (`checkTrace_sound`, `checkRevTrace_sound`) verified live on `PHP_2` and Cook's `PHP_2`, plus constructive functional correctness of Strassen 2×2 (`Algebraic.lean`) and Laderman 3×3 (`LadermanFastCert.lean`).
    - `Reduction.lean`, `FrontierTracks.lean`, `NextFrontiers.lean`: Karp 2-Coloring reduction equisatisfiability, pairwise-distinct 3-sunflowers (`IsSunflower3`), monotone formula trees (`MonoCircuit`), LP half-integral trap, Cutting Planes, Mean-Payoff dual potentials, and Tilted-Angle energy.
 4. **Live Axiom Audit (`Audit.lean`) & Hardened Anti-Hacking Gate (`scripts/agent_gate.py`):**
-   - Running `lake env lean PnpLab/Audit.lean` (enforced by `scripts/agent_gate.py`) confirms all **81 exported theorems (108 total including 27 `private` helpers)** depend at most on Lean's standard constructive axioms `[propext, Quot.sound]` (zero `Classical.choice`, zero `sorryAx`, zero custom axioms), with single-pass comment/string lexing blocking `sorry`, `sorryAx`, `admit`, `native_decide`, any `axiom`, `unsafe`, `@[implemented_by]`, `@[extern]`, and `set_option autoImplicit true`.
+   - Running `lake env lean PnpLab/Audit.lean` (enforced by `scripts/agent_gate.py`) confirms all **101 exported theorems (152 total including 51 `private` helpers)** depend at most on Lean's standard constructive axioms `[propext, Quot.sound]` (zero `Classical.choice`, zero `sorryAx`, zero custom axioms), with single-pass comment/string lexing blocking `sorry`, `sorryAx`, `admit`, `native_decide`, any `axiom`, `unsafe`, `@[implemented_by]`, `@[extern]`, and `set_option autoImplicit true`.
 
 ---
 

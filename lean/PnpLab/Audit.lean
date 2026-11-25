@@ -17,6 +17,7 @@ import PnpLab.FrontierTracks
 import PnpLab.NextFrontiers
 import PnpLab.CertifiedExtResPHP2
 import PnpLab.LadermanFastCert
+import PnpLab.CampaignTheorems
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -99,3 +100,24 @@ import PnpLab.LadermanFastCert
 #print axioms PnpLab.checkRevTraceAux_sound
 #print axioms PnpLab.checkRevTrace_sound
 #print axioms PnpLab.verified_demo_rev_unsat
+#print axioms PnpLab.comm2_fast5_correct
+#print axioms PnpLab.quat_fast9_correct
+#print axioms PnpLab.connected150_3x3_correct
+#print axioms PnpLab.xorAddEq_sound
+#print axioms PnpLab.xorDeriv_sound
+#print axioms PnpLab.unsat_of_xorDeriv_contradiction
+#print axioms PnpLab.impPath_sound
+#print axioms PnpLab.unsat_of_dual_imp_cycle
+#print axioms PnpLab.williams_split_ov_iff_sat
+#print axioms PnpLab.frobenius_mod2_vanishes
+#print axioms PnpLab.frobenius_mod3_vanishes
+#print axioms PnpLab.frobenius2_nonzero_mod3
+#print axioms PnpLab.frobenius_mod2_mod3_and_sep
+#print axioms PnpLab.addLinIneq_sound
+#print axioms PnpLab.scaleLinIneq_sound
+#print axioms PnpLab.linDeriv_sound
+#print axioms PnpLab.unsat_of_linIneq_contradiction
+#print axioms PnpLab.gt4_unsat
+#print axioms PnpLab.schur2_5_unsat
+#print axioms PnpLab.php3_rev_unsat
+

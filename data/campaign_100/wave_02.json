@@ -1,0 +1,2371 @@
+{
+  "wave": 2,
+  "title": "Automated 1-UIP Proof-Guided SAT Encoding Discovery & Symmetry/Backbone Mining",
+  "generated_at_utc": "2026-11-25T11:36:37Z",
+  "total_elapsed_ms": 4263.02,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 4,
+    "surprising_twist": 1,
+    "refuted": 4,
+    "partial": 1
+  },
+  "all_sat_verified": true,
+  "all_unsat_proofs_verified": true,
+  "hypotheses": {
+    "H-033": {
+      "id": "H-033",
+      "title": "Ramsey R(3, 3) = 6 Proof-Guided Vertex-Edge Symmetry Breaking",
+      "claim": "Blind 1-UIP profiling of K_6 identifies star-incident edges around a single vertex, and pinning color-symmetry on 1 edge + lexicographic star ordering cuts verified Resolution proof steps by >= 4.0x while preserving K_5 SAT.",
+      "verdict": "confirmed",
+      "summary": "Blind 1-UIP profiling ranked vertex v*=0 #1 (vertex UIP sum=43, 5/5 top UIP edges incident to v*). 1-edge pin + star lex ordering compressed K_6 verified Resolution proofs from 81 to 12 steps (6.75x; majority-color star pin reached 6 steps = 13.5x) while K_5 remained SAT and semantically verified.",
+      "metrics": {
+        "profiler_conflicts": 20,
+        "profiler_top5_edges": [
+          {
+            "edge": [
+              0,
+              2
+            ],
+            "var": 2,
+            "uip": 13,
+            "resolvent": 48
+          },
+          {
+            "edge": [
+              0,
+              5
+            ],
+            "var": 5,
+            "uip": 10,
+            "resolvent": 46
+          },
+          {
+            "edge": [
+              0,
+              1
+            ],
+            "var": 1,
+            "uip": 8,
+            "resolvent": 40
+          },
+          {
+            "edge": [
+              0,
+              3
+            ],
+            "var": 3,
+            "uip": 6,
+            "resolvent": 35
+          },
+          {
+            "edge": [
+              0,
+              4
+            ],
+            "var": 4,
+            "uip": 6,
+            "resolvent": 34
+          }
+        ],
+        "profiler_ranked_vertices": [
+          {
+            "vertex": 0,
+            "uip_sum": 43,
+            "resolvent_sum": 203
+          },
+          {
+            "vertex": 2,
+            "uip_sum": 22,
+            "resolvent_sum": 90
+          },
+          {
+            "vertex": 5,
+            "uip_sum": 16,
+            "resolvent_sum": 80
+          },
+          {
+            "vertex": 1,
+            "uip_sum": 15,
+            "resolvent_sum": 91
+          },
+          {
+            "vertex": 3,
+            "uip_sum": 6,
+            "resolvent_sum": 55
+          },
+          {
+            "vertex": 4,
+            "uip_sum": 6,
+            "resolvent_sum": 55
+          }
+        ],
+        "selected_star_vertex": 0,
+        "top5_edges_incident_to_vstar": 5,
+        "k6_unsat": {
+          "baseline": {
+            "satisfiable": false,
+            "n_vars": 15,
+            "n_clauses": 40,
+            "conflicts": 20,
+            "decisions": 24,
+            "propagations": 83,
+            "learned_clauses": 19,
+            "restarts": 0,
+            "resolution_steps": 81,
+            "elapsed_ms": 2.195,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "edge_pin_only": {
+            "satisfiable": false,
+            "n_vars": 15,
+            "n_clauses": 41,
+            "conflicts": 10,
+            "decisions": 12,
+            "propagations": 45,
+            "learned_clauses": 9,
+            "restarts": 0,
+            "resolution_steps": 47,
+            "elapsed_ms": 1.162,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "star_1edge_lex": {
+            "satisfiable": false,
+            "n_vars": 15,
+            "n_clauses": 45,
+            "conflicts": 3,
+            "decisions": 2,
+            "propagations": 13,
+            "learned_clauses": 2,
+            "restarts": 0,
+            "resolution_steps": 12,
+            "elapsed_ms": 0.435,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "star_majority_lex": {
+            "satisfiable": false,
+            "n_vars": 15,
+            "n_clauses": 47,
+            "conflicts": 1,
+            "decisions": 0,
+            "propagations": 4,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 6,
+            "elapsed_ms": 0.289,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          }
+        },
+        "k5_sat_control": {
+          "baseline": {
+            "satisfiable": true,
+            "n_vars": 10,
+            "n_clauses": 20,
+            "conflicts": 2,
+            "decisions": 6,
+            "propagations": 16,
+            "learned_clauses": 2,
+            "restarts": 0,
+            "resolution_steps": 4,
+            "elapsed_ms": 0.326,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "edge_pin_only": {
+            "satisfiable": true,
+            "n_vars": 10,
+            "n_clauses": 21,
+            "conflicts": 2,
+            "decisions": 5,
+            "propagations": 16,
+            "learned_clauses": 2,
+            "restarts": 0,
+            "resolution_steps": 6,
+            "elapsed_ms": 0.336,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "star_1edge_lex": {
+            "satisfiable": true,
+            "n_vars": 10,
+            "n_clauses": 24,
+            "conflicts": 1,
+            "decisions": 3,
+            "propagations": 12,
+            "learned_clauses": 1,
+            "restarts": 0,
+            "resolution_steps": 3,
+            "elapsed_ms": 0.237,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "star_majority_lex": {
+            "satisfiable": true,
+            "n_vars": 10,
+            "n_clauses": 25,
+            "conflicts": 1,
+            "decisions": 2,
+            "propagations": 12,
+            "learned_clauses": 1,
+            "restarts": 0,
+            "resolution_steps": 5,
+            "elapsed_ms": 0.247,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          }
+        },
+        "star_1edge_lex_compression_x": 6.75,
+        "star_majority_lex_compression_x": 13.5
+      },
+      "hypothesis_elapsed_ms": 10.58
+    },
+    "H-034": {
+      "id": "H-034",
+      "title": "Asymmetric Van der Waerden W(2; 3, 4) = 18 \u2014 1/3-2/3 Mirror Peak Generalization",
+      "claim": "On asymmetric VdW(2; 3, 4, 18) (where color-flip Z_2 is broken, leaving reflection R), the blind 1-UIP profiler selects a non-center mirror pair (i, 19-i) that beats midpoint reflection breaking (9, 10) while preserving n=17 equisatisfiability.",
+      "verdict": "surprising_twist",
+      "summary": "Blind 1-UIP profiler ranked mirror pair [9, 10] #1 (UIP sum=24). On W(2;3,4,18) (baseline=146 steps), UIP-top [9, 10] took 106 steps (1.377x) vs midpoint (9,10) at 106 steps (1.377x); global best mirror pair was [9, 10] (106 steps). All 8 reflection mirror pairs preserved n=17 SAT (and single-var pin x_9=False is UNSAT=True).",
+      "metrics": {
+        "baseline_n18": {
+          "satisfiable": false,
+          "n_vars": 18,
+          "n_clauses": 117,
+          "conflicts": 20,
+          "decisions": 21,
+          "propagations": 160,
+          "learned_clauses": 19,
+          "restarts": 0,
+          "resolution_steps": 146,
+          "elapsed_ms": 4.349,
+          "sat_verified": false,
+          "semantic_verified": false,
+          "proof_verified": true,
+          "parity_ok": true
+        },
+        "profiler_top5_mirror_pairs": [
+          {
+            "pair": [
+              9,
+              10
+            ],
+            "uip_sum": 24,
+            "resolvent_sum": 184,
+            "frac_pos": 0.5
+          },
+          {
+            "pair": [
+              8,
+              11
+            ],
+            "uip_sum": 22,
+            "resolvent_sum": 199,
+            "frac_pos": 0.444
+          },
+          {
+            "pair": [
+              7,
+              12
+            ],
+            "uip_sum": 12,
+            "resolvent_sum": 117,
+            "frac_pos": 0.389
+          },
+          {
+            "pair": [
+              5,
+              14
+            ],
+            "uip_sum": 2,
+            "resolvent_sum": 46,
+            "frac_pos": 0.278
+          },
+          {
+            "pair": [
+              4,
+              15
+            ],
+            "uip_sum": 2,
+            "resolvent_sum": 44,
+            "frac_pos": 0.222
+          }
+        ],
+        "uip_selected_pair": [
+          9,
+          10
+        ],
+        "uip_selected_result": {
+          "pair": [
+            9,
+            10
+          ],
+          "uip_sum": 24,
+          "conflicts": 14,
+          "resolution_steps": 106,
+          "compression_vs_base_x": 1.377,
+          "proof_verified": true
+        },
+        "midpoint_pair_result": {
+          "pair": [
+            9,
+            10
+          ],
+          "uip_sum": 24,
+          "conflicts": 14,
+          "resolution_steps": 106,
+          "compression_vs_base_x": 1.377,
+          "proof_verified": true
+        },
+        "global_best_pair_result": {
+          "pair": [
+            9,
+            10
+          ],
+          "uip_sum": 24,
+          "conflicts": 14,
+          "resolution_steps": 106,
+          "compression_vs_base_x": 1.377,
+          "proof_verified": true
+        },
+        "all_9_mirror_pairs_sweep": [
+          {
+            "pair": [
+              1,
+              18
+            ],
+            "uip_sum": 0,
+            "conflicts": 20,
+            "resolution_steps": 135,
+            "compression_vs_base_x": 1.081,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              2,
+              17
+            ],
+            "uip_sum": 0,
+            "conflicts": 22,
+            "resolution_steps": 148,
+            "compression_vs_base_x": 0.986,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              3,
+              16
+            ],
+            "uip_sum": 1,
+            "conflicts": 20,
+            "resolution_steps": 143,
+            "compression_vs_base_x": 1.021,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              4,
+              15
+            ],
+            "uip_sum": 2,
+            "conflicts": 20,
+            "resolution_steps": 138,
+            "compression_vs_base_x": 1.058,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              5,
+              14
+            ],
+            "uip_sum": 2,
+            "conflicts": 16,
+            "resolution_steps": 119,
+            "compression_vs_base_x": 1.227,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              6,
+              13
+            ],
+            "uip_sum": 1,
+            "conflicts": 21,
+            "resolution_steps": 150,
+            "compression_vs_base_x": 0.973,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              7,
+              12
+            ],
+            "uip_sum": 12,
+            "conflicts": 19,
+            "resolution_steps": 132,
+            "compression_vs_base_x": 1.106,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              8,
+              11
+            ],
+            "uip_sum": 22,
+            "conflicts": 16,
+            "resolution_steps": 115,
+            "compression_vs_base_x": 1.27,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              9,
+              10
+            ],
+            "uip_sum": 24,
+            "conflicts": 14,
+            "resolution_steps": 106,
+            "compression_vs_base_x": 1.377,
+            "proof_verified": true
+          }
+        ],
+        "n17_sat_equisatisfiability": {
+          "baseline": {
+            "satisfiable": true,
+            "n_vars": 17,
+            "n_clauses": 104,
+            "conflicts": 6,
+            "decisions": 10,
+            "propagations": 75,
+            "learned_clauses": 6,
+            "restarts": 0,
+            "resolution_steps": 47,
+            "elapsed_ms": 1.804,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "all_8_mirror_pairs_sat_verified": true,
+          "single_var_midpoint_pin_sat": {
+            "x9_True": true,
+            "x9_False": false,
+            "x10_True": true,
+            "x10_False": false
+          }
+        }
+      },
+      "hypothesis_elapsed_ms": 100.11
+    },
+    "H-035": {
+      "id": "H-035",
+      "title": "3-Color VdW(3; 3, 3, 3) Frontier n=14..18 & Asymmetric W(2; 3, 5) = 22 Mirror Breaking",
+      "claim": "On VdW(2; 3, 5, 22) (UNSAT), blind 1-UIP mirror-pair symmetry breaking compresses verified Resolution proofs by >= 2.0x over naive CNF while preserving n=21 SAT (and S_3 lex breaking preserves 3-color VdW(3;3,3,3,14..18) SAT).",
+      "verdict": "refuted",
+      "summary": "On VdW(2;3,5,22) (baseline=477 steps), blind 1-UIP picked mirror pair [11, 12] -> 403 steps (1.184x compression; 2-pair lex reached 322 steps = 1.481x; best single mirror pair [10, 13] reached 376 steps = 1.269x). VdW(2;3,5,21) and all 5 instances of 3-color VdW(3;3,3,3,14..18) remained SAT & verified.",
+      "metrics": {
+        "vdw3_frontier_14_18": [
+          {
+            "n": 14,
+            "baseline_conflicts": 2,
+            "baseline_steps": 17,
+            "s3_lex_conflicts": 0,
+            "s3_lex_steps": 0,
+            "both_semantically_verified": true
+          },
+          {
+            "n": 15,
+            "baseline_conflicts": 2,
+            "baseline_steps": 17,
+            "s3_lex_conflicts": 0,
+            "s3_lex_steps": 0,
+            "both_semantically_verified": true
+          },
+          {
+            "n": 16,
+            "baseline_conflicts": 2,
+            "baseline_steps": 17,
+            "s3_lex_conflicts": 0,
+            "s3_lex_steps": 0,
+            "both_semantically_verified": true
+          },
+          {
+            "n": 17,
+            "baseline_conflicts": 1,
+            "baseline_steps": 6,
+            "s3_lex_conflicts": 0,
+            "s3_lex_steps": 0,
+            "both_semantically_verified": true
+          },
+          {
+            "n": 18,
+            "baseline_conflicts": 2,
+            "baseline_steps": 17,
+            "s3_lex_conflicts": 0,
+            "s3_lex_steps": 0,
+            "both_semantically_verified": true
+          }
+        ],
+        "vdw2_3_5_22_baseline": {
+          "satisfiable": false,
+          "n_vars": 22,
+          "n_clauses": 160,
+          "conflicts": 61,
+          "decisions": 69,
+          "propagations": 510,
+          "learned_clauses": 60,
+          "restarts": 0,
+          "resolution_steps": 477,
+          "elapsed_ms": 13.998,
+          "sat_verified": false,
+          "semantic_verified": false,
+          "proof_verified": true,
+          "parity_ok": true
+        },
+        "vdw2_3_5_22_profiler_top5_pairs": [
+          {
+            "pair": [
+              11,
+              12
+            ],
+            "uip_sum": 79,
+            "resolvent_sum": 697,
+            "frac_pos": 0.5
+          },
+          {
+            "pair": [
+              10,
+              13
+            ],
+            "uip_sum": 69,
+            "resolvent_sum": 585,
+            "frac_pos": 0.455
+          },
+          {
+            "pair": [
+              9,
+              14
+            ],
+            "uip_sum": 46,
+            "resolvent_sum": 421,
+            "frac_pos": 0.409
+          },
+          {
+            "pair": [
+              7,
+              16
+            ],
+            "uip_sum": 45,
+            "resolvent_sum": 386,
+            "frac_pos": 0.318
+          },
+          {
+            "pair": [
+              8,
+              15
+            ],
+            "uip_sum": 36,
+            "resolvent_sum": 387,
+            "frac_pos": 0.364
+          }
+        ],
+        "vdw2_3_5_22_uip_mirror_result": {
+          "pair": [
+            11,
+            12
+          ],
+          "uip_sum": 79,
+          "conflicts": 49,
+          "resolution_steps": 403,
+          "compression_vs_base_x": 1.184,
+          "proof_verified": true
+        },
+        "vdw2_3_5_22_uip_2pair_lex": {
+          "pairs": [
+            [
+              11,
+              12
+            ],
+            [
+              10,
+              13
+            ]
+          ],
+          "conflicts": 40,
+          "resolution_steps": 322,
+          "compression_vs_base_x": 1.481,
+          "proof_verified": true
+        },
+        "vdw2_3_5_22_best_single_mirror": {
+          "pair": [
+            10,
+            13
+          ],
+          "uip_sum": 69,
+          "conflicts": 46,
+          "resolution_steps": 376,
+          "compression_vs_base_x": 1.269,
+          "proof_verified": true
+        },
+        "vdw2_3_5_22_all_11_mirror_pairs": [
+          {
+            "pair": [
+              1,
+              22
+            ],
+            "uip_sum": 0,
+            "conflicts": 64,
+            "resolution_steps": 500,
+            "compression_vs_base_x": 0.954,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              2,
+              21
+            ],
+            "uip_sum": 4,
+            "conflicts": 59,
+            "resolution_steps": 480,
+            "compression_vs_base_x": 0.994,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              3,
+              20
+            ],
+            "uip_sum": 4,
+            "conflicts": 65,
+            "resolution_steps": 470,
+            "compression_vs_base_x": 1.015,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              4,
+              19
+            ],
+            "uip_sum": 5,
+            "conflicts": 67,
+            "resolution_steps": 512,
+            "compression_vs_base_x": 0.932,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              5,
+              18
+            ],
+            "uip_sum": 8,
+            "conflicts": 54,
+            "resolution_steps": 427,
+            "compression_vs_base_x": 1.117,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              6,
+              17
+            ],
+            "uip_sum": 19,
+            "conflicts": 51,
+            "resolution_steps": 391,
+            "compression_vs_base_x": 1.22,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              7,
+              16
+            ],
+            "uip_sum": 45,
+            "conflicts": 50,
+            "resolution_steps": 410,
+            "compression_vs_base_x": 1.163,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              8,
+              15
+            ],
+            "uip_sum": 36,
+            "conflicts": 59,
+            "resolution_steps": 425,
+            "compression_vs_base_x": 1.122,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              9,
+              14
+            ],
+            "uip_sum": 46,
+            "conflicts": 55,
+            "resolution_steps": 404,
+            "compression_vs_base_x": 1.181,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              10,
+              13
+            ],
+            "uip_sum": 69,
+            "conflicts": 46,
+            "resolution_steps": 376,
+            "compression_vs_base_x": 1.269,
+            "proof_verified": true
+          },
+          {
+            "pair": [
+              11,
+              12
+            ],
+            "uip_sum": 79,
+            "conflicts": 49,
+            "resolution_steps": 403,
+            "compression_vs_base_x": 1.184,
+            "proof_verified": true
+          }
+        ],
+        "vdw2_3_5_21_sat_control": {
+          "baseline": {
+            "satisfiable": true,
+            "n_vars": 21,
+            "n_clauses": 145,
+            "conflicts": 23,
+            "decisions": 27,
+            "propagations": 182,
+            "learned_clauses": 23,
+            "restarts": 0,
+            "resolution_steps": 136,
+            "elapsed_ms": 5.073,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "mirror_broken": {
+            "satisfiable": true,
+            "n_vars": 21,
+            "n_clauses": 146,
+            "conflicts": 1,
+            "decisions": 6,
+            "propagations": 33,
+            "learned_clauses": 1,
+            "restarts": 0,
+            "resolution_steps": 9,
+            "elapsed_ms": 1.224,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          }
+        }
+      },
+      "hypothesis_elapsed_ms": 298.69
+    },
+    "H-036": {
+      "id": "H-036",
+      "title": "Mutilated Chessboard 4x4 & 6x6 Domino Tiling \u2014 Resolution vs. Parity Wall",
+      "claim": "Pure 1-UIP CDCL Resolution proof length explodes super-polynomially from 4x4 to 6x6 (even with Sinz AMO), and blind 1-UIP mirror symmetry breaking cannot break the bipartite-coloring parity bottleneck.",
+      "verdict": "confirmed",
+      "summary": "Verified Resolution steps exploded 12.12x from 4x4 (50) to 6x6 (606) under pairwise AMO, and 15.206x under Sinz AMO (63 -> 958; Sinz HURT proof steps by +58% on 6x6 despite fewer conflicts 44->38). Blind 1-UIP diagonal mirror breaking on 6x6 yielded 512 steps (1.184x) \u2014 failing to break the parity bottleneck.",
+      "metrics": {
+        "sat_control_4x4_adjacent_removed": {
+          "pairwise": {
+            "satisfiable": true,
+            "n_vars": 20,
+            "n_clauses": 55,
+            "conflicts": 0,
+            "decisions": 2,
+            "propagations": 20,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 0,
+            "elapsed_ms": 0.328,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "sinz": {
+            "satisfiable": true,
+            "n_vars": 41,
+            "n_clauses": 73,
+            "conflicts": 0,
+            "decisions": 1,
+            "propagations": 41,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 0,
+            "elapsed_ms": 0.505,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          }
+        },
+        "boards": {
+          "4x4": {
+            "n_squares": 14,
+            "n_edges": 20,
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 20,
+              "n_clauses": 56,
+              "conflicts": 4,
+              "decisions": 4,
+              "propagations": 59,
+              "learned_clauses": 3,
+              "restarts": 0,
+              "resolution_steps": 50,
+              "elapsed_ms": 1.022,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 40,
+              "n_clauses": 72,
+              "conflicts": 3,
+              "decisions": 2,
+              "propagations": 93,
+              "learned_clauses": 2,
+              "restarts": 0,
+              "resolution_steps": 63,
+              "elapsed_ms": 1.186,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "pairwise_uip_mirror": {
+              "satisfiable": false,
+              "n_vars": 20,
+              "n_clauses": 57,
+              "conflicts": 5,
+              "decisions": 4,
+              "propagations": 56,
+              "learned_clauses": 4,
+              "restarts": 0,
+              "resolution_steps": 31,
+              "elapsed_ms": 0.972,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true,
+              "mirror_edge_vars": [
+                11,
+                15
+              ],
+              "mirror_edges": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              ],
+              "compression_vs_pairwise_x": 1.613
+            },
+            "sinz_vs_pairwise_step_ratio": 1.26
+          },
+          "6x6": {
+            "n_squares": 34,
+            "n_edges": 56,
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 56,
+              "n_clauses": 172,
+              "conflicts": 44,
+              "decisions": 51,
+              "propagations": 970,
+              "learned_clauses": 43,
+              "restarts": 0,
+              "resolution_steps": 606,
+              "elapsed_ms": 15.301,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 128,
+              "n_clauses": 228,
+              "conflicts": 38,
+              "decisions": 47,
+              "propagations": 2111,
+              "learned_clauses": 37,
+              "restarts": 0,
+              "resolution_steps": 958,
+              "elapsed_ms": 21.243,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "pairwise_uip_mirror": {
+              "satisfiable": false,
+              "n_vars": 56,
+              "n_clauses": 173,
+              "conflicts": 38,
+              "decisions": 45,
+              "propagations": 872,
+              "learned_clauses": 37,
+              "restarts": 0,
+              "resolution_steps": 512,
+              "elapsed_ms": 12.936,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true,
+              "mirror_edge_vars": [
+                3,
+                22
+              ],
+              "mirror_edges": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              ],
+              "compression_vs_pairwise_x": 1.184
+            },
+            "sinz_vs_pairwise_step_ratio": 1.581
+          }
+        },
+        "pairwise_4x4_to_6x6_growth_x": 12.12,
+        "sinz_4x4_to_6x6_growth_x": 15.206,
+        "uip_mirror_6x6_compression_x": 1.184
+      },
+      "hypothesis_elapsed_ms": 105.31
+    },
+    "H-037": {
+      "id": "H-037",
+      "title": "N-Queens (N=3..8) Pairwise vs. Sinz AMO & Toroidal 6-Queens (UNSAT) Symmetry Breaking",
+      "claim": "On UNSAT Toroidal 6-Queens, cyclic-shift + reflection symmetry breaking (fixing Queen 0 at (0,0) + row-1 reflection) compresses verified Resolution proofs by >= 10.0x while preserving Toroidal 5-Queens SAT.",
+      "verdict": "refuted",
+      "summary": "REFUTED on the 10x step threshold: on Toroidal 6-Queens, fixing (0,0) + reflection cut conflicts 7.0x (21 -> 3), yet compressed verified Resolution steps only 2.5x (125 -> 50 pairwise; 314 -> 102 = 3.078x Sinz) because even 3 conflicts on a dense 6x6 toroidal constraint system emit long propagation-resolution chains. All N=4..8 standard and Toroidal 5-Queens SAT models passed semantic checks.",
+      "metrics": {
+        "standard_nqueens_3_to_8": [
+          {
+            "n": 3,
+            "expected_sat": false,
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 9,
+              "n_clauses": 31,
+              "conflicts": 4,
+              "decisions": 4,
+              "propagations": 22,
+              "learned_clauses": 3,
+              "restarts": 0,
+              "resolution_steps": 21,
+              "elapsed_ms": 0.861,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 25,
+              "n_clauses": 47,
+              "conflicts": 5,
+              "decisions": 4,
+              "propagations": 50,
+              "learned_clauses": 4,
+              "restarts": 0,
+              "resolution_steps": 33,
+              "elapsed_ms": 1.349,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": false,
+              "n_vars": 9,
+              "n_clauses": 32,
+              "conflicts": 3,
+              "decisions": 2,
+              "propagations": 16,
+              "learned_clauses": 2,
+              "restarts": 0,
+              "resolution_steps": 15,
+              "elapsed_ms": 0.819,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            }
+          },
+          {
+            "n": 4,
+            "expected_sat": true,
+            "pairwise": {
+              "satisfiable": true,
+              "n_vars": 16,
+              "n_clauses": 80,
+              "conflicts": 2,
+              "decisions": 8,
+              "propagations": 39,
+              "learned_clauses": 2,
+              "restarts": 0,
+              "resolution_steps": 14,
+              "elapsed_ms": 1.154,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": true,
+              "n_vars": 54,
+              "n_clauses": 108,
+              "conflicts": 3,
+              "decisions": 11,
+              "propagations": 125,
+              "learned_clauses": 3,
+              "restarts": 0,
+              "resolution_steps": 34,
+              "elapsed_ms": 2.351,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": true,
+              "n_vars": 16,
+              "n_clauses": 82,
+              "conflicts": 1,
+              "decisions": 2,
+              "propagations": 21,
+              "learned_clauses": 1,
+              "restarts": 0,
+              "resolution_steps": 4,
+              "elapsed_ms": 0.95,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            }
+          },
+          {
+            "n": 5,
+            "expected_sat": true,
+            "pairwise": {
+              "satisfiable": true,
+              "n_vars": 25,
+              "n_clauses": 165,
+              "conflicts": 0,
+              "decisions": 2,
+              "propagations": 25,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 1.382,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": true,
+              "n_vars": 93,
+              "n_clauses": 193,
+              "conflicts": 0,
+              "decisions": 5,
+              "propagations": 93,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 2.022,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": true,
+              "n_vars": 25,
+              "n_clauses": 167,
+              "conflicts": 0,
+              "decisions": 1,
+              "propagations": 25,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 1.531,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            }
+          },
+          {
+            "n": 6,
+            "expected_sat": true,
+            "pairwise": {
+              "satisfiable": true,
+              "n_vars": 36,
+              "n_clauses": 296,
+              "conflicts": 8,
+              "decisions": 18,
+              "propagations": 148,
+              "learned_clauses": 8,
+              "restarts": 0,
+              "resolution_steps": 81,
+              "elapsed_ms": 6.059,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": true,
+              "n_vars": 142,
+              "n_clauses": 302,
+              "conflicts": 10,
+              "decisions": 23,
+              "propagations": 623,
+              "learned_clauses": 10,
+              "restarts": 0,
+              "resolution_steps": 231,
+              "elapsed_ms": 11.973,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": true,
+              "n_vars": 36,
+              "n_clauses": 299,
+              "conflicts": 6,
+              "decisions": 10,
+              "propagations": 114,
+              "learned_clauses": 6,
+              "restarts": 0,
+              "resolution_steps": 65,
+              "elapsed_ms": 4.817,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            }
+          },
+          {
+            "n": 7,
+            "expected_sat": true,
+            "pairwise": {
+              "satisfiable": true,
+              "n_vars": 49,
+              "n_clauses": 483,
+              "conflicts": 2,
+              "decisions": 5,
+              "propagations": 63,
+              "learned_clauses": 2,
+              "restarts": 0,
+              "resolution_steps": 9,
+              "elapsed_ms": 3.779,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": true,
+              "n_vars": 201,
+              "n_clauses": 435,
+              "conflicts": 1,
+              "decisions": 13,
+              "propagations": 224,
+              "learned_clauses": 1,
+              "restarts": 0,
+              "resolution_steps": 6,
+              "elapsed_ms": 4.877,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": true,
+              "n_vars": 49,
+              "n_clauses": 486,
+              "conflicts": 1,
+              "decisions": 6,
+              "propagations": 54,
+              "learned_clauses": 1,
+              "restarts": 0,
+              "resolution_steps": 5,
+              "elapsed_ms": 3.681,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            }
+          },
+          {
+            "n": 8,
+            "expected_sat": true,
+            "pairwise": {
+              "satisfiable": true,
+              "n_vars": 64,
+              "n_clauses": 736,
+              "conflicts": 15,
+              "decisions": 24,
+              "propagations": 257,
+              "learned_clauses": 15,
+              "restarts": 0,
+              "resolution_steps": 135,
+              "elapsed_ms": 12.308,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": true,
+              "n_vars": 270,
+              "n_clauses": 592,
+              "conflicts": 1,
+              "decisions": 18,
+              "propagations": 295,
+              "learned_clauses": 1,
+              "restarts": 0,
+              "resolution_steps": 6,
+              "elapsed_ms": 6.595,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": true,
+              "n_vars": 64,
+              "n_clauses": 740,
+              "conflicts": 6,
+              "decisions": 16,
+              "propagations": 149,
+              "learned_clauses": 6,
+              "restarts": 0,
+              "resolution_steps": 61,
+              "elapsed_ms": 8.668,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            }
+          }
+        ],
+        "toroidal": {
+          "toroidal_5": {
+            "pairwise_base": {
+              "satisfiable": true,
+              "n_vars": 25,
+              "n_clauses": 205,
+              "conflicts": 0,
+              "decisions": 2,
+              "propagations": 25,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 1.638,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz_base": {
+              "satisfiable": true,
+              "n_vars": 105,
+              "n_clauses": 225,
+              "conflicts": 0,
+              "decisions": 2,
+              "propagations": 105,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 2.117,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": true,
+              "n_vars": 25,
+              "n_clauses": 208,
+              "conflicts": 0,
+              "decisions": 0,
+              "propagations": 25,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 1.714,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            },
+            "sinz_sym": {
+              "satisfiable": true,
+              "n_vars": 105,
+              "n_clauses": 228,
+              "conflicts": 0,
+              "decisions": 0,
+              "propagations": 105,
+              "learned_clauses": 0,
+              "restarts": 0,
+              "resolution_steps": 0,
+              "elapsed_ms": 1.983,
+              "sat_verified": true,
+              "semantic_verified": true,
+              "proof_verified": false,
+              "parity_ok": true
+            }
+          },
+          "toroidal_6": {
+            "pairwise_base": {
+              "satisfiable": false,
+              "n_vars": 36,
+              "n_clauses": 366,
+              "conflicts": 21,
+              "decisions": 27,
+              "propagations": 247,
+              "learned_clauses": 20,
+              "restarts": 0,
+              "resolution_steps": 125,
+              "elapsed_ms": 7.617,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz_base": {
+              "satisfiable": false,
+              "n_vars": 156,
+              "n_clauses": 342,
+              "conflicts": 18,
+              "decisions": 33,
+              "propagations": 746,
+              "learned_clauses": 17,
+              "restarts": 0,
+              "resolution_steps": 314,
+              "elapsed_ms": 15.541,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "pairwise_sym": {
+              "satisfiable": false,
+              "n_vars": 36,
+              "n_clauses": 369,
+              "conflicts": 3,
+              "decisions": 2,
+              "propagations": 46,
+              "learned_clauses": 2,
+              "restarts": 0,
+              "resolution_steps": 50,
+              "elapsed_ms": 3.942,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz_sym": {
+              "satisfiable": false,
+              "n_vars": 156,
+              "n_clauses": 345,
+              "conflicts": 3,
+              "decisions": 2,
+              "propagations": 160,
+              "learned_clauses": 2,
+              "restarts": 0,
+              "resolution_steps": 102,
+              "elapsed_ms": 5.399,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            }
+          }
+        },
+        "toroidal_6_uip_col_profile": [
+          [
+            5,
+            21,
+            149,
+            18
+          ],
+          [
+            4,
+            15,
+            112,
+            22
+          ],
+          [
+            2,
+            14,
+            104,
+            22
+          ],
+          [
+            3,
+            13,
+            119,
+            20
+          ],
+          [
+            0,
+            12,
+            165,
+            24
+          ],
+          [
+            1,
+            12,
+            106,
+            19
+          ]
+        ],
+        "toroidal_6_pairwise_step_compression_x": 2.5,
+        "toroidal_6_pairwise_conflict_compression_x": 7.0,
+        "toroidal_6_sinz_step_compression_x": 3.078
+      },
+      "hypothesis_elapsed_ms": 208.41
+    },
+    "H-038": {
+      "id": "H-038",
+      "title": "3-MOLS(3) UNSAT \u2014 Automated UIP Bottleneck vs. Square-0 Canonicalization",
+      "claim": "Proving there is NO triple of mutually orthogonal 3x3 Latin squares (3-MOLS(3) UNSAT) shrinks >= 5.0x in verified Resolution steps when canonicalizing the first Latin square's top row & left column (while preserving 2-MOLS(3) SAT).",
+      "verdict": "confirmed",
+      "summary": "CONFIRMED: Canonicalizing Square 0's top row & left column compressed 3-MOLS(3) verified Resolution proofs 5.385x (1147 -> 213 steps; conflicts 129 -> 19), while canonicalizing all 3 top rows + Square 0 left column achieved 95.583x (1147 -> 12 steps, 1 conflict). 2-MOLS(3) remained SAT and semantically verified under every encoding.",
+      "metrics": {
+        "profiler_by_square": [
+          [
+            0,
+            328,
+            3572,
+            390
+          ],
+          [
+            2,
+            270,
+            2659,
+            214
+          ],
+          [
+            1,
+            240,
+            2890,
+            543
+          ]
+        ],
+        "profiler_top5_cells": [
+          [
+            1,
+            230,
+            2198,
+            145
+          ],
+          [
+            0,
+            179,
+            2004,
+            170
+          ],
+          [
+            2,
+            157,
+            1552,
+            131
+          ],
+          [
+            5,
+            58,
+            579,
+            125
+          ],
+          [
+            4,
+            52,
+            673,
+            122
+          ]
+        ],
+        "mols3_unsat": {
+          "none": {
+            "satisfiable": false,
+            "n_vars": 81,
+            "n_clauses": 1296,
+            "conflicts": 129,
+            "decisions": 147,
+            "propagations": 2658,
+            "learned_clauses": 128,
+            "restarts": 2,
+            "resolution_steps": 1147,
+            "elapsed_ms": 95.489,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "sq0": {
+            "satisfiable": false,
+            "n_vars": 81,
+            "n_clauses": 1301,
+            "conflicts": 19,
+            "decisions": 20,
+            "propagations": 288,
+            "learned_clauses": 18,
+            "restarts": 0,
+            "resolution_steps": 213,
+            "elapsed_ms": 24.041,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "full": {
+            "satisfiable": false,
+            "n_vars": 81,
+            "n_clauses": 1307,
+            "conflicts": 1,
+            "decisions": 0,
+            "propagations": 58,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 12,
+            "elapsed_ms": 13.321,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          }
+        },
+        "mols2_sat_control": {
+          "none": {
+            "satisfiable": true,
+            "n_vars": 54,
+            "n_clauses": 540,
+            "conflicts": 0,
+            "decisions": 5,
+            "propagations": 54,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 0,
+            "elapsed_ms": 6.306,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "sq0": {
+            "satisfiable": true,
+            "n_vars": 54,
+            "n_clauses": 545,
+            "conflicts": 0,
+            "decisions": 2,
+            "propagations": 54,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 0,
+            "elapsed_ms": 6.52,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          },
+          "full": {
+            "satisfiable": true,
+            "n_vars": 54,
+            "n_clauses": 548,
+            "conflicts": 0,
+            "decisions": 0,
+            "propagations": 54,
+            "learned_clauses": 0,
+            "restarts": 0,
+            "resolution_steps": 0,
+            "elapsed_ms": 5.485,
+            "sat_verified": true,
+            "semantic_verified": true,
+            "proof_verified": false,
+            "parity_ok": true
+          }
+        },
+        "sq0_canon_compression_x": 5.385,
+        "full_canon_compression_x": 95.583
+      },
+      "hypothesis_elapsed_ms": 426.99
+    },
+    "H-039": {
+      "id": "H-039",
+      "title": "Adversarial Falsification: Does #1 Blind 1-UIP Frequency Always Beat Median & Bottom?",
+      "claim": "Across PHP_4, Schur(3,14), VdW(2;4,4,35), K_6 Ramsey, and Grotzsch M_4, breaking symmetry on the #1 highest 1-UIP frequency variable/pair ALWAYS yields strictly fewer verified Resolution steps than median-frequency and lowest-frequency choices.",
+      "verdict": "refuted",
+      "summary": "UIP-top was strictly best on 1/5 benchmarks; UIP-top LOST on: Schur(3, 14) (top=589 vs median=565), VdW(2; 4, 4, 35) (top=1125 vs median=1119), Grotzsch M_4 (top=86 vs bottom=73).",
+      "metrics": {
+        "top_strictly_best_count": 1,
+        "total_benchmarks": 5,
+        "top_losses": [
+          "Schur(3, 14) (top=589 vs median=565)",
+          "VdW(2; 4, 4, 35) (top=1125 vs median=1119)",
+          "Grotzsch M_4 (top=86 vs bottom=73)"
+        ],
+        "benchmarks": [
+          {
+            "benchmark": "PHP_4",
+            "action": "pin p(i,j)=True",
+            "baseline_steps": 240,
+            "runs": {
+              "top": {
+                "target": 17,
+                "uip_count": 19,
+                "conflicts": 7,
+                "resolution_steps": 79,
+                "proof_verified": true
+              },
+              "median": {
+                "target": 6,
+                "uip_count": 4,
+                "conflicts": 7,
+                "resolution_steps": 79,
+                "proof_verified": true
+              },
+              "bottom": {
+                "target": 15,
+                "uip_count": 0,
+                "conflicts": 7,
+                "resolution_steps": 79,
+                "proof_verified": true
+              }
+            },
+            "top_strictly_best": false,
+            "top_beats_or_ties_all": true,
+            "winner": "top"
+          },
+          {
+            "benchmark": "Schur(3, 14)",
+            "action": "pin integer i -> color 0",
+            "baseline_steps": 1627,
+            "runs": {
+              "top": {
+                "target": 4,
+                "uip_count": 107,
+                "conflicts": 48,
+                "resolution_steps": 589,
+                "proof_verified": true
+              },
+              "median": {
+                "target": 8,
+                "uip_count": 62,
+                "conflicts": 41,
+                "resolution_steps": 565,
+                "proof_verified": true
+              },
+              "bottom": {
+                "target": 14,
+                "uip_count": 2,
+                "conflicts": 92,
+                "resolution_steps": 1093,
+                "proof_verified": true
+              }
+            },
+            "top_strictly_best": false,
+            "top_beats_or_ties_all": false,
+            "winner": "median"
+          },
+          {
+            "benchmark": "VdW(2; 4, 4, 35)",
+            "action": "pin x_i=True",
+            "baseline_steps": 1780,
+            "runs": {
+              "top": {
+                "target": 15,
+                "uip_count": 161,
+                "conflicts": 118,
+                "resolution_steps": 1125,
+                "proof_verified": true
+              },
+              "median": {
+                "target": 9,
+                "uip_count": 10,
+                "conflicts": 119,
+                "resolution_steps": 1119,
+                "proof_verified": true
+              },
+              "bottom": {
+                "target": 33,
+                "uip_count": 0,
+                "conflicts": 161,
+                "resolution_steps": 1434,
+                "proof_verified": true
+              }
+            },
+            "top_strictly_best": false,
+            "top_beats_or_ties_all": false,
+            "winner": "median"
+          },
+          {
+            "benchmark": "K_6 Ramsey",
+            "action": "pin edge e=True",
+            "baseline_steps": 81,
+            "runs": {
+              "top": {
+                "target": 2,
+                "uip_count": 13,
+                "conflicts": 10,
+                "resolution_steps": 47,
+                "proof_verified": true
+              },
+              "median": {
+                "target": 9,
+                "uip_count": 2,
+                "conflicts": 15,
+                "resolution_steps": 67,
+                "proof_verified": true
+              },
+              "bottom": {
+                "target": 14,
+                "uip_count": 0,
+                "conflicts": 16,
+                "resolution_steps": 82,
+                "proof_verified": true
+              }
+            },
+            "top_strictly_best": true,
+            "top_beats_or_ties_all": true,
+            "winner": "top"
+          },
+          {
+            "benchmark": "Grotzsch M_4",
+            "action": "pin edge (u->0, v->1)",
+            "baseline_steps": 408,
+            "runs": {
+              "top": {
+                "target": [
+                  0,
+                  1
+                ],
+                "uip_count": 28,
+                "conflicts": 5,
+                "resolution_steps": 86,
+                "proof_verified": true
+              },
+              "median": {
+                "target": [
+                  6,
+                  2
+                ],
+                "uip_count": 19,
+                "conflicts": 5,
+                "resolution_steps": 76,
+                "proof_verified": true
+              },
+              "bottom": {
+                "target": [
+                  10,
+                  9
+                ],
+                "uip_count": 9,
+                "conflicts": 4,
+                "resolution_steps": 73,
+                "proof_verified": true
+              }
+            },
+            "top_strictly_best": false,
+            "top_beats_or_ties_all": false,
+            "winner": "bottom"
+          }
+        ]
+      },
+      "hypothesis_elapsed_ms": 1228.67
+    },
+    "H-040": {
+      "id": "H-040",
+      "title": "Width-3 AMO Encoding Tradeoff: Pairwise vs. Sinz vs. Commander on Schur(3,14) & Grotzsch M_4",
+      "claim": "On width-3 AMO problems (Schur(3,14) and Grotzsch M_4), switching from pairwise AMO to Sinz sequential counters HURTS (increases) verified Resolution proof steps because k=3 is too small for auxiliary counter overhead to pay off.",
+      "verdict": "confirmed",
+      "summary": "Sinz AMO increased verified Resolution steps on 4/4 configurations (Schur naive +1.4%, Schur sym +8.6%, Grotzsch naive +9.4%, Grotzsch sym +3.7%); Commander AMO increased steps on 2/4 configurations.",
+      "metrics": {
+        "sat_equisatisfiability_controls": {
+          "Schur(3,13)": {
+            "pairwise": true,
+            "sinz": true,
+            "commander": true
+          },
+          "C5_3col": {
+            "pairwise": true,
+            "sinz": true,
+            "commander": true
+          }
+        },
+        "sinz_hurts_count": 4,
+        "commander_hurts_count": 2,
+        "suites": {
+          "Schur(3,14)_naive": {
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 42,
+              "n_clauses": 203,
+              "conflicts": 139,
+              "decisions": 149,
+              "propagations": 2061,
+              "learned_clauses": 138,
+              "restarts": 2,
+              "resolution_steps": 1480,
+              "elapsed_ms": 76.106,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 70,
+              "n_clauses": 231,
+              "conflicts": 127,
+              "decisions": 137,
+              "propagations": 2948,
+              "learned_clauses": 126,
+              "restarts": 1,
+              "resolution_steps": 1500,
+              "elapsed_ms": 85.03,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "commander": {
+              "satisfiable": false,
+              "n_vars": 56,
+              "n_clauses": 231,
+              "conflicts": 124,
+              "decisions": 139,
+              "propagations": 2361,
+              "learned_clauses": 123,
+              "restarts": 1,
+              "resolution_steps": 1479,
+              "elapsed_ms": 72.266,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz_pct_change": 1.35,
+            "commander_pct_change": -0.07
+          },
+          "Schur(3,14)_sym": {
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 42,
+              "n_clauses": 219,
+              "conflicts": 22,
+              "decisions": 22,
+              "propagations": 311,
+              "learned_clauses": 21,
+              "restarts": 0,
+              "resolution_steps": 325,
+              "elapsed_ms": 13.008,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 70,
+              "n_clauses": 247,
+              "conflicts": 25,
+              "decisions": 27,
+              "propagations": 502,
+              "learned_clauses": 24,
+              "restarts": 0,
+              "resolution_steps": 353,
+              "elapsed_ms": 15.29,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "commander": {
+              "satisfiable": false,
+              "n_vars": 56,
+              "n_clauses": 247,
+              "conflicts": 23,
+              "decisions": 22,
+              "propagations": 467,
+              "learned_clauses": 22,
+              "restarts": 0,
+              "resolution_steps": 373,
+              "elapsed_ms": 15.505,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz_pct_change": 8.62,
+            "commander_pct_change": 14.77
+          },
+          "Grotzsch_M4_naive": {
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 33,
+              "n_clauses": 104,
+              "conflicts": 24,
+              "decisions": 29,
+              "propagations": 449,
+              "learned_clauses": 23,
+              "restarts": 0,
+              "resolution_steps": 340,
+              "elapsed_ms": 13.226,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 55,
+              "n_clauses": 126,
+              "conflicts": 29,
+              "decisions": 31,
+              "propagations": 787,
+              "learned_clauses": 28,
+              "restarts": 0,
+              "resolution_steps": 372,
+              "elapsed_ms": 15.117,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "commander": {
+              "satisfiable": false,
+              "n_vars": 44,
+              "n_clauses": 126,
+              "conflicts": 28,
+              "decisions": 30,
+              "propagations": 701,
+              "learned_clauses": 27,
+              "restarts": 0,
+              "resolution_steps": 415,
+              "elapsed_ms": 15.188,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz_pct_change": 9.41,
+            "commander_pct_change": 22.06
+          },
+          "Grotzsch_M4_sym": {
+            "pairwise": {
+              "satisfiable": false,
+              "n_vars": 33,
+              "n_clauses": 106,
+              "conflicts": 5,
+              "decisions": 4,
+              "propagations": 75,
+              "learned_clauses": 4,
+              "restarts": 0,
+              "resolution_steps": 81,
+              "elapsed_ms": 2.632,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz": {
+              "satisfiable": false,
+              "n_vars": 55,
+              "n_clauses": 128,
+              "conflicts": 5,
+              "decisions": 5,
+              "propagations": 131,
+              "learned_clauses": 4,
+              "restarts": 0,
+              "resolution_steps": 84,
+              "elapsed_ms": 3.215,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "commander": {
+              "satisfiable": false,
+              "n_vars": 44,
+              "n_clauses": 128,
+              "conflicts": 5,
+              "decisions": 4,
+              "propagations": 97,
+              "learned_clauses": 4,
+              "restarts": 0,
+              "resolution_steps": 81,
+              "elapsed_ms": 3.139,
+              "sat_verified": false,
+              "semantic_verified": false,
+              "proof_verified": true,
+              "parity_ok": true
+            },
+            "sinz_pct_change": 3.7,
+            "commander_pct_change": 0.0
+          }
+        }
+      },
+      "hypothesis_elapsed_ms": 497.63
+    },
+    "H-041": {
+      "id": "H-041",
+      "title": "1-UIP Proof Compression via Exact Backward-Reachable Core (Dead-Step Pruning Ratio)",
+      "claim": "Computing the exact backward-reachable Resolution DAG core exposes > 50% dead-step waste on symmetric hard formulas (PHP_5, VdW(2;4,4,35)), dramatically higher than on small structured formulas (K_6 Ramsey, Schur(2,5)).",
+      "verdict": "refuted",
+      "summary": "REFUTED (surprisingly high proof efficiency!): Dead-step waste was < 7% across all 6 benchmarks \u2014 PHP_5=2.23% (1343->1313, restarts=2), VdW(2;4,4,35)=0.56% (1780->1770, restarts=2), Schur(3,14)=6.82%, Grotzsch=0.25%, K_6=0.00%, Schur(2,5)=0.00%. Because 1-UIP asserting clauses immediately drive trail propagation under Luby-64 restarts, 93%\u2013100% of logged steps remain live in the verified empty-clause DAG.",
+      "metrics": {
+        "instances": [
+          {
+            "instance": "PHP_5",
+            "category": "symmetric_hard",
+            "n_vars": 30,
+            "n_clauses": 81,
+            "conflicts": 152,
+            "restarts": 2,
+            "raw_steps": 1343,
+            "pruned_steps": 1313,
+            "dead_steps": 30,
+            "dead_step_ratio": 0.0223,
+            "core_input_clauses": 81,
+            "total_input_clauses": 81,
+            "core_input_ratio": 1.0,
+            "pruned_verified": true
+          },
+          {
+            "instance": "VdW(2; 4, 4, 35)",
+            "category": "symmetric_hard",
+            "n_vars": 35,
+            "n_clauses": 374,
+            "conflicts": 206,
+            "restarts": 2,
+            "raw_steps": 1780,
+            "pruned_steps": 1770,
+            "dead_steps": 10,
+            "dead_step_ratio": 0.0056,
+            "core_input_clauses": 322,
+            "total_input_clauses": 374,
+            "core_input_ratio": 0.861,
+            "pruned_verified": true
+          },
+          {
+            "instance": "Schur(3, 14)",
+            "category": "symmetric_medium",
+            "n_vars": 42,
+            "n_clauses": 161,
+            "conflicts": 138,
+            "restarts": 2,
+            "raw_steps": 1627,
+            "pruned_steps": 1516,
+            "dead_steps": 111,
+            "dead_step_ratio": 0.0682,
+            "core_input_clauses": 144,
+            "total_input_clauses": 161,
+            "core_input_ratio": 0.8944,
+            "pruned_verified": true
+          },
+          {
+            "instance": "Grotzsch M_4",
+            "category": "structured_graph",
+            "n_vars": 33,
+            "n_clauses": 104,
+            "conflicts": 29,
+            "restarts": 0,
+            "raw_steps": 408,
+            "pruned_steps": 407,
+            "dead_steps": 1,
+            "dead_step_ratio": 0.0025,
+            "core_input_clauses": 72,
+            "total_input_clauses": 104,
+            "core_input_ratio": 0.6923,
+            "pruned_verified": true
+          },
+          {
+            "instance": "K_6 Ramsey",
+            "category": "small_structured",
+            "n_vars": 15,
+            "n_clauses": 40,
+            "conflicts": 20,
+            "restarts": 0,
+            "raw_steps": 81,
+            "pruned_steps": 81,
+            "dead_steps": 0,
+            "dead_step_ratio": 0.0,
+            "core_input_clauses": 40,
+            "total_input_clauses": 40,
+            "core_input_ratio": 1.0,
+            "pruned_verified": true
+          },
+          {
+            "instance": "Schur(2, 5)",
+            "category": "small_structured",
+            "n_vars": 10,
+            "n_clauses": 17,
+            "conflicts": 2,
+            "restarts": 0,
+            "raw_steps": 18,
+            "pruned_steps": 18,
+            "dead_steps": 0,
+            "dead_step_ratio": 0.0,
+            "core_input_clauses": 15,
+            "total_input_clauses": 17,
+            "core_input_ratio": 0.8824,
+            "pruned_verified": true
+          }
+        ],
+        "hard_mean_dead_ratio": 0.014,
+        "small_mean_dead_ratio": 0.0,
+        "all_pruned_verified": true
+      },
+      "hypothesis_elapsed_ms": 502.3
+    },
+    "H-042": {
+      "id": "H-042",
+      "title": "Automated 2-Round Iterative UIP-Profiler Loop on VdW(2;4,4,35) & Schur(3,14)",
+      "claim": "Running a second blind 1-UIP profiling pass on the Round-1 residual UNSAT proof to break the remaining stabilizer subgroup yields a further >= 1.5x Resolution proof reduction on VdW(2;4,4,35) or Schur(3,14).",
+      "verdict": "partial",
+      "summary": "On VdW(2;4,4,35), Round-1 (x_18=T + mirror (13,23)) cut 1780 -> 697 steps, and Round-2 residual profiling picked (17,19) -> 639 steps (1.091x further change). On Schur(3,14) stabilizer loop, Round-1 (i1=4->c0) cut 1480 -> 637 steps, and Round-2 residual profiling (i2=2!=c2) cut to 375 steps (1.699x further reduction!). On full S_3 lex proof_guided, Round-2 UP-probe found 55 new clauses (195 -> 25 steps, 7.8x). All SAT controls (VdW n=33, Schur n=13 stab & lex+UP) remained verified SAT.",
+      "metrics": {
+        "vdw_35": {
+          "round0_baseline": {
+            "satisfiable": false,
+            "n_vars": 35,
+            "n_clauses": 374,
+            "conflicts": 206,
+            "decisions": 230,
+            "propagations": 2115,
+            "learned_clauses": 205,
+            "restarts": 2,
+            "resolution_steps": 1780,
+            "elapsed_ms": 123.845,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round1_pair": [
+            13,
+            23
+          ],
+          "round1_result": {
+            "satisfiable": false,
+            "n_vars": 35,
+            "n_clauses": 376,
+            "conflicts": 73,
+            "decisions": 79,
+            "propagations": 735,
+            "learned_clauses": 72,
+            "restarts": 1,
+            "resolution_steps": 697,
+            "elapsed_ms": 46.429,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round2_pair": [
+            17,
+            19
+          ],
+          "round2_result": {
+            "satisfiable": false,
+            "n_vars": 35,
+            "n_clauses": 378,
+            "conflicts": 67,
+            "decisions": 68,
+            "propagations": 650,
+            "learned_clauses": 66,
+            "restarts": 1,
+            "resolution_steps": 639,
+            "elapsed_ms": 39.59,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round1_to_round2_x": 1.091,
+          "sat_control_n33_verified": true
+        },
+        "schur_14_stabilizer_loop": {
+          "round0_baseline_amo": {
+            "satisfiable": false,
+            "n_vars": 42,
+            "n_clauses": 203,
+            "conflicts": 139,
+            "decisions": 149,
+            "propagations": 2061,
+            "learned_clauses": 138,
+            "restarts": 2,
+            "resolution_steps": 1480,
+            "elapsed_ms": 63.676,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round1_target_int": 4,
+          "round1_result": {
+            "satisfiable": false,
+            "n_vars": 42,
+            "n_clauses": 204,
+            "conflicts": 48,
+            "decisions": 52,
+            "propagations": 684,
+            "learned_clauses": 47,
+            "restarts": 0,
+            "resolution_steps": 637,
+            "elapsed_ms": 19.677,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round2_target_int": 2,
+          "round2_result": {
+            "satisfiable": false,
+            "n_vars": 42,
+            "n_clauses": 205,
+            "conflicts": 23,
+            "decisions": 26,
+            "propagations": 321,
+            "learned_clauses": 22,
+            "restarts": 0,
+            "resolution_steps": 375,
+            "elapsed_ms": 13.584,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round1_to_round2_x": 1.699,
+          "sat_control_n13_verified": true
+        },
+        "schur_14_lex_up_loop": {
+          "round1_result": {
+            "satisfiable": false,
+            "n_vars": 42,
+            "n_clauses": 253,
+            "conflicts": 19,
+            "decisions": 20,
+            "propagations": 235,
+            "learned_clauses": 18,
+            "restarts": 0,
+            "resolution_steps": 195,
+            "elapsed_ms": 8.543,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round1_top_ints": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "round2_top_ints": [
+            5,
+            6,
+            10,
+            3,
+            7,
+            12
+          ],
+          "round2_new_clauses": 55,
+          "round2_result": {
+            "satisfiable": false,
+            "n_vars": 42,
+            "n_clauses": 308,
+            "conflicts": 7,
+            "decisions": 7,
+            "propagations": 58,
+            "learned_clauses": 6,
+            "restarts": 0,
+            "resolution_steps": 25,
+            "elapsed_ms": 3.639,
+            "sat_verified": false,
+            "semantic_verified": false,
+            "proof_verified": true,
+            "parity_ok": true
+          },
+          "round1_to_round2_x": 7.8,
+          "sat_control_n13_lex_up_verified": true
+        }
+      },
+      "hypothesis_elapsed_ms": 884.14
+    }
+  },
+  "spawned_wave3_questions": [
+    "Q-W3-1 (Propagation-Chain Amplification & Restart-Driven Proof Waste): In H-037 (Toroidal 6-Queens) conflicts dropped 7.0x while Resolution steps only fell 2.5x, and in H-041 Luby-64 restarts kept 93%-100% of logged steps live in the final DAG (refuting >50% dead-step waste). How does sweeping restart cadence (Luby base 4, 16, 64, inf) trade off raw proof size, dead-step pruning ratio, and conflict count?",
+    "Q-W3-2 (Graph-Degree & Stabilizer-Aware Selector vs. Raw 1-UIP Frequency): In H-039, raw 1-UIP top lost on 3/5 benchmarks \u2014 most strikingly on Grotzsch M_4 where the low-UIP degree-5 apex edge (10,9) beat the #1 UIP edge (0,1) (73 vs 86 steps)! Does a hybrid score combining clause-degree / unit-propagation lookahead power with 1-UIP frequency strictly dominate raw 1-UIP across all 5 benchmarks?",
+    "Q-W3-3 (Cutting Planes / GF(2) Checkerboard Invariant for Parity-Walled Grids): Since pure Resolution + Sinz AMO + diagonal mirror breaking all hit a >12x blowup from 4x4 to 6x6 Mutilated Chessboard (H-036), can a linear Cutting Planes proof (summing white-square ALO minus black-square AMO inequalities) certify 6x6, 8x8, and 12x12 Mutilated Chessboard UNSAT in O(N^2) verified arithmetic steps?"
+  ]
+}

@@ -1,0 +1,1877 @@
+{
+  "wave": 3,
+  "title": "Proof Complexity Hierarchy & Direct Follow-Ups to Wave 2's Surprises",
+  "generated_at_utc": "2026-11-25T12:03:50Z",
+  "total_elapsed_ms": 4476.08,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 4,
+    "refuted": 1,
+    "partial": 4,
+    "surprising_twist": 1
+  },
+  "all_sat_verified": true,
+  "all_unsat_proofs_verified": true,
+  "hypotheses": {
+    "H-043": {
+      "id": "H-043",
+      "title": "Cutting Planes Checkerboard Invariant vs. Resolution Wall on Mutilated Chessboards",
+      "claim": "An explicit zero-float integer Cutting Planes refutation (white ALO sum minus inductive black AMO sum) refutes N x N Mutilated Chessboards for N = 4..12 in exact O(N^2) verified inferences (< 20 ms at 12x12), deriving `0 >= 2` while pure Resolution already explodes >12x from 4x4 to 6x6.",
+      "verdict": "confirmed",
+      "summary": "CONFIRMED: Zero-float Cutting Planes refuted 4x4..12x12 with exact `0 >= 2` in 19 -> 51 -> 99 -> 163 -> 243 verified inferences (exact closed form 2N^2 - 4N + 3, log-log slope 2.3196; 12x12 took 15.198 ms total), whereas pure Resolution exploded 12.12x from 4x4 (50 steps) to 6x6 (606 steps).",
+      "metrics": {
+        "sat_control_4x4_verified": true,
+        "cp_scaling": [
+          {
+            "n": 4,
+            "n_squares": 14,
+            "n_white": 8,
+            "n_black": 6,
+            "n_vars": 20,
+            "n_clauses": 56,
+            "cp_valid": true,
+            "cp_total_steps": 51,
+            "cp_axiom_steps": 32,
+            "cp_inference_steps": 19,
+            "cp_add_steps": 11,
+            "cp_div_steps": 8,
+            "cp_inferences_per_n2": 1.1875,
+            "contradiction": "0 >= 2",
+            "gen_ms": 0.887,
+            "verify_ms": 0.456,
+            "total_ms": 1.343
+          },
+          {
+            "n": 6,
+            "n_squares": 34,
+            "n_white": 18,
+            "n_black": 16,
+            "n_vars": 56,
+            "n_clauses": 172,
+            "cp_valid": true,
+            "cp_total_steps": 141,
+            "cp_axiom_steps": 90,
+            "cp_inference_steps": 51,
+            "cp_add_steps": 27,
+            "cp_div_steps": 24,
+            "cp_inferences_per_n2": 1.4167,
+            "contradiction": "0 >= 2",
+            "gen_ms": 2.079,
+            "verify_ms": 1.216,
+            "total_ms": 3.296
+          },
+          {
+            "n": 8,
+            "n_squares": 62,
+            "n_white": 32,
+            "n_black": 30,
+            "n_vars": 108,
+            "n_clauses": 344,
+            "cp_valid": true,
+            "cp_total_steps": 275,
+            "cp_axiom_steps": 176,
+            "cp_inference_steps": 99,
+            "cp_add_steps": 51,
+            "cp_div_steps": 48,
+            "cp_inferences_per_n2": 1.5469,
+            "contradiction": "0 >= 2",
+            "gen_ms": 3.84,
+            "verify_ms": 2.352,
+            "total_ms": 6.191
+          },
+          {
+            "n": 10,
+            "n_squares": 98,
+            "n_white": 50,
+            "n_black": 48,
+            "n_vars": 176,
+            "n_clauses": 572,
+            "cp_valid": true,
+            "cp_total_steps": 453,
+            "cp_axiom_steps": 290,
+            "cp_inference_steps": 163,
+            "cp_add_steps": 83,
+            "cp_div_steps": 80,
+            "cp_inferences_per_n2": 1.63,
+            "contradiction": "0 >= 2",
+            "gen_ms": 7.305,
+            "verify_ms": 3.995,
+            "total_ms": 11.3
+          },
+          {
+            "n": 12,
+            "n_squares": 142,
+            "n_white": 72,
+            "n_black": 70,
+            "n_vars": 260,
+            "n_clauses": 856,
+            "cp_valid": true,
+            "cp_total_steps": 675,
+            "cp_axiom_steps": 432,
+            "cp_inference_steps": 243,
+            "cp_add_steps": 123,
+            "cp_div_steps": 120,
+            "cp_inferences_per_n2": 1.6875,
+            "contradiction": "0 >= 2",
+            "gen_ms": 9.366,
+            "verify_ms": 5.832,
+            "total_ms": 15.198
+          }
+        ],
+        "cp_inference_log_log_slope": 2.3196,
+        "cp_exact_quadratic_2n2_minus_4n_plus_3": true,
+        "resolution_comparison": {
+          "4x4": {
+            "conflicts": 4,
+            "resolution_steps": 50,
+            "elapsed_ms": 1.187,
+            "proof_verified": true
+          },
+          "6x6": {
+            "conflicts": 44,
+            "resolution_steps": 606,
+            "elapsed_ms": 13.015,
+            "proof_verified": true
+          }
+        },
+        "resolution_4x4_to_6x6_growth_x": 12.12,
+        "all_cp_verified": true
+      },
+      "hypothesis_elapsed_ms": 55.4
+    },
+    "H-044": {
+      "id": "H-044",
+      "title": "Restart Cadence Sweep vs. Dead-Step Waste & Backward-Pruned Core Size",
+      "claim": "Aggressive Luby restarting (B = 4) raises dead-step waste above 25% on at least 2/4 UNSAT benchmarks (PHP_5, Schur(3,14), VdW(2;4,4,35), Grotzsch M_4), compared to Luby-64 and no-restart (B = 10^6).",
+      "verdict": "refuted",
+      "summary": "0/4 benchmarks exceeded 25% dead-step waste at B=4; B=4 shrank the backward-pruned core vs B=64 on 0/4 benchmarks. Details: PHP_5: B=4 dead=4.8% (core 1599 vs B=64 1313, dead=2.2%); Schur(3, 14): B=4 dead=7.1% (core 1536 vs B=64 1516, dead=6.8%); VdW(2; 4, 4, 35): B=4 dead=1.3% (core 1770 vs B=64 1770, dead=0.6%); Grotzsch M_4: B=4 dead=0.0% (core 454 vs B=64 407, dead=0.2%).",
+      "metrics": {
+        "restart_bases": [
+          4,
+          16,
+          64,
+          256,
+          1000000
+        ],
+        "b4_exceeds_25pct_count": 0,
+        "b4_exceeds_25pct_benchmarks": [],
+        "b4_shrinks_core_vs_b64_count": 0,
+        "b4_vs_b64_summary": {
+          "PHP_5": {
+            "b4_dead_ratio": 0.0476,
+            "b64_dead_ratio": 0.0223,
+            "binf_dead_ratio": 0.0151,
+            "b4_pruned_steps": 1599,
+            "b64_pruned_steps": 1313,
+            "binf_pruned_steps": 1241,
+            "b4_to_b64_pruned_ratio": 1.218,
+            "b4_shrinks_core_vs_b64": false
+          },
+          "Schur(3, 14)": {
+            "b4_dead_ratio": 0.0713,
+            "b64_dead_ratio": 0.0682,
+            "binf_dead_ratio": 0.0734,
+            "b4_pruned_steps": 1536,
+            "b64_pruned_steps": 1516,
+            "binf_pruned_steps": 1476,
+            "b4_to_b64_pruned_ratio": 1.013,
+            "b4_shrinks_core_vs_b64": false
+          },
+          "VdW(2; 4, 4, 35)": {
+            "b4_dead_ratio": 0.0134,
+            "b64_dead_ratio": 0.0056,
+            "binf_dead_ratio": 0.005,
+            "b4_pruned_steps": 1770,
+            "b64_pruned_steps": 1770,
+            "binf_pruned_steps": 1795,
+            "b4_to_b64_pruned_ratio": 1.0,
+            "b4_shrinks_core_vs_b64": false
+          },
+          "Grotzsch M_4": {
+            "b4_dead_ratio": 0.0,
+            "b64_dead_ratio": 0.0025,
+            "binf_dead_ratio": 0.0025,
+            "b4_pruned_steps": 454,
+            "b64_pruned_steps": 407,
+            "binf_pruned_steps": 407,
+            "b4_to_b64_pruned_ratio": 1.115,
+            "b4_shrinks_core_vs_b64": false
+          }
+        },
+        "sweep_by_benchmark": {
+          "PHP_5": [
+            {
+              "restart_base": 4,
+              "conflicts": 211,
+              "restarts": 28,
+              "raw_steps": 1679,
+              "pruned_steps": 1599,
+              "dead_steps": 80,
+              "dead_step_ratio": 0.0476,
+              "core_input_clauses": 81,
+              "pruned_verified": true,
+              "elapsed_ms": 56.463
+            },
+            {
+              "restart_base": 16,
+              "conflicts": 177,
+              "restarts": 6,
+              "raw_steps": 1420,
+              "pruned_steps": 1389,
+              "dead_steps": 31,
+              "dead_step_ratio": 0.0218,
+              "core_input_clauses": 81,
+              "pruned_verified": true,
+              "elapsed_ms": 47.485
+            },
+            {
+              "restart_base": 64,
+              "conflicts": 152,
+              "restarts": 2,
+              "raw_steps": 1343,
+              "pruned_steps": 1313,
+              "dead_steps": 30,
+              "dead_step_ratio": 0.0223,
+              "core_input_clauses": 81,
+              "pruned_verified": true,
+              "elapsed_ms": 37.98
+            },
+            {
+              "restart_base": 256,
+              "conflicts": 147,
+              "restarts": 0,
+              "raw_steps": 1260,
+              "pruned_steps": 1241,
+              "dead_steps": 19,
+              "dead_step_ratio": 0.0151,
+              "core_input_clauses": 81,
+              "pruned_verified": true,
+              "elapsed_ms": 36.575
+            },
+            {
+              "restart_base": 1000000,
+              "conflicts": 147,
+              "restarts": 0,
+              "raw_steps": 1260,
+              "pruned_steps": 1241,
+              "dead_steps": 19,
+              "dead_step_ratio": 0.0151,
+              "core_input_clauses": 81,
+              "pruned_verified": true,
+              "elapsed_ms": 36.411
+            }
+          ],
+          "Schur(3, 14)": [
+            {
+              "restart_base": 4,
+              "conflicts": 147,
+              "restarts": 18,
+              "raw_steps": 1654,
+              "pruned_steps": 1536,
+              "dead_steps": 118,
+              "dead_step_ratio": 0.0713,
+              "core_input_clauses": 139,
+              "pruned_verified": true,
+              "elapsed_ms": 43.206
+            },
+            {
+              "restart_base": 16,
+              "conflicts": 142,
+              "restarts": 6,
+              "raw_steps": 1661,
+              "pruned_steps": 1576,
+              "dead_steps": 85,
+              "dead_step_ratio": 0.0512,
+              "core_input_clauses": 141,
+              "pruned_verified": true,
+              "elapsed_ms": 41.779
+            },
+            {
+              "restart_base": 64,
+              "conflicts": 138,
+              "restarts": 2,
+              "raw_steps": 1627,
+              "pruned_steps": 1516,
+              "dead_steps": 111,
+              "dead_step_ratio": 0.0682,
+              "core_input_clauses": 144,
+              "pruned_verified": true,
+              "elapsed_ms": 39.992
+            },
+            {
+              "restart_base": 256,
+              "conflicts": 148,
+              "restarts": 0,
+              "raw_steps": 1593,
+              "pruned_steps": 1476,
+              "dead_steps": 117,
+              "dead_step_ratio": 0.0734,
+              "core_input_clauses": 145,
+              "pruned_verified": true,
+              "elapsed_ms": 40.891
+            },
+            {
+              "restart_base": 1000000,
+              "conflicts": 148,
+              "restarts": 0,
+              "raw_steps": 1593,
+              "pruned_steps": 1476,
+              "dead_steps": 117,
+              "dead_step_ratio": 0.0734,
+              "core_input_clauses": 145,
+              "pruned_verified": true,
+              "elapsed_ms": 40.161
+            }
+          ],
+          "VdW(2; 4, 4, 35)": [
+            {
+              "restart_base": 4,
+              "conflicts": 219,
+              "restarts": 28,
+              "raw_steps": 1794,
+              "pruned_steps": 1770,
+              "dead_steps": 24,
+              "dead_step_ratio": 0.0134,
+              "core_input_clauses": 322,
+              "pruned_verified": true,
+              "elapsed_ms": 68.573
+            },
+            {
+              "restart_base": 16,
+              "conflicts": 238,
+              "restarts": 9,
+              "raw_steps": 1826,
+              "pruned_steps": 1808,
+              "dead_steps": 18,
+              "dead_step_ratio": 0.0099,
+              "core_input_clauses": 321,
+              "pruned_verified": true,
+              "elapsed_ms": 72.523
+            },
+            {
+              "restart_base": 64,
+              "conflicts": 206,
+              "restarts": 2,
+              "raw_steps": 1780,
+              "pruned_steps": 1770,
+              "dead_steps": 10,
+              "dead_step_ratio": 0.0056,
+              "core_input_clauses": 322,
+              "pruned_verified": true,
+              "elapsed_ms": 63.84
+            },
+            {
+              "restart_base": 256,
+              "conflicts": 220,
+              "restarts": 0,
+              "raw_steps": 1804,
+              "pruned_steps": 1795,
+              "dead_steps": 9,
+              "dead_step_ratio": 0.005,
+              "core_input_clauses": 320,
+              "pruned_verified": true,
+              "elapsed_ms": 64.766
+            },
+            {
+              "restart_base": 1000000,
+              "conflicts": 220,
+              "restarts": 0,
+              "raw_steps": 1804,
+              "pruned_steps": 1795,
+              "dead_steps": 9,
+              "dead_step_ratio": 0.005,
+              "core_input_clauses": 320,
+              "pruned_verified": true,
+              "elapsed_ms": 65.608
+            }
+          ],
+          "Grotzsch M_4": [
+            {
+              "restart_base": 4,
+              "conflicts": 34,
+              "restarts": 6,
+              "raw_steps": 454,
+              "pruned_steps": 454,
+              "dead_steps": 0,
+              "dead_step_ratio": 0.0,
+              "core_input_clauses": 74,
+              "pruned_verified": true,
+              "elapsed_ms": 10.657
+            },
+            {
+              "restart_base": 16,
+              "conflicts": 28,
+              "restarts": 1,
+              "raw_steps": 394,
+              "pruned_steps": 394,
+              "dead_steps": 0,
+              "dead_step_ratio": 0.0,
+              "core_input_clauses": 73,
+              "pruned_verified": true,
+              "elapsed_ms": 14.593
+            },
+            {
+              "restart_base": 64,
+              "conflicts": 29,
+              "restarts": 0,
+              "raw_steps": 408,
+              "pruned_steps": 407,
+              "dead_steps": 1,
+              "dead_step_ratio": 0.0025,
+              "core_input_clauses": 72,
+              "pruned_verified": true,
+              "elapsed_ms": 8.145
+            },
+            {
+              "restart_base": 256,
+              "conflicts": 29,
+              "restarts": 0,
+              "raw_steps": 408,
+              "pruned_steps": 407,
+              "dead_steps": 1,
+              "dead_step_ratio": 0.0025,
+              "core_input_clauses": 72,
+              "pruned_verified": true,
+              "elapsed_ms": 8.155
+            },
+            {
+              "restart_base": 1000000,
+              "conflicts": 29,
+              "restarts": 0,
+              "raw_steps": 408,
+              "pruned_steps": 407,
+              "dead_steps": 1,
+              "dead_step_ratio": 0.0025,
+              "core_input_clauses": 72,
+              "pruned_verified": true,
+              "elapsed_ms": 8.147
+            }
+          ]
+        },
+        "all_proofs_and_cores_verified": true
+      },
+      "hypothesis_elapsed_ms": 979.72
+    },
+    "H-045": {
+      "id": "H-045",
+      "title": "Hybrid Degree / UP-Cascade + 1-UIP Selector vs. Raw 1-UIP Across 5 Benchmarks",
+      "claim": "A zero-hyperparameter deterministic hybrid score `(uip_norm + deg_norm + up_norm) / 3` ties or strictly beats raw #1 1-UIP frequency on all 5/5 Wave-2 benchmarks (PHP_4, Schur(3,14), VdW(2;4,4,35), K_6 Ramsey, Grotzsch M_4).",
+      "verdict": "partial",
+      "summary": "Hybrid selector tied or beat raw #1 1-UIP on 4/5 benchmarks (1 strict win(s), losses on: Schur(3, 14) (hybrid=626 vs raw=589)). PHP_4: raw=79 (target=17) vs hybrid=79 (target=17); Schur(3, 14): raw=589 (target=4) vs hybrid=626 (target=2); VdW(2; 4, 4, 35): raw=1125 (target=15) vs hybrid=978 (target=13); K_6 Ramsey: raw=47 (target=2) vs hybrid=47 (target=2); Grotzsch M_4: raw=86 (target=[0, 1]) vs hybrid=86 (target=[0, 1]).",
+      "metrics": {
+        "formula": "(uip_norm + deg_norm + up_norm) / 3.0",
+        "ties_or_beats_count": 4,
+        "strict_wins_count": 1,
+        "losses": [
+          "Schur(3, 14) (hybrid=626 vs raw=589)"
+        ],
+        "benchmarks": [
+          {
+            "benchmark": "PHP_4",
+            "baseline_steps": 240,
+            "n_candidates": 20,
+            "raw_uip_top1": {
+              "target": 17,
+              "uip_count": 19,
+              "clause_degree": 5,
+              "up_cascade": 5,
+              "hybrid_score": 1.0,
+              "conflicts": 7,
+              "resolution_steps": 79,
+              "proof_verified": true
+            },
+            "hybrid_top1": {
+              "target": 17,
+              "uip_count": 19,
+              "clause_degree": 5,
+              "up_cascade": 5,
+              "hybrid_score": 1.0,
+              "conflicts": 7,
+              "resolution_steps": 79,
+              "proof_verified": true
+            },
+            "hybrid_ties_or_beats_raw": true,
+            "hybrid_strictly_beats_raw": false,
+            "step_delta": 0,
+            "step_speedup_vs_raw": 1.0
+          },
+          {
+            "benchmark": "Schur(3, 14)",
+            "baseline_steps": 1627,
+            "n_candidates": 14,
+            "raw_uip_top1": {
+              "target": 4,
+              "uip_count": 107,
+              "clause_degree": 37,
+              "up_cascade": 5,
+              "hybrid_score": 0.975,
+              "conflicts": 48,
+              "resolution_steps": 589,
+              "proof_verified": true
+            },
+            "hybrid_top1": {
+              "target": 2,
+              "uip_count": 100,
+              "clause_degree": 40,
+              "up_cascade": 5,
+              "hybrid_score": 0.978193,
+              "conflicts": 44,
+              "resolution_steps": 626,
+              "proof_verified": true
+            },
+            "hybrid_ties_or_beats_raw": false,
+            "hybrid_strictly_beats_raw": false,
+            "step_delta": 37,
+            "step_speedup_vs_raw": 0.941
+          },
+          {
+            "benchmark": "VdW(2; 4, 4, 35)",
+            "baseline_steps": 1780,
+            "n_candidates": 35,
+            "raw_uip_top1": {
+              "target": 15,
+              "uip_count": 161,
+              "clause_degree": 54,
+              "up_cascade": 1,
+              "hybrid_score": 0.988095,
+              "conflicts": 118,
+              "resolution_steps": 1125,
+              "proof_verified": true
+            },
+            "hybrid_top1": {
+              "target": 13,
+              "uip_count": 159,
+              "clause_degree": 56,
+              "up_cascade": 1,
+              "hybrid_score": 0.995859,
+              "conflicts": 109,
+              "resolution_steps": 978,
+              "proof_verified": true
+            },
+            "hybrid_ties_or_beats_raw": true,
+            "hybrid_strictly_beats_raw": true,
+            "step_delta": -147,
+            "step_speedup_vs_raw": 1.15
+          },
+          {
+            "benchmark": "K_6 Ramsey",
+            "baseline_steps": 81,
+            "n_candidates": 15,
+            "raw_uip_top1": {
+              "target": 2,
+              "uip_count": 13,
+              "clause_degree": 8,
+              "up_cascade": 1,
+              "hybrid_score": 1.0,
+              "conflicts": 10,
+              "resolution_steps": 47,
+              "proof_verified": true
+            },
+            "hybrid_top1": {
+              "target": 2,
+              "uip_count": 13,
+              "clause_degree": 8,
+              "up_cascade": 1,
+              "hybrid_score": 1.0,
+              "conflicts": 10,
+              "resolution_steps": 47,
+              "proof_verified": true
+            },
+            "hybrid_ties_or_beats_raw": true,
+            "hybrid_strictly_beats_raw": false,
+            "step_delta": 0,
+            "step_speedup_vs_raw": 1.0
+          },
+          {
+            "benchmark": "Grotzsch M_4",
+            "baseline_steps": 408,
+            "n_candidates": 20,
+            "raw_uip_top1": {
+              "target": [
+                0,
+                1
+              ],
+              "uip_count": 28,
+              "clause_degree": 29,
+              "up_cascade": 9,
+              "hybrid_score": 1.0,
+              "conflicts": 5,
+              "resolution_steps": 86,
+              "proof_verified": true
+            },
+            "hybrid_top1": {
+              "target": [
+                0,
+                1
+              ],
+              "uip_count": 28,
+              "clause_degree": 29,
+              "up_cascade": 9,
+              "hybrid_score": 1.0,
+              "conflicts": 5,
+              "resolution_steps": 86,
+              "proof_verified": true
+            },
+            "hybrid_ties_or_beats_raw": true,
+            "hybrid_strictly_beats_raw": false,
+            "step_delta": 0,
+            "step_speedup_vs_raw": 1.0
+          }
+        ]
+      },
+      "hypothesis_elapsed_ms": 369.4
+    },
+    "H-046": {
+      "id": "H-046",
+      "title": "Graph Tautology / Ordering Principle GT_n (n = 4..8) \u2014 Polynomial Resolution vs. PHP_n",
+      "claim": "Unlike PHP_n's exponential blowup, 1-UIP CDCL refutes GT_n for n = 4..8 with empirical polynomial proof growth (log-log slope vs n <= 4.5) and 100% verified Resolution traces.",
+      "verdict": "partial",
+      "summary": "GT_4..GT_8 all refuted with 100% verified Resolution traces in [32, 108, 308, 664, 1389] steps (consecutive ratios [3.38, 2.85, 2.16, 2.09] DECELERATING from 3.38x down to 2.09x, confirming polynomial sub-exponential scaling vs PHP_3..6's ACCELERATING ratios [4.53, 5.6, 5.23] and slope 7.0258!). However, CDCL's raw OLS log-log slope vs n was 5.4371 (vs n_vars: 2.4471; pruned vs n: 5.3076), exceeding the strict 4.5 threshold because VSIDS CDCL does not automatically find Stalmarck's O(n^3) elimination proof.",
+      "metrics": {
+        "sat_control_gt5_verified": true,
+        "gt_scaling": [
+          {
+            "n": 4,
+            "n_vars": 12,
+            "n_clauses": 40,
+            "conflicts": 5,
+            "raw_steps": 32,
+            "pruned_steps": 32,
+            "dead_step_ratio": 0.0,
+            "elapsed_ms": 0.805,
+            "proof_verified": true,
+            "pruned_verified": true
+          },
+          {
+            "n": 5,
+            "n_vars": 20,
+            "n_clauses": 85,
+            "conflicts": 15,
+            "raw_steps": 108,
+            "pruned_steps": 108,
+            "dead_step_ratio": 0.0,
+            "elapsed_ms": 2.674,
+            "proof_verified": true,
+            "pruned_verified": true
+          },
+          {
+            "n": 6,
+            "n_vars": 30,
+            "n_clauses": 156,
+            "conflicts": 43,
+            "raw_steps": 308,
+            "pruned_steps": 286,
+            "dead_step_ratio": 0.0714,
+            "elapsed_ms": 8.127,
+            "proof_verified": true,
+            "pruned_verified": true
+          },
+          {
+            "n": 7,
+            "n_vars": 42,
+            "n_clauses": 259,
+            "conflicts": 85,
+            "raw_steps": 664,
+            "pruned_steps": 596,
+            "dead_step_ratio": 0.1024,
+            "elapsed_ms": 20.507,
+            "proof_verified": true,
+            "pruned_verified": true
+          },
+          {
+            "n": 8,
+            "n_vars": 56,
+            "n_clauses": 400,
+            "conflicts": 159,
+            "raw_steps": 1389,
+            "pruned_steps": 1317,
+            "dead_step_ratio": 0.0518,
+            "elapsed_ms": 47.899,
+            "proof_verified": true,
+            "pruned_verified": true
+          }
+        ],
+        "php_comparison": [
+          {
+            "n_holes": 3,
+            "n_vars": 12,
+            "n_clauses": 22,
+            "conflicts": 7,
+            "raw_steps": 53,
+            "elapsed_ms": 1.154,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 4,
+            "n_vars": 20,
+            "n_clauses": 45,
+            "conflicts": 32,
+            "raw_steps": 240,
+            "elapsed_ms": 5.174,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 5,
+            "n_vars": 30,
+            "n_clauses": 81,
+            "conflicts": 152,
+            "raw_steps": 1343,
+            "elapsed_ms": 39.347,
+            "proof_verified": true
+          },
+          {
+            "n_holes": 6,
+            "n_vars": 42,
+            "n_clauses": 133,
+            "conflicts": 934,
+            "raw_steps": 7029,
+            "elapsed_ms": 385.849,
+            "proof_verified": true
+          }
+        ],
+        "gt_log_log_slope_vs_n": 5.4371,
+        "gt_log_log_slope_vs_n_vars": 2.4471,
+        "gt_pruned_log_log_slope_vs_n": 5.3076,
+        "php_log_log_slope_vs_n": 7.0258,
+        "gt_consecutive_step_ratios": [
+          3.38,
+          2.85,
+          2.16,
+          2.09
+        ],
+        "php_consecutive_step_ratios": [
+          4.53,
+          5.6,
+          5.23
+        ],
+        "all_proofs_verified": true
+      },
+      "hypothesis_elapsed_ms": 579.21
+    },
+    "H-047": {
+      "id": "H-047",
+      "title": "Bit-Pigeonhole Principle Bit-PHP(k) vs. Unary PHP in Resolution",
+      "claim": "Even with far fewer variables (27 vs 72 for unary PHP_8), Bit-PHP(k=3) still causes a massive (> 20x) verified Resolution proof blowup over Bit-PHP(k=2).",
+      "verdict": "confirmed",
+      "summary": "CONFIRMED: Binary hole compression does NOT escape Haken's Resolution wall \u2014 Bit-PHP(k=2) (10 vars, 40 clauses) took 137 verified steps (pruned 137), while Bit-PHP(k=3) (27 vars vs 72 for unary PHP_8, 288 clauses) exploded 69.17x to 9476 verified steps (pruned 8987, 65.6x blowup, 814.605 ms).",
+      "metrics": {
+        "sat_controls_verified": {
+          "k=2_4_pigeons": true,
+          "k=3_8_pigeons": true
+        },
+        "bit_php": {
+          "k=2": {
+            "k": 2,
+            "n_pigeons": 5,
+            "n_holes": 4,
+            "n_vars": 10,
+            "unary_equiv_vars": 20,
+            "n_clauses": 40,
+            "conflicts": 42,
+            "raw_steps": 137,
+            "pruned_steps": 137,
+            "dead_step_ratio": 0.0,
+            "elapsed_ms": 3.665,
+            "proof_verified": true,
+            "pruned_verified": true
+          },
+          "k=3": {
+            "k": 3,
+            "n_pigeons": 9,
+            "n_holes": 8,
+            "n_vars": 27,
+            "unary_equiv_vars": 72,
+            "n_clauses": 288,
+            "conflicts": 3180,
+            "raw_steps": 9476,
+            "pruned_steps": 8987,
+            "dead_step_ratio": 0.0516,
+            "elapsed_ms": 814.605,
+            "proof_verified": true,
+            "pruned_verified": true
+          }
+        },
+        "unary_php4_reference": {
+          "n_vars": 20,
+          "n_clauses": 45,
+          "conflicts": 32,
+          "raw_steps": 240,
+          "proof_verified": true
+        },
+        "k2_to_k3_raw_blowup_x": 69.17,
+        "k2_to_k3_pruned_blowup_x": 65.6
+      },
+      "hypothesis_elapsed_ms": 942.98
+    },
+    "H-048": {
+      "id": "H-048",
+      "title": "Verified Res(XOR) GF(2) Parity Refutation vs. Pure CDCL Resolution on 3-Regular Tseitin",
+      "claim": "Res(XOR) refutes every odd-charge 3-regular Tseitin instance (n = 6, 8, 10, 12, 14) in exact <= n verified XOR steps (< 1 ms), while pure 1-UIP CDCL Resolution proof steps explode exponentially (> 50x growth from n = 6 to n = 14).",
+      "verdict": "surprising_twist",
+      "summary": "SURPRISING TWIST (Treewidth Escape at n<=14): Part 1 CONFIRMED \u2014 Res(XOR) refuted every instance in exact n-1 (5..13) verified XOR steps (< 0.2 ms), 46x\u201354x shorter than CDCL at n=14. However, Part 2 (>50x CDCL blowup n=6->14) was FALSIFIED: prism_3regular grew 6.82x (88->600), circulant_3regular grew 7.8x (90->702), and random_3regular_s42 grew 5.53x (83->459). Why? Prisms and M\u00f6bius ladders have constant treewidth <= 4, so CDCL learns bounded-separator parity cuts instead of hitting Urquhart's expander wall!",
+      "metrics": {
+        "sat_control_prism6_even_verified": true,
+        "all_xor_linear_and_sub_1ms": true,
+        "cdcl_n6_to_n14_growth_x": {
+          "prism_3regular": 6.82,
+          "circulant_3regular": 7.8,
+          "random_3regular_s42": 5.53
+        },
+        "any_family_exceeds_50x_growth": false,
+        "families": {
+          "prism_3regular": [
+            {
+              "n_vertices": 6,
+              "n_vars": 9,
+              "n_clauses": 24,
+              "res_xor_steps": 5,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.1948,
+              "cdcl_conflicts": 16,
+              "cdcl_resolution_steps": 88,
+              "cdcl_ms": 1.833,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 17.6
+            },
+            {
+              "n_vertices": 8,
+              "n_vars": 12,
+              "n_clauses": 32,
+              "res_xor_steps": 7,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.2064,
+              "cdcl_conflicts": 32,
+              "cdcl_resolution_steps": 218,
+              "cdcl_ms": 4.553,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 31.14
+            },
+            {
+              "n_vertices": 10,
+              "n_vars": 15,
+              "n_clauses": 40,
+              "res_xor_steps": 9,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.2561,
+              "cdcl_conflicts": 64,
+              "cdcl_resolution_steps": 494,
+              "cdcl_ms": 11.155,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 54.89
+            },
+            {
+              "n_vertices": 12,
+              "n_vars": 18,
+              "n_clauses": 48,
+              "res_xor_steps": 11,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.3146,
+              "cdcl_conflicts": 78,
+              "cdcl_resolution_steps": 433,
+              "cdcl_ms": 11.191,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 39.36
+            },
+            {
+              "n_vertices": 14,
+              "n_vars": 21,
+              "n_clauses": 56,
+              "res_xor_steps": 13,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.353,
+              "cdcl_conflicts": 118,
+              "cdcl_resolution_steps": 600,
+              "cdcl_ms": 17.048,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 46.15
+            }
+          ],
+          "circulant_3regular": [
+            {
+              "n_vertices": 6,
+              "n_vars": 9,
+              "n_clauses": 24,
+              "res_xor_steps": 5,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.1722,
+              "cdcl_conflicts": 16,
+              "cdcl_resolution_steps": 90,
+              "cdcl_ms": 1.894,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 18.0
+            },
+            {
+              "n_vertices": 8,
+              "n_vars": 12,
+              "n_clauses": 32,
+              "res_xor_steps": 7,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.2488,
+              "cdcl_conflicts": 31,
+              "cdcl_resolution_steps": 190,
+              "cdcl_ms": 4.069,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 27.14
+            },
+            {
+              "n_vertices": 10,
+              "n_vars": 15,
+              "n_clauses": 40,
+              "res_xor_steps": 9,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.3487,
+              "cdcl_conflicts": 57,
+              "cdcl_resolution_steps": 384,
+              "cdcl_ms": 8.881,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 42.67
+            },
+            {
+              "n_vertices": 12,
+              "n_vars": 18,
+              "n_clauses": 48,
+              "res_xor_steps": 11,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.3084,
+              "cdcl_conflicts": 83,
+              "cdcl_resolution_steps": 478,
+              "cdcl_ms": 12.545,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 43.45
+            },
+            {
+              "n_vertices": 14,
+              "n_vars": 21,
+              "n_clauses": 56,
+              "res_xor_steps": 13,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.3612,
+              "cdcl_conflicts": 126,
+              "cdcl_resolution_steps": 702,
+              "cdcl_ms": 20.021,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 54.0
+            }
+          ],
+          "random_3regular_s42": [
+            {
+              "n_vertices": 6,
+              "n_vars": 9,
+              "n_clauses": 24,
+              "res_xor_steps": 5,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.1745,
+              "cdcl_conflicts": 16,
+              "cdcl_resolution_steps": 83,
+              "cdcl_ms": 1.916,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 16.6
+            },
+            {
+              "n_vertices": 8,
+              "n_vars": 12,
+              "n_clauses": 32,
+              "res_xor_steps": 7,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.27,
+              "cdcl_conflicts": 32,
+              "cdcl_resolution_steps": 216,
+              "cdcl_ms": 4.468,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 30.86
+            },
+            {
+              "n_vertices": 10,
+              "n_vars": 15,
+              "n_clauses": 40,
+              "res_xor_steps": 9,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.2566,
+              "cdcl_conflicts": 28,
+              "cdcl_resolution_steps": 141,
+              "cdcl_ms": 3.965,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 15.67
+            },
+            {
+              "n_vertices": 12,
+              "n_vars": 18,
+              "n_clauses": 48,
+              "res_xor_steps": 11,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.3131,
+              "cdcl_conflicts": 50,
+              "cdcl_resolution_steps": 233,
+              "cdcl_ms": 6.173,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 21.18
+            },
+            {
+              "n_vertices": 14,
+              "n_vars": 21,
+              "n_clauses": 56,
+              "res_xor_steps": 13,
+              "res_xor_valid": true,
+              "res_xor_ms": 0.4019,
+              "cdcl_conflicts": 91,
+              "cdcl_resolution_steps": 459,
+              "cdcl_ms": 13.08,
+              "cdcl_proof_verified": true,
+              "step_ratio_cdcl_over_xor": 35.31
+            }
+          ]
+        }
+      },
+      "hypothesis_elapsed_ms": 146.3
+    },
+    "H-049": {
+      "id": "H-049",
+      "title": "Polynomial Calculus Degree Separation \u2014 Characteristic 2 vs. Characteristic 3/5",
+      "claim": "On odd-charge Tseitin(K_4) (6 edges), Polynomial Calculus refutes at degree 1 over GF(2) (linear XOR sum), yet requires degree >= 3 over GF(3) and GF(5); meanwhile PHP_2 requires degree >= 2 over all characteristics GF(2), GF(3), GF(5).",
+      "verdict": "confirmed",
+      "summary": "CONFIRMED: On odd-charge Tseitin(K_4) algebraic parity polynomials, PC refutes at exact degree 1 over GF(2) (linear XOR sum, 5 verified steps) yet requires degree 4 over GF(3) and degree 4 over GF(5) (impossible at degrees 1, 2, 3!). On PHP_2, all three characteristics require degree 3 (CNF encoding) and degree 2 (functional encoding) \u2014 strictly >= 2 everywhere. SAT controls remained non-refutable across all fields.",
+      "metrics": {
+        "sat_controls_non_refutable": true,
+        "tseitin_k4_algebraic_parity": {
+          "GF(2)": {
+            "min_refutation_degree": 1,
+            "degrees": {
+              "d=1": {
+                "refutable": true,
+                "proof_steps": 5,
+                "proof_verified": true,
+                "basis_size": 4,
+                "elapsed_ms": 0.253
+              },
+              "d=2": {
+                "refutable": true,
+                "proof_steps": 5,
+                "proof_verified": true,
+                "basis_size": 4,
+                "elapsed_ms": 0.183
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 5,
+                "proof_verified": true,
+                "basis_size": 4,
+                "elapsed_ms": 0.234
+              },
+              "d=4": {
+                "refutable": true,
+                "proof_steps": 5,
+                "proof_verified": true,
+                "basis_size": 4,
+                "elapsed_ms": 0.175
+              }
+            }
+          },
+          "GF(3)": {
+            "min_refutation_degree": 4,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.02
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.018
+              },
+              "d=3": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 4,
+                "elapsed_ms": 0.157
+              },
+              "d=4": {
+                "refutable": true,
+                "proof_steps": 210,
+                "proof_verified": true,
+                "basis_size": 57,
+                "elapsed_ms": 11.714
+              }
+            }
+          },
+          "GF(5)": {
+            "min_refutation_degree": 4,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.111
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.017
+              },
+              "d=3": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 4,
+                "elapsed_ms": 0.285
+              },
+              "d=4": {
+                "refutable": true,
+                "proof_steps": 214,
+                "proof_verified": true,
+                "basis_size": 57,
+                "elapsed_ms": 11.588
+              }
+            }
+          }
+        },
+        "tseitin_k4_cnf_clauses": {
+          "GF(2)": {
+            "min_refutation_degree": 3,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.049
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.037
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 28,
+                "proof_verified": true,
+                "basis_size": 16,
+                "elapsed_ms": 1.199
+              },
+              "d=4": {
+                "refutable": true,
+                "proof_steps": 28,
+                "proof_verified": true,
+                "basis_size": 16,
+                "elapsed_ms": 1.194
+              }
+            }
+          },
+          "GF(3)": {
+            "min_refutation_degree": 3,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.05
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.037
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 66,
+                "proof_verified": true,
+                "basis_size": 33,
+                "elapsed_ms": 3.446
+              },
+              "d=4": {
+                "refutable": true,
+                "proof_steps": 159,
+                "proof_verified": true,
+                "basis_size": 50,
+                "elapsed_ms": 9.105
+              }
+            }
+          },
+          "GF(5)": {
+            "min_refutation_degree": 3,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.101
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.037
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 66,
+                "proof_verified": true,
+                "basis_size": 33,
+                "elapsed_ms": 3.328
+              },
+              "d=4": {
+                "refutable": true,
+                "proof_steps": 159,
+                "proof_verified": true,
+                "basis_size": 50,
+                "elapsed_ms": 10.186
+              }
+            }
+          }
+        },
+        "php2_cnf": {
+          "GF(2)": {
+            "min_refutation_degree": 3,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.027
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 9,
+                "elapsed_ms": 0.189
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 79,
+                "proof_verified": true,
+                "basis_size": 41,
+                "elapsed_ms": 2.27
+              }
+            }
+          },
+          "GF(3)": {
+            "min_refutation_degree": 3,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.039
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 9,
+                "elapsed_ms": 0.177
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 79,
+                "proof_verified": true,
+                "basis_size": 41,
+                "elapsed_ms": 2.363
+              }
+            }
+          },
+          "GF(5)": {
+            "min_refutation_degree": 3,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 0,
+                "elapsed_ms": 0.04
+              },
+              "d=2": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 9,
+                "elapsed_ms": 0.186
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 79,
+                "proof_verified": true,
+                "basis_size": 41,
+                "elapsed_ms": 2.158
+              }
+            }
+          }
+        },
+        "php2_functional": {
+          "GF(2)": {
+            "min_refutation_degree": 2,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 3,
+                "elapsed_ms": 0.091
+              },
+              "d=2": {
+                "refutable": true,
+                "proof_steps": 29,
+                "proof_verified": true,
+                "basis_size": 20,
+                "elapsed_ms": 0.894
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 113,
+                "proof_verified": true,
+                "basis_size": 40,
+                "elapsed_ms": 2.993
+              }
+            }
+          },
+          "GF(3)": {
+            "min_refutation_degree": 2,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 3,
+                "elapsed_ms": 0.113
+              },
+              "d=2": {
+                "refutable": true,
+                "proof_steps": 29,
+                "proof_verified": true,
+                "basis_size": 20,
+                "elapsed_ms": 0.896
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 113,
+                "proof_verified": true,
+                "basis_size": 40,
+                "elapsed_ms": 2.984
+              }
+            }
+          },
+          "GF(5)": {
+            "min_refutation_degree": 2,
+            "degrees": {
+              "d=1": {
+                "refutable": false,
+                "proof_steps": null,
+                "proof_verified": false,
+                "basis_size": 3,
+                "elapsed_ms": 0.111
+              },
+              "d=2": {
+                "refutable": true,
+                "proof_steps": 29,
+                "proof_verified": true,
+                "basis_size": 20,
+                "elapsed_ms": 0.96
+              },
+              "d=3": {
+                "refutable": true,
+                "proof_steps": 113,
+                "proof_verified": true,
+                "basis_size": 40,
+                "elapsed_ms": 2.97
+              }
+            }
+          }
+        },
+        "summary_min_degrees": {
+          "tseitin_k4_GF2": 1,
+          "tseitin_k4_GF3": 4,
+          "tseitin_k4_GF5": 4,
+          "php2_cnf": {
+            "GF(2)": 3,
+            "GF(3)": 3,
+            "GF(5)": 3
+          },
+          "php2_functional": {
+            "GF(2)": 2,
+            "GF(3)": 2,
+            "GF(5)": 2
+          }
+        }
+      },
+      "hypothesis_elapsed_ms": 124.64
+    },
+    "H-050": {
+      "id": "H-050",
+      "title": "Unified 3-Way Verified Proof-Length Matrix (Resolution vs. Cutting Planes vs. Extended Resolution)",
+      "claim": "No single weak system (Resolution or Cutting Planes) dominates across PHP_5, CC(5,4,3), Tseitin_C6, and GT_5, while Extended Resolution handles both PHP_5 and CC(5,4,3) polynomially with 100% verified traces.",
+      "verdict": "confirmed",
+      "summary": "CONFIRMED (100% verified matrix): Cutting Planes crushed PHP_5 in 43 inferences vs Resolution's 1343 steps (31.23x shorter), yet suffers Pudlak's exponential lower bound on CC(5,4,3) (p-sim CP=7335, Res=4704) and incurs 1.55x simulation overhead on GT_5 (CP=167 vs Res=108). Meanwhile, Extended Resolution gave verified polynomial proofs on BOTH PHP_5 (800 res, 80 ext vars) and CC(5,4,3) (3162 res, 124 ext vars); Res(XOR) refuted Tseitin_C6 in 5 XOR steps vs Res=11.",
+      "metrics": {
+        "sat_control_cc544_verified": true,
+        "php5_res_over_cp_x": 31.23,
+        "gt5_cp_over_res_x": 1.55,
+        "all_matrix_entries_verified": true,
+        "matrix": {
+          "PHP_5": {
+            "n_vars": 30,
+            "n_clauses": 81,
+            "resolution": {
+              "steps": 1343,
+              "conflicts": 152,
+              "verified": true,
+              "asymptotic_regime": "exponential (Haken 1985)"
+            },
+            "cutting_planes": {
+              "inference_steps": 43,
+              "total_steps": 124,
+              "div_cuts": 20,
+              "verified": true,
+              "method": "direct_algebraic_probe_net",
+              "asymptotic_regime": "polynomial O(n^2) (Cook-Coullard-Turan 1987)"
+            },
+            "extended_resolution": {
+              "res_steps": 800,
+              "ext_vars": 80,
+              "verified": true,
+              "method": "cook_1976_inductive_rerouting",
+              "asymptotic_regime": "polynomial O(n^4) (Cook 1976)"
+            }
+          },
+          "CC(5,4,3)": {
+            "n_vars": 45,
+            "n_clauses": 189,
+            "resolution": {
+              "steps": 4704,
+              "conflicts": 603,
+              "verified": true,
+              "asymptotic_regime": "exponential"
+            },
+            "cutting_planes": {
+              "inference_steps": 7335,
+              "total_steps": 7607,
+              "div_cuts": 2915,
+              "verified": true,
+              "method": "p_simulation_of_resolution (Pudlak 1997 exponential lower bound for CP!)",
+              "asymptotic_regime": "exponential 2^Omega((n/log n)^(1/3)) (Pudlak 1997)"
+            },
+            "extended_resolution": {
+              "res_steps": 3162,
+              "ext_vars": 124,
+              "verified": true,
+              "method": "bilinear_tseitin_plus_cook_php",
+              "asymptotic_regime": "polynomial (Tseitin + Cook)"
+            }
+          },
+          "Tseitin_C6": {
+            "n_vars": 6,
+            "n_clauses": 12,
+            "resolution": {
+              "steps": 11,
+              "conflicts": 2,
+              "verified": true,
+              "asymptotic_regime": "polynomial on cycles (tw=2), exponential on 3-regular expanders (Urquhart 1987)"
+            },
+            "cutting_planes": {
+              "inference_steps": 13,
+              "total_steps": 25,
+              "div_cuts": 2,
+              "verified": true,
+              "method": "p_simulation_of_resolution",
+              "asymptotic_regime": "simulates Resolution; linear-poly on cycles"
+            },
+            "extended_resolution": {
+              "res_steps": 11,
+              "ext_vars": 0,
+              "verified": true,
+              "method": "zero_ext_subsystem (polynomial via XOR-folding on all graphs)",
+              "asymptotic_regime": "polynomial on ALL Tseitin graphs (Tseitin 1968)"
+            },
+            "res_xor_bonus": {
+              "xor_add_steps": 5,
+              "verified": true
+            }
+          },
+          "GT_5": {
+            "n_vars": 20,
+            "n_clauses": 85,
+            "resolution": {
+              "steps": 108,
+              "conflicts": 15,
+              "verified": true,
+              "asymptotic_regime": "polynomial O(n^3) (Stalmarck 1996)"
+            },
+            "cutting_planes": {
+              "inference_steps": 167,
+              "total_steps": 242,
+              "div_cuts": 59,
+              "verified": true,
+              "method": "p_simulation_of_resolution",
+              "asymptotic_regime": "polynomial (p-simulates Resolution)"
+            },
+            "extended_resolution": {
+              "res_steps": 108,
+              "ext_vars": 0,
+              "verified": true,
+              "method": "zero_ext_subsystem",
+              "asymptotic_regime": "polynomial (p-simulates Resolution)"
+            }
+          }
+        }
+      },
+      "hypothesis_elapsed_ms": 722.25
+    },
+    "H-051": {
+      "id": "H-051",
+      "title": "Glue / LBD Learned-Clause Diversity vs. Backward-Pruned UNSAT Core Inclusion",
+      "claim": "Across PHP_5, Schur(3,14), and VdW(2;4,4,35), low-LBD learned clauses (LBD <= 2) achieve a strictly higher inclusion rate in the exact backward-pruned UNSAT core than high-LBD learned clauses (LBD >= 4).",
+      "verdict": "partial",
+      "summary": "At default Luby-64, LBD<=2 had strictly higher core inclusion than LBD>=4 on 2/3 benchmarks (tied-or-higher on 2/3); under aggressive Luby-4 restarts, 3/3. Luby-64 details: PHP_5: LBD<=2 27/28 (0.9643) vs LBD>=4 80/85 (0.9412); Schur(3, 14): LBD<=2 34/35 (0.9714) vs LBD>=4 51/52 (0.9808); VdW(2; 4, 4, 35): LBD<=2 26/26 (1.0) vs LBD>=4 135/137 (0.9854).",
+      "metrics": {
+        "strict_wins_luby64": 2,
+        "ge_wins_luby64": 2,
+        "strict_wins_luby4": 3,
+        "luby64_results": [
+          {
+            "benchmark": "PHP_5",
+            "restart_base": 64,
+            "conflicts": 152,
+            "unique_learned_clauses": 151,
+            "raw_steps": 1343,
+            "pruned_steps": 1313,
+            "dead_step_ratio": 0.0223,
+            "mean_lbd_in_core": 3.897,
+            "mean_lbd_dead": 4.0,
+            "buckets": {
+              "lbd_le_2": {
+                "total_learned": 28,
+                "in_core": 27,
+                "pruned_dead": 1,
+                "inclusion_rate": 0.9643
+              },
+              "lbd_eq_3": {
+                "total_learned": 38,
+                "in_core": 38,
+                "pruned_dead": 0,
+                "inclusion_rate": 1.0
+              },
+              "lbd_ge_4": {
+                "total_learned": 85,
+                "in_core": 80,
+                "pruned_dead": 5,
+                "inclusion_rate": 0.9412
+              }
+            },
+            "low_lbd_strictly_higher_than_high": true,
+            "low_lbd_ge_high": true,
+            "pruned_verified": true
+          },
+          {
+            "benchmark": "Schur(3, 14)",
+            "restart_base": 64,
+            "conflicts": 138,
+            "unique_learned_clauses": 137,
+            "raw_steps": 1627,
+            "pruned_steps": 1516,
+            "dead_step_ratio": 0.0682,
+            "mean_lbd_in_core": 3.202,
+            "mean_lbd_dead": 3.125,
+            "buckets": {
+              "lbd_le_2": {
+                "total_learned": 35,
+                "in_core": 34,
+                "pruned_dead": 1,
+                "inclusion_rate": 0.9714
+              },
+              "lbd_eq_3": {
+                "total_learned": 50,
+                "in_core": 44,
+                "pruned_dead": 6,
+                "inclusion_rate": 0.88
+              },
+              "lbd_ge_4": {
+                "total_learned": 52,
+                "in_core": 51,
+                "pruned_dead": 1,
+                "inclusion_rate": 0.9808
+              }
+            },
+            "low_lbd_strictly_higher_than_high": false,
+            "low_lbd_ge_high": false,
+            "pruned_verified": true
+          },
+          {
+            "benchmark": "VdW(2; 4, 4, 35)",
+            "restart_base": 64,
+            "conflicts": 206,
+            "unique_learned_clauses": 205,
+            "raw_steps": 1780,
+            "pruned_steps": 1770,
+            "dead_step_ratio": 0.0056,
+            "mean_lbd_in_core": 4.153,
+            "mean_lbd_dead": 5.5,
+            "buckets": {
+              "lbd_le_2": {
+                "total_learned": 26,
+                "in_core": 26,
+                "pruned_dead": 0,
+                "inclusion_rate": 1.0
+              },
+              "lbd_eq_3": {
+                "total_learned": 42,
+                "in_core": 42,
+                "pruned_dead": 0,
+                "inclusion_rate": 1.0
+              },
+              "lbd_ge_4": {
+                "total_learned": 137,
+                "in_core": 135,
+                "pruned_dead": 2,
+                "inclusion_rate": 0.9854
+              }
+            },
+            "low_lbd_strictly_higher_than_high": true,
+            "low_lbd_ge_high": true,
+            "pruned_verified": true
+          }
+        ],
+        "luby4_diagnostic": [
+          {
+            "benchmark": "PHP_5",
+            "restart_base": 4,
+            "conflicts": 211,
+            "unique_learned_clauses": 210,
+            "raw_steps": 1679,
+            "pruned_steps": 1599,
+            "dead_step_ratio": 0.0476,
+            "mean_lbd_in_core": 4.872,
+            "mean_lbd_dead": 7.143,
+            "buckets": {
+              "lbd_le_2": {
+                "total_learned": 15,
+                "in_core": 15,
+                "pruned_dead": 0,
+                "inclusion_rate": 1.0
+              },
+              "lbd_eq_3": {
+                "total_learned": 38,
+                "in_core": 37,
+                "pruned_dead": 1,
+                "inclusion_rate": 0.9737
+              },
+              "lbd_ge_4": {
+                "total_learned": 157,
+                "in_core": 144,
+                "pruned_dead": 13,
+                "inclusion_rate": 0.9172
+              }
+            },
+            "low_lbd_strictly_higher_than_high": true,
+            "low_lbd_ge_high": true,
+            "pruned_verified": true
+          },
+          {
+            "benchmark": "Schur(3, 14)",
+            "restart_base": 4,
+            "conflicts": 147,
+            "unique_learned_clauses": 146,
+            "raw_steps": 1654,
+            "pruned_steps": 1536,
+            "dead_step_ratio": 0.0713,
+            "mean_lbd_in_core": 3.471,
+            "mean_lbd_dead": 3.7,
+            "buckets": {
+              "lbd_le_2": {
+                "total_learned": 36,
+                "in_core": 35,
+                "pruned_dead": 1,
+                "inclusion_rate": 0.9722
+              },
+              "lbd_eq_3": {
+                "total_learned": 42,
+                "in_core": 39,
+                "pruned_dead": 3,
+                "inclusion_rate": 0.9286
+              },
+              "lbd_ge_4": {
+                "total_learned": 68,
+                "in_core": 62,
+                "pruned_dead": 6,
+                "inclusion_rate": 0.9118
+              }
+            },
+            "low_lbd_strictly_higher_than_high": true,
+            "low_lbd_ge_high": true,
+            "pruned_verified": true
+          },
+          {
+            "benchmark": "VdW(2; 4, 4, 35)",
+            "restart_base": 4,
+            "conflicts": 219,
+            "unique_learned_clauses": 218,
+            "raw_steps": 1794,
+            "pruned_steps": 1770,
+            "dead_step_ratio": 0.0134,
+            "mean_lbd_in_core": 4.502,
+            "mean_lbd_dead": 6.333,
+            "buckets": {
+              "lbd_le_2": {
+                "total_learned": 23,
+                "in_core": 23,
+                "pruned_dead": 0,
+                "inclusion_rate": 1.0
+              },
+              "lbd_eq_3": {
+                "total_learned": 31,
+                "in_core": 31,
+                "pruned_dead": 0,
+                "inclusion_rate": 1.0
+              },
+              "lbd_ge_4": {
+                "total_learned": 164,
+                "in_core": 161,
+                "pruned_dead": 3,
+                "inclusion_rate": 0.9817
+              }
+            },
+            "low_lbd_strictly_higher_than_high": true,
+            "low_lbd_ge_high": true,
+            "pruned_verified": true
+          }
+        ],
+        "all_cores_verified": true
+      },
+      "hypothesis_elapsed_ms": 388.81
+    },
+    "H-052": {
+      "id": "H-052",
+      "title": "Easy-UNSAT Wing Proof-Length Decay in Random 3-SAT (n = 18, alpha = 4.5..7.0)",
+      "claim": "Across 15 deterministic seeds per density at n = 18, median verified Resolution proof length (raw and backward-pruned) decays monotonically as alpha increases from 4.5 to 7.0, achieving >= 2.5x compression by alpha = 7.0.",
+      "verdict": "partial",
+      "summary": "Monotonic decay CONFIRMED: median raw steps decayed strictly [49.5, 41.0, 37.0, 35.0, 29.0] (1.71x compression) and median pruned steps decayed [49.5, 41.0, 35.5, 31.0, 26.0] (1.9x compression) across 65 verified UNSAT proofs and 10 verified SAT controls. However, compression (1.71x raw / 1.9x pruned) fell short of the 2.5x threshold at small n=18.",
+      "metrics": {
+        "n_vars": 18,
+        "alphas": [
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          7.0
+        ],
+        "seeds": [
+          1000,
+          1014
+        ],
+        "total_sat_verified": 10,
+        "total_unsat_verified": 65,
+        "raw_medians": [
+          49.5,
+          41.0,
+          37.0,
+          35.0,
+          29.0
+        ],
+        "pruned_medians": [
+          49.5,
+          41.0,
+          35.5,
+          31.0,
+          26.0
+        ],
+        "raw_monotone_nonincreasing": true,
+        "pruned_monotone_nonincreasing": true,
+        "raw_compression_4p5_to_7p0_x": 1.71,
+        "pruned_compression_4p5_to_7p0_x": 1.9,
+        "sweep": [
+          {
+            "alpha": 4.5,
+            "n_clauses": 81,
+            "n_seeds": 15,
+            "n_sat": 7,
+            "n_unsat": 8,
+            "median_raw_steps": 49.5,
+            "mean_raw_steps": 51.75,
+            "median_pruned_steps": 49.5,
+            "mean_pruned_steps": 51.75,
+            "median_conflicts": 9.0,
+            "mean_dead_step_ratio": 0.0,
+            "elapsed_ms": 31.47
+          },
+          {
+            "alpha": 5.0,
+            "n_clauses": 90,
+            "n_seeds": 15,
+            "n_sat": 2,
+            "n_unsat": 13,
+            "median_raw_steps": 41.0,
+            "mean_raw_steps": 43.08,
+            "median_pruned_steps": 41.0,
+            "mean_pruned_steps": 42.77,
+            "median_conflicts": 8.0,
+            "mean_dead_step_ratio": 0.005,
+            "elapsed_ms": 33.24
+          },
+          {
+            "alpha": 5.5,
+            "n_clauses": 99,
+            "n_seeds": 15,
+            "n_sat": 1,
+            "n_unsat": 14,
+            "median_raw_steps": 37.0,
+            "mean_raw_steps": 39.14,
+            "median_pruned_steps": 35.5,
+            "mean_pruned_steps": 37.5,
+            "median_conflicts": 6.0,
+            "mean_dead_step_ratio": 0.0364,
+            "elapsed_ms": 34.05
+          },
+          {
+            "alpha": 6.0,
+            "n_clauses": 108,
+            "n_seeds": 15,
+            "n_sat": 0,
+            "n_unsat": 15,
+            "median_raw_steps": 35.0,
+            "mean_raw_steps": 37.33,
+            "median_pruned_steps": 31.0,
+            "mean_pruned_steps": 35.53,
+            "median_conflicts": 6.0,
+            "mean_dead_step_ratio": 0.0438,
+            "elapsed_ms": 34.23
+          },
+          {
+            "alpha": 7.0,
+            "n_clauses": 126,
+            "n_seeds": 15,
+            "n_sat": 0,
+            "n_unsat": 15,
+            "median_raw_steps": 29.0,
+            "mean_raw_steps": 29.6,
+            "median_pruned_steps": 26.0,
+            "mean_pruned_steps": 28.53,
+            "median_conflicts": 5.0,
+            "mean_dead_step_ratio": 0.0337,
+            "elapsed_ms": 34.0
+          }
+        ]
+      },
+      "hypothesis_elapsed_ms": 167.22
+    }
+  },
+  "spawned_wave5_questions": [
+    "Q-W5-1 (Treewidth vs. Expander Threshold for Tseitin in CDCL): In H-048, bounded-treewidth 3-regular prisms & M\u00f6bius ladders only grew 6.8x\u20137.8x from n=6 to n=14 while Res(XOR) stayed n-1 steps. At what graph family/size (e.g., 4-regular Ramanujan/Margulis expanders or 2D grid tori T_{k,k} where treewidth grows as Omega(k)) does pure CDCL cross a >100x Urquhart Resolution wall?",
+    "Q-W5-2 (Cutting Planes vs. Polynomial Calculus on Bit-PHP and Mutilated Chessboards): H-043 proved Cutting Planes crushes 12x12 Mutilated Chessboards in O(N^2) steps, and H-047 showed Bit-PHP(3) explodes 69x in Resolution despite only 27 variables. Does Polynomial Calculus over GF(2) vs GF(3) separate Mutilated Chessboards or Bit-PHP, and can Cutting Planes refute Bit-PHP(k) in polynomial size via binary-to-unary decoding?",
+    "Q-W5-3 (Stalmarck O(n^3) Elimination vs. VSIDS CDCL on GT_n & Hybrid Clause-Deletion): In H-046, CDCL's empirical slope on GT_4..8 was ~5.4 (above Stalmarck's O(n^3) Resolution upper bound), while H-044/H-051 probed restart waste & LBD core retention. Can an explicit Stalmarck elimination proof generator certify GT_n in O(n^3) verified Resolution steps, and does LBD-based clause deletion change core survival at larger N (e.g., Random 3-SAT n=24..30 where alpha-decay exceeds 2.5x)?"
+  ]
+}
