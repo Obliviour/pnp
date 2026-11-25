@@ -1,11 +1,13 @@
 /-
-  PnpLab.Resolution — Lean 4 Phase 2: Formal Soundness of Unit Propagation,
-  Resolution, CDCL Clause Learning, and UNSAT Refutation Certificates.
+  PnpLab.Resolution — Lean 4 Phase 2: Abstract Formal Soundness of Unit Propagation,
+  Head-Literal Binary Resolution, Learned-Clause Invariance, and UNSAT Derivations.
 
   Zero external dependencies (Lean 4 core Init only) and zero `sorry` / custom axioms.
-  Connects directly to our Milestone 2 CDCL solver (`cdcl.py`): every 1-UIP learned
-  clause is derived by a sequence of binary Resolution steps, so proving Resolution
-  soundness proves that CDCL never discards a valid solution and never falsely claims UNSAT.
+  Note on scope: this module proves soundness of an abstract head-literal Resolution
+  calculus (`ResDeriv`); arbitrary-position executable trace checking lives in
+  `PnpLab.ProofCert` and `PnpLab.LadermanFastCert`. This does NOT formally verify the
+  Python implementation in `cdcl.py` itself — rather, Python traces can be checked by
+  the kernel-verified checkers (`checkTrace_sound`, `checkRevTrace_sound`).
 -/
 
 import PnpLab.Basic

@@ -180,15 +180,19 @@ def build_unit_orthonormal_tripod() -> TripodGeometry:
 
 
 def build_family379_distance2_tripod() -> TripodGeometry:
-    """Construct Family 379's distance-2 tripod tips giving exact `omega = 9/4 = 2.25`.
+    """Construct a Euclidean equilateral-triangle proxy for Family 379's distance-2 tripod tips.
 
-    Places the 3 tips at `sqrt(2) * e_1, sqrt(2) * e_2, sqrt(2) * e_3` in R^3:
-      - Pairwise Euclidean tip distances are identically `||t_i - t_j||_2 = 2.0`
-        (matching the tree-metric distance across two unit arms of the tripod).
-      - Triangle perimeter = `2 + 2 + 2 = 6.0`.
-      - Normalized mean width (half-perimeter) = `3.0`.
-      - Dividing perimeter `6` by shared-label rate `8/3` yields `6 / (8/3) = 9/4 = 2.25`
-        (equivalently `mean_width / (4/3) = 3 / (4/3) = 9/4`).
+    IMPORTANT GEOMETRIC DISTINCTION:
+      - In OpenAI's Family 379 manuscript, a 3-arm unit tripod (origin at distance 1 from each tip
+        with pairwise tip distance 2) is a **non-Euclidean CAT(0) metric tree** — it CANNOT embed
+        isometrically in Euclidean/Hilbert space (where Euclidean mean width of any triangle gives
+        perimeter / mean_width = 2, never 9/4).
+      - Here we place the 3 tips at `sqrt(2) * e_1, sqrt(2) * e_2, sqrt(2) * e_3` in R^3 strictly
+        as a Euclidean triangle proxy matching ONLY the pairwise tip distances (`||t_i - t_j||_2 = 2`,
+        triangle perimeter `6.0`, Euclidean normalized mean width `3.0`), at the cost of Euclidean
+        arm length `sqrt(2) != 1`.
+      - The ratio `6 / (8/3) = 9/4 = 2.25` uses the manuscript's hardcoded non-Euclidean CAT(0)
+        shared-label rate `8/3` rather than deriving `9/4` from Euclidean geometry alone.
     """
     origin = np.zeros(3, dtype=np.float64)
     tips = math.sqrt(2.0) * np.eye(3, dtype=np.float64)

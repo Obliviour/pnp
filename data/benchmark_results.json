@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-11-24T14:00:22.773118+00:00",
+  "generated_at": "2026-11-25T11:21:17.209349+00:00",
   "scaling_3sat": [
     {
       "n": 8,
       "clauses": 34,
-      "matmul_ms": 0.765,
+      "matmul_ms": 0.31,
       "matmul_mem_mb": 0.051,
       "matmul_status": "OK",
-      "dpll_ms": 0.159,
+      "dpll_ms": 0.139,
       "dpll_nodes": 4,
-      "cdcl_ms": 0.323,
+      "cdcl_ms": 0.319,
       "cdcl_conflicts": 4,
       "cdcl_learned": 4,
       "cdcl_backjumps": 1,
@@ -18,12 +18,12 @@
     {
       "n": 12,
       "clauses": 51,
-      "matmul_ms": 2.093,
+      "matmul_ms": 2.732,
       "matmul_mem_mb": 1.177,
       "matmul_status": "OK",
-      "dpll_ms": 0.3,
+      "dpll_ms": 0.0,
       "dpll_nodes": 5,
-      "cdcl_ms": 0.195,
+      "cdcl_ms": 0.0,
       "cdcl_conflicts": 0,
       "cdcl_learned": 0,
       "cdcl_backjumps": 0,
@@ -32,12 +32,12 @@
     {
       "n": 16,
       "clauses": 68,
-      "matmul_ms": 106.385,
+      "matmul_ms": 120.634,
       "matmul_mem_mb": 25.008,
       "matmul_status": "OK",
-      "dpll_ms": 1.424,
+      "dpll_ms": 1.211,
       "dpll_nodes": 18,
-      "cdcl_ms": 0.364,
+      "cdcl_ms": 0.321,
       "cdcl_conflicts": 2,
       "cdcl_learned": 2,
       "cdcl_backjumps": 1,
@@ -46,12 +46,12 @@
     {
       "n": 18,
       "clauses": 77,
-      "matmul_ms": 402.334,
+      "matmul_ms": 470.411,
       "matmul_mem_mb": 113.011,
       "matmul_status": "OK",
-      "dpll_ms": 4.51,
+      "dpll_ms": 7.253,
       "dpll_nodes": 75,
-      "cdcl_ms": 0.609,
+      "cdcl_ms": 0.595,
       "cdcl_conflicts": 9,
       "cdcl_learned": 8,
       "cdcl_backjumps": 1,
@@ -61,11 +61,11 @@
       "n": 20,
       "clauses": 85,
       "matmul_ms": null,
-      "matmul_mem_mb": 340.0,
+      "matmul_mem_mb": 500.01,
       "matmul_status": "OOM_WALL",
-      "dpll_ms": 0.512,
+      "dpll_ms": 0.671,
       "dpll_nodes": 7,
-      "cdcl_ms": 0.351,
+      "cdcl_ms": 0.348,
       "cdcl_conflicts": 2,
       "cdcl_learned": 2,
       "cdcl_backjumps": 0,
@@ -75,11 +75,11 @@
       "n": 30,
       "clauses": 128,
       "matmul_ms": null,
-      "matmul_mem_mb": 524288.0,
+      "matmul_mem_mb": 770048.03,
       "matmul_status": "OOM_WALL",
-      "dpll_ms": 2.201,
+      "dpll_ms": 3.628,
       "dpll_nodes": 23,
-      "cdcl_ms": 1.481,
+      "cdcl_ms": 1.442,
       "cdcl_conflicts": 16,
       "cdcl_learned": 16,
       "cdcl_backjumps": 1,
@@ -89,11 +89,11 @@
       "n": 40,
       "clauses": 170,
       "matmul_ms": null,
-      "matmul_mem_mb": 713031680.0,
+      "matmul_mem_mb": 1048576000.05,
       "matmul_status": "OOM_WALL",
-      "dpll_ms": 37.238,
+      "dpll_ms": 43.937,
       "dpll_nodes": 207,
-      "cdcl_ms": 2.196,
+      "cdcl_ms": 3.171,
       "cdcl_conflicts": 24,
       "cdcl_learned": 23,
       "cdcl_backjumps": 1,
@@ -103,11 +103,11 @@
       "n": 45,
       "clauses": 192,
       "matmul_ms": null,
-      "matmul_mem_mb": 25769803776.0,
+      "matmul_mem_mb": 37849399296.07,
       "matmul_status": "OOM_WALL",
-      "dpll_ms": 105.175,
+      "dpll_ms": 107.68,
       "dpll_nodes": 473,
-      "cdcl_ms": 3.393,
+      "cdcl_ms": 3.39,
       "cdcl_conflicts": 40,
       "cdcl_learned": 39,
       "cdcl_backjumps": 6,
@@ -121,7 +121,7 @@
       "matmul_status": "OOM_WALL",
       "dpll_ms": null,
       "dpll_nodes": null,
-      "cdcl_ms": 3.051,
+      "cdcl_ms": 3.175,
       "cdcl_conflicts": 26,
       "cdcl_learned": 26,
       "cdcl_backjumps": 4,
@@ -135,7 +135,7 @@
       "matmul_status": "OOM_WALL",
       "dpll_ms": null,
       "dpll_nodes": null,
-      "cdcl_ms": 6.723,
+      "cdcl_ms": 6.739,
       "cdcl_conflicts": 50,
       "cdcl_learned": 50,
       "cdcl_backjumps": 10,
@@ -149,7 +149,7 @@
       "matmul_status": "OOM_WALL",
       "dpll_ms": null,
       "dpll_nodes": null,
-      "cdcl_ms": 43.503,
+      "cdcl_ms": 44.804,
       "cdcl_conflicts": 288,
       "cdcl_learned": 287,
       "cdcl_backjumps": 30,
@@ -163,7 +163,7 @@
       "seeds": 25,
       "sat_pct": 100.0,
       "median_nodes": 14,
-      "mean_ms": 0.725
+      "mean_ms": 0.87
     },
     {
       "alpha": 3.0,
@@ -171,7 +171,7 @@
       "seeds": 25,
       "sat_pct": 100.0,
       "median_nodes": 15,
-      "mean_ms": 1.164
+      "mean_ms": 1.23
     },
     {
       "alpha": 3.5,
@@ -179,7 +179,7 @@
       "seeds": 25,
       "sat_pct": 92.0,
       "median_nodes": 15,
-      "mean_ms": 2.935
+      "mean_ms": 2.567
     },
     {
       "alpha": 3.8,
@@ -187,7 +187,7 @@
       "seeds": 25,
       "sat_pct": 92.0,
       "median_nodes": 23,
-      "mean_ms": 3.106
+      "mean_ms": 2.78
     },
     {
       "alpha": 4.0,
@@ -195,7 +195,7 @@
       "seeds": 25,
       "sat_pct": 80.0,
       "median_nodes": 20,
-      "mean_ms": 3.879
+      "mean_ms": 3.68
     },
     {
       "alpha": 4.15,
@@ -203,7 +203,7 @@
       "seeds": 25,
       "sat_pct": 76.0,
       "median_nodes": 30,
-      "mean_ms": 3.424
+      "mean_ms": 3.199
     },
     {
       "alpha": 4.26,
@@ -211,7 +211,7 @@
       "seeds": 25,
       "sat_pct": 68.0,
       "median_nodes": 39,
-      "mean_ms": 4.415
+      "mean_ms": 3.898
     },
     {
       "alpha": 4.4,
@@ -219,7 +219,7 @@
       "seeds": 25,
       "sat_pct": 64.0,
       "median_nodes": 56,
-      "mean_ms": 5.062
+      "mean_ms": 4.63
     },
     {
       "alpha": 4.6,
@@ -227,7 +227,7 @@
       "seeds": 25,
       "sat_pct": 44.0,
       "median_nodes": 53,
-      "mean_ms": 4.605
+      "mean_ms": 4.301
     },
     {
       "alpha": 5.0,
@@ -235,7 +235,7 @@
       "seeds": 25,
       "sat_pct": 20.0,
       "median_nodes": 43,
-      "mean_ms": 4.928
+      "mean_ms": 4.736
     },
     {
       "alpha": 5.5,
@@ -243,7 +243,7 @@
       "seeds": 25,
       "sat_pct": 12.0,
       "median_nodes": 37,
-      "mean_ms": 4.438
+      "mean_ms": 4.135
     },
     {
       "alpha": 6.0,
@@ -251,43 +251,43 @@
       "seeds": 25,
       "sat_pct": 0.0,
       "median_nodes": 37,
-      "mean_ms": 4.203
+      "mean_ms": 4.004
     }
   ],
   "p_side_control": [
     {
       "n": 20,
-      "two_sat_ms": 0.109,
+      "two_sat_ms": 0.09,
       "two_sat_verdict": "SAT",
-      "xor_sat_ms": 0.065,
+      "xor_sat_ms": 0.064,
       "xor_sat_verdict": "SAT"
     },
     {
       "n": 50,
-      "two_sat_ms": 0.177,
+      "two_sat_ms": 0.166,
       "two_sat_verdict": "SAT",
-      "xor_sat_ms": 0.327,
+      "xor_sat_ms": 0.284,
       "xor_sat_verdict": "SAT"
     },
     {
       "n": 100,
-      "two_sat_ms": 0.505,
+      "two_sat_ms": 0.313,
       "two_sat_verdict": "SAT",
-      "xor_sat_ms": 1.071,
+      "xor_sat_ms": 1.012,
       "xor_sat_verdict": "SAT"
     },
     {
       "n": 250,
-      "two_sat_ms": 1.133,
+      "two_sat_ms": 1.044,
       "two_sat_verdict": "SAT",
-      "xor_sat_ms": 6.42,
+      "xor_sat_ms": 5.905,
       "xor_sat_verdict": "SAT"
     },
     {
       "n": 500,
-      "two_sat_ms": 2.264,
+      "two_sat_ms": 2.171,
       "two_sat_verdict": "SAT",
-      "xor_sat_ms": 27.693,
+      "xor_sat_ms": 26.092,
       "xor_sat_verdict": "SAT"
     }
   ],
@@ -299,8 +299,8 @@
       "bandwidth": null,
       "peak_rank": 10,
       "tensor_mem_mb": 0.0096,
-      "matmul_est_mb": 0.8,
-      "time_ms": 2.251,
+      "matmul_est_mb": 1.18,
+      "time_ms": 2.084,
       "exact_count": 4
     },
     {
@@ -310,8 +310,8 @@
       "bandwidth": null,
       "peak_rank": 12,
       "tensor_mem_mb": 0.0509,
-      "matmul_est_mb": 17.0,
-      "time_ms": 3.499,
+      "matmul_est_mb": 25.01,
+      "time_ms": 3.169,
       "exact_count": 4
     },
     {
@@ -321,8 +321,8 @@
       "bandwidth": null,
       "peak_rank": 15,
       "tensor_mem_mb": 0.3307,
-      "matmul_est_mb": 77.0,
-      "time_ms": 5.047,
+      "matmul_est_mb": 113.01,
+      "time_ms": 8.377,
       "exact_count": 0
     },
     {
@@ -332,8 +332,8 @@
       "bandwidth": 8,
       "peak_rank": 8,
       "tensor_mem_mb": 0.0045,
-      "matmul_est_mb": 58.0,
-      "time_ms": 3.338,
+      "matmul_est_mb": 94.01,
+      "time_ms": 4.418,
       "exact_count": 0
     },
     {
@@ -343,8 +343,8 @@
       "bandwidth": 8,
       "peak_rank": 8,
       "tensor_mem_mb": 0.0057,
-      "matmul_est_mb": 4928.0,
-      "time_ms": 4.873,
+      "matmul_est_mb": 8000.01,
+      "time_ms": 4.198,
       "exact_count": 1002
     },
     {
@@ -354,8 +354,8 @@
       "bandwidth": 8,
       "peak_rank": 8,
       "tensor_mem_mb": 0.0061,
-      "matmul_est_mb": 393216.0,
-      "time_ms": 8.648,
+      "matmul_est_mb": 638976.02,
+      "time_ms": 8.138,
       "exact_count": 9290
     },
     {
@@ -365,8 +365,8 @@
       "bandwidth": 8,
       "peak_rank": 8,
       "tensor_mem_mb": 0.0062,
-      "matmul_est_mb": 30146560.0,
-      "time_ms": 14.318,
+      "matmul_est_mb": 49020928.03,
+      "time_ms": 17.0,
       "exact_count": 0
     },
     {
@@ -376,8 +376,8 @@
       "bandwidth": 8,
       "peak_rank": 8,
       "tensor_mem_mb": 0.0072,
-      "matmul_est_mb": 536870912.0,
-      "time_ms": 19.036,
+      "matmul_est_mb": 872415232.04,
+      "time_ms": 11.647,
       "exact_count": 1120
     }
   ]

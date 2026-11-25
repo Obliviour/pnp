@@ -71,7 +71,7 @@ This study synthesizes discussions across Reddit (`r/computerscience`, `r/AskCom
 
 ### Finding 5: Reddit Community Pulse & AI-for-SAT Reality Check (Oct–Nov 2026)
 - **End-to-End LLMs Fail at UNSAT (`arXiv:2605.28602`, May 2026):** Prompting LLMs directly to solve 3-SAT collapses as $n$ grows and fails reliably to detect UNSAT. Where AI *actually* excels is **guiding CDCL branching** (*One-Shot GNN Guidance*, ICLR 2026; *SAT-ACT*, Nov 2026) or **evolving symbolic C/C++ solver heuristics** (*AESAT / AE-Kissat-MAB*, *SATLUTION*).
-- **Reddit `r/computerscience` (Oct 27, 2026) Key Clarification:** *"Does refuting ETH prove $\mathbf{NP} = \mathbf{SUBEXP}$?"* **No!** Because general Cook-Levin reductions can inflate input size super-linearly ($n \to n^2$), a $2^{o(n)}$ algorithm for 3-SAT does *not* automatically put all of $\mathbf{NP}$ in $\mathbf{SUBEXP}$.
+- **Reddit `r/computerscience` (Oct 27, 2026) Key Clarification:** *"Does refuting ETH prove $\mathbf{NP} = \mathbf{SUBEXP}$?"* **No — for two distinct reasons!** First, under the standard definition $\mathbf{SUBEXP} = \bigcap_{\varepsilon > 0} \mathbf{DTIME}(2^{n^\varepsilon})$, a $2^{O(n \log\log n / \sqrt{\log n})}$ algorithm does not even put 3-SAT itself in $\mathbf{SUBEXP}$. Second, even under the looser $\mathbf{DTIME}(2^{o(n)})$ reading, Cook–Levin is quasi-linear $O(t \log t)$ in verifier time $t$, so arbitrary $\mathbf{NTIME}(n^c)$ verifiers reduce to 3-SAT formulas of size $N = \tilde{O}(n^c)$, yielding $2^{o(n^c)}$ rather than $2^{o(n)}$.
 - **Reddit `r/ClaudeAI` & `r/technology` (Nov 23–24, 2026) — Algebraic `VP ≠ VNP`:** See our dedicated analysis in [VP ≠ VNP (Nov 2026 Claims)](vp-vs-vnp-2026-analysis.md) comparing Determinant vs. Permanent to our own `3-XOR-SAT` vs. `#3-SAT` contrast.
 
 ### Finding 6: Kernel-Valid ≠ Human-Understandable — The AI Formal Proof Readability Lesson (`r/ArtificialInteligence` `1y40yl0`)
@@ -79,7 +79,7 @@ This study synthesizes discussions across Reddit (`r/computerscience`, `r/AskCom
   1. **Machine-Verified Bloat ("Lean full of garbage") vs. Mathematical Intuition:** A Lean kernel can certify 17M lines of AI-generated code as logically valid even when the proof is bloated with redundancy and practically unreadable by humans. Historically, proofs teach *why* a theorem is true so others can build on it—not merely *that* a type-checker returned exit code 0.
   2. **Multi-Agent Swarm Steering Matters as Much as Raw Models:** Commenters (noting Tristan Buckmaster's remarks on Navier-Stokes and Alpöge's workflows) highlighted that neither raw compute nor human expertise alone produced these results; rather, **domain experts architecting disciplined multi-agent steering workflows** drove the breakthroughs—and opaque, unreleased prompts leave the wider community unable to reproduce or learn from the process.
 - **Direct Takeaway for `pnp-lab`:** This thread strongly validates our three architectural guardrails:
-  - Keep `lean/PnpLab/` **minimal, modular, and human-auditable** (14 clean constructive theorems, zero bloat).
+  - Keep `lean/PnpLab/` **minimal, modular, and human-auditable** (currently 81 exported / 108 total constructive theorems across 11 small modules, zero bloat).
   - Always pair formal proofs with **visual-first intuition and question-driven trails** in `wiki/` and `wiki/graph/knowledge_graph.yaml`.
   - Keep our **multi-agent workflows, ADRs, and `agent_gate.py` checks 100% open and reproducible** in Git.
 

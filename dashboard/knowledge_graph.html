@@ -23,7 +23,7 @@
           <span>•</span>
           <span>47 Nodes · 72 Questions · 16 Revisited ↺</span>
           <span>•</span>
-          <span>410 Tests · 81 Lean 4.14.0 Theorems</span>
+          <span>411+ Tests · 81 Exported (108 Total) Lean 4.14.0 Theorems</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -234,7 +234,7 @@
     "kind": "solver",
     "depth": "deep",
     "summary": "Every 2-clause (a OR b) becomes forced chains (~a -> b, ~b -> a), decided in O(n+m) via Strongly Connected Components.",
-    "key_takeaway": "Benchmarked at n=500 in 2.26 ms. Now formally linked via Lean 4 Karp reduction (`encode2Col_iff_is2Colorable`).",
+    "key_takeaway": "Benchmarked at n=500 in 2.171 ms. Now formally linked via Lean 4 Karp reduction (`encode2Col_iff_is2Colorable`).",
     "wiki_page": "wiki/case-studies/cs02-tractable-twins.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/solvers/two_sat.py",
     "x": 0.14,
@@ -249,7 +249,7 @@
     "revisited_on": "2026-11-25",
     "revisit_notes": "REVISITED (3 interactions): (1) Fused into `solve_hybrid_parity` to beat pure CDCL 39x on Tseitin n=16; (2) Proved in Lean 4 (`det2_mod2_eq_perm2_mod2`) why GF(2) collapses Permanent=Determinant; (3) OpenAI's Nov 24 ω=9/4 claim pins dense GF(2) linear elimination at exact algebraic speed limit Theta(n^2.25) rather than O(n^(2+eps))!",
     "summary": "Replacing inclusive OR with XOR parity enables O(n^omega) Gaussian elimination over GF(2).",
-    "key_takeaway": "Benchmarked at n=500 in 27.69 ms; powers CDCL(⊕), explains char-2 VP collapse, and inherits the claimed ω=9/4 algebraic floor.",
+    "key_takeaway": "Benchmarked at n=500 in 26.092 ms; powers CDCL(⊕), explains char-2 VP collapse, and inherits the claimed ω=9/4 algebraic floor.",
     "wiki_page": "wiki/case-studies/cs02-tractable-twins.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/solvers/xor_gauss.py",
     "x": 0.13,
@@ -358,7 +358,7 @@
     "area": "cs01-3sat",
     "kind": "barrier",
     "depth": "deep",
-    "summary": "Materializing all 2^n columns of B and C causes memory to double per variable: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45.",
+    "summary": "Materializing all 2^n columns of B and C causes memory to double per variable: 113 MB at n=18, ~752 GiB at n=30, ~35.25 PiB at n=45.",
     "key_takeaway": "Linearizing SAT into a single dense GEMM trades exponential time for an even harsher exponential RAM wall.",
     "wiki_page": "wiki/case-studies/cs01-3sat.md",
     "code_ref": "data/benchmark_results.json",
@@ -384,7 +384,7 @@
     "kind": "solver",
     "depth": "deep",
     "summary": "Depth-first search in O(n) stack space that immediately forces unit clauses and prunes dead subtrees.",
-    "key_takeaway": "Solves n=45 at alpha=4.26 in 105.17 ms (473 nodes) where Matmul would need ~25 PB RAM.",
+    "key_takeaway": "Solves n=45 at alpha=4.26 in 107.68 ms (473 nodes) where Matmul would need ~35.25 PiB RAM.",
     "wiki_page": "wiki/case-studies/cs01-3sat.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/solvers/dpll.py",
     "x": 0.43,
@@ -440,9 +440,9 @@
     "kind": "solver",
     "depth": "deep",
     "revisited_on": "2026-11-25",
-    "revisit_notes": "REVISITED (Track 4 + Path #1 Combinatorial Surprise!): On PHP_6, S_n breaking gave 111.57x proof compression (7,029->63). Then Path #1 (`schur_vdw_encodings.py`) applied our blind 1-UIP bottleneck profiler to Van der Waerden VdW(2;4,4,35) and discovered the 1/3-2/3 AP-degree peak at mirror pair (13,23) (28 APs vs 26 at center 18), cutting conflicts 2.82x (206->73) & proofs 2.55x (1,778->697)! On Schur(3,14), proof-guided redesign cut conflicts 7.26x (138->19), proofs 8.34x (1,627->195), and runtime 31.5x (145.67->4.63 ms)!",
+    "revisit_notes": "REVISITED (Track 4 + Path #1 Combinatorial Surprise!): On PHP_6, hand-crafted S_n breaking collapsed to level-0 unit prop (0 dec, 63 steps, 126.5x faster). Then Path #1 (`schur_vdw_encodings.py`) applied our blind 1-UIP bottleneck profiler to Van der Waerden VdW(2;4,4,35) and discovered the 1/3-2/3 AP-degree peak at mirror pair (13,23) (28 APs vs 26 at center 18), cutting conflicts 2.82x (206->73) & proofs 2.55x (1,778->697)! On Schur(3,14), proof-guided redesign cut conflicts 7.26x (138->19), proofs 8.34x (1,627->195), and runtime 31.5x (145.67->4.63 ms)!",
     "summary": "Live 1-UIP CDCL Resolution proof logging + automated bottleneck profiling (`cdcl_proof_logger.py` & `schur_vdw_encodings.py`) across PHP_n, Grötzsch M_4, Schur(3,14), and VdW(2;4,4,35).",
-    "key_takeaway": "Measured: PHP_6 dropped 111.57x via S_n breaking; Schur(3,14) dropped 31.5x (8.34x shorter proof); blind UIP profiler discovered VdW 1/3-2/3 mirror pair (13,23) beating center-pinning!",
+    "key_takeaway": "Measured: PHP_6 dropped 111.57x via hand-crafted S_n breaking (126.5x faster); Schur(3,14) dropped 31.5x (8.34x shorter proof); blind UIP profiler discovered VdW 1/3-2/3 mirror pair (13,23) beating center-pinning!",
     "wiki_page": "wiki/research/three-novelty-paths-2026.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/schur_vdw_encodings.py",
     "x": 0.17,
@@ -469,7 +469,7 @@
     "revisited_on": "2026-11-25",
     "revisit_notes": "REVISITED (Rectangular α = 1/2 Regime): OpenAI's Nov 24 closed-form rectangular exponent predicts an exact free-multiplication zone ((x+y)z <= xy, α = 1/2) for rectangular tensor bond contractions 2^a x 2^b by 2^b x 2^c where contraction cost matches pure I/O size N^(x+y).",
     "summary": "Milestone 3 implemented: local 2x2x2 clause tensors contracted in greedy min-rank variable elimination order for exact #3-SAT model counting.",
-    "key_takeaway": "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 19.04 ms using 0.007 MB RAM vs. ~524 TB for Matmul; 30/30 exact parity.",
+    "key_takeaway": "Measured: counts n=40 banded 3-SAT (1,120 solutions) in 11.65 ms using 0.007 MB RAM vs. ~832 TiB for Matmul; 30/30 exact parity.",
     "wiki_page": "wiki/case-studies/cs04-sharp-3sat-tensors.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/solvers/tensor_counter.py",
     "x": 0.64,
@@ -505,7 +505,7 @@
     "area": "cs05-np-hard-beyond-np",
     "kind": "concept",
     "depth": "medium",
-    "summary": "Problems at least as hard as NP-Complete that have NO polynomial-time verifier (TSP-Opt, TQBF in PSPACE, Halting Undecidable).",
+    "summary": "Problems at least as hard as NP-Complete: Halting & optimization functions are unconditionally outside NP; TQBF (PSPACE) & exact-optimum decision TSP are outside iff NP!=PSPACE / NP!=coNP.",
     "key_takeaway": "Anchors the outer ceiling of NP: NP-Hard != NP-Complete, and undecidable NP-Hard problems can never be in P.",
     "wiki_page": "wiki/case-studies/cs05-np-hard-beyond-np.md",
     "x": 0.88,
@@ -548,7 +548,7 @@
     "kind": "mechanism",
     "depth": "deep",
     "revisited_on": "2026-11-25",
-    "revisit_notes": "REVISITED (Track 1 Built & Audited!): Verbatim-audited `SpectralFlatLaw.lean` (5 axioms forcing `diagonal = meanWidth`) + built `asymptotic_spectrum.py` & `FrontierTracks.lean`: verified distance-2 tripod (perimeter 6 / mean width 3.0 -> 9/4), Strassen 7-term CP (0.0 err), and W-state exact rank 3 (nilpotent J^2=0) vs border rank 2 (`W_eps` decay 0.173 -> 1.73e-6)!",
+    "revisit_notes": "REVISITED (Track 1 Built & Audited!): Verbatim-audited `SpectralFlatLaw.lean` (5 axioms forcing `diagonal = meanWidth`) + built `asymptotic_spectrum.py` & `FrontierTracks.lean`: verified Euclidean equilateral-triangle proxy (arm sqrt(2), perimeter 6 / mean width 3.0) vs non-Euclidean CAT(0) tripod rate 8/3 -> 9/4, Strassen 7-term CP (0.0 err), and W-state exact rank 3 (nilpotent J^2=0) vs border rank 2 (`W_eps` decay 0.173 -> 1.73e-6)!",
     "summary": "OpenAI Nov 24 parent manuscript embedding tensor indices in Hilbert space where shared-bit cost = normalized mean width of convex hull (half triangle perimeter for 3 sites).",
     "key_takeaway": "Now verified in Python & Lean 4 (`tripod_nine_fourths_exact`, `strassen_rank_pow_bound`) plus W-state border rank 2 < 3 exact rank!",
     "wiki_page": "wiki/research/five-tracks-exploration-2026.md",
@@ -563,7 +563,7 @@
     "kind": "mechanism",
     "depth": "deep",
     "revisited_on": "2026-11-25",
-    "revisit_notes": "REVISITED (Track 2 Built + 2 Surprises!): Built `sunflower_monotone.py` & Lean `sunflower3_witness`! (1) Finite-k crossover: factorial Erdos-Rado actually beats B_3^k up to k=6 (46,080 vs 46,656) before blowing up 61.45x worse at k=10; (2) K_5 3-CLIQUE plucking gave 0 false negatives & 17.86% sparse FP, yet exactly 50.0% FP on bipartite 2-colorings!",
+    "revisit_notes": "REVISITED (Track 2 Built + 2 Surprises!): Built `sunflower_monotone.py` & Lean `sunflower3_witness`! (1) Illustrative toy base B_r=3(r-1) cancels (r-1)^k as k!/3^k (NOT OpenAI's actual constant); (C*ln r)^k is invalid for r>=11 (conjecture is (C*r)^k); (2) K_5 3-CLIQUE plucking gave 0 false negatives & 17.86% sparse FP, yet exactly 50.0% FP on bipartite 2-colorings!",
     "summary": "Exact Sunflower Extractor + Razborov monotone 3-CLIQUE plucking (`sunflower_monotone.py`) & Lean 4 `sunflower3_witness`, linking OpenAI's B_r^k fixed-petal bound to monotone lower bounds.",
     "key_takeaway": "Measured live: K_5 monotone 3-CLIQUE has 0/5,120 violations; sunflower plucking preserves 0 false negatives with sharp sparse (17.9%) vs bipartite (50%) error asymmetry.",
     "wiki_page": "wiki/research/five-tracks-exploration-2026.md",
@@ -616,7 +616,7 @@
     "kind": "formal_proof",
     "depth": "deep",
     "summary": "Live Lean 4.14.0 verified proofs in PnpLab.Resolution proving unit propagation, binary resolution, CDCL learned-clause invariance, and UNSAT refutation soundness.",
-    "key_takeaway": "Foundation of our 54-theorem constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice.",
+    "key_takeaway": "Foundation of our 81-exported-theorem (108 total) constructive Lean 4 kernel — zero sorry, zero custom axioms, zero Classical.choice.",
     "wiki_page": "wiki/research/community-and-frontier-3sat-study.md",
     "code_ref": "lean/PnpLab/Resolution.lean",
     "x": 0.5,
@@ -765,7 +765,7 @@
     "kind": "concept",
     "depth": "medium",
     "summary": "Nov 2026 debate (r/ArtificialInteligence 1y40yl0 on Alpöge's 17M-line Lean Riemann proof): machine-verified AI proofs can be bloated/unreadable, obscuring mathematical intuition and reproducible agent workflows.",
-    "key_takeaway": "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (81 readable theorems!) with visual human intuition and transparent agent protocols.",
+    "key_takeaway": "Validates pnp-lab's core rule: pair clean, minimal Lean proofs (81 exported / 108 total readable theorems!) with visual human intuition and transparent agent protocols.",
     "wiki_page": "wiki/research/community-and-frontier-3sat-study.md",
     "x": 0.56,
     "y": 0.92
@@ -844,7 +844,7 @@
     "from": "p-vs-np-root",
     "to": "np-hard-outside-np",
     "question": "Which hard problems can NEVER be defined as P because they don't even sit inside NP?",
-    "answer_summary": "NP-Hard problems lacking O(poly(n)) verifiers: Optimal TSP, TQBF (PSPACE), and the undecidable Halting Problem.",
+    "answer_summary": "Halting & non-decision optimization functions are unconditionally outside NP; TQBF (PSPACE-Complete) is outside iff NP != PSPACE.",
     "status": "answered",
     "discovered_in": "session-2026-11-23"
   },
@@ -1015,7 +1015,7 @@
     "from": "linear-matmul",
     "to": "ram-oom-wall",
     "question": "What breaks when we scale All-Lines Linear Matmul past n = 18..20?",
-    "answer_summary": "Matrix B and C require O(m * 2^n) RAM: 113 MB at n=18, ~512 GB at n=30, ~25 PB at n=45 — an insurmountable memory wall.",
+    "answer_summary": "Matrix B and C require O(m * 2^n) RAM: 113 MB at n=18, ~752 GiB at n=30, ~35.25 PiB at n=45 — an insurmountable memory wall.",
     "status": "answered",
     "discovered_in": "handoff-google-doc"
   },
@@ -1033,7 +1033,7 @@
     "from": "linear-matmul",
     "to": "dpll-backtracking",
     "question": "Instead of materializing all 2^n lines in RAM, what happens if we explore one branch at a time and force unit clauses?",
-    "answer_summary": "DPLL backtracking uses O(n) stack space and solves n=45 at alpha=4.26 in 105.17 ms (473 nodes) vs. ~25 PB for Matmul.",
+    "answer_summary": "DPLL backtracking uses O(n) stack space and solves n=45 at alpha=4.26 in 107.68 ms (473 nodes) vs. ~35.25 PiB for Matmul.",
     "status": "answered",
     "discovered_in": "handoff-google-doc"
   },
@@ -1042,7 +1042,7 @@
     "from": "linear-matmul",
     "to": "tensor-sharp3sat",
     "question": "Can we keep the linear-algebra / matrix viewpoint without building B_(2n x 2^n) by contracting small local tensors instead?",
-    "answer_summary": "Built & verified (M3): greedy min-rank contraction counts n=40 banded 3-SAT in 19.04 ms and 0.007 MB RAM (75B x less than Matmul)!",
+    "answer_summary": "Built & verified (M3): greedy min-rank contraction counts n=40 banded 3-SAT in 11.65 ms and 0.007 MB RAM (121B x less than Matmul)!",
     "status": "answered",
     "discovered_in": "handoff-google-doc"
   },
@@ -1105,7 +1105,7 @@
     "from": "xor-gf2",
     "to": "cdcl-parity-er",
     "question": "Can we fuse our O(n^3) GF(2) Gaussian elimination solver directly into CDCL propagation?",
-    "answer_summary": "Prototype built (`hybrid_parity.py`, 50/50 parity PASS + 39x Tseitin speedup); next open step is full in-loop Res(⊕) / Extended Resolution gate factoring.",
+    "answer_summary": "1-shot root-level GF(2) preprocessor + CDCL fallback built (`hybrid_parity.py`, 50/50 parity PASS + 39x Tseitin speedup); next open step is full in-loop CDCL(⊕) / Res(⊕).",
     "status": "partial",
     "discovered_in": "cdcl-parity-2026"
   },
@@ -1168,7 +1168,7 @@
     "from": "lean-resolution-phase2",
     "to": "lean-readability-crisis",
     "question": "If AI swarms can generate 17M lines of kernel-valid Lean code (like Alpöge's Nov 2026 Riemann proof), why isn't kernel acceptance alone enough for real research?",
-    "answer_summary": "Kernel-valid Lean can still be bloated and unreadable; math must teach intuition and share reproducible agent-steering workflows—validating pnp-lab's clean 34-theorem Lean design.",
+    "answer_summary": "Kernel-valid Lean can still be bloated and unreadable; math must teach intuition and share reproducible agent-steering workflows—validating pnp-lab's clean 81-exported-theorem (108 total) Lean design.",
     "status": "answered",
     "discovered_in": "reddit-alpoge-rh-lean-readability-2026"
   },
@@ -1186,7 +1186,7 @@
     "from": "eth-lean-2026",
     "to": "p-vs-np-root",
     "question": "If ETH is refuted with a 2^o(n) algorithm, does that settle P vs. NP or even prove NP = SUBEXP?",
-    "answer_summary": "No to both — 2^o(n) is super-polynomial (not P), super-linear Cook-Levin reductions block NP=SUBEXP, and crossover exceeds 2^(10^9) vars.",
+    "answer_summary": "No to both — 2^o(n) is not P, 2^(O(n loglog n/sqrt(log n))) is not in SUBEXP = cap DTIME(2^(n^eps)), arbitrary NTIME(n^c) verifiers inflate N=O~(n^c), and crossover exceeds 2^(10^9) vars.",
     "status": "answered",
     "discovered_in": "reddit-3sat-pnp-pulse-2026"
   },
@@ -1195,7 +1195,7 @@
     "from": "linear-matmul",
     "to": "omega-nine-fourths",
     "question": "If matrix multiplication really has exact exponent ω = 9/4 (and dual α = 1/2), can fast rectangular matmul speed up All-Lines 3-SAT A_(m x 2n) @ B_(2n x 2^n)?",
-    "answer_summary": "Tested quantitatively: NO! For n=12..45 it actually pays a tiny tripod penalty above m*2^n, crossing into exact free regime only past n >= 53 and staying pinned >= Theta(m*2^n) universally.",
+    "answer_summary": "Tested quantitatively: NO! For n=12..45 it actually pays a tiny tripod penalty above m*2^n, crossing into the dense asymptotic free regime at n = 46 (while 3-sparse A @ B already takes <= 3m*2^n for every n) and staying pinned >= Theta(m*2^n) universally.",
     "status": "answered",
     "discovered_in": "openai-omega-nine-fourths-2026"
   },
@@ -1213,7 +1213,7 @@
     "from": "omega-nine-fourths",
     "to": "asymptotic-spectrum-unification",
     "question": "What mathematical engine allowed OpenAI to prove a super-quadratic lower bound ω >= 9/4 after 57 years with nothing beyond ω >= 2?",
-    "answer_summary": "Euclidean geometry in Strassen's asymptotic spectrum: shared-bit cost = normalized convex-hull mean width; a 3-arm tripod (perimeter 6) divided by shared-label rate 8/3 gives 9/4!",
+    "answer_summary": "Euclidean flats give ratio P/(P/2)=2; OpenAI's claimed 9/4 uses a non-Euclidean CAT(0) 3-arm unit tripod (perimeter 6) divided by shared-label rate 8/3 = 9/4!",
     "status": "partial",
     "discovered_in": "openai-asymptotic-spectrum-geometry-2026"
   },
@@ -1248,7 +1248,7 @@
     "id": "q-cdcl-to-py-lean-bridge",
     "from": "cdcl-frontier",
     "to": "python-lean-cert-bridge",
-    "question": "Can we close Hypothesis H-006 by piping Python-generated Resolution traces directly into Lean 4.14.0's `PnpLab.ProofCert.checkTrace_sound`?",
+    "question": "Can we close Hypothesis H-006 by piping Python-generated DPLL Resolution traces (`proof_bridge.py`) directly into Lean 4.14.0's `PnpLab.ProofCert.checkTrace_sound`?",
     "answer_summary": "CLOSED & VERIFIED 4/4 live in Lean 4.14.0 (0 Classical.choice): K3 (5 steps), PHP_2 (10 steps, wired into `CertifiedPHP2.lean`), rand3Sat8 (21 steps), and PHP_3 (40 steps)!",
     "status": "answered",
     "discovered_in": "session-2026-11-25"

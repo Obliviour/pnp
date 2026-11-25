@@ -65,9 +65,11 @@ class TestStrassenAndOmega:
         for n in [12, 18, 30, 45, 60, 100]:
             res = analyze_all_lines_3sat_rectangular_floor(n)
             assert res["rectangular_omega"] >= res["trivial_output_exponent"] - 1e-6
-        # Empirical discovery: small n (12..30) still pays a tiny tripod penalty ((1+a)b > a),
-        # crossing into the exact free rectangular regime (omega == 1 + a) past n >= 53!
+        # Dense asymptotic rectangular formula (`omega(a,b,c)`) shows a positive excess
+        # ((1+a)b > a) for n <= 45 and crosses into the free regime (omega == 1 + a) at n = 46!
         assert analyze_all_lines_3sat_rectangular_floor(12)["free_regime"] == 0.0
+        assert analyze_all_lines_3sat_rectangular_floor(45)["free_regime"] == 0.0
+        assert analyze_all_lines_3sat_rectangular_floor(46)["free_regime"] == 1.0
         assert analyze_all_lines_3sat_rectangular_floor(60)["free_regime"] == 1.0
         assert math.isclose(
             analyze_all_lines_3sat_rectangular_floor(60)["rectangular_omega"],

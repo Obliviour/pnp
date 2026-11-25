@@ -1,11 +1,12 @@
 /-
-  PnpLab.Basic — Core Formal Specification & Verifier Soundness in Lean 4
+  PnpLab.Basic — Core Formal Specification & Verifier Functional Soundness in Lean 4
   Zero-dependency core kernel (imports only Lean stdlib Init) so it audits cleanly
-  with zero external axioms beyond Lean's standard kernel axioms.
+  with zero external axioms beyond Lean's standard kernel axioms (`propext`, `Quot.sound`).
 
-  Mirrors the Python O(m) verifier in `src/pnp_lab/case_studies/sat3/verifier.py`
-  and aligns its formula representation (`Lit`, `Clause`, `CNF`, `IsKCNF`, `Satisfiable`)
-  with Anthropic's `MainResults.lean` (Oct 2026) for direct specification auditing.
+  Models the same CNF semantics as `src/pnp_lab/case_studies/sat3/verifier.py` (without
+  formalizing an `O(m)` runtime bound or machine-checked extraction to Python) and aligns
+  its formula representation (`Lit`, `Clause`, `CNF`, `IsKCNF`, `Satisfiable`) with
+  Anthropic's `MainResults.lean` (Oct 2026) for specification auditing.
 -/
 
 namespace PnpLab
@@ -30,7 +31,7 @@ def evalLit {n : Nat} (a : Assignment n) (l : Lit n) : Bool :=
 def evalClause {n : Nat} (a : Assignment n) (c : Clause n) : Bool :=
   c.any (evalLit a)
 
-/-- Decidable O(m) NP verifier mirroring `verifier.py::verify_solution`. -/
+/-- Decidable CNF verifier modeling the same functional semantics as `verifier.py::verify_solution`. -/
 def verifySolution {n : Nat} (φ : CNF n) (a : Assignment n) : Bool :=
   φ.all (evalClause a)
 

@@ -193,14 +193,31 @@ def alwz_rao_bound(k: int, r: int, constant_c: float = 10.0) -> float:
 
 
 def log_petal_exponential_bound(k: int, r: int, constant_c: float = 4.0) -> float:
-    """Pure exponential-in-k logarithmic-petal form `(C * log(r))^k`."""
+    """DEPRECATED / INVALID FOR LARGE r: `(C * ln(r))^k` is NOT a valid sunflower upper bound.
+
+    For `constant_c = 4.0` and all `r >= 11`, `4 * ln(r) < r - 1`, violating the `(r - 1)^k`
+    transversal lower bound constructed in `build_sunflower_free_transversal_family`.
+    Kept only for backwards test compatibility; use `conjectured_linear_petal_bound` (`(C * r)^k`)
+    for the actual Erdős–Rado Sunflower Conjecture form.
+    """
     if k < 1 or r < 2:
         raise ValueError(f"Expected k >= 1 and r >= 2, got k={k}, r={r}")
     return (constant_c * math.log(r)) ** k
 
 
+def conjectured_linear_petal_bound(k: int, r: int, constant_c: float = 4.0) -> float:
+    """Actual Erdős–Rado (1960) Sunflower Conjecture form: `(C * r)^k` (linear in `r`, always >= `(r-1)^k`)."""
+    if k < 1 or r < 2:
+        raise ValueError(f"Expected k >= 1 and r >= 2, got k={k}, r={r}")
+    return (constant_c * r) ** k
+
+
 def fixed_petal_exponential_bound(k: int, base_b: float) -> float:
-    """OpenAI Family 379 (Nov 24, 2026) claimed fixed-petal exponential form `B_r^k`."""
+    """Illustrative fixed-petal exponential form `B_r^k` (e.g., OpenAI Family 379's unreviewed Nov 24 claim).
+
+    Note: `base_b` is a caller-supplied illustrative toy constant (e.g., `6.0` or `9.0`), NOT the
+    ineffective / large constant from OpenAI's manuscript (`log B_r = O((log r)^4 (log log 2r)^(5/2))`).
+    """
     if k < 1 or base_b <= 0.0:
         raise ValueError(f"Expected k >= 1 and base_b > 0, got k={k}, base_b={base_b}")
     return float(base_b) ** k
@@ -212,11 +229,17 @@ def compare_sunflower_bounds(
     c_log: float = 4.0,
     b_r_fixed: float = 6.0,
 ) -> List[Dict[str, object]]:
-    """Compare classical factorial Erdos-Rado against ALWZ/Rao and exponential bounds."""
+    """Compare classical factorial Erdos-Rado against ALWZ/Rao, `(C*r)^k`, and illustrative toy `B_r^k`.
+
+    Warning: When `b_r_fixed = 3 * (r - 1)` (e.g., `6.0` for `r=3`, `9.0` for `r=4`), `(r - 1)^k`
+    cancels identically in `erdos_rado / B_r^k = k! / 3^k`, so any crossover at `k = 6` is an
+    artifact of the toy multiplier `3`, NOT a property of OpenAI's actual constant `B_r`.
+    """
     rows: List[Dict[str, object]] = []
     for k in ks:
         er = erdos_rado_bound(k, r)
         alwz = alwz_rao_bound(k, r, constant_c=4.0)
+        lin_r_exp = conjectured_linear_petal_bound(k, r, constant_c=c_log)
         log_r_exp = log_petal_exponential_bound(k, r, constant_c=c_log)
         fixed_exp = fixed_petal_exponential_bound(k, base_b=b_r_fixed)
         rows.append(
@@ -226,7 +249,10 @@ def compare_sunflower_bounds(
                 "lower_bound_transversal": (r - 1) ** k,
                 "erdos_rado_k_fact": er,
                 "alwz_rao_c4": round(alwz, 2),
+                "conjectured_linear_r_exponential": round(lin_r_exp, 2),
+                "log_r_exponential_invalid_large_r": round(log_r_exp, 2),
                 "log_r_exponential": round(log_r_exp, 2),
+                "illustrative_toy_B_r_exponential": round(fixed_exp, 2),
                 "openai_B_r_exponential": round(fixed_exp, 2),
                 "ratio_er_over_B_r": round(er / fixed_exp, 4),
             }

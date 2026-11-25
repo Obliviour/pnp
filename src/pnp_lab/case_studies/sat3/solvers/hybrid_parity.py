@@ -1,13 +1,14 @@
-"""Prototype Hybrid Parity-CDCL Solver: `CDCL(⊕)` (CryptoMiniSat-inspired).
+"""Prototype Root-Level GF(2) Preprocessor + CDCL Fallback (CryptoMiniSat-inspired).
 
 Visual Mental Model ("Giving the Detective a Linear-Algebra Magnifying Glass"):
 - Pure CDCL operates inside the Resolution proof system and blows up exponentially on parity
   constraints encoded in CNF (like Tseitin formulas or cryptographic XOR chains).
-- `CDCL(⊕)` scans the CNF for canonical 2-variable (2-clause) and 3-variable (4-clause) XOR
-  parity blocks, extracts them into a GF(2) linear system, and immediately applies O(n^3)
-  Gaussian elimination (`solve_xor_gauss`):
+- Unlike full in-search `CDCL(⊕)` (which interleaves Gaussian elimination at every decision level),
+  this lightweight prototype performs a **1-shot root-level GF(2) preprocessing pass**: it scans
+  the CNF for canonical 2-variable (2-clause) and 3-variable (4-clause) XOR parity blocks, extracts
+  them into a GF(2) linear system, and applies O(n^3) Gaussian elimination (`solve_xor_gauss`):
     1. If the extracted XOR subsystem is algebraically inconsistent (`0 = 1`), the entire CNF
-       is certified UNSAT in polynomial time — completely bypassing the Resolution wall!
+       is certified UNSAT in polynomial time — bypassing the Resolution wall on pure/embedded XORs!
     2. If consistent and no non-XOR clauses remain, the GF(2) solution immediately solves the
        formula in polynomial time.
     3. Otherwise, the full formula is delegated to `solve_cdcl`.

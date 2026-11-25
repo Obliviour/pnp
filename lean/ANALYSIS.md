@@ -66,22 +66,21 @@ From Anthropic's README summary, the engine behind the $2^{o(n)}$ `#3-SAT` contr
 
 ---
 
-## 3. Code Analysis of Our `lean/PnpLab/` Testbed (Phase 1 + Phase 2 Live-Verified on Lean 4.14.0)
+## 3. Code Analysis of Our `lean/PnpLab/` Testbed (Live-Verified on Lean 4.14.0)
 
-Our local Lean 4 library (`lean/PnpLab/Basic.lean`, `Resolution.lean`, `Audit.lean`) is **live-compiled via `lake build` on Lean 4.14.0** (enforced automatically by `scripts/agent_gate.py`):
+Our local Lean 4 library spans **11 modules** (`Basic`, `Resolution`, `Algebraic`, `Reduction`, `ProofCert`, `CertifiedPHP2`, `FrontierTracks`, `NextFrontiers`, `CertifiedExtResPHP2`, `LadermanFastCert`, and `Audit`) and is **live-compiled via `lake build` + `#print axioms` on Lean 4.14.0** (enforced automatically by `scripts/agent_gate.py`):
 
 1. **Strict Compiler Hygiene (`lakefile.lean`):** Sets `autoImplicit := false` and `relaxedAutoImplicit := false`. This prevents silent typos from being turned into universally quantified ghost variables — a classic source of vacuous Lean proofs.
-2. **Phase 1 — Executable ↔ Propositional Bridge (`Basic.lean`):**
-   - `verifySolution : CNF n → Assignment n → Bool` mirrors Python's `verifier.py::verify_solution`.
+2. **Frozen Core Specification (`Basic.lean`, SHA-256 pinned in `agent_gate.py`):**
+   - `verifySolution : CNF n → Assignment n → Bool` models the functional CNF semantics of Python's `verifier.py::verify_solution` (without formalizing an $O(m)$ runtime proof or Python code extraction).
    - `verifySolution_eq_true` proves `verifySolution φ a = true ↔ ∀ c ∈ φ, ∃ l ∈ c, a l.1 = l.2` constructively (axioms: `[propext, Quot.sound]`, zero `Classical.choice`).
    - `satisfiable_of_verify`, `sat_empty_cnf`, `unsat_of_empty_clause`, and `satisfiable_tail` verify base structural invariants.
-3. **Phase 2 — CDCL & Resolution Soundness (`Resolution.lean`):**
-   - `unit_forced`: proves unit propagation is sound (any unit clause `[l] ∈ φ` forces `a l.1 = l.2`).
-   - `resolution_sound`: proves binary Resolution over opposite literals `l` and `negLit l` always produces a satisfied resolvent `c₁ ++ c₂`.
-   - `learned_clause_preserves_sat`: proves that adding *any* entailed conflict clause `c` leaves satisfiability strictly unchanged (`Satisfiable (c :: φ) ↔ Satisfiable φ`) — formalizing CDCL's core correctness invariant! (Zero axioms!)
-   - `ResDeriv`, `resDeriv_sound`, `unsat_of_resDeriv_empty`, and `demo_contradiction_unsat`: inductive proof-certificate datatype proving that deriving the empty clause `[]` via Resolution mathematically certifies `¬ Satisfiable φ` (foundation for checking DRAT/RUP traces emitted by `cdcl.py`).
-4. **Live Axiom Audit (`Audit.lean`) & Anti-Hacking Gate (`scripts/agent_gate.py`):**
-   - Running `lake env lean PnpLab/Audit.lean` confirms all **14 exported theorems** depend at most on `[propext, Quot.sound]` (not even `Classical.choice`!), with zero `sorry`, `admit`, custom `axiom`, `unsafe`, `@[implemented_by]`, or `@[extern]`.
+3. **Resolution, Proof Checkers, Reductions & Algebraic Modules:**
+   - `Resolution.lean`: abstract soundness of unit propagation, head-literal binary Resolution (`ResDeriv`), and learned-clause invariance (`Satisfiable (c :: φ) ↔ Satisfiable φ`) — an abstract calculus, not a formal verification of Python's `cdcl.py`.
+   - `ProofCert.lean`, `CertifiedPHP2.lean`, `CertifiedExtResPHP2.lean`, `LadermanFastCert.lean`: executable arbitrary-position Resolution & Extended Resolution trace checkers (`checkTrace_sound`, `checkRevTrace_sound`) verified live on `PHP_2` and Cook's `PHP_2`, plus constructive functional correctness of Strassen 2×2 (`Algebraic.lean`) and Laderman 3×3 (`LadermanFastCert.lean`).
+   - `Reduction.lean`, `FrontierTracks.lean`, `NextFrontiers.lean`: Karp 2-Coloring reduction equisatisfiability, pairwise-distinct 3-sunflowers (`IsSunflower3`), monotone formula trees (`MonoCircuit`), LP half-integral trap, Cutting Planes, Mean-Payoff dual potentials, and Tilted-Angle energy.
+4. **Live Axiom Audit (`Audit.lean`) & Hardened Anti-Hacking Gate (`scripts/agent_gate.py`):**
+   - Running `lake env lean PnpLab/Audit.lean` (enforced by `scripts/agent_gate.py`) confirms all **81 exported theorems (108 total including 27 `private` helpers)** depend at most on Lean's standard constructive axioms `[propext, Quot.sound]` (zero `Classical.choice`, zero `sorryAx`, zero custom axioms), with single-pass comment/string lexing blocking `sorry`, `sorryAx`, `admit`, `native_decide`, any `axiom`, `unsafe`, `@[implemented_by]`, `@[extern]`, and `set_option autoImplicit true`.
 
 ---
 

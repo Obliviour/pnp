@@ -555,9 +555,16 @@ def run_track3_experiments() -> Dict[str, object]:
        `alpha in {3.2, 3.6, 3.92, 4.10, 4.20, 4.26}` at `n = 100` (5 seeds per alpha),
        measuring SP convergence, non-trivial survey fraction, mean survey `eta`, and
        frozen-variable fraction (`|W^+ - W^-| >= 0.5`).
-    2. **Solver Race (SP+Decimation vs. WalkSAT vs. CDCL)** on verified SAT random 3-SAT
-       instances at `n in {80, 120, 160}` near `alpha = 4.15` (and `4.10` at `n=160`
-       where SAT instances are abundant yet deeply clustered).
+    2. **Solver Race (SP+Decimation vs. WalkSAT vs. CDCL)** on WalkSAT-confirmed SAT
+       random 3-SAT instances at `n in {80, 120, 160}` near `alpha = 4.15`.
+
+    Important methodological caveats:
+      - Pre-filtering SAT candidates via `solve_walksat(..., max_flips=80000)` introduces
+        selection bias toward WalkSAT-solvable instances.
+      - At small `n <= 160`, our pure-Python SP+SID fixes only a modest fraction of variables
+        (e.g., ~13.7/160 = 8.5% at `n=160`) before delegating to WalkSAT, and its Python
+        message-passing overhead is slower in wall-clock time than both WalkSAT and CDCL
+        (SP's classical advantage emerges at much larger `n >= 10^3..10^5` in compiled C/C++).
     """
     alphas = [3.2, 3.6, 3.92, 4.10, 4.20, 4.26]
     sweep_n = 100

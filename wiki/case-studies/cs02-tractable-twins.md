@@ -24,7 +24,7 @@ To understand *why* 3-SAT is hard, we must see *what breaks* when moving from th
 
 1. **In 2-SAT, clauses are forced deterministic chains:**
    $(a \lor b) \equiv (\neg a \implies b) \land (\neg b \implies a)$.
-   There is never a 2-way "either $b$ or $c$" conditional branch. Running Kosaraju/Tarjan Strongly Connected Components on the $2n$-node implication graph decides satisfiability in linear $O(n + m)$ time: SAT iff no $x_i$ and $\neg x_i$ share an SCC.
+   There is never a 2-way "either $b$ or $c$" conditional branch. Running iterative Kosaraju Strongly Connected Components on the $2n$-node implication graph decides satisfiability in linear $O(n + m)$ time: SAT iff no $x_i$ and $\neg x_i$ share an SCC.
 2. **In 3-XOR-SAT, clauses preserve linearity over $\mathbb{GF}(2)$:**
    Row operations (XORing equations together) eliminate variables cleanly in $O(n^3)$ time.
    In contrast, converting an inclusive `OR` clause $(x \lor y \lor z) = 1$ into $\mathbb{GF}(2)$ polynomial form yields:
@@ -32,13 +32,13 @@ To understand *why* 3-SAT is hard, we must see *what breaks* when moving from th
    Those **non-linear cross-product terms** ($xy, xz, yz, xyz$) shatter Gaussian elimination.
 
 ## 3. Empirical Evidence in `pnp-lab`
-Measured via `benchmarks/run_scaling.py`:
+Measured via `benchmarks/run_scaling.py` (exact values in `data/benchmark_results.json`):
 
-| Variables ($n$) | 2-SAT (`solve_2sat`) | 3-XOR-SAT (`solve_xor_gauss`) | All-Lines Matmul Space |
+| Variables ($n$) | 2-SAT (`solve_2sat`) | 3-XOR-SAT (`solve_xor_gauss`) | All-Lines Matmul Space ($A{+}B{+}C$) |
 | ---: | ---: | ---: | ---: |
-| 20 | 0.089 ms | 0.063 ms | ~340 MB |
-| 100 | 0.315 ms | 1.090 ms | $> 10^{20}$ TB |
-| 500 | 2.218 ms | 25.676 ms | $> 10^{140}$ TB |
+| 20 | 0.090 ms | 0.064 ms | ~500 MiB |
+| 100 | 0.313 ms | 1.012 ms | $> 10^{20}$ TiB |
+| 500 | 2.171 ms | 26.092 ms | $> 10^{140}$ TiB |
 
 ## Related Pages
 - [Case Study Matrix](overview.md)

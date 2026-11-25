@@ -55,9 +55,13 @@ def run_scaling_benchmark() -> List[Dict[str, Any]]:
         else:
             sol_mm = "SKIPPED"
             t_mm_ms = None
-            mem_mb = round((len(clauses) * (1 << n) * 4) / (1024 ** 2), 2) if n <= 45 else float("inf")
+            mem_mb = (
+                round(((len(clauses) * 2 * n + (2 * n + len(clauses)) * (1 << n)) * 4) / (1024 ** 2), 2)
+                if n <= 45
+                else float("inf")
+            )
             if n <= 45:
-                mm_mem_str = f"~{mem_mb / 1024:.1f} GB" if mem_mb >= 1024 else f"~{mem_mb:.0f} MB"
+                mm_mem_str = f"~{mem_mb / 1024:.1f} GiB" if mem_mb >= 1024 else f"~{mem_mb:.0f} MiB"
             else:
                 mm_mem_str = f"~2^{n} (OOM)"
             mm_status = "OOM_WALL"
@@ -219,8 +223,8 @@ def run_tensor_counting_benchmark() -> List[Dict[str, Any]]:
         sol_cdcl, _ = solve_cdcl(clauses, n)
         assert (count > 0) == (sol_cdcl is not None)
 
-        mm_mb = (len(clauses) * (1 << n) * 4) / (1024 ** 2)
-        mm_str = f"{mm_mb / 1024:.1f} GB" if mm_mb >= 1024 else f"{mm_mb:.1f} MB"
+        mm_mb = ((len(clauses) * 2 * n + (2 * n + len(clauses)) * (1 << n)) * 4) / (1024 ** 2)
+        mm_str = f"{mm_mb / 1024:.1f} GiB" if mm_mb >= 1024 else f"{mm_mb:.1f} MiB"
         print(
             f"{family:>10} | {n:>4} | {len(clauses):>7} | {tstats['peak_rank']:>9} | "
             f"{tstats['peak_mem_mb']:7.3f} MB | {mm_str:>11} | {t_ms:7.2f}ms | {count}"

@@ -158,30 +158,36 @@ def rectangular_omega(a: float, b: float, c: float) -> float:
 def is_free_rectangular_regime(a: float, b: float, c: float, tol: float = 1e-12) -> bool:
     """Return True iff rectangular multiplication hits the trivial input/output bound x + y.
 
-    Under OpenAI's claimed exact formula, this holds iff `(x + y)*z <= x*y`
-    (equivalently `1/x + 1/y >= 1/z`, yielding `alpha = 1/2` when `x = y = 1`).
+    Under OpenAI's claimed exact formula (unreviewed), this holds iff `(x + y)*z <= x*y`
+    (equivalently `1/x + 1/y <= 1/z`, yielding `alpha = 1/2` when `x = y = 1`).
     """
     x, y, z = sorted((max(float(a), 0.0), max(float(b), 0.0), max(float(c), 0.0)), reverse=True)
     return (x + y) * z <= x * y + tol
 
 
 def openai_lower_bound_gates(n: int) -> int:
-    """OpenAI Nov 24, 2026 claimed concrete nonscalar gate floor: ceil(n^(9/4) / 2)."""
+    """OpenAI Nov 24, 2026 claimed (unreviewed) concrete nonscalar gate floor: ceil(n^(9/4) / 2)."""
     if n < 2:
         raise ValueError("Concrete lower bound requires n >= 2")
     return math.ceil((n ** 2.25) / 2.0)
 
 
 def analyze_all_lines_3sat_rectangular_floor(n: int, alpha_ratio: float = 4.26) -> Dict[str, float]:
-    """Compute exact rectangular matmul exponents for All-Lines 3-SAT `A_(m x 2n) @ B_(2n x 2^n)`.
+    """Evaluate OpenAI's asymptotic DENSE rectangular exponent formula on All-Lines 3-SAT dimensions.
 
     Parametrizes dimensions relative to base scale N = 2^n:
       - rows of A:  m = round(alpha_ratio * n)  -> weight a = log2(m) / n
       - inner dim:  2n                          -> weight b = log2(2n) / n
       - cols of B:  2^n                         -> weight c = 1.0
-    Demonstrates quantitatively that All-Lines 3-SAT lies deep inside the free rectangular
-    regime (`omega = 1 + a`), so its cost stays pinned at `Theta(m * 2^n)` regardless of
-    whether `omega = 3`, `9/4`, or even `2`.
+
+    Important modeling caveats:
+      1. `omega(a, b, c)` is an **asymptotic dense** matrix-multiplication exponent, NOT a finite-`n`
+         lower bound on concrete dimensions.
+      2. For 3-SAT, the clause matrix `A` is **3-sparse** (at most 3 nonzeros per row), so sparse
+         `A @ B` already runs in `<= 3 * m * 2^n` scalar operations for every `n` without any
+         dense "tripod penalty".
+      3. What IS universal is the output-size floor: materializing `C_(m x 2^n)` requires
+         `Omega(m * 2^n)` operations regardless of whether `omega = 3`, `9/4`, or `2`.
     """
     m = max(1, int(round(alpha_ratio * n)))
     a = math.log2(m) / n
@@ -207,9 +213,9 @@ def compare_exponents_summary(n_square: int = 1000) -> List[Dict[str, object]]:
     exponents = [
         ("Schoolbook (Naive)", 3.0),
         ("Strassen (1969, rank 7)", math.log2(7.0)),
-        ("Alman-Duan-Williams et al. (2026 published)", 2.371177),
-        ("OpenAI Claimed Exact (Nov 24, 2026: 9/4)", 2.25),
-        ("Refuted Conjecture (omega = 2)", 2.0),
+        ("Dupont-Alman-Williams et al. (2026, arXiv:2608.16884)", 2.371177),
+        ("OpenAI Claimed Exact (Nov 24, 2026, unreviewed: 9/4)", 2.25),
+        ("Classical Conjecture (omega = 2, disputed by Nov 24 claim)", 2.0),
     ]
     rows: List[Dict[str, object]] = []
     for name, exp in exponents:

@@ -59,39 +59,39 @@ hypotheses:
     status: surprising_twist
     hypothesis: "Does OpenAI's Nov 24, 2026 claimed ω = 9/4 (α = 1/2) exact rectangular matrix multiplication formula let All-Lines 3-SAT Matmul beat m * 2^n, and can we constructively verify Strassen's rank-7 scheme in Lean 4 alongside a verbatim audit of `ComparatorChallenges/MatrixExponent.lean`?"
     experiment: "matmul_exponent.py + benchmarks/run_omega_and_bridge.py + lean/PnpLab/Algebraic.lean (`strassen_2x2_correct`, `omega_formula_square_check`) + gh API audit of openai/math Family 379"
-    outcome_summary: "Confirmed + Surprising Twist: (1) Constructively proved `strassen_2x2_correct` in Lean 4.14.0 (0 Classical.choice) and verified 7^k vs 8^k exact parity in Python up to n=32 (16,807 vs 32,768 muls); (2) Verbatim audit of `MatrixExponent.lean` found clean division-free straight-line DAG definitions + 4 caveats (division-free vs paper's division claim, formal vs functional over F_q, total cost vs nonscalar muls, zero human review yet); (3) SURPRISE: All-Lines 3-SAT Matmul A_(m x 2n) @ B_(2n x 2^n) is NOT even in the free rectangular regime for small n=12..45 (pays a small tripod penalty (1+a)b > a) and only crosses into exact free regime at n >= 53, staying pinned >= Theta(m * 2^n) for all n; (4) Uncovered that OpenAI Family 379 unifies ω=9/4, stronger VP!=VNP (exp(c(log N)^2/(log log N)^2)), AND the Fixed-Petal Sunflower Conjecture under ONE Hilbert-space mean-width tensor geometry!"
+    outcome_summary: "Confirmed + Nuance (audit-corrected): (1) Constructively proved `strassen_2x2_correct` (functional equality over Int, axioms `[propext, Quot.sound]`) and verified 7^k vs 8^k parity up to n=32; (2) Verbatim audit of `MatrixExponent.lean` found clean division-free straight-line DAG definitions (with separate `DivisionExponent.lean` for asymptotic square division, while finite-n ceil(n^(9/4)/2) remains unformalized); (3) Dense asymptotic model `omega(a,b,c)` evaluated at All-Lines 3-SAT dimensions crosses into the free regime at n = 46 (corrected from n >= 53), though 3-SAT's clause matrix A is 3-sparse (already <= 3m*2^n for every n) and the true universal wall is the Omega(m*2^n) output floor; (4) OpenAI Family 379 (unreviewed) unifies claimed omega=9/4, VP!=VNP, and fixed-petal sunflowers."
     revisited_nodes: [linear-matmul, xor-gf2, vp-vs-vnp, tensor-sharp3sat]
 
   - id: H-008
     date: "2026-11-25"
     status: confirmed
-    hypothesis: "Track 1 (Asymptotic Spectrum & Tripod): Can we concretely model Family 379's normalized mean-width tripod (6 / (8/3) = 9/4), verify W-state border rank 2 < 3 exact rank, audit SpectralFlatLaw.lean verbatim, and prove tripod & submultiplicative rank bounds in Lean 4?"
+    hypothesis: "Track 1 (Asymptotic Spectrum & Tripod): Can we concretely model a Euclidean equilateral-triangle proxy for Family 379's distance-2 tripod tips, verify W-state border rank 2 < 3 exact rank, audit SpectralFlatLaw.lean verbatim, and prove triangle/submultiplicative bounds in Lean 4?"
     experiment: "asymptotic_spectrum.py + lean/PnpLab/FrontierTracks.lean + gh API audit of SpectralFlatLaw.lean"
-    outcome_summary: "Confirmed (25/25 tests, 4 Lean theorems with 0 Classical.choice): Distance-2 tripod yields exact perimeter 6.0 / mean width 3.0 (MC 3.0014) -> 9/4; Strassen 7-term CP matches <2,2,2> with 0.0 error; W-state certified exact rank 3 (nilpotent J^2=0) vs border rank 2 (W_eps Frobenius error 0.173 -> 1.73e-6); SpectralFlatLaw.lean audited (5 geometric axioms force diagonal = meanWidth)."
+    outcome_summary: "Confirmed (audit-clarified): Euclidean flats give perimeter/mean_width = 2 (never 9/4); OpenAI's 9/4 requires a non-Euclidean CAT(0) unit tripod. Our R^3 proxy (tips sqrt(2)*e_i, arm length sqrt(2)) matches pairwise tip distance 2.0 / perimeter 6.0 / Euclidean mean width 3.0 (MC 3.0014) and applies hardcoded rate 8/3 -> 9/4; Strassen 7-term CP matches <2,2,2> with 0.0 error; W-state certified exact rank 3 (nilpotent J^2=0) vs border rank 2 (W_eps Frobenius error 0.173 -> 1.73e-6); SpectralFlatLaw.lean audited (5 axioms force diagonal = meanWidth on Euclidean flats)."
     revisited_nodes: [asymptotic-spectrum-unification, omega-nine-fourths, vp-vs-vnp]
 
   - id: H-009
     date: "2026-11-25"
     status: surprising_twist
-    hypothesis: "Track 2 (Sunflowers & Monotone CLIQUE vs NOT-Gate Escape): Does Razborov's sunflower plucking shrink monotone 3-CLIQUE with zero false negatives, and does a single NOT gate immediately shatter monotonicity?"
+    hypothesis: "Track 2 (Sunflowers & Monotone CLIQUE vs NOT-Gate Escape): Does a pedagogical 1-step sunflower pluck shrink monotone 3-CLIQUE with zero false negatives, and does a single NOT gate immediately break monotonicity?"
     experiment: "sunflower_monotone.py + lean/PnpLab/FrontierTracks.lean (sunflower3_witness, evalMono_monotone, not_circuit_no_mono_equiv)"
-    outcome_summary: "Confirmed + 2 Surprises: (1) Finite-k crossover: factorial Erdos-Rado beats B_3^k (B_3=6) up to k=6 (46,080 vs 46,656) before blowing up 61.45x worse at k=10; (2) K5 3-sunflower plucking gave 0 false negatives and 17.86% FP on sparse graphs (<=2 edges), yet hit exactly 50.0% (16/32) on bipartite 2-colorings; (3) Single NOT gate caused 8/192 (4.17%) violations on K4 (XOR parity: 50%), formally proved in Lean 4 (`not_circuit_no_mono_equiv`)."
+    outcome_summary: "Confirmed (audit-clarified): (1) Note that B_r = 3*(r-1) (B_3=6, B_4=9) is an illustrative toy constant (canceling (r-1)^k identically as k!/3^k, NOT OpenAI's actual constant), and (C*ln r)^k is invalid for r>=11 (Erdos-Rado conjecture is (C*r)^k); (2) Single-step pedagogical K5 3-sunflower plucking gave 0 false negatives and 17.86% FP on sparse graphs (<=2 edges), yet 50.0% (16/32) on bipartite 2-colorings; (3) Single NOT gate caused 8/192 (4.17%) violations on K4 (XOR parity: 50%), formally proved for fan-out-1 monotone formula trees in Lean 4 (`not_circuit_no_mono_equiv`)."
     revisited_nodes: [sunflower-monotone-circuits, pnp-three-barriers]
 
   - id: H-010
     date: "2026-11-25"
-    status: confirmed
-    hypothesis: "Track 3 (1-RSB Clustering & Survey Propagation): Does Survey Propagation detect a sharp jump from zero warnings to non-trivial frozen backbone clusters right at alpha_d ~= 3.92, and scale flatter than CDCL on SAT at n=80..160?"
-    experiment: "survey_prop.py (n=100 sweep alpha=3.2..4.26 + n=80/120/160 race vs WalkSAT & CDCL)"
-    outcome_summary: "Confirmed: At n=100, non-trivial warnings stayed strictly 0.000 at alpha=3.2 & 3.6, then jumped sharply at alpha_d=3.92 to 32.0% edges / 10.6% frozen vars (reaching 61.9% / 52.0% at alpha=4.26)! On confirmed SAT (alpha=4.15), SP+SID solved 9/9 with flat time (1.53s->2.73s) while CDCL exploded 202x (7.24ms -> 1,464.36ms, 3,068 conflicts at n=160); WalkSAT stayed fastest at 18.61ms."
+    status: partial
+    hypothesis: "Track 3 (1-RSB Clustering & Survey Propagation): Does Survey Propagation detect a sharp jump from zero warnings to non-trivial frozen backbone clusters right at alpha_d ~= 3.92, and how does pure-Python SP+SID compare to WalkSAT & CDCL at n=80..160?"
+    experiment: "survey_prop.py (n=100 sweep alpha=3.2..4.26 + n=80/120/160 race vs WalkSAT & CDCL; data/five_tracks_results.json)"
+    outcome_summary: "Partial (audit-corrected to exact JSON): At n=100, non-trivial warnings stayed strictly 0.000 at alpha=3.2 & 3.6, then jumped sharply at alpha_d=3.92 to 32.0% edges / 10.6% frozen vars (reaching 61.9% / 52.0% at alpha=4.26). On WalkSAT-pre-filtered SAT (alpha=4.15; selection bias noted), SP+SID solved 9/9 (1.60s -> 2.86s -> 3.05s) while CDCL grew 203.6x (8.00ms -> 42.16ms -> 1,628.65ms, 3,068 conflicts at n=160) and WalkSAT took 21.01ms — candidly, at n=160 SP+SID fixed only 13.67/160 (8.5%) vars before WalkSAT fallback and ran 1.87x slower than CDCL & 145x slower than WalkSAT in Python."
     revisited_nodes: [clustering-1rsb-sp, phase-transition, walksat-godsil-randomness]
 
   - id: H-011
     date: "2026-11-25"
     status: surprising_twist
-    hypothesis: "Track 4 (Live 1-UIP CDCL Proof Logging & Encoding Redesign): Can a 1-UIP CDCL solver log 100% verified Resolution proofs on PHP_n and achieve dramatic proof compression via encoding redesign?"
-    experiment: "cdcl_proof_logger.py (50-seed parity + PHP_4..6 + Grotzsch M_4 3-Coloring)"
-    outcome_summary: "Confirmed + Sharp Surprise: Logged 100% verified traces on PHP_2..4 and 50/50 random seeds. SURPRISE on PHP_6: Sinz sequential counter AMO cut conflicts 2.15x (934->435) yet barely shrunk proof length (7,029->6,970, -0.8%) due to Haken's wall on symmetric PHP! Adding valid S_n hole-ordering symmetry breaking collapsed PHP_6 to 63 verified steps (111.57x proof compression, 147.7x speedup)! On Grotzsch M_4 3-Coloring, S_3 symmetry breaking cut conflicts 5.80x and proof length 4.74x."
+    hypothesis: "Track 4 (Live 1-UIP CDCL Proof Logging & Hand-Crafted Encoding Redesign): Can a 1-UIP CDCL solver log 100% verified Resolution proofs on PHP_n and measure exact proof compression under Sinz AMO vs. hand-crafted S_n symmetry breaking?"
+    experiment: "cdcl_proof_logger.py (50-seed parity + PHP_4..6 + Grotzsch M_4 3-Coloring; data/five_tracks_results.json)"
+    outcome_summary: "Confirmed (audit-corrected to exact JSON): Logged 100% verified traces on PHP_2..4 and 50/50 random seeds. On PHP_6, Sinz sequential counter AMO cut conflicts 2.15x (934->435) yet barely shrunk proof length (7,029->6,970, -0.8%) due to Haken's wall on symmetric PHP; adding hand-crafted valid S_n hole-ordering symmetry breaking collapsed PHP_6 to level-0 unit propagation (0 decisions, 1 conflict, 63 verified steps, 3.144ms vs 397.747ms — 111.57x proof compression, 126.5x speedup). On Grotzsch M_4, hand-crafted S_3 breaking cut conflicts 5.80x, proof length 4.74x (408->86), and runtime 4.32x (8.144->1.884ms)."
     revisited_nodes: [drat-encoding-design, cdcl-frontier, php-tseitin-resolution-wall, graph-3coloring]
 
   - id: H-012

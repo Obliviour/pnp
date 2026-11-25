@@ -31,10 +31,9 @@ namespace PnpLab
 
 /-! ### Track 1: Asymptotic Spectrum Tripod & Submultiplicative Tensor Rank -/
 
-/-- Exact integer-cleared tripod identity: a 3-arm unit tripod has pairwise tip
-    distance `2` (triangle perimeter `2 + 2 + 2 = 6`). Dividing perimeter `6` by the
-    shared-label rate `8/3` yields the exact rational `9/4`, cleared to integers as
-    `4 * (3 * 6) = 9 * 8`. -/
+/-- Integer-cleared arithmetic sanity check for the ratio `6 / (8/3) = 9/4`
+    (cleared to integers as `4 * (3 * 6) = 9 * 8`). Note: this verifies the rational
+    arithmetic identity only, NOT OpenAI's non-Euclidean CAT(0) tripod theorem. -/
 theorem tripod_nine_fourths_exact :
     let armLen : Nat := 1
     let tipDist : Nat := armLen + armLen
@@ -93,34 +92,39 @@ theorem strassen_rank_pow_bound (R : Nat → Nat)
     R (2 ^ k) ≤ 7 ^ k :=
   Nat.le_trans (rank_submultiplicative_pow R hOne hSub 2 k) (Nat.pow_le_pow_left hTwo k)
 
-/-! ### Track 2: Sunflowers & Monotone Circuits vs. NOT-Gate Escape -/
+/-! ### Track 2: Sunflowers & Monotone Formula Trees vs. NOT-Gate Escape -/
 
 /-- A 3-petal sunflower `(A, B, C)` with common kernel `core`:
-    1. Every element of `core` lies in all three petals `A`, `B`, `C`.
-    2. Every element lying in any pairwise intersection (`A ∩ B`, `A ∩ C`, `B ∩ C`)
+    1. The three sets `A`, `B`, `C` are pairwise distinct as sets (each pair differs on at
+       least one element, ruling out degenerate duplicate lists like `[0], [0], [0]`).
+    2. Every element of `core` lies in all three sets `A`, `B`, `C`.
+    3. Every element lying in any pairwise intersection (`A ∩ B`, `A ∩ C`, `B ∩ C`)
        belongs to `core` (so petals outside `core` are pairwise disjoint). -/
 def IsSunflower3 (A B C core : List Nat) : Prop :=
+  ((∃ x ∈ A, x ∉ B) ∨ (∃ x ∈ B, x ∉ A)) ∧
+  ((∃ x ∈ A, x ∉ C) ∨ (∃ x ∈ C, x ∉ A)) ∧
+  ((∃ x ∈ B, x ∉ C) ∨ (∃ x ∈ C, x ∉ B)) ∧
   (∀ x ∈ core, x ∈ A ∧ x ∈ B ∧ x ∈ C) ∧
   (∀ x ∈ A, x ∈ B → x ∈ core) ∧
   (∀ x ∈ A, x ∈ C → x ∈ core) ∧
   (∀ x ∈ B, x ∈ C → x ∈ core)
 
-/-- Concrete 3-petal sunflower witness: `[0, 1]`, `[0, 2]`, `[0, 3]` share the
-    unique kernel `[0]` and have pairwise disjoint petals `[1]`, `[2]`, `[3]`. -/
+/-- Concrete 3-petal sunflower witness: `[0, 1]`, `[0, 2]`, `[0, 3]` are pairwise distinct
+    sets sharing the unique kernel `[0]` with pairwise disjoint petals `[1]`, `[2]`, `[3]`. -/
 theorem sunflower3_witness : IsSunflower3 [0, 1] [0, 2] [0, 3] [0] := by
   unfold IsSunflower3
   decide
 
-/-- Monotone Boolean circuit over `n` variables (`const`, `var`, `and`, `or`; NO `not` gate).
-    This is the exact circuit class where Razborov (1985) applied the Sunflower Lemma
-    to prove superpolynomial lower bounds for `CLIQUE`. -/
+/-- Monotone Boolean formula tree (fan-out-1; `const`, `var`, `and`, `or`; NO `not` gate).
+    Note: this models fan-out-1 monotone formulas (not arbitrary fan-out monotone DAG circuits),
+    which compute the exact same class of monotone Boolean functions. -/
 inductive MonoCircuit (n : Nat) : Type
   | const (b : Bool) : MonoCircuit n
   | var (i : Fin n) : MonoCircuit n
   | and (c₁ c₂ : MonoCircuit n) : MonoCircuit n
   | or (c₁ c₂ : MonoCircuit n) : MonoCircuit n
 
-/-- Evaluate a monotone Boolean circuit on a truth assignment `a : Assignment n`. -/
+/-- Evaluate a monotone Boolean formula tree on a truth assignment `a : Assignment n`. -/
 def evalMono {n : Nat} (a : Assignment n) : MonoCircuit n → Bool
   | .const b => b
   | .var i => a i
@@ -132,8 +136,8 @@ def evalMono {n : Nat} (a : Assignment n) : MonoCircuit n → Bool
 def LeAssign {n : Nat} (a b : Fin n → Bool) : Prop :=
   ∀ i : Fin n, a i = true → b i = true
 
-/-- Monotonicity theorem: for every monotone circuit `c` and all assignments `a ≤ b`,
-    turning more input switches ON can never turn the circuit output OFF. -/
+/-- Monotonicity theorem: for every monotone formula `c` and all assignments `a ≤ b`,
+    turning more input switches ON can never turn the output OFF. -/
 theorem evalMono_monotone {n : Nat} (c : MonoCircuit n)
     {a b : Fin n → Bool} (hle : LeAssign a b) :
     evalMono a c = true → evalMono b c = true := by
@@ -155,7 +159,7 @@ theorem evalMono_monotone {n : Nat} (c : MonoCircuit n)
     | inl h₁ => exact Or.inl (ih₁ h₁)
     | inr h₂ => exact Or.inr (ih₂ h₂)
 
-/-- General Boolean circuit extending `MonoCircuit` with a `not` gate. -/
+/-- General Boolean formula tree extending `MonoCircuit` with a `not` gate. -/
 inductive BoolCircuit (n : Nat) : Type
   | const (b : Bool) : BoolCircuit n
   | var (i : Fin n) : BoolCircuit n
@@ -163,7 +167,7 @@ inductive BoolCircuit (n : Nat) : Type
   | and (c₁ c₂ : BoolCircuit n) : BoolCircuit n
   | or (c₁ c₂ : BoolCircuit n) : BoolCircuit n
 
-/-- Evaluate a general Boolean circuit on a truth assignment `a : Assignment n`. -/
+/-- Evaluate a general Boolean formula tree on a truth assignment `a : Assignment n`. -/
 def evalBool {n : Nat} (a : Assignment n) : BoolCircuit n → Bool
   | .const b => b
   | .var i => a i
@@ -172,8 +176,10 @@ def evalBool {n : Nat} (a : Assignment n) : BoolCircuit n → Bool
   | .or c₁ c₂ => evalBool a c₁ || evalBool a c₂
 
 /-- A single `NOT` gate breaks monotonicity: `a = (false) ≤ b = (true)` yet
-    `!(a 0) = true` while `!(b 0) = false`. This is the exact structural wall
-    separating monotone circuit lower bounds (Razborov 1985) from general `P ≠ NP`. -/
+    `!(a 0) = true` while `!(b 0) = false`. Illustrates why non-monotone formulas compute
+    functions outside the monotone class (note: the deeper barrier separating Razborov's
+    1985 monotone CLIQUE bound from general `P ≠ NP` is non-monotone cancellation / PRFs,
+    formalized by Razborov–Rudich 1997, not merely non-monotonicity of `¬x`). -/
 theorem not_gate_breaks_monotonicity :
     ∃ a b : Fin 1 → Bool, LeAssign a b ∧ ((!(a 0)) = true) ∧ ((!(b 0)) = false) := by
   refine ⟨fun _ => false, fun _ => true, ?_, rfl, rfl⟩

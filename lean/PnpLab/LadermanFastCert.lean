@@ -136,8 +136,10 @@ private theorem laderman_c33 (A B : Mat3) :
   simp only [mul3Laderman, mul3Naive, Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]
   omega
 
-/-- Constructive correctness of Laderman's (1976) 23-product 3×3 matrix multiplication
-    over all integers `Int`, certifying bilinear tensor rank `R(<3,3,3>) ≤ 23`. -/
+/-- Constructive functional correctness of Laderman's (1976) 23-product 3×3 scheme
+    over all integers `Int` (depends only on standard Lean axioms `[propext, Quot.sound]`,
+    zero custom axioms / zero `Classical.choice`). Note: proves algebraic equality
+    `mul3Laderman A B = mul3Naive A B`; abstract tensor rank is not defined in this module. -/
 theorem laderman_3x3_correct (A B : Mat3) :
     mul3Laderman A B = mul3Naive A B := by
   have h11 := laderman_c11 A B
@@ -155,13 +157,12 @@ theorem laderman_3x3_correct (A B : Mat3) :
   simp only [Mat3.mk.injEq]
   exact ⟨h11, h12, h13, h21, h22, h23, h31, h32, h33⟩
 
-/-- Laderman's 23-product scheme strictly beats schoolbook 3×3 multiplication (`3^3 = 27`). -/
+/-- Trivial arithmetic check: 23 scalar products is strictly fewer than schoolbook `3^3 = 27`. -/
 theorem laderman_beats_schoolbook : 23 < 27 := by
   decide
 
-/-- Laderman recursive blocking corollary: any submultiplicative matrix-multiplication
-    rank function with `R 1 ≤ 1` and `R 3 ≤ 23` scales as `R (3 ^ k) ≤ 23 ^ k` at every
-    recursion depth `k` (giving asymptotic exponent `ω ≤ log₃ 23 ≈ 2.8540 < 3`). -/
+/-- Abstract submultiplicative blocking corollary: any function `R : Nat → Nat` with
+    `R 1 ≤ 1`, `R 3 ≤ 23`, and `R (a * b) ≤ R a * R b` satisfies `R (3 ^ k) ≤ 23 ^ k`. -/
 theorem laderman_rank_pow_bound (R : Nat → Nat)
     (hOne : R 1 ≤ 1) (hThree : R 3 ≤ 23)
     (hSub : ∀ a b : Nat, R (a * b) ≤ R a * R b) (k : Nat) :

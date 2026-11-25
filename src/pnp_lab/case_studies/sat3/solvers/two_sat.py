@@ -1,4 +1,4 @@
-"""Case Study 2 (P-Side Control): O(n + m) 2-SAT Solver via Tarjan's Strongly Connected Components.
+"""Case Study 2 (P-Side Control): O(n + m) 2-SAT Solver via Iterative Kosaraju Strongly Connected Components.
 
 Every 2-clause (a OR b) is equivalent to two forced implications: (NOT a => b) and (NOT b => a).
 No conditional branching is required: a formula is SAT iff no variable x_i shares an SCC with NOT x_i.
@@ -18,7 +18,7 @@ def _lit_to_node(lit: int) -> int:
 
 
 def solve_2sat(clauses: CNF, n_vars: int) -> Optional[Assignment]:
-    """Decide 2-SAT in linear time O(n + m) using Kosaraju/Tarjan SCC on the implication graph."""
+    """Decide 2-SAT in linear time O(n + m) using iterative Kosaraju SCC on the implication graph."""
     n_nodes = 2 * n_vars
     adj: List[List[int]] = [[] for _ in range(n_nodes)]
     rev: List[List[int]] = [[] for _ in range(n_nodes)]

@@ -5,8 +5,9 @@ Visual Mental Model ("The Razor-Thin Boundary Between P and NP-Complete"):
 - **Linear Programming (LP)** asks for real-valued switches `x_i in [0, 1]` satisfying linear
   inequalities `A x >= b`. Khachiyan (1979) and Karmarkar (1984) proved LP sits in **P**
   (weakly polynomial), while Smale's 9th problem — whether LP admits a *strongly polynomial*
-  algorithm (OpenAI Family 380: *Superpolynomial graph diameter of simple polytopes*) —
-  remains open!
+  algorithm (claimed by OpenAI Family 380 alongside a separate claimed disproof of the polynomial
+  Hirsch conjecture, *Superpolynomial graph diameter of simple polytopes*, both unreviewed) —
+  remains open pending independent verification!
 - **0/1 Integer Linear Programming (0/1 ILP)** adds a single integrality requirement:
   `x_i in {0, 1}` instead of `x_i in [0, 1]`. Instantly, the problem leaps from **P** to
   **NP-Complete** (Karp 1972)!
@@ -286,7 +287,7 @@ def exact_maxsat_ilp_opt(clauses: CNF, n_vars: int) -> int:
 
 
 def generate_k3_2coloring_cnf() -> Tuple[CNF, int]:
-    """Generate the provably UNSAT 2-Coloring CNF for triangle `K_3` (6 vars, 9 width-2 clauses)."""
+    """Generate the provably UNSAT 2-Coloring CNF for triangle `K_3` (6 vars, 12 width-2 clauses)."""
     # Variable (v, c) = 2*v + c + 1 for v in {0, 1, 2}, c in {0, 1}
     def vid(v: int, c: int) -> int:
         return 2 * v + c + 1

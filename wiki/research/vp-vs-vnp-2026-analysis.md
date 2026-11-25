@@ -25,20 +25,20 @@ Think of **P vs. NP** as a battle over **Boolean circuits** (wires carrying `0`/
 
 **VP vs. VNP** (posed by Leslie Valiant in 1979 — **"Valiant's Conjecture"**) is the **algebraic twin** of P vs. NP, where instead of Boolean bits we compute **multivariate polynomials** using **arithmetic circuits** (wires carrying numbers through only **`+` (addition)** and **`×` (multiplication)** gates):
 
-- **VP (Valiant's P):** Polynomials you can compute with a *small* (polynomial-size) network of `+` and `×` gates.
+- **VP (Valiant's P):** Families of polynomials $\{f_n\}$ of **polynomial degree** ($\deg(f_n) \le \mathrm{poly}(n)$) computable by a *polynomial-size* arithmetic circuit (DAG) of `+` and `×` gates.
   - **Star Example — The Determinant ($\det(X)$):** Given an $m \times m$ matrix $X$:
     $$\det(X) = \sum_{\sigma \in S_m} \mathrm{sgn}(\sigma) \prod_{i=1}^m X_{i, \sigma(i)}$$
-    Even though the sum has $m!$ terms, the alternating $\pm$ signs allow magical cancellation (Gaussian elimination!), so $\det(X)$ takes only $O(m^3)$ gates $\implies \det \in \mathbf{VP}$.
+    Even though the sum has $m!$ terms, alternating $\pm$ signs enable **division-free** polynomial-size arithmetic circuits via Berkowitz's (1984) or Mahajan–Vinay's (1997) branching-program / clow algorithms ($\implies \det \in \mathbf{VP}$; ordinary $O(m^3)$ Gaussian elimination uses divisions and pivot branching, which can be eliminated over infinite fields by Strassen 1973).
 - **VNP (Valiant's NP):** Polynomials written as an exponential sum over Boolean switches of a small polynomial—just like `#3-SAT` sums over all $2^n$ assignments!
   - **Star Example — The Permanent ($\mathrm{perm}(X)$):** Identical formula to the determinant, **except erase the minus signs**:
     $$\mathrm{perm}(X) = \sum_{\sigma \in S_m} \prod_{i=1}^m X_{i, \sigma(i)}$$
-    Without minus signs, Gaussian elimination collapses! Computing $\mathrm{perm}$ is $\mathbf{VNP}$-Complete (and $\mathbf{\#P}$-Complete in Boolean complexity, just like [CS-04: #3-SAT](../case-studies/cs04-sharp-3sat-tensors.md)!).
+    Without minus signs, algebraic cancellation collapses! Computing $\mathrm{perm}$ is $\mathbf{VNP}$-Complete (and $\mathbf{\#P}$-Complete in Boolean complexity, just like [CS-04: #3-SAT](../case-studies/cs04-sharp-3sat-tensors.md)!).
     *(Note: Over characteristic 2, $-1 = +1$, so $\det = \mathrm{perm}$; that is why Anthropic's theorem uses the **Hamiltonian Cycle polynomial `hc`** over every field and **`perm`** whenever $\text{char}(F) \neq 2$!)*
 
 ### Direct Mirror to Our Own Lab!
 Notice the exact parallel to [CS-02: 3-XOR-SAT](../case-studies/cs02-tractable-twins.md) vs. [CS-04: #3-SAT](../case-studies/cs04-sharp-3sat-tensors.md):
-- **Determinant ($\mathbf{VP}$) $\leftrightarrow$ 3-XOR-SAT ($\mathbf{P}$):** Algebraic symmetry / cancellation lets Gaussian elimination solve it in $O(n^3)$.
-- **Permanent ($\mathbf{VNP}$) $\leftrightarrow$ #3-SAT ($\mathbf{\#P}$-Complete):** Removing cancellation breaks row reduction and explodes combinatorially!
+- **Determinant ($\mathbf{VP}$) $\leftrightarrow$ 3-XOR-SAT ($\mathbf{P}$):** Algebraic symmetry / cancellation lets polynomial-size circuits (Berkowitz/Mahajan–Vinay) or Gaussian elimination solve it efficiently.
+- **Permanent ($\mathbf{VNP}$) $\leftrightarrow$ #3-SAT ($\mathbf{\#P}$-Complete):** Removing cancellation breaks algebraic compression and explodes combinatorially!
 
 ---
 
@@ -59,8 +59,8 @@ Notice the exact parallel to [CS-02: 3-XOR-SAT](../case-studies/cs02-tractable-t
 
 1. **Does $\mathbf{VP} \neq \mathbf{VNP}$ prove $\mathbf{P} \neq \mathbf{NP}$?**
    **No.** Both Anthropic's README and complexity theorists (e.g., Lance Fortnow) emphasize that **P vs. NP remains completely open**. Arithmetic circuits are strictly more restricted than general Boolean Turing machines/circuits (they cannot inspect individual bits or perform arbitrary branching).
-2. **Correction to a Common Reddit Misstatement:**
-   Some comments in `r/technology` claimed *"$\mathbf{VP} = \mathbf{VNP} \implies \mathbf{P} = \mathbf{NP}$"*. Actually, the classical formal implication (Bürgisser's Theorem, in the non-uniform setting under GRH) runs the other way: **if $\mathbf{P}/\text{poly} = \mathbf{NP}/\text{poly}$ (a consequence of $\mathbf{P} = \mathbf{NP}$), then $\mathbf{VP} = \mathbf{VNP}$**. Equivalently, **$\mathbf{VP} \neq \mathbf{VNP}$ is a necessary *prerequisite / warm-up barrier* on the road to proving $\mathbf{P} \neq \mathbf{NP}$!**
+2. **Exact Direction of Bürgisser's Theorem (2000, TCS 235:71–88):**
+   In the non-uniform setting under the Generalized Riemann Hypothesis (GRH), Bürgisser proved that **$\mathbf{VP}_{\mathbb{C}} = \mathbf{VNP}_{\mathbb{C}} \implies \mathbf{PH}/\mathrm{poly} = \mathbf{P}/\mathrm{poly}$** (in particular $\mathbf{NP} \subseteq \mathbf{P}/\mathrm{poly}$, which is implied by $\mathbf{P} = \mathbf{NP}$). Taking the contrapositive: **$\mathbf{NP} \not\subseteq \mathbf{P}/\mathrm{poly} \implies \mathbf{VP}_{\mathbb{C}} \neq \mathbf{VNP}_{\mathbb{C}}$**, so $\mathbf{VP} \neq \mathbf{VNP}$ is a **necessary prerequisite** for proving $\mathbf{NP} \not\subseteq \mathbf{P}/\mathrm{poly}$, *not* a sufficient condition!
 3. **Why This Is Still a Seismic Theoretical Milestone (If Verified):**
    - For **47 years (1979–2026)**, proving unrestricted super-polynomial lower bounds against general arithmetic circuits defeated every human technique (including Geometric Complexity Theory / GCT).
    - If human mathematicians verify that `Statement.lean` matches standard definitions of `VP`, `VNP`, and `VPBar`, it means we have finally breached the **algebraic lower-bound barrier**—offering new mathematical machinery (the paper's *"flat vs. contracting"* case split) that researchers will immediately study for Boolean complexity!

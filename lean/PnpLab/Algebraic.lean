@@ -214,9 +214,9 @@ def evalDAG {n : Nat} (env : Fin n → Int) : {r : Nat} → ArithDAG n r → Fin
     else
       evalDAGGate env (evalDAG env p) g
 
-/-- Constructive `VP` fan-out reuse witness: computes `x^(2^k)` in only `k + 1`
-    registers (`k` squaring multiplications), whereas any fan-out-1 formula tree
-    (`ArithCircuit`) requires `2^k` leaves! -/
+/-- Constructive `ArithDAG` fan-out reuse witness: computes `x^(2^k)` in only `k + 1`
+    registers (`k` squaring multiplications). Informally, any fan-out-1 formal polynomial
+    tree requires `2^k` leaves to reach degree `2^k` (that lower bound is not formalized here). -/
 def repeatedSquaringDAG : (k : Nat) → ArithDAG 1 (k + 1)
   | 0 => .step .nil (.var ⟨0, by omega⟩)
   | k + 1 =>
@@ -235,8 +235,8 @@ private theorem int_pow_add (x : Int) (m n : Nat) : x ^ (m + n) = x ^ m * x ^ n 
   | succ n ih =>
     rw [Nat.add_succ, Int.pow_succ, Int.pow_succ, ih, Int.mul_assoc]
 
-/-- Constructive exponential compression witness for DAG fan-out reuse:
-    `repeatedSquaringDAG k` has `k + 1` gates and computes `x^(2^k)` exactly for all `x : Int`. -/
+/-- Constructive correctness of `repeatedSquaringDAG k`: using `k + 1` registers,
+    the top register evaluates to `x^(2^k)` for all `x : Int`. -/
 theorem evalDAG_repeatedSquaring (k : Nat) (x : Int) :
     evalDAG (fun _ => x) (repeatedSquaringDAG k) ⟨k, Nat.lt_succ_self k⟩ = x ^ (2 ^ k) := by
   induction k with
@@ -249,7 +249,7 @@ theorem evalDAG_repeatedSquaring (k : Nat) (x : Int) :
     simp only [evalDAGGate, ih]
     rw [Nat.pow_succ, Nat.mul_two, int_pow_add]
 
-/-! ### Strassen's 1969 Tensor-Rank-7 Bilinear Scheme (`ω ≤ log₂ 7 < 3`) -/
+/-! ### Strassen's 1969 7-Product Bilinear Scheme -/
 
 /-- A 2×2 integer matrix. -/
 structure Mat2 where
@@ -266,7 +266,7 @@ def mul2Naive (A B : Mat2) : Mat2 :=
     a21 := A.a21 * B.a11 + A.a22 * B.a21
     a22 := A.a21 * B.a12 + A.a22 * B.a22 }
 
-/-- Strassen's 1969 7-product bilinear scheme (tensor rank 7 for `<2, 2, 2>`). -/
+/-- Strassen's 1969 7-product bilinear scheme for 2×2 integer matrices. -/
 def mul2Strassen (A B : Mat2) : Mat2 :=
   let m1 := (A.a11 + A.a22) * (B.a11 + B.a22)
   let m2 := (A.a21 + A.a22) * B.a11
@@ -280,8 +280,10 @@ def mul2Strassen (A B : Mat2) : Mat2 :=
     a21 := m2 + m4
     a22 := m1 - m2 + m3 + m6 }
 
-/-- Constructive correctness of Strassen's 7-product matrix multiplication for ALL `Int` matrices.
-    Establishes tensor rank `R(<2,2,2>) ≤ 7` (hence `ω ≤ log₂ 7 ≈ 2.8074`) with zero axioms. -/
+/-- Constructive functional correctness of Strassen's 7-product 2×2 scheme for ALL `Int` matrices
+    (depends only on standard Lean axioms `[propext, Quot.sound]`, zero custom axioms / zero
+    `Classical.choice`). Note: proves algebraic equality `mul2Strassen A B = mul2Naive A B`
+    directly; tensor rank and asymptotic `ω` are not defined in this module. -/
 theorem strassen_2x2_correct (A B : Mat2) :
     mul2Strassen A B = mul2Naive A B := by
   cases A with
@@ -295,9 +297,9 @@ theorem strassen_2x2_correct (A B : Mat2) :
       · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]; omega
       · simp only [Int.add_mul, Int.sub_mul, Int.mul_add, Int.mul_sub]; omega
 
-/-- Exact integer-cleared identity checking OpenAI's Nov 24, 2026 rectangular exponent formula
-    `ω(x, y, z) = x + y + ((x+y)z - xy)^2 / (4xyz)` at the square point `(1, 1, 1) ↦ 9/4`
-    and its free-regime dual boundary `2z ≤ 1` (`α = 1/2`). -/
+/-- Trivial integer-cleared arithmetic sanity check for the square evaluation `(1, 1, 1) ↦ 9/4`
+    of OpenAI's claimed rectangular formula (`4*(1+1) + (2-1)^2 = 9`) and simplification
+    `(1+1)*z ≤ 1*1 ↔ 2*z ≤ 1`. Does NOT formalize matrix multiplication complexity. -/
 theorem omega_formula_square_check :
     4 * (1 + 1) + ((1 + 1) * 1 - 1 * 1) ^ 2 = 9 ∧
     ∀ z : Int, ((1 + 1) * z ≤ 1 * 1 ↔ 2 * z ≤ 1) := by
