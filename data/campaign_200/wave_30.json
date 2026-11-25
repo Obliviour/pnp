@@ -1,0 +1,366 @@
+{
+  "wave": "wave_30",
+  "campaign": "campaign_200",
+  "arc": "Arc E \u2014 Lean 4.14.0 Formal Verification Sprint #4 (GRAND FINALE)",
+  "title": "Constructive Lean 4.14.0 Formal Verification Sprint #4 \u2014 Grand Finale (Schonhage <4,1,4>(+)<1,9,1> Border-17, UT5 Rank-32, Perm_3 16-Cube Waring & 5-Mul 2x2 Squaring, Winograd C_3/C_4, Universal Skew_n Char-2 Trace Evenness, LLL Unimodularity & Blelloch Carry, BLR & Bent_4 120/256, QBF2 & MaxSAT Core UB, BGS Pigeonhole & Max-Cut >= |E|/2, 16D Sedenion Zero-Divisor, Tseitin(K_4) & Bit-PHP(2) UNSAT)",
+  "hypothesis_range": "H-313..H-322",
+  "generated_at_utc": "2026-11-25T18:43:22Z",
+  "total_elapsed_s": 55.745,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "lean_file": "lean/PnpLab/Campaign2Part4.lean",
+  "lean_file_sha256": "30136e5938518742b31101dc1455aed4dc196d04eb334decacffba657ffcca68",
+  "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+  "full_compile_elapsed_s": 28.486,
+  "full_compile_zero_warnings": true,
+  "tcb_scan_errors": [],
+  "exported_theorems_count": 20,
+  "exported_theorems": [
+    "PnpLab.schonhage_414_191_border17_exact",
+    "PnpLab.ut5_fast32_correct",
+    "PnpLab.perm3_waring16_exact",
+    "PnpLab.mat2_sq_fast5_correct",
+    "PnpLab.winograd_c3_rank4_exact",
+    "PnpLab.winograd_c4_rank5_exact",
+    "PnpLab.skew_n_trace_even",
+    "PnpLab.lll_ops_preserve_unimodular",
+    "PnpLab.blelloch_carry_assoc",
+    "PnpLab.blr_linearity_complete",
+    "PnpLab.bent4_blr_reject_eq_120",
+    "PnpLab.qbf2_counterexample_sound",
+    "PnpLab.qbf2_strategy_sound",
+    "PnpLab.maxsat_unsat_core_ub",
+    "PnpLab.bgs_unqueried_witness_exists",
+    "PnpLab.sumCuts_double_eq",
+    "PnpLab.exists_cut_ge_half_edges",
+    "PnpLab.sedenion_zero_divisor",
+    "PnpLab.tseitin_k4_unsat",
+    "PnpLab.bit_php2_unsat"
+  ],
+  "axiom_audit": {
+    "audit_elapsed_s": 26.651,
+    "audited_count": 20,
+    "expected_count": 20,
+    "missing_theorems": [],
+    "disallowed_axioms": {},
+    "zero_classical_choice": true,
+    "all_purely_constructive": true,
+    "axioms_by_theorem": {
+      "PnpLab.schonhage_414_191_border17_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.ut5_fast32_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.perm3_waring16_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.mat2_sq_fast5_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.winograd_c3_rank4_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.winograd_c4_rank5_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.skew_n_trace_even": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.lll_ops_preserve_unimodular": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.blelloch_carry_assoc": [],
+      "PnpLab.blr_linearity_complete": [
+        "propext"
+      ],
+      "PnpLab.bent4_blr_reject_eq_120": [],
+      "PnpLab.qbf2_counterexample_sound": [],
+      "PnpLab.qbf2_strategy_sound": [],
+      "PnpLab.maxsat_unsat_core_ub": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.bgs_unqueried_witness_exists": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sumCuts_double_eq": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.exists_cut_ge_half_edges": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sedenion_zero_divisor": [],
+      "PnpLab.tseitin_k4_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.bit_php2_unsat": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "all_theorems_constructive_zero_choice": true,
+  "all_python_lean_cross_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-313",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 26 H-278 Schonhage <4,1,4> (+) <1,9,1> Exact Unit-{-1,0,+1} Border-17 Witness (tau = 2.5480)",
+      "hypothesis": "Encode Wave 26 (H-278)'s exact unit-`{-1, 0, +1}` Schonhage rank-17 Laurent border witness for `<4, 1, 4> (+) <1, 9, 1>` (`17 < 25`, saving 8 muls, `tau = 2.5480`) and prove constructively for ALL integer inputs that every `eps^{-2}` & `eps^{-1}` pole vanishes identically and every `eps^0` output matches `<4, 1, 4> (+) <1, 9, 1>` identically.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.schonhage_414_191_border17_exact": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "border_rank": 17,
+        "exact_summand_sum": 25,
+        "savings": 8,
+        "output_entries_certified": 17,
+        "tau_exact": 2.547993,
+        "all_negative_eps_poles_zero": true,
+        "exact_source_match_with_wave26": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.schonhage_414_191_border17_exact` universally certifies Wave 26 (H-278)'s exact unit-`{-1, 0, +1}` border-rank-17 witness for `<4, 1, 4> (+) <1, 9, 1>` (saving 8 muls vs 25, `tau = 2.5480`) with zero floats and every negative-`eps` pole vanishing identically."
+    },
+    {
+      "id": "H-314",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 26 H-273 Exact Unit-{-1,0,+1} Rank-32 UT5 x UT5 Scheme (nnz = 161)",
+      "hypothesis": "Define `structure UT5` (15 integer entries), encode our Wave 26 (H-273) newly discovered unit-`{-1, 0, +1}` rank-32 `UT5 x UT5` algorithm (`nnz = 161`, saving 3 muls over schoolbook 35), and prove constructively `\u2200 A B : UT5, ut5Fast32 A B = ut5Naive A B`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.ut5_fast32_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "rank": 32,
+        "schoolbook_muls": 35,
+        "savings_vs_schoolbook": 3,
+        "nnz": 161,
+        "products_matched": 32,
+        "outputs_matched": 15,
+        "exact_source_match_with_wave26": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.ut5_fast32_correct` universally certifies our Wave 26 (H-273) unit-`{-1, 0, +1}` rank-32 `UT5 x UT5` algorithm (`nnz = 161`, 35 -> 32 muls) across all integer upper-triangular matrices."
+    },
+    {
+      "id": "H-315",
+      "title": "Constructive Lean 4.14.0 Proofs of Wave 26 H-277 Perm_3 16-Cube Waring Identity & 5-Mul 2x2 Matrix Squaring",
+      "hypothesis": "Prove constructively over ALL integer matrices: (1) `perm3Waring16 X = 96 * perm3Mat X` (16 literal `{\u00b11}` cubes), and (2) `mat2SqFast5 A = mul2Naive A A` (5 multiplications vs 7 Strassen and 8 schoolbook).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.perm3_waring16_exact": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.mat2_sq_fast5_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "waring_num_cubes": 16,
+        "waring_scale": 96,
+        "mat2_sq_muls": 5,
+        "mat2_sq_savings_vs_strassen": 2,
+        "exact_source_match_with_wave26": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.perm3_waring16_exact` (16 literal `{\u00b11}` cubes = `96 * Perm_3`) and `PnpLab.mat2_sq_fast5_correct` (5-mul `2x2` squaring) are universally certified over `Int` with zero `Classical.choice`."
+    },
+    {
+      "id": "H-316",
+      "title": "Constructive Lean 4.14.0 Proofs of Wave 26 H-281 Exact Winograd CRT Cyclic Convolutions C_3 (4 Muls) & C_4 (5 Muls)",
+      "hypothesis": "Formally certify exact integer-scaled Winograd CRT cyclic convolutions: `winogradC3Scaled a b = scaleVec3 3 (cyclicConv3 a b)` (4 muls vs 9) and `winogradC4Scaled a b = scaleVec4 4 (cyclicConv4 a b)` (5 muls vs 16).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.winograd_c3_rank4_exact": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.winograd_c4_rank5_exact": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "c3_rank": 4,
+        "c3_schoolbook": 9,
+        "c3_denom": 3,
+        "c4_rank": 5,
+        "c4_schoolbook": 16,
+        "c4_denom": 4,
+        "exact_source_match_with_wave26": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.winograd_c3_rank4_exact` (`4 < 9` muls, denom 3) and `PnpLab.winograd_c4_rank5_exact` (`5 < 16` muls, denom 4) universally certify Wave 26 (H-281)'s optimal `2n - d(n)` Winograd CRT schemes over `Int`."
+    },
+    {
+      "id": "H-317",
+      "title": "General \u2200 n : Nat Constructive Lean 4.14.0 Proof of Wave 26 H-274 Universal Skew_n Char-2 Trace Degeneracy",
+      "hypothesis": "Prove constructively by induction on `\u2200 n : Nat` that for ANY two skew-symmetric integer functions `A, B` (`A i j = - A j i`, `B i j = - B j i`, zero diagonals), `traceProd A B n % 2 = 0` \u2014 the universal mechanism forcing `rank_3(Skew_n x Skew_n) <= n^2 - 1` over `GF(2)` for ALL `n`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.skew_n_trace_even": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_n": true,
+        "python_n1_to_8_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.skew_n_trace_even` proves by general induction on `\u2200 n : Nat` that `Tr(AB) \u2261 0 (mod 2)` for all skew-symmetric matrices `A, B`, universally explaining Wave 26 (H-274)'s char-2 mode-3 flattening rank drop."
+    },
+    {
+      "id": "H-318",
+      "title": "Constructive Lean 4.14.0 Proofs of Wave 24 H-256 LLL Unimodularity Invariance & H-262 Blelloch Carry Associativity",
+      "hypothesis": "Prove constructively: (1) by general list induction over ANY `ops : List LllOp`, `det2Mat (applyLllOps ops mat2Id) = 1 \u2228 det2Mat (applyLllOps ops mat2Id) = -1`, and (2) `\u2200 a b c, carryOp a (carryOp b c) = carryOp (carryOp a b) c` with ZERO axioms.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.lll_ops_preserve_unimodular": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.blelloch_carry_assoc": []
+        },
+        "lll_50x_unimodular_verified": true,
+        "blelloch_carry_64_of_64_assoc": true,
+        "blelloch_zero_axioms": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.lll_ops_preserve_unimodular` certifies `det = \u00b11` for arbitrary LLL swap/shear sequences and `PnpLab.blelloch_carry_assoc` certifies Blelloch carry-lookahead associativity with ZERO axioms (`[]`)."
+    },
+    {
+      "id": "H-319",
+      "title": "Constructive Lean 4.14.0 Proofs of Wave 24 H-260 BLR Linearity Completeness & Bent_4 Exact 120/256 Rejection",
+      "hypothesis": "Prove constructively: (1) every linear `f : Nat -> Bool` passes BLR on all pairs `(x, y)` (`blr_linearity_complete`), and (2) `Bent_4` rejects EXACTLY `120` of `256` pairs (`15/32 = 1/2 - 1/32`, `bent4_blr_reject_eq_120`, ZERO axioms).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.blr_linearity_complete": [
+            "propext"
+          ],
+          "PnpLab.bent4_blr_reject_eq_120": []
+        },
+        "bent4_reject_count": 120,
+        "total_pairs": 256,
+        "exact_reject_fraction": "15/32",
+        "bent4_zero_axioms": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.blr_linearity_complete` proves universal BLR completeness and `PnpLab.bent4_blr_reject_eq_120` certifies exact `120/256 = 15/32` rejection for `Bent_4` with ZERO axioms (`[]`)."
+    },
+    {
+      "id": "H-320",
+      "title": "Constructive Lean 4.14.0 Proofs of Wave 27 H-289 QBF2 Certificate Soundness & H-290 MaxSAT UNSAT-Core Upper Bound",
+      "hypothesis": "Prove constructively: (1) `qbf2_counterexample_sound` & `qbf2_strategy_sound` for arbitrary `\u03c6 : \u03b1 -> \u03b2 -> Bool` (ZERO axioms), and (2) `maxsat_unsat_core_ub`: any soft CNF `S` containing an unsatisfiable core `core` satisfies `countSatClauses a S + 1 <= S.length` for EVERY assignment `a`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.qbf2_counterexample_sound": [],
+          "PnpLab.qbf2_strategy_sound": [],
+          "PnpLab.maxsat_unsat_core_ub": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "qbf2_zero_axioms": true,
+        "python_sanity_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.qbf2_counterexample_sound` (`[]`), `PnpLab.qbf2_strategy_sound` (`[]`), and `PnpLab.maxsat_unsat_core_ub` establish general constructive QBF2 certificate soundness and MaxSAT UNSAT-core upper bounds."
+    },
+    {
+      "id": "H-321",
+      "title": "Constructive Lean 4.14.0 Proofs of Wave 28 H-295 BGS Unqueried-Witness Pigeonhole & H-299 Max-Cut >= |E|/2 Averaging",
+      "hypothesis": "Prove constructively: (1) for ANY `N` and `Q : List Nat` with `Q.length < N`, `\u2203 w, w < N \u2227 w \u2209 Q` (`bgs_unqueried_witness_exists`), and (2) for ANY `n` and loopless edge list `E`, `2 * sumCuts E n = E.length * 2^n` (`sumCuts_double_eq`) and `\u2203 a, 2 * cutSize E a >= E.length` (`exists_cut_ge_half_edges`).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.bgs_unqueried_witness_exists": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.sumCuts_double_eq": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.exists_cut_ge_half_edges": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_N_n_and_E": true,
+        "python_sanity_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.bgs_unqueried_witness_exists`, `PnpLab.sumCuts_double_eq`, and `PnpLab.exists_cut_ge_half_edges` constructively formalize Baker-Gill-Solovay diagonalization pigeonhole and the universal `\u2200 n` Max-Cut `\u2265 |E|/2` averaging theorem with zero `Classical.choice`."
+    },
+    {
+      "id": "H-322",
+      "title": "Live Lean 4.14.0 Kernel Certifications: 16D Sedenion Zero-Divisor (H-280), Tseitin(K_4) UNSAT (32 Steps), & Bit-PHP(2) UNSAT (137 Steps)",
+      "hypothesis": "Certify live in the Lean 4.14.0 kernel: (1) 16D Cayley-Dickson Sedenion zero-divisor `(e_3 + e_10) * (e_6 - e_15) = 0` with ZERO axioms, (2) `Tseitin(K_4)` UNSAT (6 vars, 16 clauses, 32 trimmed `c_cdcl` steps), and (3) `Bit-PHP(2)` UNSAT (10 vars, 40 clauses, 137 trimmed `c_cdcl` steps) via `checkRevTrace_sound` + `by decide`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.sedenion_zero_divisor": [],
+          "PnpLab.tseitin_k4_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.bit_php2_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "sedenion_dim": 16,
+        "sedenion_zero_divisor_verified": true,
+        "tseitin_k4": {
+          "n_vars": 6,
+          "n_clauses": 16,
+          "raw_steps": 32,
+          "trimmed_steps": 32,
+          "exact_source_match": true
+        },
+        "bit_php2": {
+          "n_vars": 10,
+          "n_clauses": 40,
+          "raw_steps": 137,
+          "trimmed_steps": 137,
+          "chunks": 6,
+          "exact_source_match": true
+        },
+        "sedenion_zero_axioms": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.sedenion_zero_divisor` (`[]`), `PnpLab.tseitin_k4_unsat` (32 steps), and `PnpLab.bit_php2_unsat` (137 steps across 6 chunks) are all live kernel-certified in Lean 4.14.0 with ZERO `Classical.choice`!"
+    }
+  ]
+}

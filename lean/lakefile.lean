@@ -23,5 +23,7 @@ lean_lib «PnpLab» where
     `PnpLab.CampaignTheorems,
     `PnpLab.Campaign2Part1,
     `PnpLab.Campaign2Part2,
+    `PnpLab.Campaign2Part3,
+    `PnpLab.Campaign2Part4,
     `PnpLab.Audit
   ]

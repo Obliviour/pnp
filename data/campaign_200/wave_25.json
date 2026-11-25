@@ -1,0 +1,379 @@
+{
+  "wave": "wave_25",
+  "campaign": "campaign_200",
+  "arc": "Arc E \u2014 Lean 4.14.0 Formal Verification Sprint #3",
+  "title": "Constructive Lean 4.14.0 Formal Verification Sprint #3 (Grenet 7x7 Perm_3, UT4 Rank-19, Zero-Float Laurent Border Rank W_3 / Bini / Schonhage, Sym2 Rank-5 & Complex <2,2,2>_C F_5 Rank-14, Fischer Waring & Glynn Perm_3, MAJ_5 9-Gate B_2, DRAT RUP+RAT, VeriPB Saturation/Division & I_n, LFKN Sum-Check & NP Search-to-Decision)",
+  "hypothesis_range": "H-263..H-272",
+  "generated_at_utc": "2026-11-25T18:05:46Z",
+  "total_elapsed_s": 71.703,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "lean_file": "lean/PnpLab/Campaign2Part3.lean",
+  "lean_file_sha256": "27dccf24f5f62cf6d75e3d66ed01240f62861d5d4a4b990cdefc6c4d84a23669",
+  "lean_version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+  "full_compile_elapsed_s": 34.198,
+  "full_compile_zero_warnings": true,
+  "tcb_scan_errors": [],
+  "exported_theorems_count": 19,
+  "exported_theorems": [
+    "PnpLab.perm2_as_det2_correct",
+    "PnpLab.grenet7_perm3_correct",
+    "PnpLab.ut4_fast19_correct",
+    "PnpLab.w3_border_rank2_exact",
+    "PnpLab.bini_border_rank5_exact",
+    "PnpLab.schonhage_213_121_border7_exact",
+    "PnpLab.sym2_fast5_scaled_correct",
+    "PnpLab.complex2x2_f5_rank14_correct",
+    "PnpLab.fischer_waring3_exact",
+    "PnpLab.glynn_perm3_exact",
+    "PnpLab.maj5_b2_9gate_correct",
+    "PnpLab.rup_preserves_sat",
+    "PnpLab.rup_refutation_preserves_sat",
+    "PnpLab.rat_preserves_sat",
+    "PnpLab.veripb_sat_sound",
+    "PnpLab.veripb_div_sound",
+    "PnpLab.induction_pc_unsat",
+    "PnpLab.sumcheck_round_complete",
+    "PnpLab.np_search_to_decision_step"
+  ],
+  "axiom_audit": {
+    "audit_elapsed_s": 36.915,
+    "audited_count": 19,
+    "expected_count": 19,
+    "missing_theorems": [],
+    "disallowed_axioms": {},
+    "zero_classical_choice": true,
+    "all_purely_constructive": true,
+    "axioms_by_theorem": {
+      "PnpLab.perm2_as_det2_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.grenet7_perm3_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.ut4_fast19_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.w3_border_rank2_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.bini_border_rank5_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.schonhage_213_121_border7_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sym2_fast5_scaled_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.complex2x2_f5_rank14_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.fischer_waring3_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.glynn_perm3_exact": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.maj5_b2_9gate_correct": [],
+      "PnpLab.rup_preserves_sat": [
+        "propext"
+      ],
+      "PnpLab.rup_refutation_preserves_sat": [
+        "propext"
+      ],
+      "PnpLab.rat_preserves_sat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.veripb_sat_sound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.veripb_div_sound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.induction_pc_unsat": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.sumcheck_round_complete": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PnpLab.np_search_to_decision_step": [
+        "propext"
+      ]
+    }
+  },
+  "all_theorems_constructive_zero_choice": true,
+  "all_python_lean_cross_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-263",
+      "title": "Constructive Lean 4.14.0 Proof of Grenet's Exact 7x7 Determinantal Reduction Perm_3(X) = Det_7(M(X)) & dc(Perm_2) = 2 (Wave 23 H-246)",
+      "hypothesis": "Encode Grenet's exact `{0, 1, x_ij}` 7x7 division-free subset-DAG matrix from Wave 23 (18 nonzeros, 12 variable entries, 6 constant `1` self-loops, zero minus signs) and general recursive Laplace expansion, and prove constructively `\u2200 X : Mat3, det7Grenet X = perm3Naive X` plus `\u2200 X : Mat2, det2Mat (perm2AsDet2 X) = perm2Naive X`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.perm2_as_det2_correct": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.grenet7_perm3_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "matrix_dim": 7,
+        "nonzero_entries": 18,
+        "variable_entries": 12,
+        "constant_1_self_loops": 6,
+        "zero_minus_signs": true,
+        "exact_source_match_with_wave23": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.grenet7_perm3_correct` and `PnpLab.perm2_as_det2_correct` universally certify Grenet's 7x7 `{0,1,x_ij}` (18 nonzeros, zero minus signs) Laplace determinant reduction `det_7(M(X)) = Perm_3(X)` and `dc(Perm_2) <= 2` over all integer matrices; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-264",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 21 H-225 Exact Unit-{-1,0,+1} Rank-19 UT4 x UT4 Scheme (nnz = 72)",
+      "hypothesis": "Define `structure UT4` (10 integer entries), encode our Wave 21 (H-225) exact unit-`{-1, 0, +1}` rank-19 Strassen-embedded `UT4 x UT4` scheme (`nnz = 72`, beating schoolbook 20 and proven tight across all fields), and prove constructively `\u2200 A B : UT4, ut4Fast19 A B = ut4Naive A B`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.ut4_fast19_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "schoolbook_muls": 20,
+        "rank": 19,
+        "nnz": 72,
+        "products_matched": 19,
+        "outputs_matched": 10,
+        "exact_source_match_with_wave21": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.ut4_fast19_correct` universally certifies our Wave 21 (H-225) optimal rank-19 unit-`{-1, 0, +1}` `UT4 x UT4` scheme (`nnz = 72`, 20 -> 19 muls) over all integer upper-triangular matrices; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-265",
+      "title": "Constructive Zero-Float Laurent Border-Rank Certificates Over Int for W_3 (Rank 2 < 3) & Bini 2x2 Corner (Rank 5 < 6) (Wave 21 H-226)",
+      "hypothesis": "Define exact integer Laurent polynomials `structure Laurent` over `Z[eps, eps^{-1}]` (zero floats, zero division), encode both Wave 21 (H-226) unit-`{-1, 0, +1}` border witnesses (`W_3` rank 2 and Bini's `2x2` `a12 = 0` corner rank 5), and prove constructively for ALL integer inputs that every negative `eps`-power vanishes identically and every `eps^0` coefficient matches the target tensor.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.w3_border_rank2_exact": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.bini_border_rank5_exact": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "w3_border_rank": 2,
+        "w3_exact_rank": 3,
+        "bini_border_rank": 5,
+        "bini_exact_rank": 6,
+        "all_negative_eps_poles_zero": true,
+        "exact_source_match_with_wave21": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.w3_border_rank2_exact` and `PnpLab.bini_border_rank5_exact` constructively certify zero-float exact integer Laurent border rank (`2 < 3` on `W_3` and `5 < 6` on Bini's `2x2` corner) with every `eps^{-2}, eps^{-1}` pole vanishing identically; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-266",
+      "title": "Constructive Lean 4.14.0 Proof of Schonhage Strict Border Sub-Additivity <2,1,3> (+) <1,2,1> at Rank 7 < 8 (Wave 21 H-227)",
+      "hypothesis": "Encode our Wave 21 (H-227) unit-`{-1, 0, +1}` Schonhage rank-7 Laurent border witness for `<2, 1, 3> (+) <1, 2, 1>`, and prove constructively for ALL integer inputs that every `eps^{-2}` and `eps^{-1}` pole vanishes identically and every `eps^0` output equals `<2, 1, 3> (+) <1, 2, 1>` identically.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.schonhage_213_121_border7_exact": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "summand_border_rank_sum": 8,
+        "direct_sum_border_rank": 7,
+        "strict_subadditivity_gap": 1,
+        "max_pole_order": 2,
+        "exact_source_match_with_wave21": true,
+        "python_exact_Z_trials_passed": 50,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.schonhage_213_121_border7_exact` universally certifies Schonhage's strict border-rank sub-additivity `<2, 1, 3> (+) <1, 2, 1>` at border rank `7 < 8` over `Int` with zero floats and both `eps^{-2}` & `eps^{-1}` poles vanishing identically; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-267",
+      "title": "Constructive Lean 4.14.0 Proof of Cross-Field Separations: Sym2 Rank 5 (2*T) & Complex <2,2,2>_C Over F_5 Rank 14 (Wave 21 H-228 & H-229)",
+      "hypothesis": "Prove constructively: (1) `\u2200 S T : Sym2, sym2Fast5Scaled S T = mat2Scale 2 (sym2Naive S T)` certifying `R_Q(Sym2) <= 5 < 6 = R_{F_2}`, and (2) `\u2200 A B : CMat2, cMat2Mod5 (complex2x2F5Rank14 A B) = cMat2Mod5 (cMat2Naive A B)` certifying Wave 21 (H-229)'s 14-multiplication `Strassen (+) Strassen` splitting over `F_5` (using `2^2 = -1 mod 5`, compressing `21 -> 14`).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.sym2_fast5_scaled_correct": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.complex2x2_f5_rank14_correct": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "sym2_fast5": {
+          "rank": 5,
+          "w_denominator": 2,
+          "exact_source_match_with_wave21": true,
+          "python_exact_Z_trials_passed": 50
+        },
+        "complex2x2_f5_rank14": {
+          "rank": 14,
+          "modulus": 5,
+          "products_matched": 14,
+          "outputs_matched": 8,
+          "exact_source_match_with_wave21": true,
+          "python_mod5_trials_passed": 50
+        },
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: Both `PnpLab.sym2_fast5_scaled_correct` (rank 5 scaled by 2 vs `R_{F_2}=6`) and `PnpLab.complex2x2_f5_rank14_correct` (exact 14-mul `F_5` splitting vs 21 over `F_2, F_3, Z`) are universally certified over all integer inputs; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-268",
+      "title": "Constructive Lean 4.14.0 Proof of Fischer 4-Cube Waring Rank (24 xyz) & Glynn 4-Term Depth-3 Perm_3 (Wave 23 H-245)",
+      "hypothesis": "Prove constructively over ALL integers: (1) Fischer's minimal 4-cube Waring identity `(x+y+z)^3 - (x+y-z)^3 - (x-y+z)^3 - (-x+y+z)^3 = 24*x*y*z`, and (2) Glynn's 4-term depth-3 `Sigma-Pi-Sigma` identity `glynnPerm3Scaled X = 4 * perm3Naive X`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.fischer_waring3_exact": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.glynn_perm3_exact": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "fischer_waring_terms": 4,
+        "glynn_depth3_terms": 4,
+        "naive_3_factorial": 6,
+        "python_50x_exact_Z_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.fischer_waring3_exact` and `PnpLab.glynn_perm3_exact` universally certify both algebraic depth-3 identities over `Int`; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-269",
+      "title": "Constructive Lean 4.14.0 Proof of Wave 23 H-252 Explicit 9-Gate B_2 Circuit for MAJ_5 (6 XOR + 2 OR + 1 AND)",
+      "hypothesis": "Encode our Wave 23 (H-252) explicit 9-gate full-basis `B_2` circuit for `MAJ_5` (beating the exact monotone / `U_2` minimum of 10 gates) and prove constructively `\u2200 x1 x2 x3 x4 x5 : Bool, maj5B2Circuit x1 x2 x3 x4 x5 = maj5Spec x1 x2 x3 x4 x5` with ZERO axioms.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.maj5_b2_9gate_correct": []
+        },
+        "L_B2_exact": 9,
+        "L_mon_exact": 10,
+        "gate_count": 9,
+        "op_counts": {
+          "XOR": 6,
+          "OR": 2,
+          "AND": 1
+        },
+        "exact_source_match_with_wave23": true,
+        "exhaustive_32_of_32_verified": true,
+        "zero_axioms": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.maj5_b2_9gate_correct` exhaustively certifies our Wave 23 (H-252) 9-gate `B_2` circuit (6 XOR + 2 OR + 1 AND) for `MAJ_5` across all 32 Boolean inputs with ZERO axioms (`[]`)!"
+    },
+    {
+      "id": "H-270",
+      "title": "General Constructive Lean 4.14.0 Soundness of DRAT (RUP + RAT) Proof Systems (Wave 22 H-235/H-236)",
+      "hypothesis": "Formalize `IsImpliedByCNF`, `IsRUPByRefutation`, and `IsRAT` for arbitrary `n`-variable CNFs and prove constructively `rup_preserves_sat`, `rup_refutation_preserves_sat`, and `rat_preserves_sat` via explicit single-variable witness flip `updateAssign a l.1 l.2` with ZERO `Classical.choice`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.rup_preserves_sat": [
+            "propext"
+          ],
+          "PnpLab.rup_refutation_preserves_sat": [
+            "propext"
+          ],
+          "PnpLab.rat_preserves_sat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_cnf_and_clause": true,
+        "constructive_single_var_flip_witness": true,
+        "python_sanity_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.rup_preserves_sat` (`[propext]`), `PnpLab.rup_refutation_preserves_sat` (`[propext]`), and `PnpLab.rat_preserves_sat` (`[propext, Quot.sound]`) establish general constructive soundness of DRAT (`RUP` + `RAT`) clause addition over arbitrary CNFs with zero `Classical.choice`."
+    },
+    {
+      "id": "H-271",
+      "title": "General Constructive Lean 4.14.0 Soundness of VeriPB Saturation/Division & Universal Induction I_n Refutation (Wave 22 H-233/H-234)",
+      "hypothesis": "Define 0-1 pseudo-Boolean linear inequalities `evalPB` and prove constructively: (1) `veripb_sat_sound` (clamping `c_i -> min c_i b`), (2) `veripb_div_sound` (ceiling division by any `d > 0`), and (3) `induction_pc_unsat` for ALL `n : Nat` (no `x : Nat -> Int` satisfies `x 0 = 1`, `\u2200 i < n, x i * (1 - x (i + 1)) = 0`, `x n = 0`).",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.veripb_sat_sound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.veripb_div_sound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.induction_pc_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "universally_quantified_pb_and_n": true,
+        "python_sanity_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.veripb_sat_sound`, `PnpLab.veripb_div_sound`, and `PnpLab.induction_pc_unsat` constructively certify VeriPB 0-1 saturation, ceiling division, and universal `\u2200 n` Polynomial Calculus refutation of Induction `I_n`; axioms strictly `[propext, Quot.sound]`."
+    },
+    {
+      "id": "H-272",
+      "title": "General Constructive Lean 4.14.0 Soundness of LFKN Sum-Check Round Completeness & NP Search-to-Decision Self-Reducibility",
+      "hypothesis": "Define canonical `2^n`-term Boolean hypercube sum `hypercubeSum f n` and prove constructively: (1) `sumcheck_round_complete` for ALL `f` and ALL `n : Nat` (`hypercubeSum (fun a => f (updateBit a n false)) n + hypercubeSum (fun a => f (updateBit a n true)) n = hypercubeSum f (n + 1)`), and (2) `np_search_to_decision_step` for ANY CNF `F` and ANY variable `v : Fin n`.",
+      "status": "confirmed",
+      "metrics": {
+        "theorems": {
+          "PnpLab.sumcheck_round_complete": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.np_search_to_decision_step": [
+            "propext"
+          ]
+        },
+        "universally_quantified_n_and_cnf": true,
+        "python_sanity_verified": true,
+        "zero_classical_choice": true
+      },
+      "verdict_explanation": "CONFIRMED: `PnpLab.sumcheck_round_complete` (`[propext, Quot.sound]`) and `PnpLab.np_search_to_decision_step` (`[propext]`) constructively formalize LFKN Sum-Check round completeness over all `2^{n+1}` Boolean assignments and universal `NP` search-to-decision self-reducibility."
+    }
+  ]
+}

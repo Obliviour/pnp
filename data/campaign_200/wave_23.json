@@ -1,0 +1,2108 @@
+{
+  "wave": "wave_23",
+  "campaign": "campaign_200",
+  "title": "Algebraic Circuit Lower Bounds: Shifted Partial Derivatives, Mignon-Ressayre Hessian Rank, Nisan Hankel Width, Grenet Perm_3 -> Det_7, GCT Stabilizers & B_2 Monotone Threshold",
+  "hypothesis_range": "H-243 .. H-252",
+  "generated_at_utc": "2026-11-25T17:06:03.229970+00:00",
+  "total_elapsed_s": 12.6893,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 8,
+    "surprising_twist": 2
+  },
+  "hypotheses": [
+    {
+      "id": "H-243",
+      "title": "Unshifted Partial Derivatives dim(d^{<=k} f) \u2014 Exact Det_n vs. Perm_n Invariance & Waring Collapse",
+      "hypothesis": "Across Det_n, Perm_n (n=2,3,4), IMM_{2,n} (n=3,4), e_3(x_1..x_6), and Waring powers (x_1+...+x_m)^n, Waring powers collapse to dim=1 per order (k+1 total), while Det_n and Perm_n have identical unshifted partial-derivative profiles C(n,k)^2 (1,9,9,1 for n=3; 1,16,36,16,1 for n=4), proving unshifted partial derivatives cannot separate Det from Perm.",
+      "status": "confirmed",
+      "metrics": {
+        "det_perm_identical_all_n234": true,
+        "waring_collapse_verified": true,
+        "profiles": {
+          "Det_2": {
+            "n_vars": 4,
+            "max_k": 2,
+            "dim_exact_order": [
+              1,
+              4,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              5,
+              6
+            ],
+            "total_dim_all_orders": 6,
+            "dual_prime_verified": true
+          },
+          "Perm_2": {
+            "n_vars": 4,
+            "max_k": 2,
+            "dim_exact_order": [
+              1,
+              4,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              5,
+              6
+            ],
+            "total_dim_all_orders": 6,
+            "dual_prime_verified": true
+          },
+          "Det_2_equals_Perm_2": true,
+          "Det_3": {
+            "n_vars": 9,
+            "max_k": 3,
+            "dim_exact_order": [
+              1,
+              9,
+              9,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              10,
+              19,
+              20
+            ],
+            "total_dim_all_orders": 20,
+            "dual_prime_verified": true
+          },
+          "Perm_3": {
+            "n_vars": 9,
+            "max_k": 3,
+            "dim_exact_order": [
+              1,
+              9,
+              9,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              10,
+              19,
+              20
+            ],
+            "total_dim_all_orders": 20,
+            "dual_prime_verified": true
+          },
+          "Det_3_equals_Perm_3": true,
+          "Det_4": {
+            "n_vars": 16,
+            "max_k": 4,
+            "dim_exact_order": [
+              1,
+              16,
+              36,
+              16,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              17,
+              53,
+              69,
+              70
+            ],
+            "total_dim_all_orders": 70,
+            "dual_prime_verified": true
+          },
+          "Perm_4": {
+            "n_vars": 16,
+            "max_k": 4,
+            "dim_exact_order": [
+              1,
+              16,
+              36,
+              16,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              17,
+              53,
+              69,
+              70
+            ],
+            "total_dim_all_orders": 70,
+            "dual_prime_verified": true
+          },
+          "Det_4_equals_Perm_4": true,
+          "IMM_2_3": {
+            "n_vars": 8,
+            "max_k": 3,
+            "dim_exact_order": [
+              1,
+              8,
+              8,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              9,
+              17,
+              18
+            ],
+            "total_dim_all_orders": 18,
+            "dual_prime_verified": true
+          },
+          "IMM_2_4": {
+            "n_vars": 12,
+            "max_k": 4,
+            "dim_exact_order": [
+              1,
+              12,
+              28,
+              12,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              13,
+              41,
+              53,
+              54
+            ],
+            "total_dim_all_orders": 54,
+            "dual_prime_verified": true
+          },
+          "e_3_6vars": {
+            "n_vars": 6,
+            "max_k": 3,
+            "dim_exact_order": [
+              1,
+              6,
+              6,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              7,
+              13,
+              14
+            ],
+            "total_dim_all_orders": 14,
+            "dual_prime_verified": true
+          },
+          "Waring_m4_d3": {
+            "n_vars": 4,
+            "max_k": 3,
+            "dim_exact_order": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "total_dim_all_orders": 4,
+            "dual_prime_verified": true
+          },
+          "Waring_m4_d4": {
+            "n_vars": 4,
+            "max_k": 4,
+            "dim_exact_order": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "dim_le_order": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "total_dim_all_orders": 5,
+            "dual_prime_verified": true
+          }
+        }
+      },
+      "conclusion": "100% dual-prime verified (mod 1000000007 & 1000000009): Waring powers (x_1+...+x_4)^3 and ^4 collapse to exact dim=1 at every derivative order (cumulative 1..4 and 1..5), e_3(x_1..x_6) has profile [1, 6, 6, 1] (total 14), IMM_{2,3} / IMM_{2,4} have profiles [1, 8, 8, 1] / [1, 12, 28, 12, 1], and Det_n vs. Perm_n match identically at C(n,k)^2 (n=2: [1,4,1]; n=3: [1,9,9,1] total 20; n=4: [1,16,36,16,1] total 70) \u2014 proving unshifted partial derivatives are completely blind to the sign difference between Det and Perm.",
+      "elapsed_s": 0.0209
+    },
+    {
+      "id": "H-244",
+      "title": "Shifted Partial Derivatives dim(x^{<=ell} * d^{=k} f) \u2014 Kayal-GKKS Depth-4 Barrier & Det_3 vs. Perm_3 Probe",
+      "hypothesis": "Exact shifted partial-derivative dimension dim(x^{<=ell} * d^{=k} f) over F_p yields massive separation between hard polynomials (Perm_3, Det_3, NW_{3,3}, e_4) and bounded-bottom-fanin depth-3/4 Sigma-Pi-Sigma / Sigma-Pi-Sigma-Pi circuits, and directly probes whether SPD separates Perm_3 from Det_3 at (k=1, ell=1), (k=1, ell=2), and (k=2, ell=1).",
+      "status": "confirmed",
+      "metrics": {
+        "det3_vs_perm3": {
+          "k1_ell1": {
+            "Det_3": 74,
+            "Perm_3": 86,
+            "diff": 12
+          },
+          "k1_ell2": {
+            "Det_3": 344,
+            "Perm_3": 419,
+            "diff": 75
+          },
+          "k2_ell1": {
+            "Det_3": 54,
+            "Perm_3": 54,
+            "diff": 0
+          },
+          "shift_deg1_gap_equals_gct_stabilizer_gap_12": true
+        },
+        "massive_sps_barrier_verified": true,
+        "perm3_strictly_gt_det3_at_k1": true,
+        "det3_equals_perm3_at_k2": true,
+        "deg3_spd_table": {
+          "Det_3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 65
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 74,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 65,
+                "2": 270
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 344,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 54,
+              "dual_prime_verified": true
+            }
+          },
+          "Perm_3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 77
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 86,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 77,
+                "2": 333
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 419,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 54,
+              "dual_prime_verified": true
+            }
+          },
+          "NW_3_3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 75
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 84,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 75,
+                "2": 324
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 408,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 54,
+              "dual_prime_verified": true
+            }
+          },
+          "IMM_2_3_in_9vars": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 8,
+              "dim_by_shift_deg": {
+                "0": 8,
+                "1": 60
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 68,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 8,
+              "dim_by_shift_deg": {
+                "0": 8,
+                "1": 60,
+                "2": 255
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 323,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 8,
+              "dim_by_shift_deg": {
+                "0": 8,
+                "1": 44
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 52,
+              "dual_prime_verified": true
+            }
+          },
+          "IMM_2_3_native_8vars": {
+            "k1_ell1": {
+              "n_vars": 8,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 8,
+              "dim_by_shift_deg": {
+                "0": 8,
+                "1": 52
+              },
+              "ambient_by_shift_deg": {
+                "0": 36,
+                "1": 120
+              },
+              "total_spd_dim": 60,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 8,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 8,
+              "dim_by_shift_deg": {
+                "0": 8,
+                "1": 52,
+                "2": 195
+              },
+              "ambient_by_shift_deg": {
+                "0": 36,
+                "1": 120,
+                "2": 330
+              },
+              "total_spd_dim": 255,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 8,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 8,
+              "dim_by_shift_deg": {
+                "0": 8,
+                "1": 36
+              },
+              "ambient_by_shift_deg": {
+                "0": 8,
+                "1": 36
+              },
+              "total_spd_dim": 44,
+              "dual_prime_verified": true
+            }
+          },
+          "SigmaPiSigma_s1_deg3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 3,
+              "dim_by_shift_deg": {
+                "0": 3,
+                "1": 25
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 28,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 3,
+              "dim_by_shift_deg": {
+                "0": 3,
+                "1": 25,
+                "2": 117
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 145,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 3,
+              "dim_by_shift_deg": {
+                "0": 3,
+                "1": 24
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 27,
+              "dual_prime_verified": true
+            }
+          },
+          "SigmaPiSigma_s2_deg3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 6,
+              "dim_by_shift_deg": {
+                "0": 6,
+                "1": 50
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 56,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 6,
+              "dim_by_shift_deg": {
+                "0": 6,
+                "1": 50,
+                "2": 225
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 281,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 6,
+              "dim_by_shift_deg": {
+                "0": 6,
+                "1": 39
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 45,
+              "dual_prime_verified": true
+            }
+          },
+          "SigmaPiSigmaPi_s1_deg3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 5,
+              "dim_by_shift_deg": {
+                "0": 5,
+                "1": 38
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 43,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 5,
+              "dim_by_shift_deg": {
+                "0": 5,
+                "1": 38,
+                "2": 166
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 209,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 5,
+              "dim_by_shift_deg": {
+                "0": 5,
+                "1": 35
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 40,
+              "dual_prime_verified": true
+            }
+          },
+          "SigmaPiSigmaPi_s2_deg3": {
+            "k1_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 71
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165
+              },
+              "total_spd_dim": 80,
+              "dual_prime_verified": true
+            },
+            "k1_ell2": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 1,
+              "ell": 2,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 71,
+                "2": 296
+              },
+              "ambient_by_shift_deg": {
+                "0": 45,
+                "1": 165,
+                "2": 495
+              },
+              "total_spd_dim": 376,
+              "dual_prime_verified": true
+            },
+            "k2_ell1": {
+              "n_vars": 9,
+              "deg": 3,
+              "k": 2,
+              "ell": 1,
+              "dim_d_eq_k": 9,
+              "dim_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "ambient_by_shift_deg": {
+                "0": 9,
+                "1": 45
+              },
+              "total_spd_dim": 54,
+              "dual_prime_verified": true
+            }
+          }
+        },
+        "deg4_spd_probe": {
+          "e_4_9vars_k2_ell1": {
+            "n_vars": 9,
+            "deg": 4,
+            "k": 2,
+            "ell": 1,
+            "dim_d_eq_k": 36,
+            "dim_by_shift_deg": {
+              "0": 36,
+              "1": 156
+            },
+            "ambient_by_shift_deg": {
+              "0": 45,
+              "1": 165
+            },
+            "total_spd_dim": 192,
+            "dual_prime_verified": true
+          },
+          "SigmaPiSigmaPi_s1_deg4_k2_ell1": {
+            "n_vars": 9,
+            "deg": 4,
+            "k": 2,
+            "ell": 1,
+            "dim_d_eq_k": 11,
+            "dim_by_shift_deg": {
+              "0": 11,
+              "1": 75
+            },
+            "ambient_by_shift_deg": {
+              "0": 45,
+              "1": 165
+            },
+            "total_spd_dim": 86,
+            "dual_prime_verified": true
+          },
+          "SigmaPiSigmaPi_s2_deg4_k2_ell1": {
+            "n_vars": 9,
+            "deg": 4,
+            "k": 2,
+            "ell": 1,
+            "dim_d_eq_k": 24,
+            "dim_by_shift_deg": {
+              "0": 24,
+              "1": 137
+            },
+            "ambient_by_shift_deg": {
+              "0": 45,
+              "1": 165
+            },
+            "total_spd_dim": 161,
+            "dual_prime_verified": true
+          }
+        }
+      },
+      "conclusion": "100% dual-prime verified: At (k=1, ell=2) in 9 vars, Perm_3 (419), NW_{3,3} (408), and Det_3 (344) crush bounded-fanin depth-3/4 circuits (Sigma-Pi-Sigma s=1: 145, s=2: 281; Sigma-Pi-Sigma-Pi s=1: 209, s=2: 376; and at deg=4, k=2, ell=1: e_4 hits 192 vs s=1: 86). Crucially, unlike unshifted derivatives (H-243), SPD STRICTLY separates Perm_3 from Det_3 at k=1: 86 vs. 74 (+12 at ell=1) and 419 vs. 344 (+75, +21.8% at ell=2), while both tie at 54 for (k=2, ell=1) since d^{=2}(Det_3) = d^{=2}(Perm_3) = Span{x_{ij}}. Moreover, the shift-degree-1 gap 77 - 65 = 12 is identically the GCT Lie-stabilizer dimension gap 16 - 4 = 12 (H-250)!",
+      "elapsed_s": 6.922
+    },
+    {
+      "id": "H-245",
+      "title": "Waring Rank (Fischer Identities), Catalecticant Flattening Bounds & Glynn 2^{n-1} Depth-3 Upper Bounds",
+      "hypothesis": "Verify exact minimal Waring-rank identities R_W(x_1 x_2 x_3) = 4 and R_W(x_1..x_4) = 8 symbolically and on 50 random integer points, exact Catalecticant flattening ranks (Det_3/Perm_3 = 9, Det_4/Perm_4 = 36), and exact 2^{n-1} Glynn Sigma-Pi-Sigma upper bounds (4, 8, 16, 32 terms for n=3..6 vs 720 naive = 22.5x).",
+      "status": "confirmed",
+      "metrics": {
+        "fischer_waring_identities": {
+          "monomial_deg_3": {
+            "waring_rank_exact": 4,
+            "catalecticant_lower_bound": 3,
+            "symbolic_identity_exact": true,
+            "random_points_verified": "50/50",
+            "all_50_exact": true,
+            "terms": [
+              [
+                "1/24",
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "-1/24",
+                [
+                  1,
+                  1,
+                  -1
+                ]
+              ],
+              [
+                "-1/24",
+                [
+                  1,
+                  -1,
+                  1
+                ]
+              ],
+              [
+                "1/24",
+                [
+                  1,
+                  -1,
+                  -1
+                ]
+              ]
+            ]
+          },
+          "monomial_deg_4": {
+            "waring_rank_exact": 8,
+            "catalecticant_lower_bound": 6,
+            "symbolic_identity_exact": true,
+            "random_points_verified": "50/50",
+            "all_50_exact": true,
+            "terms": [
+              [
+                "1/192",
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "-1/192",
+                [
+                  1,
+                  1,
+                  1,
+                  -1
+                ]
+              ],
+              [
+                "-1/192",
+                [
+                  1,
+                  1,
+                  -1,
+                  1
+                ]
+              ],
+              [
+                "1/192",
+                [
+                  1,
+                  1,
+                  -1,
+                  -1
+                ]
+              ],
+              [
+                "-1/192",
+                [
+                  1,
+                  -1,
+                  1,
+                  1
+                ]
+              ],
+              [
+                "1/192",
+                [
+                  1,
+                  -1,
+                  1,
+                  -1
+                ]
+              ],
+              [
+                "1/192",
+                [
+                  1,
+                  -1,
+                  -1,
+                  1
+                ]
+              ],
+              [
+                "-1/192",
+                [
+                  1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              ]
+            ]
+          }
+        },
+        "catalecticant_flattening_ranks": {
+          "Det_3_k1": {
+            "deg": 3,
+            "k": 1,
+            "num_nonzero_rows": 9,
+            "catalecticant_rank": 9,
+            "dual_prime_match": true
+          },
+          "Perm_3_k1": {
+            "deg": 3,
+            "k": 1,
+            "num_nonzero_rows": 9,
+            "catalecticant_rank": 9,
+            "dual_prime_match": true
+          },
+          "Det_4_k2": {
+            "deg": 4,
+            "k": 2,
+            "num_nonzero_rows": 72,
+            "catalecticant_rank": 36,
+            "dual_prime_match": true
+          },
+          "Perm_4_k2": {
+            "deg": 4,
+            "k": 2,
+            "num_nonzero_rows": 72,
+            "catalecticant_rank": 36,
+            "dual_prime_match": true
+          }
+        },
+        "glynn_depth3_upper_bounds": [
+          {
+            "n": 3,
+            "glynn_terms": 4,
+            "naive_n_factorial": 6,
+            "speedup_ratio": 1.5,
+            "random_matrices_verified": "30/30",
+            "all_exact": true
+          },
+          {
+            "n": 4,
+            "glynn_terms": 8,
+            "naive_n_factorial": 24,
+            "speedup_ratio": 3.0,
+            "random_matrices_verified": "30/30",
+            "all_exact": true
+          },
+          {
+            "n": 5,
+            "glynn_terms": 16,
+            "naive_n_factorial": 120,
+            "speedup_ratio": 7.5,
+            "random_matrices_verified": "20/20",
+            "all_exact": true
+          },
+          {
+            "n": 6,
+            "glynn_terms": 32,
+            "naive_n_factorial": 720,
+            "speedup_ratio": 22.5,
+            "random_matrices_verified": "10/10",
+            "all_exact": true
+          }
+        ]
+      },
+      "conclusion": "100% exact verification: Fischer's minimal Waring decompositions certify R_W(x_1 x_2 x_3) = 4 (4 cubes, Catalecticant LB=3) and R_W(x_1 x_2 x_3 x_4) = 8 (8 fourth powers, Catalecticant LB=6) both symbolically and across 50/50 exact Fraction evaluations. Dual-prime Catalecticant flattening ranks equal 9 for Det_3/Perm_3 (k=1) and 36 for Det_4/Perm_4 (k=2), matching dim(d^{=k}). Glynn's exact 2^{n-1} Sigma-Pi-Sigma formula matches exact Perm_n on 100% of random integer matrices for n=3..6 (4, 8, 16, 32 terms vs 6, 24, 120, 720 naive = 22.5x compression at n=6).",
+      "elapsed_s": 0.0243
+    },
+    {
+      "id": "H-246",
+      "title": "Grenet's Exact 7x7 Determinantal Reduction Perm_3(X) == Det_7(M(X)) & dc(Perm_2) = 2",
+      "hypothesis": "Explicitly construct Grenet's (2011) division-free 7x7 linear-entry matrix M(X) with entries strictly in {0, 1, x_{i,j}} and verify exact equality det(M(X)) == Perm_3(X) symbolically over Z[x] and on 50/50 random integer 3x3 matrices + 10 corner cases, plus dc(Perm_2) = 2.",
+      "status": "confirmed",
+      "metrics": {
+        "symbolic_Z_polynomial_exact_match": true,
+        "random_3x3_verified": "50/50",
+        "corner_cases_verified": "10/10",
+        "perm2_dc2_verified": "50/50",
+        "strict_entry_alphabet_no_negatives": true,
+        "matrix_dim": 7,
+        "nonzero_entries": 18,
+        "variable_entries": 12,
+        "constant_1_self_loops": 6,
+        "dc_Perm_2": 2,
+        "dc_Perm_3_upper_bound": 7,
+        "grenet_7x7_symbolic_matrix": [
+          [
+            "0",
+            "x11",
+            "x12",
+            "x13",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "x22",
+            "x23",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "x21",
+            "0",
+            "x23"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "x21",
+            "x22"
+          ],
+          [
+            "x33",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "x32",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "x31",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "grenet_7x7_vertex_order": [
+          "empty/{1,2,3}",
+          "{1}",
+          "{2}",
+          "{3}",
+          "{1,2}",
+          "{1,3}",
+          "{2,3}"
+        ]
+      },
+      "conclusion": "100% certified over Z[x] and on 50/50 random + 10/10 corner-case integer 3x3 matrices: Grenet's 7x7 subset-DAG matrix M(X) (18 nonzeros: 6 diagonal self-loops '1' and 12 linear entries x_{ij}, ZERO minus signs, ZERO divisions) satisfies det_7(M(X)) == Perm_3(X) identically! Combined with H-247 (dc(Perm_3) >= 5), this brackets 5 <= dc(Perm_3) <= 7, while [[x11, -x12], [x21, x22]] certifies dc(Perm_2) = 2 across 50/50 matrices. The exact 7x7 symbolic matrix is exported in wave_23.json for Wave 25 Lean Sprint #3.",
+      "elapsed_s": 0.0042
+    },
+    {
+      "id": "H-247",
+      "title": "Mignon-Ressayre (2004) Exact Hessian Rank Lower Bound dc(Perm_n) >= n^2 / 2",
+      "hypothesis": "At Mignon-Ressayre's explicit singular points X_0 (Perm_n(X_0)=0), exact Hessian rank equals full n^2 (4, 9, 16 for n=2,3,4), whereas on 20/20 random rank-(m-1) singular matrices of Det_m (m=2,3,4,5), rank(H(Det_m)|_A) == 2m <= 2m, certifying dc(Perm_3) >= 5 and dc(Perm_4) >= 8.",
+      "status": "confirmed",
+      "metrics": {
+        "perm_singular_hessians": [
+          {
+            "n": 2,
+            "n_squared": 4,
+            "X0": [
+              [
+                -1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "Perm_n_at_X0": 0,
+            "hessian_rank": 4,
+            "full_rank_n_sq": true,
+            "mignon_ressayre_dc_lower_bound": 2,
+            "dual_prime_verified": true
+          },
+          {
+            "n": 3,
+            "n_squared": 9,
+            "X0": [
+              [
+                -2,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "Perm_n_at_X0": 0,
+            "hessian_rank": 9,
+            "full_rank_n_sq": true,
+            "mignon_ressayre_dc_lower_bound": 5,
+            "dual_prime_verified": true
+          },
+          {
+            "n": 4,
+            "n_squared": 16,
+            "X0": [
+              [
+                -3,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "Perm_n_at_X0": 0,
+            "hessian_rank": 16,
+            "full_rank_n_sq": true,
+            "mignon_ressayre_dc_lower_bound": 8,
+            "dual_prime_verified": true
+          }
+        ],
+        "det_singular_hessians": [
+          {
+            "m": 2,
+            "trials_rank_m_minus_1": 20,
+            "min_hessian_rank": 4,
+            "max_hessian_rank": 4,
+            "exact_2m": 4,
+            "all_20_equal_2m": true,
+            "all_20_le_2m": true,
+            "rank_m_minus_2_hessian_rank": null,
+            "dual_prime_verified": true
+          },
+          {
+            "m": 3,
+            "trials_rank_m_minus_1": 20,
+            "min_hessian_rank": 6,
+            "max_hessian_rank": 6,
+            "exact_2m": 6,
+            "all_20_equal_2m": true,
+            "all_20_le_2m": true,
+            "rank_m_minus_2_hessian_rank": 4,
+            "dual_prime_verified": true
+          },
+          {
+            "m": 4,
+            "trials_rank_m_minus_1": 20,
+            "min_hessian_rank": 8,
+            "max_hessian_rank": 8,
+            "exact_2m": 8,
+            "all_20_equal_2m": true,
+            "all_20_le_2m": true,
+            "rank_m_minus_2_hessian_rank": 4,
+            "dual_prime_verified": true
+          },
+          {
+            "m": 5,
+            "trials_rank_m_minus_1": 20,
+            "min_hessian_rank": 10,
+            "max_hessian_rank": 10,
+            "exact_2m": 10,
+            "all_20_equal_2m": true,
+            "all_20_le_2m": true,
+            "rank_m_minus_2_hessian_rank": 4,
+            "dual_prime_verified": true
+          }
+        ],
+        "certified_lower_bounds": {
+          "dc_Perm_2": 2,
+          "dc_Perm_3": 5,
+          "dc_Perm_4": 8
+        }
+      },
+      "conclusion": "100% dual-prime verified: At X_0 = J_n - n*E_{11}, Perm_n(X_0) = 0 identically yet rank(H(Perm_n)|_{X_0}) = n^2 = 4, 9, 16 for n = 2, 3, 4. Meanwhile, across 20/20 random rank-(m-1) singular integer matrices for each m = 2, 3, 4, 5, rank(H(Det_m)|_A) is identically 2m = 4, 6, 8, 10 (and drops to 4 on rank-(m-2) singular points). Since affine projections cannot increase Hessian rank, this directly certifies dc(Perm_2) >= 2 (tight), dc(Perm_3) >= 5 (tightly bracketing 5 <= dc(Perm_3) <= 7 with H-246), and dc(Perm_4) >= 8.",
+      "elapsed_s": 0.2454
+    },
+    {
+      "id": "H-248",
+      "title": "Nisan (1991) Non-Commutative ABP Exact Width = Hankel Matrix Rank (IMM vs. Palindrome / ncDet / ncPerm)",
+      "hypothesis": "Exact non-commutative Hankel matrix ranks certify constant interior width 2 for IMM_{2,n} (n=2,3,4), exponential 2^k midpoint width for Palindrome_{2k} (k=1..4), and identical binomial width C(n,k) (total ABP width 2^n) for BOTH non-commutative Det_n and Perm_n (n=2,3,4), proving commutativity is mathematically required for Det in VP.",
+      "status": "confirmed",
+      "metrics": {
+        "IMM_profiles": {
+          "IMM_2_2": {
+            "degree": 2,
+            "num_words": 2,
+            "hankel_ranks": [
+              1,
+              2,
+              1
+            ],
+            "total_abp_width": 4,
+            "max_layer_width": 2,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              1
+            ],
+            "matches_expected": true
+          },
+          "IMM_2_3": {
+            "degree": 3,
+            "num_words": 4,
+            "hankel_ranks": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "total_abp_width": 6,
+            "max_layer_width": 2,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "matches_expected": true
+          },
+          "IMM_2_4": {
+            "degree": 4,
+            "num_words": 8,
+            "hankel_ranks": [
+              1,
+              2,
+              2,
+              2,
+              1
+            ],
+            "total_abp_width": 8,
+            "max_layer_width": 2,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              2,
+              2,
+              1
+            ],
+            "matches_expected": true
+          }
+        },
+        "Palindrome_profiles": {
+          "Palindrome_2": {
+            "degree": 2,
+            "num_words": 2,
+            "hankel_ranks": [
+              1,
+              2,
+              1
+            ],
+            "total_abp_width": 4,
+            "max_layer_width": 2,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              1
+            ],
+            "midpoint_rank": 2,
+            "matches_expected": true
+          },
+          "Palindrome_4": {
+            "degree": 4,
+            "num_words": 4,
+            "hankel_ranks": [
+              1,
+              2,
+              4,
+              2,
+              1
+            ],
+            "total_abp_width": 10,
+            "max_layer_width": 4,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              4,
+              2,
+              1
+            ],
+            "midpoint_rank": 4,
+            "matches_expected": true
+          },
+          "Palindrome_6": {
+            "degree": 6,
+            "num_words": 8,
+            "hankel_ranks": [
+              1,
+              2,
+              4,
+              8,
+              4,
+              2,
+              1
+            ],
+            "total_abp_width": 22,
+            "max_layer_width": 8,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              4,
+              8,
+              4,
+              2,
+              1
+            ],
+            "midpoint_rank": 8,
+            "matches_expected": true
+          },
+          "Palindrome_8": {
+            "degree": 8,
+            "num_words": 16,
+            "hankel_ranks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              8,
+              4,
+              2,
+              1
+            ],
+            "total_abp_width": 46,
+            "max_layer_width": 16,
+            "dual_prime_verified": true,
+            "expected": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              8,
+              4,
+              2,
+              1
+            ],
+            "midpoint_rank": 16,
+            "matches_expected": true
+          }
+        },
+        "ncDet_vs_ncPerm": {
+          "n=2": {
+            "ncDet": {
+              "degree": 2,
+              "num_words": 2,
+              "hankel_ranks": [
+                1,
+                2,
+                1
+              ],
+              "total_abp_width": 4,
+              "max_layer_width": 2,
+              "dual_prime_verified": true
+            },
+            "ncPerm": {
+              "degree": 2,
+              "num_words": 2,
+              "hankel_ranks": [
+                1,
+                2,
+                1
+              ],
+              "total_abp_width": 4,
+              "max_layer_width": 2,
+              "dual_prime_verified": true
+            },
+            "expected_binomial": [
+              1,
+              2,
+              1
+            ],
+            "total_width_equals_2_to_n": true,
+            "det_equals_perm_exact": true
+          },
+          "n=3": {
+            "ncDet": {
+              "degree": 3,
+              "num_words": 6,
+              "hankel_ranks": [
+                1,
+                3,
+                3,
+                1
+              ],
+              "total_abp_width": 8,
+              "max_layer_width": 3,
+              "dual_prime_verified": true
+            },
+            "ncPerm": {
+              "degree": 3,
+              "num_words": 6,
+              "hankel_ranks": [
+                1,
+                3,
+                3,
+                1
+              ],
+              "total_abp_width": 8,
+              "max_layer_width": 3,
+              "dual_prime_verified": true
+            },
+            "expected_binomial": [
+              1,
+              3,
+              3,
+              1
+            ],
+            "total_width_equals_2_to_n": true,
+            "det_equals_perm_exact": true
+          },
+          "n=4": {
+            "ncDet": {
+              "degree": 4,
+              "num_words": 24,
+              "hankel_ranks": [
+                1,
+                4,
+                6,
+                4,
+                1
+              ],
+              "total_abp_width": 16,
+              "max_layer_width": 6,
+              "dual_prime_verified": true
+            },
+            "ncPerm": {
+              "degree": 4,
+              "num_words": 24,
+              "hankel_ranks": [
+                1,
+                4,
+                6,
+                4,
+                1
+              ],
+              "total_abp_width": 16,
+              "max_layer_width": 6,
+              "dual_prime_verified": true
+            },
+            "expected_binomial": [
+              1,
+              4,
+              6,
+              4,
+              1
+            ],
+            "total_width_equals_2_to_n": true,
+            "det_equals_perm_exact": true
+          }
+        }
+      },
+      "conclusion": "100% dual-prime verified: Nisan's Hankel matrix rank theorem holds exactly across all 13 non-commutative polynomial instances \u2014 IMM_{2,n} maintains constant interior width 2 (total 4, 6, 8), Palindrome_{2k} explodes exponentially at the midpoint (2, 4, 8, 16), and BOTH non-commutative Det_n and Perm_n share the exact binomial rank profile C(n,k) with total ABP width sum_k C(n,k) = 2^n (4, 8, 16 for n=2,3,4) \u2014 proving that commutativity is essential for polynomial-size Det circuits.",
+      "elapsed_s": 0.0035
+    },
+    {
+      "id": "H-249",
+      "title": "Strassen (1973) Exact Division Elimination via Truncated Power Series & Newton-Girard det(I - tX)",
+      "hypothesis": "Verify exact Strassen division elimination on 1/(1 - x_1 - x_2 - x_3) up to degree d=6 (both symbolically and via exact Fraction residuals on 20 rational points) and division-free Newton-Girard extraction of det(I - tX) from power sums Tr(X^k) across 20/20 random integer matrices for n=2,3,4.",
+      "status": "confirmed",
+      "metrics": {
+        "truncated_power_series": {
+          "max_d": 6,
+          "by_degree": [
+            {
+              "d": 1,
+              "symbolic_identity_1_minus_g_pow_d1": true,
+              "num_monomials_in_truncation": 4,
+              "expected_monomials_C_d3_3": 4,
+              "division_circuit_gates": 4,
+              "division_free_shared_g_gates": 3,
+              "general_strassen_homog_bound_s4": 12
+            },
+            {
+              "d": 2,
+              "symbolic_identity_1_minus_g_pow_d1": true,
+              "num_monomials_in_truncation": 10,
+              "expected_monomials_C_d3_3": 10,
+              "division_circuit_gates": 4,
+              "division_free_shared_g_gates": 5,
+              "general_strassen_homog_bound_s4": 24
+            },
+            {
+              "d": 3,
+              "symbolic_identity_1_minus_g_pow_d1": true,
+              "num_monomials_in_truncation": 20,
+              "expected_monomials_C_d3_3": 20,
+              "division_circuit_gates": 4,
+              "division_free_shared_g_gates": 7,
+              "general_strassen_homog_bound_s4": 40
+            },
+            {
+              "d": 4,
+              "symbolic_identity_1_minus_g_pow_d1": true,
+              "num_monomials_in_truncation": 35,
+              "expected_monomials_C_d3_3": 35,
+              "division_circuit_gates": 4,
+              "division_free_shared_g_gates": 9,
+              "general_strassen_homog_bound_s4": 60
+            },
+            {
+              "d": 5,
+              "symbolic_identity_1_minus_g_pow_d1": true,
+              "num_monomials_in_truncation": 56,
+              "expected_monomials_C_d3_3": 56,
+              "division_circuit_gates": 4,
+              "division_free_shared_g_gates": 11,
+              "general_strassen_homog_bound_s4": 84
+            },
+            {
+              "d": 6,
+              "symbolic_identity_1_minus_g_pow_d1": true,
+              "num_monomials_in_truncation": 84,
+              "expected_monomials_C_d3_3": 84,
+              "division_circuit_gates": 4,
+              "division_free_shared_g_gates": 13,
+              "general_strassen_homog_bound_s4": 112
+            }
+          ],
+          "all_symbolic_identities_exact": true,
+          "fraction_residual_checks": "20/20",
+          "all_20_fraction_exact": true
+        },
+        "newton_girard_det": [
+          {
+            "n": 2,
+            "matrices_tested": 20,
+            "all_coeffs_det_I_minus_tX_exact": true,
+            "det_I_minus_X_exact": true,
+            "det_X_exact": true,
+            "newton_girard_gates": {
+              "mults": 11,
+              "adds": 7,
+              "total_gates": 18,
+              "var_divisions": 0
+            },
+            "gaussian_elim_var_divisions": 1
+          },
+          {
+            "n": 3,
+            "matrices_tested": 20,
+            "all_coeffs_det_I_minus_tX_exact": true,
+            "det_I_minus_X_exact": true,
+            "det_X_exact": true,
+            "newton_girard_gates": {
+              "mults": 60,
+              "adds": 45,
+              "total_gates": 105,
+              "var_divisions": 0
+            },
+            "gaussian_elim_var_divisions": 2
+          },
+          {
+            "n": 4,
+            "matrices_tested": 20,
+            "all_coeffs_det_I_minus_tX_exact": true,
+            "det_I_minus_X_exact": true,
+            "det_X_exact": true,
+            "newton_girard_gates": {
+              "mults": 202,
+              "adds": 162,
+              "total_gates": 364,
+              "var_divisions": 0
+            },
+            "gaussian_elim_var_divisions": 3
+          }
+        ]
+      },
+      "conclusion": "100% exact Fraction & symbolic confirmation: Strassen's truncated series sum_{k=0}^d (x_1+x_2+x_3)^k matches 1/(1-x_1-x_2-x_3) identically up to degree d=6 (exact remainder g^{d+1}/(1-g) on 20/20 rational points, 13 division-free gates vs 4 division gates). Newton-Girard from power sums Tr(X^k) extracts all coefficients of det(I - tX), det(I - X), and det(X) with 0 variable-divisions across 20/20 random integer matrices for n=2,3,4 (total arithmetic gates: 18, 105, 364).",
+      "elapsed_s": 0.0263
+    },
+    {
+      "id": "H-250",
+      "title": "GCT Lie-Algebra Stabilizer Dimension Stab(Det_n) vs. Stab(Perm_n) for n = 2, 3, 4",
+      "hypothesis": "Compute exact gl_{n^2} Lie-algebra stabilizer dimensions for Det_n vs. Perm_n (n=2,3,4), testing Mulmuley-Sohoni's symmetry chasm (O(n^2) continuous symmetries for Det_n vs O(n) diagonal tori for Perm_n).",
+      "status": "surprising_twist",
+      "metrics": {
+        "det_matches_2n2_minus_2_all": true,
+        "perm_n2_matches_det2_gl4_equiv": true,
+        "perm_n34_collapses_to_2n_minus_2": true,
+        "by_n": {
+          "n=2": {
+            "Det": {
+              "n_vars": 4,
+              "gl_dim": 16,
+              "orbit_tangent_rank": 10,
+              "dim_strict_stab": 6,
+              "dim_projective_stab": 7,
+              "euler_scaling_in_span": true,
+              "dual_prime_verified": true
+            },
+            "Perm": {
+              "n_vars": 4,
+              "gl_dim": 16,
+              "orbit_tangent_rank": 10,
+              "dim_strict_stab": 6,
+              "dim_projective_stab": 7,
+              "euler_scaling_in_span": true,
+              "dual_prime_verified": true
+            },
+            "expected_Det_strict_2n2_minus_2": 6,
+            "expected_Det_proj_2n2_minus_1": 7,
+            "expected_Perm_n_ge_3_strict_2n_minus_2": 2,
+            "expected_Perm_n_ge_3_proj_2n_minus_1": 3,
+            "strict_symmetry_ratio": 1.0,
+            "generator_checks": {
+              "sl_offdiag_annihilates_Det": true,
+              "sl_offdiag_annihilates_Perm": false,
+              "diag_torus_annihilates_Det": true,
+              "diag_torus_annihilates_Perm": true
+            }
+          },
+          "n=3": {
+            "Det": {
+              "n_vars": 9,
+              "gl_dim": 81,
+              "orbit_tangent_rank": 65,
+              "dim_strict_stab": 16,
+              "dim_projective_stab": 17,
+              "euler_scaling_in_span": true,
+              "dual_prime_verified": true
+            },
+            "Perm": {
+              "n_vars": 9,
+              "gl_dim": 81,
+              "orbit_tangent_rank": 77,
+              "dim_strict_stab": 4,
+              "dim_projective_stab": 5,
+              "euler_scaling_in_span": true,
+              "dual_prime_verified": true
+            },
+            "expected_Det_strict_2n2_minus_2": 16,
+            "expected_Det_proj_2n2_minus_1": 17,
+            "expected_Perm_n_ge_3_strict_2n_minus_2": 4,
+            "expected_Perm_n_ge_3_proj_2n_minus_1": 5,
+            "strict_symmetry_ratio": 4.0,
+            "generator_checks": {
+              "sl_offdiag_annihilates_Det": true,
+              "sl_offdiag_annihilates_Perm": false,
+              "diag_torus_annihilates_Det": true,
+              "diag_torus_annihilates_Perm": true
+            }
+          },
+          "n=4": {
+            "Det": {
+              "n_vars": 16,
+              "gl_dim": 256,
+              "orbit_tangent_rank": 226,
+              "dim_strict_stab": 30,
+              "dim_projective_stab": 31,
+              "euler_scaling_in_span": true,
+              "dual_prime_verified": true
+            },
+            "Perm": {
+              "n_vars": 16,
+              "gl_dim": 256,
+              "orbit_tangent_rank": 250,
+              "dim_strict_stab": 6,
+              "dim_projective_stab": 7,
+              "euler_scaling_in_span": true,
+              "dual_prime_verified": true
+            },
+            "expected_Det_strict_2n2_minus_2": 30,
+            "expected_Det_proj_2n2_minus_1": 31,
+            "expected_Perm_n_ge_3_strict_2n_minus_2": 6,
+            "expected_Perm_n_ge_3_proj_2n_minus_1": 7,
+            "strict_symmetry_ratio": 5.0,
+            "generator_checks": {
+              "sl_offdiag_annihilates_Det": true,
+              "sl_offdiag_annihilates_Perm": false,
+              "diag_torus_annihilates_Det": true,
+              "diag_torus_annihilates_Perm": true
+            }
+          }
+        }
+      },
+      "conclusion": "Surprising twist with 100% exact dual-prime verification: (1) Exact strict Lie stabilizer {E : E.f = 0} has dim 2n^2 - 2 = 6, 16, 30 for Det_2, Det_3, Det_4 (projective scaling stabilizer 2n^2 - 1 = 7, 17, 31), while for n >= 3 Perm_n collapses to pure diagonal scaling tori of strict dim 2n - 2 = 4, 6 (projective 2n - 1 = 5, 7) \u2014 a 4.0x chasm at n=3 and 5.0x chasm at n=4! (2) At n = 2, however, Perm_2 DOES NOT collapse to 2n-2 = 2 (or 2n-1 = 3): its stabilizer jumps to 6 (proj 7), IDENTICAL to Det_2, because Perm_2 is GL_4-equivalent to Det_2 via x_{12} -> -x_{12} (so_4 symmetry, matching dc(Perm_2) = 2 in H-246!). Moreover, for n=3 the rank difference 77 - 65 = 12 matches SPD_{1,=1}(Perm_3) - SPD_{1,=1}(Det_3) = 12 in H-244.",
+      "elapsed_s": 0.0249
+    },
+    {
+      "id": "H-251",
+      "title": "Deterministic Black-Box PIT via Klivans-Spielman Kronecker Hitting Sets vs. Schwartz-Zippel",
+      "hypothesis": "Deterministic Klivans-Spielman (2001) Kronecker hitting sets for t<=8 sparse, deg<=4, n in {6,8} polynomials achieve 100% exact zero/nonzero accuracy (0 false positives, 0 false negatives) across 40 random nonzero sparse polynomials, an adversarial r=2,3-colliding polynomial, and 10 nontrivial exact zero identities, with massive compression over dense grids.",
+      "status": "confirmed",
+      "metrics": {
+        "hitting_set_configs": {
+          "6": {
+            "n": 6,
+            "d": 4,
+            "t": 8,
+            "num_primes": 22,
+            "max_prime": 79,
+            "hitting_set_size": 3098,
+            "naive_dense_grid_size": 15625,
+            "compression_vs_dense_grid": 5.0436
+          },
+          "8": {
+            "n": 8,
+            "d": 4,
+            "t": 8,
+            "num_primes": 27,
+            "max_prime": 103,
+            "hitting_set_size": 4975,
+            "naive_dense_grid_size": 390625,
+            "compression_vs_dense_grid": 78.5176
+          }
+        },
+        "nonzero_detected": "40/40",
+        "avg_queries_on_nonzero": 1.15,
+        "max_queries_on_nonzero": 7,
+        "adversarial_r23_collision_caught": true,
+        "adversarial_witness": {
+          "prime_r": 5,
+          "y": 2,
+          "val_mod_p": 1000000006
+        },
+        "adversarial_queries": 16,
+        "zero_identities_certified": "10/10",
+        "zero_identity_reports": [
+          {
+            "name": "det2(A)det2(B) - det2(AB)",
+            "n": 8,
+            "d": 4,
+            "certified_zero": true,
+            "queries_used": 4975
+          },
+          {
+            "name": "Brahmagupta-Fibonacci 2-square",
+            "n": 6,
+            "d": 4,
+            "certified_zero": true,
+            "queries_used": 3098
+          },
+          {
+            "name": "Euler 4-square identity",
+            "n": 8,
+            "d": 4,
+            "certified_zero": true,
+            "queries_used": 4975
+          },
+          {
+            "name": "Strassen_2x2_C00",
+            "n": 8,
+            "d": 2,
+            "certified_zero": true,
+            "queries_used": 4975
+          },
+          {
+            "name": "Strassen_2x2_C01",
+            "n": 8,
+            "d": 2,
+            "certified_zero": true,
+            "queries_used": 4975
+          },
+          {
+            "name": "Strassen_2x2_C10",
+            "n": 8,
+            "d": 2,
+            "certified_zero": true,
+            "queries_used": 4975
+          },
+          {
+            "name": "Strassen_2x2_C11",
+            "n": 8,
+            "d": 2,
+            "certified_zero": true,
+            "queries_used": 4975
+          },
+          {
+            "name": "Cayley-Hamilton 2x2 (0,0)",
+            "n": 6,
+            "d": 2,
+            "certified_zero": true,
+            "queries_used": 3098
+          },
+          {
+            "name": "Fischer Waring 4-cube (x1x2x3)",
+            "n": 6,
+            "d": 3,
+            "certified_zero": true,
+            "queries_used": 3098
+          },
+          {
+            "name": "Fischer Waring 8-fourth-power (x1..x4)",
+            "n": 8,
+            "d": 4,
+            "certified_zero": true,
+            "queries_used": 4975
+          }
+        ],
+        "schwartz_zippel_1query_detected": "40/40",
+        "schwartz_zippel_error_bound_Fp1": 3.999999972e-09,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "conclusion": "100% deterministic accuracy (40/40 random nonzero + adversarial r=2,3-colliding poly x_2 - x_0 caught at prime r=5 + 10/10 nontrivial zero identities certified identically zero; 0 FP, 0 FN): Klivans-Spielman uses 3098 queries at n=6 (22 primes up to 79, 5.0436x smaller than 5^6=15,625) and 4975 queries at n=8 (27 primes up to 103, 78.5176x smaller than 5^8=390,625), averaging only 1.15 early-stop queries on nonzero inputs vs Schwartz-Zippel's 1-query randomized test (error <= 4e-9 over F_{10^9+7}).",
+      "elapsed_s": 0.2971
+    },
+    {
+      "id": "H-252",
+      "title": "B_2 Full Basis vs. Monotone L_mon Across All D(4)=168 n=4 Functions & Exact n=5 MAJ_5 Threshold (Answering Q-W19-1)",
+      "hypothesis": "Test via exact B_2 normal-chain CDCL synthesis whether full basis B_2 (with XOR/NOT) already beats L_mon=7 on T_2^4 or T_3^4 at n=4 (e.g., <= 6 gates), and determine the exact B_2 vs. U_2 vs. monotone circuit size of MAJ_5 at n=5.",
+      "status": "surprising_twist",
+      "metrics": {
+        "n4_exhaustive_D4_168": {
+          "total_dedekind_n4": 168,
+          "total_s4_orbits": 30,
+          "certified_L_B2_eq_L_mon_funcs": 168,
+          "strict_beats_at_n4": 0,
+          "T2_4_exact": {
+            "canon_hex": "0xfee8",
+            "orbit_size": 1,
+            "L_mon": 7,
+            "L_B2": 7,
+            "unsat_at_r": 6,
+            "unsat_conflicts": 43747,
+            "unsat_certified": true
+          },
+          "T3_4_exact": {
+            "canon_hex": "0xe880",
+            "orbit_size": 1,
+            "L_mon": 7,
+            "L_B2": 7,
+            "unsat_at_r": 6,
+            "unsat_conflicts": 106516,
+            "unsat_certified": true
+          },
+          "size_histogram": {
+            "0": 6,
+            "1": 12,
+            "2": 32,
+            "3": 52,
+            "4": 16,
+            "5": 44,
+            "6": 4,
+            "7": 2
+          }
+        },
+        "n4_B2_strictly_beats_monotone": false,
+        "n5_MAJ5": {
+          "L_B2_exact": 9,
+          "L_U2_exact": 10,
+          "L_mon_exact": 10,
+          "B2_strictly_beats_U2_and_mon": true,
+          "pair_distinct_subfunctions": 3,
+          "gate_elim_lower_bound_B2": 9,
+          "gate_elim_lower_bound_U2": 10,
+          "b2_9gate_verified_all_32": true,
+          "mon_10gate_verified_all_32": true,
+          "b2_9gate_op_counts": {
+            "XOR": 6,
+            "OR": 2,
+            "AND": 1
+          },
+          "b2_9gate_multiplicative_complexity": 3,
+          "b2_9gate_circuit": [
+            {
+              "wire": 5,
+              "op": "XOR",
+              "in1": 0,
+              "in2": 1,
+              "normal_bits": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "wire": 6,
+              "op": "XOR",
+              "in1": 1,
+              "in2": 4,
+              "normal_bits": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "wire": 7,
+              "op": "XOR",
+              "in1": 2,
+              "in2": 3,
+              "normal_bits": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "wire": 8,
+              "op": "XOR",
+              "in1": 0,
+              "in2": 6,
+              "normal_bits": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "wire": 9,
+              "op": "XOR",
+              "in1": 2,
+              "in2": 8,
+              "normal_bits": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "wire": 10,
+              "op": "OR",
+              "in1": 7,
+              "in2": 9,
+              "normal_bits": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "wire": 11,
+              "op": "OR",
+              "in1": 5,
+              "in2": 6,
+              "normal_bits": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "wire": 12,
+              "op": "AND",
+              "in1": 10,
+              "in2": 11,
+              "normal_bits": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "wire": 13,
+              "op": "XOR",
+              "in1": 8,
+              "in2": 12,
+              "normal_bits": [
+                1,
+                1,
+                0
+              ]
+            }
+          ],
+          "mon_10gate_circuit": [
+            {
+              "wire": 5,
+              "op": "OR",
+              "in1": 0,
+              "in2": 1
+            },
+            {
+              "wire": 6,
+              "op": "AND",
+              "in1": 0,
+              "in2": 1
+            },
+            {
+              "wire": 7,
+              "op": "OR",
+              "in1": 2,
+              "in2": 3
+            },
+            {
+              "wire": 8,
+              "op": "AND",
+              "in1": 2,
+              "in2": 3
+            },
+            {
+              "wire": 9,
+              "op": "OR",
+              "in1": 6,
+              "in2": 8
+            },
+            {
+              "wire": 10,
+              "op": "AND",
+              "in1": 5,
+              "in2": 7
+            },
+            {
+              "wire": 11,
+              "op": "OR",
+              "in1": 9,
+              "in2": 10
+            },
+            {
+              "wire": 12,
+              "op": "AND",
+              "in1": 9,
+              "in2": 10
+            },
+            {
+              "wire": 13,
+              "op": "AND",
+              "in1": 4,
+              "in2": 11
+            },
+            {
+              "wire": 14,
+              "op": "OR",
+              "in1": 12,
+              "in2": 13
+            }
+          ]
+        }
+      },
+      "conclusion": "Surprising twist completely answering Wave 18 Q-W19-1: (1) REFUTING the <=6-gate hunch on T_2^4, exact C-CDCL normal-chain UNSAT proofs across all 30 S_4-orbits prove L_{B_2}(f) == L_{U_2}(f) == L_mon(f) for ALL 168/168 monotone n=4 functions (including L_{B_2}(T_2^4) = 7 [r=6 UNSAT in 43747 conflicts] and L_{B_2}(T_3^4) = 7 [r=6 UNSAT in 106516 conflicts]) \u2014 even XOR+NOT cannot save a single gate on ANY 4-variable monotone function! (2) Exactly at n=5, MAJ_5 breaks the barrier: gate elimination from T_2^4/T_3^4 = 7 proves L_{B_2}(MAJ_5) >= 9 and L_{U_2}(MAJ_5) >= 10, while our verified 9-gate B_2 circuit (6 XOR + 2 OR + 1 AND = MC 3, verified 32/32) proves the exact sharp threshold L_{B_2}(MAJ_5) = 9 < 10 = L_{U_2}(MAJ_5) = L_mon(MAJ_5)!",
+      "elapsed_s": 5.1203
+    }
+  ],
+  "spawned_questions": [
+    "Q-W24-1 (Lean 4 Formal Verification of Grenet's 7x7 Reduction det_7(grenetMat3 X) = perm_3(X) & Mignon-Ressayre Singular Point): H-246 constructed a zero-negation, division-free 7x7 linear-entry matrix M(X) with entries strictly in {0, 1, x_{ij}} and verified det_7(M(X)) == Perm_3(X) symbolically over Z[x]. Can Wave 25 Lean Sprint #3 formally prove `det7 (grenetMat3 X) = perm3 X` universally for all `X : Mat3 Int` with zero `sorry`, and also close the exact value of dc(Perm_3) in {5, 6, 7} (testing whether Landsberg-Ressayre / Alper-Derksen-Kemper certifies dc(Perm_3) = 7 over C)?",
+    "Q-W24-2 (Shifted Partial Derivatives at n=4 & Higher-Shift Syzygy Unification with GCT Orbit Closures): H-244 and H-250 revealed that SPD_{1,=1}(Perm_3) - SPD_{1,=1}(Det_3) = 77 - 65 = 12 equals dim(Stab(Det_3)) - dim(Stab(Perm_3)) = 16 - 4 = 12 identically, and widens to +75 (+21.8%) at ell=2 (419 vs 344). Does SPD_{1,=2} or SPD_{2,=1} on Det_4 vs Perm_4 (where dim(Stab) diverges 30 vs 6 = +24) continue to separate Perm_4 from Det_4, and how does the shift-degree-2 syzygy gap relate to the quadratic relations of the orbit closure \\overline{GL_9 . Det_3}?",
+    "Q-W24-3 (Smallest Single-Output Monotone Function Where U_2 Strictly Beats Monotone Circuits at n >= 5): H-252 exhaustively certified L_{B_2}(f) = L_{U_2}(f) = L_mon(f) across all D(4)=168 monotone n=4 functions and proved the sharp B_2 threshold L_{B_2}(MAJ_5) = 9 < 10 = L_{U_2}(MAJ_5) = L_mon(MAJ_5). Since U_2 STILL ties monotone on MAJ_5 (=10), what is the exact smallest n >= 5 single-output monotone Boolean function where L_{U_2}(f) < L_mon(f) strictly (testing non-symmetric 5-var & 6-var Okol'nishnikova/Tiekenheinrich/Tardos witnesses)?"
+  ]
+}

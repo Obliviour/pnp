@@ -20,6 +20,8 @@ import PnpLab.LadermanFastCert
 import PnpLab.CampaignTheorems
 import PnpLab.Campaign2Part1
 import PnpLab.Campaign2Part2
+import PnpLab.Campaign2Part3
+import PnpLab.Campaign2Part4
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -162,5 +164,45 @@ import PnpLab.Campaign2Part2
 #print axioms PnpLab.unsat_of_selectChunked
 #print axioms PnpLab.vdw_3_4_18_unsat
 #print axioms PnpLab.schur3_14_sym_unsat
+#print axioms PnpLab.perm2_as_det2_correct
+#print axioms PnpLab.grenet7_perm3_correct
+#print axioms PnpLab.ut4_fast19_correct
+#print axioms PnpLab.w3_border_rank2_exact
+#print axioms PnpLab.bini_border_rank5_exact
+#print axioms PnpLab.schonhage_213_121_border7_exact
+#print axioms PnpLab.sym2_fast5_scaled_correct
+#print axioms PnpLab.complex2x2_f5_rank14_correct
+#print axioms PnpLab.fischer_waring3_exact
+#print axioms PnpLab.glynn_perm3_exact
+#print axioms PnpLab.maj5_b2_9gate_correct
+#print axioms PnpLab.rup_preserves_sat
+#print axioms PnpLab.rup_refutation_preserves_sat
+#print axioms PnpLab.rat_preserves_sat
+#print axioms PnpLab.veripb_sat_sound
+#print axioms PnpLab.veripb_div_sound
+#print axioms PnpLab.induction_pc_unsat
+#print axioms PnpLab.sumcheck_round_complete
+#print axioms PnpLab.np_search_to_decision_step
+#print axioms PnpLab.schonhage_414_191_border17_exact
+#print axioms PnpLab.ut5_fast32_correct
+#print axioms PnpLab.perm3_waring16_exact
+#print axioms PnpLab.mat2_sq_fast5_correct
+#print axioms PnpLab.winograd_c3_rank4_exact
+#print axioms PnpLab.winograd_c4_rank5_exact
+#print axioms PnpLab.skew_n_trace_even
+#print axioms PnpLab.lll_ops_preserve_unimodular
+#print axioms PnpLab.blelloch_carry_assoc
+#print axioms PnpLab.blr_linearity_complete
+#print axioms PnpLab.bent4_blr_reject_eq_120
+#print axioms PnpLab.qbf2_counterexample_sound
+#print axioms PnpLab.qbf2_strategy_sound
+#print axioms PnpLab.maxsat_unsat_core_ub
+#print axioms PnpLab.bgs_unqueried_witness_exists
+#print axioms PnpLab.sumCuts_double_eq
+#print axioms PnpLab.exists_cut_ge_half_edges
+#print axioms PnpLab.sedenion_zero_divisor
+#print axioms PnpLab.tseitin_k4_unsat
+#print axioms PnpLab.bit_php2_unsat
+
 
 

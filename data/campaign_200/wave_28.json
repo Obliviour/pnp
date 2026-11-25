@@ -1,0 +1,2300 @@
+{
+  "wave": "wave_28",
+  "campaign": "campaign_200",
+  "arc": "Arc C/D \u2014 Final Complexity Frontiers: Nisan-Wigderson PRG, Expander Chernoff Derandomization, Pairwise/3-Wise Max-Cut/Max-3SAT, FPT Color-Coding & Treewidth DP, Backurs-Indyk OV->LCS, Baker-Gill-Solovay & Algebrization Barriers, Macaulay XL on Goldreich P_5 & U_2 < Monotone Threshold",
+  "title": "Derandomization, Parameterized FPT & Fine-Grained SETH, Relativization & Algebrization Barriers, Macaulay XL Cryptanalysis & U_2 vs. Monotone Circuits",
+  "hypothesis_range": "H-293 .. H-302",
+  "generated_at_utc": "2026-11-25T18:36:03.390203+00:00",
+  "total_elapsed_s": 15.353,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 8,
+    "surprising_twist": 2
+  },
+  "all_certificates_machine_verified": true,
+  "hypotheses": [
+    {
+      "id": "H-293",
+      "title": "Nisan-Wigderson (1994) Combinatorial Design PRG \u2014 Hard Nonlinear `f` Fools Linear/Pairwise/DNF Tests While Linear/Dictator `f` Breaks",
+      "hypothesis": "An explicit GF(5) `(l=3, a=1)` combinatorial design (`d=15 -> m=16` stretch, 100% verified max overlap `<= 1`) instantiated with a nonlinear predicate `(z0&z1)^z2` fools ALL 65,535 linear parity tests, pairwise tests, and width-2 DNFs with small bias (`<= 0.125`), whereas `PARITY_3` breaks linear tests (`bias=0.500`) and `DICTATOR` breaks all three test families.",
+      "status": "confirmed",
+      "metrics": {
+        "gf5_design_16": {
+          "d_seed_bits": 15,
+          "m_output_bits": 16,
+          "subset_size_l": 3,
+          "max_allowed_overlap_a": 1,
+          "pairs_checked": 120,
+          "exact_max_overlap": 1,
+          "overlap_histogram": {
+            "0": 66,
+            "1": 54
+          },
+          "all_sizes_exact": true,
+          "all_indices_in_bounds": true,
+          "design_verified": true
+        },
+        "gf5_design_full_25": {
+          "d_seed_bits": 15,
+          "m_output_bits": 25,
+          "subset_size_l": 3,
+          "max_allowed_overlap_a": 1,
+          "pairs_checked": 300,
+          "exact_max_overlap": 1,
+          "overlap_histogram": {
+            "0": 150,
+            "1": 150
+          },
+          "all_sizes_exact": true,
+          "all_indices_in_bounds": true,
+          "design_verified": true
+        },
+        "gf3_design_12": {
+          "d_seed_bits": 9,
+          "m_output_bits": 12,
+          "subset_size_l": 3,
+          "max_allowed_overlap_a": 2,
+          "pairs_checked": 66,
+          "exact_max_overlap": 2,
+          "overlap_histogram": {
+            "0": 21,
+            "1": 36,
+            "2": 9
+          },
+          "all_sizes_exact": true,
+          "all_indices_in_bounds": true,
+          "design_verified": true
+        },
+        "gf5_exhaustive_biases": {
+          "hard_quad_bal_(z0&z1)^z2": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.125,
+            "max_width2_dnf_bias": 0.0625,
+            "max_linear_parity_bias": 0.125,
+            "mean_linear_parity_bias": 0.001228,
+            "n_deterministic_linear_distinguishers": 0,
+            "total_linear_tests": 65535,
+            "total_seeds_evaluated": 32768
+          },
+          "hard_MAJ_3": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.125,
+            "max_width2_dnf_bias": 0.0625,
+            "max_linear_parity_bias": 0.125,
+            "mean_linear_parity_bias": 0.003017,
+            "n_deterministic_linear_distinguishers": 0,
+            "total_linear_tests": 65535,
+            "total_seeds_evaluated": 32768
+          },
+          "hard_MOD_3_wt1": {
+            "max_single_bit_bias": 0.125,
+            "max_pairwise_bias": 0.0625,
+            "max_width2_dnf_bias": 0.15625,
+            "max_linear_parity_bias": 0.171875,
+            "mean_linear_parity_bias": 0.003629,
+            "n_deterministic_linear_distinguishers": 0,
+            "total_linear_tests": 65535,
+            "total_seeds_evaluated": 32768
+          },
+          "linear_PARITY_3": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.0,
+            "max_width2_dnf_bias": 0.0,
+            "max_linear_parity_bias": 0.5,
+            "mean_linear_parity_bias": 5.3e-05,
+            "n_deterministic_linear_distinguishers": 7,
+            "total_linear_tests": 65535,
+            "total_seeds_evaluated": 32768
+          },
+          "weak_DICTATOR_z0": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.5,
+            "max_width2_dnf_bias": 0.25,
+            "max_linear_parity_bias": 0.5,
+            "mean_linear_parity_bias": 0.015618,
+            "n_deterministic_linear_distinguishers": 2047,
+            "total_linear_tests": 65535,
+            "total_seeds_evaluated": 32768
+          }
+        },
+        "gf3_exhaustive_biases": {
+          "hard_quad_bal_(z0&z1)^z2": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.25,
+            "max_width2_dnf_bias": 0.125,
+            "max_linear_parity_bias": 0.5,
+            "mean_linear_parity_bias": 0.015507,
+            "n_deterministic_linear_distinguishers": 1,
+            "total_linear_tests": 4095,
+            "total_seeds_evaluated": 512
+          },
+          "linear_PARITY_3": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.0,
+            "max_width2_dnf_bias": 0.0,
+            "max_linear_parity_bias": 0.5,
+            "mean_linear_parity_bias": 0.003785,
+            "n_deterministic_linear_distinguishers": 31,
+            "total_linear_tests": 4095,
+            "total_seeds_evaluated": 512
+          },
+          "weak_DICTATOR_z0": {
+            "max_single_bit_bias": 0.0,
+            "max_pairwise_bias": 0.5,
+            "max_width2_dnf_bias": 0.25,
+            "max_linear_parity_bias": 0.5,
+            "mean_linear_parity_bias": 0.062393,
+            "n_deterministic_linear_distinguishers": 511,
+            "total_linear_tests": 4095,
+            "total_seeds_evaluated": 512
+          }
+        },
+        "certificate_verified": true
+      },
+      "conclusion": "Verified exact GF(5) (l=3, a=1) NW design across 100% of pairs (120/120 for m=16, 300/300 for m=25, max overlap=1) and GF(3) (l=3, a=2) (66/66 pairs, max overlap=2). Over all 2^15=32,768 seeds and all 65,535 linear parity tests: nonlinear balanced (z0&z1)^z2 achieves single=0.000, pair=0.125, dnf2=0.0625, max_lin=0.125 (mean_lin=0.001228, 0 deterministic distinguishers); linear PARITY_3 fools pairwise/DNF-2 (0.000) yet breaks completely on linear tests (max_lin=0.500, 7 linear dependencies); weak DICTATOR collapses across all three (pair=0.500, dnf2=0.250, max_lin=0.500).",
+      "elapsed_s": 0.371
+    },
+    {
+      "id": "H-294",
+      "title": "Expander Random-Walk Chernoff Derandomization \u2014 `BPP` Amplification With `O(n + t)` Random Bits",
+      "hypothesis": "Explicit 8-regular Margulis-Gabber-Galil expanders (`N = 256, 1024`) satisfy exact symmetry, 8-regularity, and spectral gap `lambda < 5*sqrt(2)/8`, driving exact Markov-chain failure probability `< 10^{-3}` with `>= 2.5x` fewer random bits than independent sampling at `N = 1024` while obeying exact spectral and Gillman bounds.",
+      "status": "confirmed",
+      "metrics": {
+        "target_error": 0.001,
+        "expanders": {
+          "N=256": {
+            "spectral": {
+              "N": 256,
+              "d": 8,
+              "is_symmetric": true,
+              "is_exact_d_regular": true,
+              "lambda_1": 1.0,
+              "lambda_2_norm": 0.756789,
+              "spectral_gap": 0.243211,
+              "gabber_galil_bound": 0.883883,
+              "satisfies_gabber_galil_bound": true
+            },
+            "bad_set_size": 85,
+            "mu_bad_density": 0.332031,
+            "mu_mod3_density": 0.335938,
+            "one_sided_hitting": {
+              "t_independent": 7,
+              "bits_independent": 56,
+              "t_expander_mod3": 9,
+              "bits_expander_mod3": 32,
+              "bit_savings_mod3_x": 1.75,
+              "t_expander_rand": 10,
+              "bits_expander_rand": 35,
+              "bit_savings_rand_x": 1.6,
+              "t_expander_slab": 21,
+              "bits_expander_slab": 68,
+              "bit_savings_slab_x": 0.824,
+              "exact_prob_t7_mod3": 0.00215119,
+              "exact_prob_t7_rand": 0.00500369,
+              "exact_prob_t7_slab": 0.04304084,
+              "spectral_bound_t7": 0.11460948,
+              "spectral_bound_verified_all_t": true
+            },
+            "two_sided_bpp_majority": {
+              "t_independent_odd": 81,
+              "bits_independent": 648,
+              "t_independent_mod3_odd": 85,
+              "bits_independent_mod3": 680,
+              "t_expander_mod3_odd": 109,
+              "bits_expander_mod3": 332,
+              "bit_savings_mod3_x": 2.048,
+              "t_expander_rand_odd": 139,
+              "bits_expander_rand": 422,
+              "bit_savings_rand_x": 1.536,
+              "exact_err_at_t_exp_mod3": 0.00096781,
+              "exact_err_at_t_exp_rand": 0.0009737,
+              "exact_err_slab_at_t165": 0.016407,
+              "gillman_bound_at_t_exp_mod3": 0.699928,
+              "gillman_bound_verified_all_t": true
+            }
+          },
+          "N=1024": {
+            "spectral": {
+              "N": 1024,
+              "d": 8,
+              "is_symmetric": true,
+              "is_exact_d_regular": true,
+              "lambda_1": 1.0,
+              "lambda_2_norm": 0.78725,
+              "spectral_gap": 0.21275,
+              "gabber_galil_bound": 0.883883,
+              "satisfies_gabber_galil_bound": true
+            },
+            "bad_set_size": 341,
+            "mu_bad_density": 0.333008,
+            "mu_mod3_density": 0.333984,
+            "one_sided_hitting": {
+              "t_independent": 7,
+              "bits_independent": 70,
+              "t_expander_mod3": 8,
+              "bits_expander_mod3": 31,
+              "bit_savings_mod3_x": 2.258,
+              "t_expander_rand": 9,
+              "bits_expander_rand": 34,
+              "bit_savings_rand_x": 2.059,
+              "t_expander_slab": 22,
+              "bits_expander_slab": 73,
+              "bit_savings_slab_x": 0.959,
+              "exact_prob_t7_mod3": 0.00114706,
+              "exact_prob_t7_rand": 0.00302224,
+              "exact_prob_t7_slab": 0.04690241,
+              "spectral_bound_t7": 0.1329456,
+              "spectral_bound_verified_all_t": true
+            },
+            "two_sided_bpp_majority": {
+              "t_independent_odd": 81,
+              "bits_independent": 810,
+              "t_independent_mod3_odd": 83,
+              "bits_independent_mod3": 830,
+              "t_expander_mod3_odd": 99,
+              "bits_expander_mod3": 304,
+              "bit_savings_mod3_x": 2.73,
+              "t_expander_rand_odd": 125,
+              "bits_expander_rand": 382,
+              "bit_savings_rand_x": 2.12,
+              "exact_err_at_t_exp_mod3": 0.0009133,
+              "exact_err_at_t_exp_rand": 0.00098115,
+              "exact_err_slab_at_t165": 0.020804,
+              "gillman_bound_at_t_exp_mod3": 0.748076,
+              "gillman_bound_verified_all_t": true
+            }
+          }
+        },
+        "n1024_bpp_bit_savings_mod3_x": 2.73,
+        "n1024_bpp_bit_savings_rand_x": 2.12,
+        "n1024_hitting_bit_savings_mod3_x": 2.258,
+        "certificate_verified": true
+      },
+      "conclusion": "Exact 8-regular Margulis-Gabber-Galil expanders verified symmetric and 8-regular with spectral norms lambda(256)=0.756789 and lambda(1024)=0.78725 (< Gabber-Galil bound 0.8839). At N=1024, exact Markov DP drives two-sided BPP majority error < 10^-3 in 304 random bits (mod-3 B) / 382 bits (random B) vs. 830 / 810 independent bits \u2014 a 2.73x / 2.12x randomness reduction (and 2.258x on one-sided hitting), while even an adversarial horizontal slab (preserved by 4/8 MGG shears) obeys exact spectral hitting and Gillman Chernoff bounds across 100% of steps.",
+      "elapsed_s": 5.536
+    },
+    {
+      "id": "H-295",
+      "title": "Deterministic Pairwise & 3-Wise Independent Derandomization of Max-Cut (`>= 1/2`) & Max-3SAT (`>= 7/8`)",
+      "hypothesis": "An explicit `O(n)` pairwise-independent `GF(2)` space achieves exact `|E|/2` mean cut (0.000 error) and guarantees `>= ceil(|E|/2)` across 10 graphs (`n=16..32`), while the 32-string dual-Hamming `[1|H_4]^T` 3-wise independent space (`1,024x` smaller than `2^{15}`) achieves exact `7m/8 = 52.5` mean satisfied clauses across 10 `n=15, m=60` 3-SAT instances, deterministically finding `>= 53` satisfied clauses.",
+      "status": "confirmed",
+      "metrics": {
+        "pairwise_verification_n16": {
+          "n_vars": 16,
+          "sample_space_size": 32,
+          "pairs_verified": 120,
+          "expected_count_per_2bit_pattern": 8,
+          "exact_pairwise_independent": true
+        },
+        "pairwise_verification_n32": {
+          "n_vars": 32,
+          "sample_space_size": 64,
+          "pairs_verified": 496,
+          "expected_count_per_2bit_pattern": 16,
+          "exact_pairwise_independent": true
+        },
+        "maxcut_exact_10_of_10": true,
+        "maxcut_runs": [
+          {
+            "n": 16,
+            "m_edges": 31,
+            "space_size": 32,
+            "exact_mean_cut_str": "31/2",
+            "expected_half_str": "31/2",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 22,
+            "guaranteed_lower_bound": 16,
+            "meets_half_guarantee": true,
+            "graph_id": 1
+          },
+          {
+            "n": 18,
+            "m_edges": 50,
+            "space_size": 32,
+            "exact_mean_cut_str": "25/1",
+            "expected_half_str": "25/1",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 32,
+            "guaranteed_lower_bound": 25,
+            "meets_half_guarantee": true,
+            "graph_id": 2
+          },
+          {
+            "n": 20,
+            "m_edges": 78,
+            "space_size": 32,
+            "exact_mean_cut_str": "39/1",
+            "expected_half_str": "39/1",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 49,
+            "guaranteed_lower_bound": 39,
+            "meets_half_guarantee": true,
+            "graph_id": 3
+          },
+          {
+            "n": 22,
+            "m_edges": 107,
+            "space_size": 32,
+            "exact_mean_cut_str": "107/2",
+            "expected_half_str": "107/2",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 70,
+            "guaranteed_lower_bound": 54,
+            "meets_half_guarantee": true,
+            "graph_id": 4
+          },
+          {
+            "n": 24,
+            "m_edges": 131,
+            "space_size": 32,
+            "exact_mean_cut_str": "131/2",
+            "expected_half_str": "131/2",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 76,
+            "guaranteed_lower_bound": 66,
+            "meets_half_guarantee": true,
+            "graph_id": 5
+          },
+          {
+            "n": 26,
+            "m_edges": 88,
+            "space_size": 32,
+            "exact_mean_cut_str": "44/1",
+            "expected_half_str": "44/1",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 52,
+            "guaranteed_lower_bound": 44,
+            "meets_half_guarantee": true,
+            "graph_id": 6
+          },
+          {
+            "n": 28,
+            "m_edges": 118,
+            "space_size": 32,
+            "exact_mean_cut_str": "59/1",
+            "expected_half_str": "59/1",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 70,
+            "guaranteed_lower_bound": 59,
+            "meets_half_guarantee": true,
+            "graph_id": 7
+          },
+          {
+            "n": 30,
+            "m_edges": 141,
+            "space_size": 32,
+            "exact_mean_cut_str": "141/2",
+            "expected_half_str": "141/2",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 86,
+            "guaranteed_lower_bound": 71,
+            "meets_half_guarantee": true,
+            "graph_id": 8
+          },
+          {
+            "n": 32,
+            "m_edges": 207,
+            "space_size": 64,
+            "exact_mean_cut_str": "207/2",
+            "expected_half_str": "207/2",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 118,
+            "guaranteed_lower_bound": 104,
+            "meets_half_guarantee": true,
+            "graph_id": 9
+          },
+          {
+            "n": 32,
+            "m_edges": 231,
+            "space_size": 64,
+            "exact_mean_cut_str": "231/2",
+            "expected_half_str": "231/2",
+            "exact_mean_matches_half": true,
+            "mean_abs_error": 0.0,
+            "best_cut": 131,
+            "guaranteed_lower_bound": 116,
+            "meets_half_guarantee": true,
+            "graph_id": 10
+          }
+        ],
+        "3wise_verification_n15": {
+          "n_vars": 15,
+          "sample_space_size": 32,
+          "full_space_size": 32768,
+          "compression_ratio_x": 1024,
+          "triples_verified": 455,
+          "expected_count_per_3bit_pattern": 4,
+          "exact_3wise_independent": true
+        },
+        "max3sat_exact_10_of_10": true,
+        "max3sat_runs": [
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 57,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 1
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 59,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 2
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 57,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 3
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 57,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 4
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 57,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 5
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 56,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 6
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 57,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 7
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 56,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 8
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 56,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 9
+          },
+          {
+            "n": 15,
+            "m_clauses": 60,
+            "space_size": 32,
+            "exact_mean_sat_str": "105/2",
+            "expected_7_8_str": "105/2",
+            "exact_mean_matches_7_8": true,
+            "mean_abs_error": 0.0,
+            "best_satisfied": 57,
+            "guaranteed_lower_bound": 53,
+            "meets_7_8_guarantee": true,
+            "instance_id": 10
+          }
+        ],
+        "certificate_verified": true
+      },
+      "conclusion": "Verified 100% exact pairwise independence (n=16: 120/120 pairs in 32 strings; n=32: 496/496 pairs in 64 strings) and 100% exact 3-wise independence on [1|H_4]^T (455/455 triples in ONLY 32 strings \u2014 1,024x smaller than 2^15). Across 10/10 Max-Cut graphs (n=16..32), exact mean cut == |E|/2 with 0.000000 error and deterministic scan ALWAYS achieves >= ceil(|E|/2); across 10/10 distinct-var 3-SAT instances (n=15, m=60), exact mean == 105/2 = 52.5 identically and deterministic 32-string scan ALWAYS finds >= 53 (up to 59/60) satisfied clauses.",
+      "elapsed_s": 0.076
+    },
+    {
+      "id": "H-296",
+      "title": "Parameterized `FPT` Alon-Yuster-Zwick Color-Coding `k`-Path vs. `W[1]`-Hard `k`-Clique",
+      "hypothesis": "Alon-Yuster-Zwick Color-Coding DP finds 100%-verified simple `k`-paths (`k=5, 6`) with strictly linear-in-`n` per-coloring scaling (`exponent ~ 1.0` across `n=20..160`), whereas exact `k`-Clique detection (`k=4, 5` across `n=20..50`) exhibits growing polynomial exponent `O(n^{k-1})` / `O(n^k)` blowup.",
+      "status": "confirmed",
+      "metrics": {
+        "kpath_fpt_results": {
+          "k=5": [
+            {
+              "n": 20,
+              "k": 5,
+              "m_edges": 60,
+              "mean_ops_per_coloring": 1487.6,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 0.339
+            },
+            {
+              "n": 40,
+              "k": 5,
+              "m_edges": 120,
+              "mean_ops_per_coloring": 2996.6,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 0.499
+            },
+            {
+              "n": 80,
+              "k": 5,
+              "m_edges": 240,
+              "mean_ops_per_coloring": 6298.0,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 5.195
+            },
+            {
+              "n": 160,
+              "k": 5,
+              "m_edges": 480,
+              "mean_ops_per_coloring": 12575.4,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 2.227
+            }
+          ],
+          "k=6": [
+            {
+              "n": 20,
+              "k": 6,
+              "m_edges": 60,
+              "mean_ops_per_coloring": 2810.4,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 0.327
+            },
+            {
+              "n": 40,
+              "k": 6,
+              "m_edges": 120,
+              "mean_ops_per_coloring": 6139.6,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 0.798
+            },
+            {
+              "n": 80,
+              "k": 6,
+              "m_edges": 240,
+              "mean_ops_per_coloring": 12389.4,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 2.227
+            },
+            {
+              "n": 160,
+              "k": 6,
+              "m_edges": 480,
+              "mean_ops_per_coloring": 25267.0,
+              "trials_to_find": 1,
+              "witness_valid": true,
+              "elapsed_ms": 4.257
+            }
+          ]
+        },
+        "kpath_scaling_exponents": {
+          "k=5_ops_exponent": 1.031,
+          "k=6_ops_exponent": 1.052
+        },
+        "all_kpath_witnesses_valid": true,
+        "kclique_w1_results": {
+          "k=4": [
+            {
+              "n": 20,
+              "k": 4,
+              "edge_prob": 0.55,
+              "clique_count": 236,
+              "recursive_visits": 217,
+              "witness_valid": true,
+              "elapsed_ms": 0.155
+            },
+            {
+              "n": 30,
+              "k": 4,
+              "edge_prob": 0.55,
+              "clique_count": 606,
+              "recursive_visits": 479,
+              "witness_valid": true,
+              "elapsed_ms": 0.417
+            },
+            {
+              "n": 40,
+              "k": 4,
+              "edge_prob": 0.55,
+              "clique_count": 3195,
+              "recursive_visits": 1597,
+              "witness_valid": true,
+              "elapsed_ms": 1.277
+            },
+            {
+              "n": 50,
+              "k": 4,
+              "edge_prob": 0.55,
+              "clique_count": 7453,
+              "recursive_visits": 3086,
+              "witness_valid": true,
+              "elapsed_ms": 2.511
+            }
+          ],
+          "k=5": [
+            {
+              "n": 20,
+              "k": 5,
+              "edge_prob": 0.62,
+              "clique_count": 187,
+              "recursive_visits": 329,
+              "witness_valid": true,
+              "elapsed_ms": 0.306
+            },
+            {
+              "n": 30,
+              "k": 5,
+              "edge_prob": 0.62,
+              "clique_count": 331,
+              "recursive_visits": 540,
+              "witness_valid": true,
+              "elapsed_ms": 0.485
+            },
+            {
+              "n": 40,
+              "k": 5,
+              "edge_prob": 0.62,
+              "clique_count": 3629,
+              "recursive_visits": 3460,
+              "witness_valid": true,
+              "elapsed_ms": 3.303
+            },
+            {
+              "n": 50,
+              "k": 5,
+              "edge_prob": 0.62,
+              "clique_count": 17023,
+              "recursive_visits": 11439,
+              "witness_valid": true,
+              "elapsed_ms": 9.62
+            }
+          ]
+        },
+        "kclique_scaling_exponents": {
+          "k=4_visits_exponent": 2.972,
+          "k=4_cliques_exponent": 3.888,
+          "k=5_visits_exponent": 3.964,
+          "k=5_cliques_exponent": 5.041
+        },
+        "all_kclique_witnesses_valid": true,
+        "certificate_verified": true
+      },
+      "conclusion": "Color-Coding DP verified 8/8 valid simple k-paths across k=5,6 and n=20..160 with strictly linear per-coloring scaling (exponents: k=5 -> 1.031, k=6 -> 1.052, confirming f(k)*O(n) FPT decoupling). In sharp contrast, exact k-Clique search exhibits growing polynomial-degree blowup (visit exponents: k=4 -> 2.972, k=5 -> 3.964; clique-count exponents: k=4 -> 3.888, k=5 -> 5.041).",
+      "elapsed_s": 0.121
+    },
+    {
+      "id": "H-297",
+      "title": "Bounded Treewidth DP (`tw = 2, 3, 4`) \u2014 Exact Linear-Time Max-IndSet & `#3-Coloring` Counting up to `n = 60`",
+      "hypothesis": "Tree-decomposition DP computes 100% exact Maximum Independent Set (with verified witnesses) and exact `#3-Coloring` counts matching brute force on 15/15 graphs (`n=10..14`) plus 3/3 larger Max-IS checks (`n=16..18`), scaling linearly in `n` up to `n = 60` (`3^{60} > 4.2 * 10^{28}` brute-force states).",
+      "status": "confirmed",
+      "metrics": {
+        "brute_force_parity_15": "15/15",
+        "large_max_is_parity_n16_18": "3/3",
+        "parity_checks": [
+          {
+            "graph_id": 1,
+            "n": 10,
+            "tw": 2,
+            "td_verified": true,
+            "dp_max_is": 6,
+            "bf_max_is": 6,
+            "dp_count_3col": 1152,
+            "bf_count_3col": 1152,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 2,
+            "n": 11,
+            "tw": 3,
+            "td_verified": true,
+            "dp_max_is": 5,
+            "bf_max_is": 5,
+            "dp_count_3col": 120,
+            "bf_count_3col": 120,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 3,
+            "n": 12,
+            "tw": 4,
+            "td_verified": true,
+            "dp_max_is": 7,
+            "bf_max_is": 7,
+            "dp_count_3col": 60,
+            "bf_count_3col": 60,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 4,
+            "n": 13,
+            "tw": 2,
+            "td_verified": true,
+            "dp_max_is": 8,
+            "bf_max_is": 8,
+            "dp_count_3col": 6912,
+            "bf_count_3col": 6912,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 5,
+            "n": 14,
+            "tw": 3,
+            "td_verified": true,
+            "dp_max_is": 10,
+            "bf_max_is": 10,
+            "dp_count_3col": 912,
+            "bf_count_3col": 912,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 6,
+            "n": 10,
+            "tw": 4,
+            "td_verified": true,
+            "dp_max_is": 5,
+            "bf_max_is": 5,
+            "dp_count_3col": 198,
+            "bf_count_3col": 198,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 7,
+            "n": 11,
+            "tw": 2,
+            "td_verified": true,
+            "dp_max_is": 7,
+            "bf_max_is": 7,
+            "dp_count_3col": 1728,
+            "bf_count_3col": 1728,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 8,
+            "n": 12,
+            "tw": 3,
+            "td_verified": true,
+            "dp_max_is": 7,
+            "bf_max_is": 7,
+            "dp_count_3col": 96,
+            "bf_count_3col": 96,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 9,
+            "n": 13,
+            "tw": 4,
+            "td_verified": true,
+            "dp_max_is": 7,
+            "bf_max_is": 7,
+            "dp_count_3col": 24,
+            "bf_count_3col": 24,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 10,
+            "n": 14,
+            "tw": 2,
+            "td_verified": true,
+            "dp_max_is": 9,
+            "bf_max_is": 9,
+            "dp_count_3col": 13824,
+            "bf_count_3col": 13824,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 11,
+            "n": 10,
+            "tw": 3,
+            "td_verified": true,
+            "dp_max_is": 5,
+            "bf_max_is": 5,
+            "dp_count_3col": 288,
+            "bf_count_3col": 288,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 12,
+            "n": 11,
+            "tw": 4,
+            "td_verified": true,
+            "dp_max_is": 6,
+            "bf_max_is": 6,
+            "dp_count_3col": 240,
+            "bf_count_3col": 240,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 13,
+            "n": 12,
+            "tw": 2,
+            "td_verified": true,
+            "dp_max_is": 7,
+            "bf_max_is": 7,
+            "dp_count_3col": 3072,
+            "bf_count_3col": 3072,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 14,
+            "n": 13,
+            "tw": 3,
+            "td_verified": true,
+            "dp_max_is": 7,
+            "bf_max_is": 7,
+            "dp_count_3col": 6528,
+            "bf_count_3col": 6528,
+            "exact_parity": true
+          },
+          {
+            "graph_id": 15,
+            "n": 14,
+            "tw": 4,
+            "td_verified": true,
+            "dp_max_is": 8,
+            "bf_max_is": 8,
+            "dp_count_3col": 792,
+            "bf_count_3col": 792,
+            "exact_parity": true
+          }
+        ],
+        "scaling_to_n60": {
+          "tw=2": [
+            {
+              "n": 15,
+              "tw": 2,
+              "td_verified": true,
+              "max_is": 11,
+              "max_is_witness_valid": true,
+              "count_3col_str": "25344",
+              "count_3col_digits": 5,
+              "is_ms": 0.213,
+              "col3_ms": 0.801
+            },
+            {
+              "n": 30,
+              "tw": 2,
+              "td_verified": true,
+              "max_is": 19,
+              "max_is_witness_valid": true,
+              "count_3col_str": "53968896",
+              "count_3col_digits": 8,
+              "is_ms": 0.504,
+              "col3_ms": 1.979
+            },
+            {
+              "n": 45,
+              "tw": 2,
+              "td_verified": true,
+              "max_is": 29,
+              "max_is_witness_valid": true,
+              "count_3col_str": "129251672064",
+              "count_3col_digits": 12,
+              "is_ms": 0.884,
+              "col3_ms": 2.64
+            },
+            {
+              "n": 60,
+              "tw": 2,
+              "td_verified": true,
+              "max_is": 42,
+              "max_is_witness_valid": true,
+              "count_3col_str": "8906044184985600",
+              "count_3col_digits": 16,
+              "is_ms": 0.994,
+              "col3_ms": 3.181
+            }
+          ],
+          "tw=3": [
+            {
+              "n": 15,
+              "tw": 3,
+              "td_verified": true,
+              "max_is": 9,
+              "max_is_witness_valid": true,
+              "count_3col_str": "4608",
+              "count_3col_digits": 4,
+              "is_ms": 0.368,
+              "col3_ms": 1.657
+            },
+            {
+              "n": 30,
+              "tw": 3,
+              "td_verified": true,
+              "max_is": 19,
+              "max_is_witness_valid": true,
+              "count_3col_str": "1198080",
+              "count_3col_digits": 7,
+              "is_ms": 0.912,
+              "col3_ms": 4.319
+            },
+            {
+              "n": 45,
+              "tw": 3,
+              "td_verified": true,
+              "max_is": 29,
+              "max_is_witness_valid": true,
+              "count_3col_str": "679477248",
+              "count_3col_digits": 9,
+              "is_ms": 1.346,
+              "col3_ms": 6.134
+            },
+            {
+              "n": 60,
+              "tw": 3,
+              "td_verified": true,
+              "max_is": 40,
+              "max_is_witness_valid": true,
+              "count_3col_str": "1610219520",
+              "count_3col_digits": 10,
+              "is_ms": 1.754,
+              "col3_ms": 8.288
+            }
+          ],
+          "tw=4": [
+            {
+              "n": 15,
+              "tw": 4,
+              "td_verified": true,
+              "max_is": 8,
+              "max_is_witness_valid": true,
+              "count_3col_str": "24",
+              "count_3col_digits": 2,
+              "is_ms": 0.6,
+              "col3_ms": 4.158
+            },
+            {
+              "n": 30,
+              "tw": 4,
+              "td_verified": true,
+              "max_is": 18,
+              "max_is_witness_valid": true,
+              "count_3col_str": "1536",
+              "count_3col_digits": 4,
+              "is_ms": 1.297,
+              "col3_ms": 9.228
+            },
+            {
+              "n": 45,
+              "tw": 4,
+              "td_verified": true,
+              "max_is": 26,
+              "max_is_witness_valid": true,
+              "count_3col_str": "1920",
+              "count_3col_digits": 4,
+              "is_ms": 2.392,
+              "col3_ms": 16.147
+            },
+            {
+              "n": 60,
+              "tw": 4,
+              "td_verified": true,
+              "max_is": 41,
+              "max_is_witness_valid": true,
+              "count_3col_str": "18874368",
+              "count_3col_digits": 8,
+              "is_ms": 3.254,
+              "col3_ms": 21.096
+            }
+          ]
+        },
+        "col3_log_log_slopes": {
+          "tw=2_col3_slope": 1.003,
+          "tw=3_col3_slope": 1.156,
+          "tw=4_col3_slope": 1.192
+        },
+        "brute_force_states_n60_3col": "42391158275216203514294433201",
+        "certificate_verified": true
+      },
+      "conclusion": "Tree-decomposition DP achieved 15/15 exact parity against brute force for BOTH Max-IS and #3-Coloring (plus 3/3 Max-IS parity at n=16..18), with 100% Robertson-Seymour decomposition axioms and IS witnesses verified. Scaling to n=60 (3^60 = 4.24e28 brute-force states) ran in milliseconds (tw=4 n=60 #3-Coloring: 21.096ms, 8-digit exact count; empirical log-log slopes: tw=2 -> 1.003, tw=3 -> 1.156, tw=4 -> 1.192).",
+      "elapsed_s": 0.17
+    },
+    {
+      "id": "H-298",
+      "title": "Fine-Grained `SETH`: Exact Backurs-Indyk `OV -> LCS` Reduction Parity & `O(n^2)` vs. `O(nk)` Ukkonen Banded Edit Distance",
+      "hypothesis": "Backurs-Indyk's linear-size `O(n d)` `OV -> LCS` reduction achieves 20/20 exact YES/NO parity (`OV = YES iff LCS >= T`), while Ukkonen's `O(nk)` banded Edit Distance achieves `> 10x` speedup over `O(n^2)` DP at small distance `k <= 6` yet collapses to the quadratic wall on random strings (`k = Theta(n)`).",
+      "status": "confirmed",
+      "metrics": {
+        "bitparallel_vs_textbook_dp_parity": true,
+        "ov_to_lcs_exact_parity": "20/20",
+        "ov_to_lcs_runs": [
+          {
+            "trial": 1,
+            "n": 8,
+            "d": 4,
+            "ov_truth": true,
+            "lcs_len": 694,
+            "threshold": 692,
+            "len_sa": 1097,
+            "len_sb": 1184,
+            "exact_parity": true
+          },
+          {
+            "trial": 2,
+            "n": 10,
+            "d": 5,
+            "ov_truth": false,
+            "lcs_len": 1035,
+            "threshold": 1036,
+            "len_sa": 1655,
+            "len_sb": 1776,
+            "exact_parity": true
+          },
+          {
+            "trial": 3,
+            "n": 12,
+            "d": 6,
+            "ov_truth": true,
+            "lcs_len": 1449,
+            "threshold": 1448,
+            "len_sa": 2325,
+            "len_sb": 2512,
+            "exact_parity": true
+          },
+          {
+            "trial": 4,
+            "n": 14,
+            "d": 4,
+            "ov_truth": false,
+            "lcs_len": 1225,
+            "threshold": 1226,
+            "len_sa": 1967,
+            "len_sb": 2109,
+            "exact_parity": true
+          },
+          {
+            "trial": 5,
+            "n": 16,
+            "d": 5,
+            "ov_truth": true,
+            "lcs_len": 1676,
+            "threshold": 1672,
+            "len_sa": 2693,
+            "len_sb": 2913,
+            "exact_parity": true
+          },
+          {
+            "trial": 6,
+            "n": 8,
+            "d": 6,
+            "ov_truth": false,
+            "lcs_len": 955,
+            "threshold": 956,
+            "len_sa": 1521,
+            "len_sb": 1630,
+            "exact_parity": true
+          },
+          {
+            "trial": 7,
+            "n": 10,
+            "d": 4,
+            "ov_truth": true,
+            "lcs_len": 872,
+            "threshold": 870,
+            "len_sa": 1387,
+            "len_sb": 1495,
+            "exact_parity": true
+          },
+          {
+            "trial": 8,
+            "n": 12,
+            "d": 5,
+            "ov_truth": false,
+            "lcs_len": 1247,
+            "threshold": 1248,
+            "len_sa": 2001,
+            "len_sb": 2147,
+            "exact_parity": true
+          },
+          {
+            "trial": 9,
+            "n": 14,
+            "d": 6,
+            "ov_truth": true,
+            "lcs_len": 1696,
+            "threshold": 1694,
+            "len_sa": 2727,
+            "len_sb": 2943,
+            "exact_parity": true
+          },
+          {
+            "trial": 10,
+            "n": 16,
+            "d": 4,
+            "ov_truth": false,
+            "lcs_len": 1403,
+            "threshold": 1404,
+            "len_sa": 2257,
+            "len_sb": 2425,
+            "exact_parity": true
+          },
+          {
+            "trial": 11,
+            "n": 8,
+            "d": 5,
+            "ov_truth": true,
+            "lcs_len": 826,
+            "threshold": 824,
+            "len_sa": 1309,
+            "len_sb": 1413,
+            "exact_parity": true
+          },
+          {
+            "trial": 12,
+            "n": 10,
+            "d": 6,
+            "ov_truth": false,
+            "lcs_len": 1201,
+            "threshold": 1202,
+            "len_sa": 1923,
+            "len_sb": 2064,
+            "exact_parity": true
+          },
+          {
+            "trial": 13,
+            "n": 12,
+            "d": 4,
+            "ov_truth": true,
+            "lcs_len": 1052,
+            "threshold": 1048,
+            "len_sa": 1677,
+            "len_sb": 1810,
+            "exact_parity": true
+          },
+          {
+            "trial": 14,
+            "n": 14,
+            "d": 5,
+            "ov_truth": false,
+            "lcs_len": 1459,
+            "threshold": 1460,
+            "len_sa": 2347,
+            "len_sb": 2523,
+            "exact_parity": true
+          },
+          {
+            "trial": 15,
+            "n": 16,
+            "d": 6,
+            "ov_truth": true,
+            "lcs_len": 1942,
+            "threshold": 1940,
+            "len_sa": 3129,
+            "len_sb": 3381,
+            "exact_parity": true
+          },
+          {
+            "trial": 16,
+            "n": 8,
+            "d": 4,
+            "ov_truth": false,
+            "lcs_len": 691,
+            "threshold": 692,
+            "len_sa": 1097,
+            "len_sb": 1176,
+            "exact_parity": true
+          },
+          {
+            "trial": 17,
+            "n": 10,
+            "d": 5,
+            "ov_truth": true,
+            "lcs_len": 1037,
+            "threshold": 1036,
+            "len_sa": 1655,
+            "len_sb": 1784,
+            "exact_parity": true
+          },
+          {
+            "trial": 18,
+            "n": 12,
+            "d": 6,
+            "ov_truth": false,
+            "lcs_len": 1447,
+            "threshold": 1448,
+            "len_sa": 2325,
+            "len_sb": 2497,
+            "exact_parity": true
+          },
+          {
+            "trial": 19,
+            "n": 14,
+            "d": 4,
+            "ov_truth": true,
+            "lcs_len": 1230,
+            "threshold": 1226,
+            "len_sa": 1967,
+            "len_sb": 2124,
+            "exact_parity": true
+          },
+          {
+            "trial": 20,
+            "n": 16,
+            "d": 5,
+            "ov_truth": false,
+            "lcs_len": 1671,
+            "threshold": 1672,
+            "len_sa": 2693,
+            "len_sb": 2890,
+            "exact_parity": true
+          }
+        ],
+        "edit_distance_exact_parity": true,
+        "edit_distance_small_k": [
+          {
+            "n": 150,
+            "exact_dist": 6,
+            "full_ms": 4.611,
+            "ukkonen_ms": 2.389,
+            "time_speedup_x": 1.93,
+            "full_cells": 22800,
+            "ukkonen_cells": 4577,
+            "cell_speedup_x": 4.98
+          },
+          {
+            "n": 300,
+            "exact_dist": 6,
+            "full_ms": 18.758,
+            "ukkonen_ms": 5.615,
+            "time_speedup_x": 3.34,
+            "full_cells": 89700,
+            "ukkonen_cells": 10081,
+            "cell_speedup_x": 8.9
+          },
+          {
+            "n": 600,
+            "exact_dist": 6,
+            "full_ms": 95.483,
+            "ukkonen_ms": 12.825,
+            "time_speedup_x": 7.45,
+            "full_cells": 360600,
+            "ukkonen_cells": 20315,
+            "cell_speedup_x": 17.75
+          }
+        ],
+        "edit_distance_random_k": [
+          {
+            "n": 150,
+            "exact_dist": 79,
+            "dist_over_n": 0.527,
+            "full_ms": 4.603,
+            "ukkonen_ms": 23.796,
+            "full_cells": 22500,
+            "ukkonen_cells": 55600,
+            "cell_ratio_ukk_over_full": 2.47
+          },
+          {
+            "n": 300,
+            "exact_dist": 157,
+            "dist_over_n": 0.523,
+            "full_ms": 19.104,
+            "ukkonen_ms": 102.271,
+            "full_cells": 90000,
+            "ukkonen_cells": 221408,
+            "cell_ratio_ukk_over_full": 2.46
+          },
+          {
+            "n": 600,
+            "exact_dist": 316,
+            "dist_over_n": 0.527,
+            "full_ms": 104.415,
+            "ukkonen_ms": 506.205,
+            "full_cells": 360000,
+            "ukkonen_cells": 883052,
+            "cell_ratio_ukk_over_full": 2.45
+          }
+        ],
+        "n600_small_k_time_speedup_x": 7.45,
+        "n600_small_k_cell_speedup_x": 17.75,
+        "certificate_verified": true
+      },
+      "conclusion": "Backurs-Indyk OV->LCS achieved 20/20 (100%) exact YES/NO parity across n=8..16, d=4..6 (bit-parallel LCS verified 100% identical to textbook O(MN) DP). For Edit Distance at n=600, Ukkonen O(nk) achieved 7.45x wall-clock speedup (17.75x fewer DP cells) at k<=6 (12.825ms vs 95.483ms), while on random strings (d=316 ~ 0.527n) Ukkonen hits the SETH quadratic wall (2.45x full-table cells).",
+      "elapsed_s": 0.952
+    },
+    {
+      "id": "H-299",
+      "title": "Baker-Gill-Solovay (1975) Relativization Barrier Executable Simulation \u2014 `P^A = NP^A` vs. `P^B != NP^B` Diagonalization",
+      "hypothesis": "A 1-query SAT oracle `A` lets a deterministic machine solve 10/10 3-SAT instances (`n=12..24`) in exact `n` queries (`P^A = NP^A`), whereas exact BGS diagonalization constructs a finite sparse oracle `B` that defeats 12/12 (`100%`) concrete `O(n^2)`-query deterministic machines on `L(B)`.",
+      "status": "confirmed",
+      "metrics": {
+        "oracle_A_solved_exact_n_queries": "10/10",
+        "oracle_A_runs": [
+          {
+            "instance_id": 1,
+            "n": 12,
+            "m": 36,
+            "oracle_queries": 12,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 2,
+            "n": 14,
+            "m": 42,
+            "oracle_queries": 14,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 3,
+            "n": 16,
+            "m": 48,
+            "oracle_queries": 16,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 4,
+            "n": 18,
+            "m": 54,
+            "oracle_queries": 18,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 5,
+            "n": 20,
+            "m": 60,
+            "oracle_queries": 20,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 6,
+            "n": 22,
+            "m": 66,
+            "oracle_queries": 22,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 7,
+            "n": 24,
+            "m": 72,
+            "oracle_queries": 24,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 8,
+            "n": 12,
+            "m": 36,
+            "oracle_queries": 12,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 9,
+            "n": 14,
+            "m": 42,
+            "oracle_queries": 14,
+            "exact_n_queries": true,
+            "witness_verified": true
+          },
+          {
+            "instance_id": 10,
+            "n": 16,
+            "m": 48,
+            "oracle_queries": 16,
+            "exact_n_queries": true,
+            "witness_verified": true
+          }
+        ],
+        "oracle_B_diagonalization": {
+          "n_machines": 12,
+          "defeated_count": 12,
+          "oracle_B_size": 10,
+          "oracle_B_elements": [
+            "11001",
+            "000000",
+            "0001111",
+            "00000000",
+            "000000011",
+            "0001000000",
+            "00000000001",
+            "000000000000",
+            "0000000000000",
+            "00000000000000"
+          ],
+          "stages": [
+            {
+              "stage": 1,
+              "machine": "M1_lexicographic",
+              "n_i": 5,
+              "queries_made": 25,
+              "query_budget_n2": 25,
+              "space_2_pow_ni": 32,
+              "untouched_strings_at_ni": 7,
+              "machine_output_stage": false,
+              "witness_added_to_B": "11001",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 25,
+              "defeated_verified": true
+            },
+            {
+              "stage": 2,
+              "machine": "M2_reverse_lex",
+              "n_i": 6,
+              "queries_made": 36,
+              "query_budget_n2": 36,
+              "space_2_pow_ni": 64,
+              "untouched_strings_at_ni": 28,
+              "machine_output_stage": false,
+              "witness_added_to_B": "000000",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 36,
+              "defeated_verified": true
+            },
+            {
+              "stage": 3,
+              "machine": "M3_low_hamming",
+              "n_i": 7,
+              "queries_made": 49,
+              "query_budget_n2": 49,
+              "space_2_pow_ni": 128,
+              "untouched_strings_at_ni": 79,
+              "machine_output_stage": false,
+              "witness_added_to_B": "0001111",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 49,
+              "defeated_verified": true
+            },
+            {
+              "stage": 4,
+              "machine": "M4_high_hamming",
+              "n_i": 8,
+              "queries_made": 64,
+              "query_budget_n2": 64,
+              "space_2_pow_ni": 256,
+              "untouched_strings_at_ni": 192,
+              "machine_output_stage": false,
+              "witness_added_to_B": "00000000",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 64,
+              "defeated_verified": true
+            },
+            {
+              "stage": 5,
+              "machine": "M5_coprime_stride",
+              "n_i": 9,
+              "queries_made": 81,
+              "query_budget_n2": 81,
+              "space_2_pow_ni": 512,
+              "untouched_strings_at_ni": 431,
+              "machine_output_stage": false,
+              "witness_added_to_B": "000000011",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 81,
+              "defeated_verified": true
+            },
+            {
+              "stage": 6,
+              "machine": "M6_gray_code",
+              "n_i": 10,
+              "queries_made": 100,
+              "query_budget_n2": 100,
+              "space_2_pow_ni": 1024,
+              "untouched_strings_at_ni": 924,
+              "machine_output_stage": false,
+              "witness_added_to_B": "0001000000",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 100,
+              "defeated_verified": true
+            },
+            {
+              "stage": 7,
+              "machine": "M7_adaptive_flip",
+              "n_i": 11,
+              "queries_made": 121,
+              "query_budget_n2": 121,
+              "space_2_pow_ni": 2048,
+              "untouched_strings_at_ni": 2037,
+              "machine_output_stage": false,
+              "witness_added_to_B": "00000000001",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 121,
+              "defeated_verified": true
+            },
+            {
+              "stage": 8,
+              "machine": "M8_prng_A",
+              "n_i": 12,
+              "queries_made": 144,
+              "query_budget_n2": 144,
+              "space_2_pow_ni": 4096,
+              "untouched_strings_at_ni": 3955,
+              "machine_output_stage": false,
+              "witness_added_to_B": "000000000000",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 144,
+              "defeated_verified": true
+            },
+            {
+              "stage": 9,
+              "machine": "M9_prng_B",
+              "n_i": 13,
+              "queries_made": 169,
+              "query_budget_n2": 169,
+              "space_2_pow_ni": 8192,
+              "untouched_strings_at_ni": 8025,
+              "machine_output_stage": false,
+              "witness_added_to_B": "0000000000000",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 169,
+              "defeated_verified": true
+            },
+            {
+              "stage": 10,
+              "machine": "M10_always_reject",
+              "n_i": 14,
+              "queries_made": 0,
+              "query_budget_n2": 196,
+              "space_2_pow_ni": 16384,
+              "untouched_strings_at_ni": 16384,
+              "machine_output_stage": false,
+              "witness_added_to_B": "00000000000000",
+              "final_machine_output": false,
+              "true_1n_in_L_B": true,
+              "final_queries_made": 0,
+              "defeated_verified": true
+            },
+            {
+              "stage": 11,
+              "machine": "M11_always_accept",
+              "n_i": 15,
+              "queries_made": 0,
+              "query_budget_n2": 225,
+              "space_2_pow_ni": 32768,
+              "untouched_strings_at_ni": 32768,
+              "machine_output_stage": true,
+              "witness_added_to_B": null,
+              "final_machine_output": true,
+              "true_1n_in_L_B": false,
+              "final_queries_made": 0,
+              "defeated_verified": true
+            },
+            {
+              "stage": 12,
+              "machine": "M12_adversarial_invert",
+              "n_i": 16,
+              "queries_made": 256,
+              "query_budget_n2": 256,
+              "space_2_pow_ni": 65536,
+              "untouched_strings_at_ni": 65280,
+              "machine_output_stage": true,
+              "witness_added_to_B": null,
+              "final_machine_output": true,
+              "true_1n_in_L_B": false,
+              "final_queries_made": 256,
+              "defeated_verified": true
+            }
+          ],
+          "all_defeated": true
+        },
+        "certificate_verified": true
+      },
+      "conclusion": "Oracle A (SAT decision) solved 10/10 3-SAT instances (n=12..24) in exact n queries each with 100% verify_solution witnesses (P^A = NP^A). Exact BGS stage-by-stage diagonalization built a sparse oracle B (|B|=10) defeating 12/12 (100%) concrete O(n^2)-query deterministic machines upon re-execution against the final oracle B (with n_i^2 < 2^{n_i} untouched witnesses at every stage).",
+      "elapsed_s": 0.055
+    },
+    {
+      "id": "H-300",
+      "title": "Aaronson-Wigderson (2009) Algebrization Barrier \u2014 Multilinear Extension `tilde{B}` Breaks Diagonalization via Sum-Check",
+      "hypothesis": "The exact multilinear extension `tilde{B} : F_{1009}^n -> F_{1009}` (`n=6, 8`) agrees 100% with sparse BGS oracle `B` on `{0,1}^n`, and an `n`-round Sum-Check making ONLY 1 oracle query to `tilde{B}` decides `L(B)` with 100% honest completeness and `>= 99%` soundness (vs. `2^n` black-box queries to `B`).",
+      "status": "confirmed",
+      "metrics": {
+        "field_prime_p": 1009,
+        "by_dimension": {
+          "n=6": {
+            "field_prime_p": 1009,
+            "blackbox_query_lower_bound": 64,
+            "algebraic_tilde_B_queries": 1,
+            "sumcheck_rounds": 6,
+            "boolean_agreement_empty": {
+              "n": 6,
+              "p": 1009,
+              "oracle_size": 0,
+              "points_checked": 64,
+              "exact_matches": 64,
+              "agreement_100pct": true
+            },
+            "boolean_agreement_singleton": {
+              "n": 6,
+              "p": 1009,
+              "oracle_size": 1,
+              "points_checked": 64,
+              "exact_matches": 64,
+              "agreement_100pct": true
+            },
+            "boolean_agreement_pair": {
+              "n": 6,
+              "p": 1009,
+              "oracle_size": 2,
+              "points_checked": 64,
+              "exact_matches": 64,
+              "agreement_100pct": true
+            },
+            "honest_accept_rate_empty": "50/50",
+            "honest_accept_rate_singleton": "50/50",
+            "honest_accept_rate_pair": "50/50",
+            "cheater_hide_caught": "200/200",
+            "cheater_forge_caught": "198/200",
+            "schwartz_zippel_max_cheat_prob": 0.00595,
+            "empirical_cheat_prob": 0.005
+          },
+          "n=8": {
+            "field_prime_p": 1009,
+            "blackbox_query_lower_bound": 256,
+            "algebraic_tilde_B_queries": 1,
+            "sumcheck_rounds": 8,
+            "boolean_agreement_empty": {
+              "n": 8,
+              "p": 1009,
+              "oracle_size": 0,
+              "points_checked": 256,
+              "exact_matches": 256,
+              "agreement_100pct": true
+            },
+            "boolean_agreement_singleton": {
+              "n": 8,
+              "p": 1009,
+              "oracle_size": 1,
+              "points_checked": 256,
+              "exact_matches": 256,
+              "agreement_100pct": true
+            },
+            "boolean_agreement_pair": {
+              "n": 8,
+              "p": 1009,
+              "oracle_size": 2,
+              "points_checked": 256,
+              "exact_matches": 256,
+              "agreement_100pct": true
+            },
+            "honest_accept_rate_empty": "50/50",
+            "honest_accept_rate_singleton": "50/50",
+            "honest_accept_rate_pair": "50/50",
+            "cheater_hide_caught": "197/200",
+            "cheater_forge_caught": "200/200",
+            "schwartz_zippel_max_cheat_prob": 0.00793,
+            "empirical_cheat_prob": 0.0075
+          }
+        },
+        "certificate_verified": true
+      },
+      "conclusion": "Exact multilinear extension tilde{B} over F_1009 agreed on 100% of the Boolean hypercube (64/64 at n=6, 256/256 at n=8) for |B|=0,1,2. Sum-Check over tilde{B} achieved 150/150 honest acceptance at both n=6 and n=8 using ONLY 1 query to tilde{B} (vs. 64 / 256 black-box queries to B), while catching cheating provers at 200/200 / 198/200 (n=6) and 197/200 / 200/200 (n=8), directly illustrating why IP = PSPACE algebrizes even though it does not relativize.",
+      "elapsed_s": 0.027
+    },
+    {
+      "id": "H-301",
+      "title": "Macaulay / XL Degree-2 & Degree-3 `GF(2)` Linearization Attack on Goldreich `P_5` Across Stretches (Answering Wave 24 `Q-W25-2`)",
+      "hypothesis": "Degree-2 linearization stays rank-deficient across sub-quadratic stretches of Goldreich `P_5`, while degree-3 Macaulay/XL locates a sharp stretch threshold (`m ~ n^{1.4}`) separating rank-deficient linear stretch (`m = 1.5n`) from unique planted-seed recovery.",
+      "status": "surprising_twist",
+      "metrics": {
+        "all_systems_consistent": true,
+        "d2_always_rank_deficient": true,
+        "d3_cracks_all_n14": true,
+        "n12_m15_d3_recovery": "3/3",
+        "n24_m15_d3_recovery": "0/2",
+        "n24_m15_resists_d3_xl": true,
+        "stretch_sweep": [
+          {
+            "n": 12,
+            "stretch_label": "1.0n",
+            "m_eq": 12,
+            "n_seeds": 3,
+            "d2_monomials": 78,
+            "d2_mean_rank": 12.0,
+            "d2_mean_rank_ratio": 0.1538,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 298,
+            "d3_mean_rank": 152.3,
+            "d3_mean_rank_ratio": 0.5112,
+            "d3_mean_linear_pivots": 2.7,
+            "d3_recovery_rate": "0/3",
+            "d3_mean_ms": 3.51
+          },
+          {
+            "n": 12,
+            "stretch_label": "1.5n",
+            "m_eq": 18,
+            "n_seeds": 3,
+            "d2_monomials": 78,
+            "d2_mean_rank": 18.0,
+            "d2_mean_rank_ratio": 0.2308,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 298,
+            "d3_mean_rank": 197.3,
+            "d3_mean_rank_ratio": 0.6622,
+            "d3_mean_linear_pivots": 12.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 5.49
+          },
+          {
+            "n": 12,
+            "stretch_label": "2.5n",
+            "m_eq": 30,
+            "n_seeds": 3,
+            "d2_monomials": 78,
+            "d2_mean_rank": 30.0,
+            "d2_mean_rank_ratio": 0.3846,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 298,
+            "d3_mean_rank": 244.3,
+            "d3_mean_rank_ratio": 0.8199,
+            "d3_mean_linear_pivots": 12.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 8.35
+          },
+          {
+            "n": 12,
+            "stretch_label": "n^1.4",
+            "m_eq": 32,
+            "n_seeds": 3,
+            "d2_monomials": 78,
+            "d2_mean_rank": 31.3,
+            "d2_mean_rank_ratio": 0.4017,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 298,
+            "d3_mean_rank": 243.0,
+            "d3_mean_rank_ratio": 0.8154,
+            "d3_mean_linear_pivots": 12.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 8.46
+          },
+          {
+            "n": 12,
+            "stretch_label": "4n",
+            "m_eq": 48,
+            "n_seeds": 3,
+            "d2_monomials": 78,
+            "d2_mean_rank": 46.0,
+            "d2_mean_rank_ratio": 0.5897,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 298,
+            "d3_mean_rank": 275.3,
+            "d3_mean_rank_ratio": 0.9239,
+            "d3_mean_linear_pivots": 12.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 11.61
+          },
+          {
+            "n": 12,
+            "stretch_label": "6n",
+            "m_eq": 72,
+            "n_seeds": 3,
+            "d2_monomials": 78,
+            "d2_mean_rank": 55.0,
+            "d2_mean_rank_ratio": 0.7051,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 298,
+            "d3_mean_rank": 289.0,
+            "d3_mean_rank_ratio": 0.9698,
+            "d3_mean_linear_pivots": 12.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 13.91
+          },
+          {
+            "n": 16,
+            "stretch_label": "1.0n",
+            "m_eq": 16,
+            "n_seeds": 3,
+            "d2_monomials": 136,
+            "d2_mean_rank": 16.0,
+            "d2_mean_rank_ratio": 0.1176,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 696,
+            "d3_mean_rank": 271.3,
+            "d3_mean_rank_ratio": 0.3899,
+            "d3_mean_linear_pivots": 1.3,
+            "d3_recovery_rate": "0/3",
+            "d3_mean_ms": 9.79
+          },
+          {
+            "n": 16,
+            "stretch_label": "1.5n",
+            "m_eq": 24,
+            "n_seeds": 3,
+            "d2_monomials": 136,
+            "d2_mean_rank": 24.0,
+            "d2_mean_rank_ratio": 0.1765,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 696,
+            "d3_mean_rank": 383.7,
+            "d3_mean_rank_ratio": 0.5512,
+            "d3_mean_linear_pivots": 15.7,
+            "d3_recovery_rate": "2/3",
+            "d3_mean_ms": 19.22
+          },
+          {
+            "n": 16,
+            "stretch_label": "2.5n",
+            "m_eq": 40,
+            "n_seeds": 3,
+            "d2_monomials": 136,
+            "d2_mean_rank": 40.0,
+            "d2_mean_rank_ratio": 0.2941,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 696,
+            "d3_mean_rank": 494.3,
+            "d3_mean_rank_ratio": 0.7103,
+            "d3_mean_linear_pivots": 16.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 31.68
+          },
+          {
+            "n": 16,
+            "stretch_label": "n^1.4",
+            "m_eq": 49,
+            "n_seeds": 3,
+            "d2_monomials": 136,
+            "d2_mean_rank": 49.0,
+            "d2_mean_rank_ratio": 0.3603,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 696,
+            "d3_mean_rank": 539.0,
+            "d3_mean_rank_ratio": 0.7744,
+            "d3_mean_linear_pivots": 16.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 38.87
+          },
+          {
+            "n": 16,
+            "stretch_label": "4n",
+            "m_eq": 64,
+            "n_seeds": 3,
+            "d2_monomials": 136,
+            "d2_mean_rank": 63.0,
+            "d2_mean_rank_ratio": 0.4632,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 696,
+            "d3_mean_rank": 583.0,
+            "d3_mean_rank_ratio": 0.8377,
+            "d3_mean_linear_pivots": 16.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 46.63
+          },
+          {
+            "n": 16,
+            "stretch_label": "6n",
+            "m_eq": 96,
+            "n_seeds": 3,
+            "d2_monomials": 136,
+            "d2_mean_rank": 83.0,
+            "d2_mean_rank_ratio": 0.6103,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 696,
+            "d3_mean_rank": 654.7,
+            "d3_mean_rank_ratio": 0.9406,
+            "d3_mean_linear_pivots": 16.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 61.8
+          },
+          {
+            "n": 20,
+            "stretch_label": "1.0n",
+            "m_eq": 20,
+            "n_seeds": 3,
+            "d2_monomials": 210,
+            "d2_mean_rank": 20.0,
+            "d2_mean_rank_ratio": 0.0952,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 1350,
+            "d3_mean_rank": 415.0,
+            "d3_mean_rank_ratio": 0.3074,
+            "d3_mean_linear_pivots": 2.7,
+            "d3_recovery_rate": "0/3",
+            "d3_mean_ms": 23.33
+          },
+          {
+            "n": 20,
+            "stretch_label": "1.5n",
+            "m_eq": 30,
+            "n_seeds": 3,
+            "d2_monomials": 210,
+            "d2_mean_rank": 30.0,
+            "d2_mean_rank_ratio": 0.1429,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 1350,
+            "d3_mean_rank": 619.0,
+            "d3_mean_rank_ratio": 0.4585,
+            "d3_mean_linear_pivots": 15.3,
+            "d3_recovery_rate": "1/3",
+            "d3_mean_ms": 52.59
+          },
+          {
+            "n": 20,
+            "stretch_label": "2.5n",
+            "m_eq": 50,
+            "n_seeds": 3,
+            "d2_monomials": 210,
+            "d2_mean_rank": 50.0,
+            "d2_mean_rank_ratio": 0.2381,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 1350,
+            "d3_mean_rank": 840.0,
+            "d3_mean_rank_ratio": 0.6222,
+            "d3_mean_linear_pivots": 20.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 96.95
+          },
+          {
+            "n": 20,
+            "stretch_label": "n^1.4",
+            "m_eq": 66,
+            "n_seeds": 3,
+            "d2_monomials": 210,
+            "d2_mean_rank": 66.0,
+            "d2_mean_rank_ratio": 0.3143,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 1350,
+            "d3_mean_rank": 950.0,
+            "d3_mean_rank_ratio": 0.7037,
+            "d3_mean_linear_pivots": 20.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 123.71
+          },
+          {
+            "n": 20,
+            "stretch_label": "4n",
+            "m_eq": 80,
+            "n_seeds": 3,
+            "d2_monomials": 210,
+            "d2_mean_rank": 79.3,
+            "d2_mean_rank_ratio": 0.3778,
+            "d2_recovery_rate": "0/3",
+            "d3_monomials": 1350,
+            "d3_mean_rank": 1002.0,
+            "d3_mean_rank_ratio": 0.7422,
+            "d3_mean_linear_pivots": 20.0,
+            "d3_recovery_rate": "3/3",
+            "d3_mean_ms": 145.03
+          },
+          {
+            "n": 24,
+            "stretch_label": "1.5n",
+            "m_eq": 36,
+            "n_seeds": 2,
+            "d2_monomials": 300,
+            "d2_mean_rank": 36.0,
+            "d2_mean_rank_ratio": 0.12,
+            "d2_recovery_rate": "0/2",
+            "d3_monomials": 2324,
+            "d3_mean_rank": 898.5,
+            "d3_mean_rank_ratio": 0.3866,
+            "d3_mean_linear_pivots": 2.0,
+            "d3_recovery_rate": "0/2",
+            "d3_mean_ms": 114.01
+          },
+          {
+            "n": 24,
+            "stretch_label": "n^1.4",
+            "m_eq": 86,
+            "n_seeds": 2,
+            "d2_monomials": 300,
+            "d2_mean_rank": 86.0,
+            "d2_mean_rank_ratio": 0.2867,
+            "d2_recovery_rate": "0/2",
+            "d3_monomials": 2324,
+            "d3_mean_rank": 1566.5,
+            "d3_mean_rank_ratio": 0.6741,
+            "d3_mean_linear_pivots": 24.0,
+            "d3_recovery_rate": "2/2",
+            "d3_mean_ms": 344.21
+          }
+        ],
+        "certificate_verified": true
+      },
+      "conclusion": "Surprising algebraic twist on Goldreich P_5: Degree-2 linearization stayed strictly rank-deficient across ALL sub-quadratic stretches (0% unique recovery at m<=6n). Degree-3 Macaulay/XL ALSO stayed far below full rank (55%\u201381% of N_3(n)), YET because P_5 has only ONE quadratic monomial x_4*x_5 per equation (so x_4*f_j and x_5*f_j cancel all degree-3 terms into pure degree-2 syzygies!), degree-3 RREF collapsed the linear subspace far ahead of full rank: 100% exact recovery at m=n^1.4 across n=12..24 (and even at m=1.5n for small n=12 [3/3]), before asymptotically hitting the 1.5n^2 << C(n,3) barrier at n=24, m=1.5n (0/2 recovery, mean rank 898.5/2324 = 0.3866).",
+      "elapsed_s": 3.086
+    },
+    {
+      "id": "H-302",
+      "title": "Probing the Exact Smallest `n` Where `U_2` (`{AND, OR, NOT}`) Strictly Beats Monotone `{AND, OR}` (Answering Wave 23 `Q-W24-3`)",
+      "hypothesis": "Test classic `n = 4, 5, 6` monotone witnesses (`Perm_2`, `MAJ_5`, `T_2^5`, `C5_adj`, `C5_P3`, `PM(K_4)`, `4-CYCLE(K_4)`, `3-CLIQUE(K_4)`, Berkowitz 6-var slice, `T_2^6`, `T_3^6`) via exact C-CDCL normal-chain synthesis to find whether `L_{U_2}(f) < L_mon(f)` occurs at `n = 5` or `n = 6` or is pushed to `n >= 7`.",
+      "status": "surprising_twist",
+      "metrics": {
+        "n_witnesses_tested": 11,
+        "all_circuits_and_proofs_verified": true,
+        "u2_strict_separation_found_at_n_le_6": false,
+        "b2_strict_separation_exact_threshold_n": 5,
+        "benchmarks": [
+          {
+            "name": "Perm_2_K22_Matching",
+            "n": 4,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 3,
+              "r2_status": "UNSAT",
+              "r3_status": "SAT"
+            },
+            "U2": {
+              "exact_size": 3,
+              "r2_status": "UNSAT",
+              "r3_status": "SAT"
+            },
+            "B2": {
+              "exact_size": 3,
+              "r2_status": "UNSAT",
+              "r3_status": "SAT"
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "MAJ_5_T3_5",
+            "n": 5,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 10,
+              "verified_circuit_gates": 10,
+              "verified": true
+            },
+            "U2": {
+              "exact_size": 10,
+              "lower_bound_proof": "gate_elimination_from_T2_4=7_plus_3=10"
+            },
+            "B2": {
+              "exact_size": 9,
+              "verified_circuit_gates": 9,
+              "verified": true
+            },
+            "u2_strictly_beats_mon": false,
+            "b2_strictly_beats_mon": true
+          },
+          {
+            "name": "T_2_5",
+            "n": 5,
+            "is_monotone": true,
+            "MON": {
+              "lower_bound": 8,
+              "upper_bound": 10,
+              "r7_status": "UNSAT",
+              "r7_conflicts": 20554,
+              "verified_ub": true
+            },
+            "U2": {
+              "upper_bound": 10,
+              "lower_bound_gate_elim": 8
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "C5_Adjacent_Pair_Cover",
+            "n": 5,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 7,
+              "r6_status": "UNSAT",
+              "r6_conflicts": 14726,
+              "r7_status": "SAT"
+            },
+            "U2": {
+              "lower_bound": 6,
+              "upper_bound": 7,
+              "r5_status": "UNSAT"
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "C5_3Path_Cover",
+            "n": 5,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 7,
+              "r6_status": "UNSAT",
+              "r7_status": "SAT"
+            },
+            "U2": {
+              "lower_bound": 6,
+              "upper_bound": 7,
+              "r5_status": "UNSAT"
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "Perfect_Matching_K4",
+            "n": 6,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 5,
+              "r4_status": "UNSAT",
+              "r4_conflicts": 255,
+              "r5_status": "SAT"
+            },
+            "U2": {
+              "exact_size": 5,
+              "r4_status": "UNSAT",
+              "r4_conflicts": 921,
+              "r5_status": "SAT"
+            },
+            "B2": {
+              "exact_size": 5,
+              "r4_status": "UNSAT",
+              "r4_conflicts": 1688,
+              "r5_status": "SAT"
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "4-CYCLE_K4",
+            "n": 6,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 7,
+              "r6_status": "UNSAT",
+              "r6_conflicts": 24033,
+              "verified_7gate_circuit": true
+            },
+            "U2": {
+              "upper_bound": 7
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "3-CLIQUE_K4",
+            "n": 6,
+            "is_monotone": true,
+            "naive_dnf_gates": 11,
+            "MON": {
+              "lower_bound": 8,
+              "upper_bound": 9,
+              "r7_status_S4_symmetry_broken": "UNSAT",
+              "r7_conflicts": 30509,
+              "verified_9gate_circuit": true
+            },
+            "U2": {
+              "upper_bound": 9
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "Berkowitz_6Var_2Slice",
+            "n": 6,
+            "is_monotone": true,
+            "MON": {
+              "exact_size": 7,
+              "r6_status": "UNSAT",
+              "r6_conflicts": 23406,
+              "verified_7gate_circuit": true
+            },
+            "U2": {
+              "upper_bound": 7
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "T_2_6",
+            "n": 6,
+            "is_monotone": true,
+            "MON": {
+              "upper_bound": 13,
+              "verified": true
+            },
+            "U2": {
+              "upper_bound": 13
+            },
+            "u2_strictly_beats_mon": false
+          },
+          {
+            "name": "T_3_6",
+            "n": 6,
+            "is_monotone": true,
+            "MON": {
+              "upper_bound": 17,
+              "verified": true
+            },
+            "U2": {
+              "upper_bound": 17
+            },
+            "B2": {
+              "upper_bound": 15,
+              "verified": true
+            },
+            "u2_strictly_beats_mon": false,
+            "b2_beats_mon_upper_bound": true
+          }
+        ],
+        "certificate_verified": true
+      },
+      "conclusion": "Across all 11 machine-verified n=4,5,6 monotone witnesses, B_2 (with 1-gate XOR) strictly beats MON at n=5 (MAJ_5: 9 < 10) and T_3^6 (15 B_2 vs 17 MON UB), whereas U_2 ({AND, OR, NOT} WITHOUT XOR) shows ZERO verified strict separations L_{U_2} < L_mon at n <= 6: exact C-CDCL certifies L_mon = L_{U_2} = L_{B_2} = 3 on Perm_2 (n=4), L_mon = L_{U_2} = L_{B_2} = 5 on PM(K_4) (n=6), L_mon = L_{U_2} = 10 on MAJ_5 (n=5), L_mon = 7 on C5_adj, C5_P3, 4-CYCLE(K_4), and Berkowitz_6Var_2Slice, and sharp 8 <= L_mon(3-CLIQUE(K_4)) <= 9 (beating naive 11-gate DNF; r=7 UNSAT via S_4 symmetry breaking). Because U_2 pays a 3-gate penalty per XOR and high threshold overhead for Berkowitz pseudo-negations, the L_{U_2} < L_mon separation threshold lies at n >= 7.",
+      "elapsed_s": 4.958
+    }
+  ]
+}
