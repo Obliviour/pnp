@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   ci-gatekeeper:
-    name: "1. Gatekeeper (198 Tests + Wiki/Graph Lint + Live Lean 4.14.0)"
+    name: "1. Gatekeeper (Pytest + Wiki/Graph Lint + Live Lean 4.14.0)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +40,7 @@ jobs:
       - name: Install Lean 4.14.0 (elan)
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          "$HOME/.elan/bin/lean" --version
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Run 4-Check Multi-Agent Gatekeeper
@@ -60,6 +61,7 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -q -e ".[dev]"
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          "$HOME/.elan/bin/lean" --version
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Enforce >= 40% Remaining Weekly Budget Floor

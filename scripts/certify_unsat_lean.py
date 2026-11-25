@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,36 @@ def _lean_env() -> dict[str, str]:
     elan_bin = str(Path.home() / ".elan" / "bin")
     env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
     return env
+
+
+def find_lake_binary() -> str | None:
+    """Locate `lake` via `~/.elan/bin` or `PATH`."""
+    return shutil.which("lake", path=_lean_env().get("PATH", ""))
+
+
+def ensure_lean_built(timeout_s: int = 300) -> str:
+    """Ensure `PnpLab.ProofCert` `.olean` exists before calling `lake env lean`."""
+    lake_cmd = find_lake_binary()
+    if lake_cmd is None:
+        raise FileNotFoundError(
+            "`lake` (Lean 4) not found on PATH or ~/.elan/bin; install elan/Lean 4.14.0 first."
+        )
+    required_olean = LEAN_DIR / ".lake" / "build" / "lib" / "PnpLab" / "ProofCert.olean"
+    if not required_olean.exists():
+        proc = subprocess.run(
+            [lake_cmd, "build"],
+            cwd=str(LEAN_DIR),
+            env=_lean_env(),
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"`lake build` failed before Lean certification (rc={proc.returncode}):\n"
+                f"{proc.stdout}\n{proc.stderr}"
+            )
+    return lake_cmd
 
 
 def certify_formula(
@@ -73,9 +104,17 @@ def certify_formula(
 
     try:
         if run_lean:
+            lake_cmd = ensure_lean_built()
             t1 = time.perf_counter()
             proc = subprocess.run(
-                ["lake", "env", "lean", str(target)],
+                [
+                    lake_cmd,
+                    "env",
+                    "lean",
+                    "-DautoImplicit=false",
+                    "-DrelaxedAutoImplicit=false",
+                    str(target),
+                ],
                 cwd=str(LEAN_DIR),
                 env=_lean_env(),
                 capture_output=True,
@@ -90,6 +129,8 @@ def certify_formula(
                     axioms_line = line.strip()
             if not lean_verified:
                 raise RuntimeError(f"Lean verification failed for {name}:\n{combined}")
+            if "sorryAx" in axioms_line:
+                raise RuntimeError(f"Lean certificate for {name} depended on sorryAx: {axioms_line}")
     finally:
         if cleanup and target.exists():
             target.unlink()

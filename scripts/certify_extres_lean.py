@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,36 @@ def _lean_env() -> Dict[str, str]:
     elan_bin = str(Path.home() / ".elan" / "bin")
     env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
     return env
+
+
+def find_lake_binary() -> Optional[str]:
+    """Locate `lake` via `~/.elan/bin` or `PATH`."""
+    return shutil.which("lake", path=_lean_env().get("PATH", ""))
+
+
+def ensure_lean_built(timeout_s: int = 300) -> str:
+    """Ensure `PnpLab` `.olean` artifacts exist before calling `lake env lean`."""
+    lake_cmd = find_lake_binary()
+    if lake_cmd is None:
+        raise FileNotFoundError(
+            "`lake` (Lean 4) not found on PATH or ~/.elan/bin; install elan/Lean 4.14.0 first."
+        )
+    required_olean = LEAN_DIR / ".lake" / "build" / "lib" / "PnpLab" / "NextFrontiers.olean"
+    if not required_olean.exists():
+        proc = subprocess.run(
+            [lake_cmd, "build"],
+            cwd=str(LEAN_DIR),
+            env=_lean_env(),
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"`lake build` failed before Lean certification (rc={proc.returncode}):\n"
+                f"{proc.stdout}\n{proc.stderr}"
+            )
+    return lake_cmd
 
 
 def _lean_ext_clauses(ext: ExtDef) -> Tuple[Clause, Clause, Clause]:
@@ -304,10 +335,11 @@ def certify_ext_res_lean(
 
     try:
         if run_lean:
+            lake_cmd = ensure_lean_built()
             t1 = time.perf_counter()
             proc = subprocess.run(
                 [
-                    "lake",
+                    lake_cmd,
                     "env",
                     "lean",
                     "-DautoImplicit=false",

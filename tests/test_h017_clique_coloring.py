@@ -38,6 +38,7 @@ from certify_extres_lean import (  # noqa: E402
     _lean_env,
     certify_ext_res_lean,
     emit_lean_ext_res_certificate,
+    ensure_lean_built,
     reorganize_ext_res_trace_for_lean,
 )
 
@@ -315,9 +316,10 @@ def test_certified_extres_php2_lean_file_hygiene_and_kernel_check() -> None:
         assert expected_ident in src
 
     # Live Lean 4 kernel verification with strict autoImplicit flags
+    lake_cmd = ensure_lean_built()
     proc = subprocess.run(
         [
-            "lake",
+            lake_cmd,
             "env",
             "lean",
             "-DautoImplicit=false",
