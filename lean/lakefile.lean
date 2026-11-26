@@ -25,5 +25,9 @@ lean_lib «PnpLab» where
     `PnpLab.Campaign2Part2,
     `PnpLab.Campaign2Part3,
     `PnpLab.Campaign2Part4,
+    `PnpLab.DepthOption1,
+    `PnpLab.LRATCert,
+    `PnpLab.DepthOption2,
+    `PnpLab.DepthOption4,
     `PnpLab.Audit
   ]

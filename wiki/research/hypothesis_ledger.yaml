@@ -1,9 +1,9 @@
 # Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
-# Tracks falsifiable hypotheses (H-001..H-322), empirical/formal verdicts, surprises,
+# Tracks falsifiable hypotheses (H-001..H-362), empirical/formal verdicts, surprises,
 # and earlier Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 10
-updated: '2026-11-25'
+version: 11
+updated: '2026-11-26'
 hypotheses:
 - id: H-001
   date: '2026-11-23'
@@ -2510,3 +2510,295 @@ hypotheses:
   experiment: 'data/campaign_200/wave_30.json (Constructive Lean 4.14.0 Formal Verification Sprint #4 — Grand Finale (Schonhage <4,1,4>(+)<1,9,1> Border-17, UT5 Rank-32, Perm_3 16-Cube Waring & 5-Mul 2x2 Squaring, Winograd C_3/C_4, Universal Skew_n Char-2 Trace Evenness, LLL Unimodularity & Blelloch Carry, BLR & Bent_4 120/256, QBF2 & MaxSAT Core UB, BGS Pigeonhole & Max-Cut >= |E|/2, 16D Sedenion Zero-Divisor, Tseitin(K_4) & Bit-PHP(2) UNSAT))'
   outcome_summary: 'CONFIRMED: `PnpLab.sedenion_zero_divisor` (`[]`), `PnpLab.tseitin_k4_unsat` (32 steps), and `PnpLab.bit_php2_unsat` (137 steps across 6 chunks) are all live kernel-certified in Lean 4.14.0 with ZERO `Classical.choice`!'
   revisited_nodes: *id030
+- id: H-323
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 31] Close the UT5 x UT5 Gap (29 <= R_F(UT5) <= 32) via 2-Plus Tunneling on 8x8x9 Residual T_21: Applying C99 2-plus tunneling and bounded-integer {-2..+2} search to the peeled 8x8x9 residual T_21 of UT5 x UT5 tests whether R(T_21) drops below 18 (UT5 <= 31) over F_2, F_3, or exact Z, while probing whether additional clean substitutions tighten R_F(T_21) > 15.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'PARTIAL: Across 34 F_2, 8 F_3, 6 unit-Z, and 6 bounded-{-2..+2} 2-plus tunnel runs (629 2-plus bursts) on residual T_21 (plus 4 global 15x15x15 UT5 runs): T_21 reached F_2=18, F_3=18, unit-Z=18, K=2 Z=18; full UT5 exact-Z champion has rank=32, nnz=146 (vs Wave 26 rank 32, nnz 161, 30/30 exact integer checks). Window stands at [29, 32].'
+  revisited_nodes: &id031
+  - c99-exact-z-tensors-border
+  - tensor-rank-3x3-flipgraph
+  - lean-180-constructive-kernel
+- id: H-324
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 31] Crack the 3x3 Jordan AB + BA 1/4-Denominator Wall — Encoding Artifact vs. True Integer Rank Barrier: Relaxing U, V from {-1,0,+1} to {-2,-1,0,+1,+2} via C99 bounded-Z 2-plus tunneling and F_5 / scaled-F_3 lifting tests whether 3x3 Jordan AB + BA achieves pure-integer R_Z(denom=1) <= 22 or W_denom=2 at R <= 22, and maps exact 2-adic valuation v_2(W_denom) across both 2x2 Jordan (R=6..8) and 3x3 Jordan (R=19..23).'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'SURPRISING_TWIST: Testing Jordan2 (K=1->rank 8, K=2->rank 7, K=2/4->rank 7) and Jordan3 with bounded-{-2..+2} C99 2-plus tunneling + F_5 (9 Q-lifts) & scaled-F_3 (7 Q-lifts): Jordan3 pure-Z (denom=1) achieved rank=23 (via wave26_denom1_23_baseline, 30/30 exact checks), half-Z (denom<=2) achieved rank=23 (denom=1), overall Q achieved rank=22 (denom=4).'
+  revisited_nodes: *id031
+- id: H-325
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 31] Smirnov <3, 3, 4> (9x12x12) Rank 30 -> 29 Push & Exact-Z Sparsity via C99 2-Plus Tunneling: Launching C99 2-plus tunneling from 4 structurally diverse warm-starts (Wave 16 nnz=225 R=30, <3,3,2>_15 (+) <3,3,2>_15, <2,3,4>_20 (+) <1,3,4>_12, and <3,3,3>_23 (+) <3,3,1>_9) tests reaching Smirnov''s R = 29 over F_2, F_3, or exact Z and improving exact-Z sparsity below nnz = 225.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'PARTIAL: Across 4 diverse warm-starts (420 2-plus bursts) on <3,3,4>: F_2 best=30, F_3 best=30, exact unit-Z best rank=30, nnz=204 (vs Wave 16 nnz=225, 30/30 exact integer matmul checks).'
+  revisited_nodes: *id031
+- id: H-326
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 31] <3, 4, 4> (12x16x12) Rank 40 -> <= 38 Push via C99 2-Plus Tunneling: Attacking <3, 4, 4> (schoolbook 48, Wave 16 rank 40) from 4 structured warm-starts using C99 2-plus tunneling with sparsity-guided tournaments compresses rank below 40 toward literature 38 over F_2 and exact {-1,0,+1} Z.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'PARTIAL: Across 4 warm-starts (290 2-plus bursts) on <3,4,4> (12x16x12): F_2 achieved rank=40 (tau=2.858709), exact unit-Z achieved rank=40, nnz=308 (vs Wave 16 rank 40, nnz=308, 30/30 exact integer checks, via wave16_r40_baseline).'
+  revisited_nodes: *id031
+- id: H-327
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 31] <3, 3, 3> Sub-147 Connected Exact-Z Sparsity Frontier via C99 2-Plus Basin-Jumping: Launching C99 exact-Z 2-plus basin-jumping + SA from Wave 11''s 1-hop local minimum (nnz=147) and 15 fresh connected rank-23 basins escapes the local trap and pushes exact {-1,0,+1} rank-23 sparsity to nnz <= 145.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'CONFIRMED: Across Wave 11''s nnz=147 basin + 1 fresh connected rank-23 exact-Z basins (525 2-plus bursts): exact unit-{-1,0,+1} rank-23 sparsity dropped from 147 -> 141 (saving 6 nonzeros, deg_collinear=24, 30/30 exact integer 3x3 matmul checks, via c99_fgzt_2plus_sparsity_fresh_basin_1)!'
+  revisited_nodes: *id031
+- id: H-328
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 31] <3, 3, 3> F_2 Rank-23 Multi-Basin Connectivity & 2-Plus Bridge Escape From Laderman Island: Across 30 distinct <3,3,3> F_2 rank-23 schemes including Laderman mod 2 (which is deg=0 isolated under 1-step flips), C99 1-plus and 2-plus tunnel bridges escape Laderman''s isolated island into the positive-degree connected component while testing multi-million-step 2-plus tunneling for rank 22.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'CONFIRMED: Sampled 30 distinct <3,3,3> F_2 rank-23 schemes (29/30 positive degree; Laderman mod 2 confirmed isolated with deg=0). 1-plus bridges escaped Laderman into positive-degree basins in 0/400 trials (max deg=0); 2-plus bridges escaped in 5/400 trials (max deg=6, nnz=182)! Across 3,000,000 tunnel steps (554 2-plus bursts), best F_2 rank remained 23.'
+  revisited_nodes: *id031
+- id: H-329
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 31] Two New Rectangular Frontiers: <2, 4, 5> (40 -> <= 33) & <3, 3, 5> (45 -> <= 37): Warm-starting C99 2-plus tunneling from stacked exact-Z blocks (<2,4,3>_20 (+) <2,4,2>_14 = 34 and <3,3,3>_23 (+) <3,3,2>_15 = 38) compresses <2,4,5> to <= 33 and <3,3,5> to <= 37 over F_2 and exact {-1,0,+1} Z.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'PARTIAL: <2,4,5> (8x20x10, schoolbook 40) compressed to F_2=33 and exact unit-Z rank=33 (tau=2.843553, 30/30 checks, via c99_fg2t_2plus_to_unitZ_s6); <3,3,5> (9x15x15, schoolbook 45) compressed to F_2=38 and exact unit-Z rank=38 (tau=2.866752, 30/30 checks, via c99_fg2t_2plus_to_unitZ_s11)!'
+  revisited_nodes: *id031
+- id: H-330
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 31] Octonions O Over F_2, F_3, F_5, F_7 (Zorn Split-Octonion Spectrum) & Bounded-Z {-2..+2} Below 32: Over every finite field F_q (q = 3, 5, 7), Octonions O split into Zorn''s vector-matrix algebra Zorn(F_q) via an explicit Peirce-decomposition isomorphism, collapsing rank far below Cayley-Dickson 32; simultaneously test whether bounded-Z {-2..+2} or half-integer 2*T_O tunneling breaks R_Z(O) < 32.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'SURPRISING_TWIST: BREAKTHROUGH Zorn Split-Octonion compression! Zorn(Z) (8x8x8, schoolbook 32) compresses to EXACT unit-{-1,0,+1} rank 22 (nnz=154, 30/30 exact integer checks; F_2=21)! Pulling back via explicit machine-verified Peirce GL_8(F_p) isomorphisms O ⊗ F_p ≅ Zorn(F_p) yields EXACT verified Octonion schemes of rank F_3=22, F_5=22, F_7=22 (plus F_2=22) — shattering Cayley-Dickson 32 by 10 muls (64 -> 22) over EVERY odd prime field F_p and over C! Meanwhile definite Octonions O over Z / {-2..+2} / 2*T_O remained pinned at 32, exposing a sharp 10-mul splitting gap!'
+  revisited_nodes: *id031
+- id: H-331
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 31] General Symbolic Substitution Lower-Bound Certificate Engine (Universal Over Every Field F): An independent zero-float symbolic verifier checking exact trilinear isolation and unimodular det(P) in {-1, +1} witness minors certifies field-universal lower bounds for Bini >= 6, <2,2,2> >= 6/7, UT3 >= 10, UT4 >= 19, and UT5 >= 29 across all fields F.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'CONFIRMED: Independent zero-float symbolic verifier machine-verified 6/6 universal-field substitution certificates (every witness minor has exact integer det = ±1, a unit in EVERY ring and EVERY field F!): Bini >= 6 (pure unimodular), <2,2,2> >= 6 (pure unimodular) / 7 (Winograd), UT3 >= 10 (pure unimodular 3+3+4), UT4 >= 19 (4+4+2+2+<2,2,2>_7), UT5 >= 29 (5+5+2+2+2+2+<2,3,2>_11).'
+  revisited_nodes: *id031
+- id: H-332
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 31] Lean 4.14.0 Constructive Tensor-Rank Lower-Bound Theorems & Wave 31 Champion Certifications: Formalize and constructively prove in Lean 4.14.0 (zero sorry, zero Classical.choice, zero warnings, autoImplicit=false) general integer bilinear-rank flattening and substitution-step lower-bound theorems, concrete lower bounds skew3_int_rank_ge_9, bini_int_rank_ge_6, and ut3_int_rank_ge_10, plus Wave 31 newly discovered champions.'
+  experiment: data/campaign_3_depth/wave_31.json (Wave 31)
+  outcome_summary: 'CONFIRMED: Lean 4.14.0 compiled PnpLab/DepthOption1.lean standalone with ZERO warnings and autoImplicit=false / relaxedAutoImplicit=false, constructively proving ALL 11 exported theorems with `#print axioms` strictly `[propext, Quot.sound]` (ZERO sorry, ZERO Classical.choice, ZERO native_decide, ZERO custom axioms): general fraction-free integer Gaussian dependence, general bilinear-rank flattening lower bound, constructive mode-0/1/trilinear substitution lemmas, THREE concrete constructive tensor-rank lower bounds (`skew3_int_rank_ge_9`, `bini_int_rank_ge_6`, `ut3_int_rank_ge_10`), AND universal integer correctness of BOTH Wave 31 newly discovered champions (`mat3_fast23_nnz141_correct` for H-327 nnz=141 and `zorn_octonion_fast22_correct` for H-330 Zorn-22)!'
+  revisited_nodes: *id031
+- id: H-333
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] Fused C99 Super-Solver `c_cdcl_super.c` (CDCL + Vivification + Watched-XOR + Trimmed LRAT+Del)'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: Fused C99 Super-Solver `c_cdcl_super.c` (CDCL + Vivification + Watched-XOR + Trimmed LRAT+Del)
+  revisited_nodes: &id032
+  - c99-cdcl-veripb-comb-landmarks
+  - cdcl-frontier
+  - lean-180-constructive-kernel
+- id: H-334
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] Constructive Lean 4.14.0 Verified `LRAT` Kernel Proof Checker (`lean/PnpLab/LRATCert.lean`)'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: Constructive Lean 4.14.0 Verified `LRAT` Kernel Proof Checker (`lean/PnpLab/LRATCert.lean`)
+  revisited_nodes: *id032
+- id: H-335
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] 10x-50x Larger Live Lean 4.14.0 Kernel UNSAT Certifications (`PHP_4`, `W(2;4,4)=35`, `PHP_5`)'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: 10x-50x Larger Live Lean 4.14.0 Kernel UNSAT Certifications (`PHP_4`, `W(2;4,4)=35`, `PHP_5`)
+  revisited_nodes: *id032
+- id: H-336
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 32] Native C99 In-Processing Vivification Scaling (`n = 100..160` 3-SAT & Combinatorial)'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: Native C99 In-Processing Vivification Scaling (`n = 100..160` 3-SAT & Combinatorial)
+  revisited_nodes: *id032
+- id: H-337
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] Native C99 2-WL Watched-XOR `CDCL(+)` Scaling Up to `n = 1,002` Variables'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: Native C99 2-WL Watched-XOR `CDCL(+)` Scaling Up to `n = 1,002` Variables
+  revisited_nodes: *id032
+- id: H-338
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] Hard Combinatorial Frontier #1 — `W(2; 4, 6) = 73` Certified & `W(2; 3, 10) = 97` Push'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: 'Hard Combinatorial Frontier #1 — `W(2; 4, 6) = 73` Certified & `W(2; 3, 10) = 97` Push'
+  revisited_nodes: *id032
+- id: H-339
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 32] Hard Combinatorial Frontier #2 — Schur `S(5)` Witness Ladder & Ramsey `R(3, 6) = 18` `K_17` Witness'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: 'Hard Combinatorial Frontier #2 — Schur `S(5)` Witness Ladder & Ramsey `R(3, 6) = 18` `K_17` Witness'
+  revisited_nodes: *id032
+- id: H-340
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] Variable-Free Pure Cutting Planes vs `VeriPB-red` & `PC/GF(2)` on `Bit-PHP` & `Tseitin(K_4, K_6)`'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: Variable-Free Pure Cutting Planes vs `VeriPB-red` & `PC/GF(2)` on `Bit-PHP` & `Tseitin(K_4, K_6)`
+  revisited_nodes: *id032
+- id: H-341
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] `LRAT` Clause-Deletion (`d`) Peak-Memory Compression Across 8 Combinatorial UNSAT Proofs'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: '`LRAT` Clause-Deletion (`d`) Peak-Memory Compression Across 8 Combinatorial UNSAT Proofs'
+  revisited_nodes: *id032
+- id: H-342
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 32] End-to-End Pipeline Benchmark (`Python -> c_cdcl_super.c -> LRAT -> Lean 4` vs `checkRevTrace` vs `checkTrace`)'
+  experiment: data/campaign_3_depth/wave_32.json (Wave 32)
+  outcome_summary: End-to-End Pipeline Benchmark (`Python -> c_cdcl_super.c -> LRAT -> Lean 4` vs `checkRevTrace` vs `checkTrace`)
+  revisited_nodes: *id032
+- id: H-343
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 33] Multi-Output U_2 < MON Threshold: Joint (T_2^4, T_3^4), 4-Bit Sorter & Slice Negation-Reuse Vectors: Test multi-output monotone vectors at n = 3, 4, 5, 6 via exact C99 SAT synthesis and verified U_2 vs. MON constructions to determine whether multi-output U_2 < MON appears earlier than single-output.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Surprising twist with two exact discoveries: (1) At n = 3 and n = 4, ZERO multi-output U_2 < MON separation occurs: live C99 SAT proves L_mon = L_{U_2} = L_{B_2} = 8 on (T_2^4, T_3^4) (r=7 UNSAT in all 3 bases) and L_mon = 10 (NOT 9!) on the full 4-bit sorter (T_1^4..T_4^4) via lossless lattice sink-peeling of T_1^4 and T_4^4 (r=9 UNSAT). (2) However, at n = 5 and n = 6, Berkowitz negation reuse DOES unlock a sharp multi-output U_2 (zero-XOR) advantage: 21 U_2 vs. 26 factored MON gates on the 7-output n=5 3-slice vector (saving 5 gates), widening to 34 U_2 vs. 54 factored MON gates on the 8-output n=6 3-slice vector (saving 20 gates, 100% verified!).'
+  revisited_nodes: &id033
+  - circuits-gct-spd-threshold
+  - monotone-not-escape
+  - lean-180-constructive-kernel
+- id: H-344
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] C99 Symmetry-Broken SAT Circuit Synthesizer & Exact n = 5 Hard Monotone Census: Automorphism-group orbit symmetry breaking (`Aut(f) <= S_5`) plus co-lex topological breaking certifies exact `MON`, `U_2`, and `B_2` sizes across 8 hard `n = 5` monotone witnesses with 100% parity on `MAJ_3`, `T_2^4`, and `MAJ_5`.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: Confirmed with 100% parity on MAJ_3 (=4), T_2^4 (=7), and MAJ_5 (B_2=9 < 10=U_2=MON). Automorphism symmetry breaking certifies EXACT MON = U_2 across all 6 non-symmetric n=5 witnesses (P4_path=5, K3+K2=6, C5_adj=7, Slice2_C5comp=7, C5_P3=7, Bridge_5=7; upgrading Wave 28's bounds on C5_adj & C5_P3 to exact U_2=7!) and exact MON = U_2 = B_2 on 4 of them, plus live r=7 UNSAT in BOTH MON and U_2 for the dual pair (T_2^5, T_4^5) (8..10).
+  revisited_nodes: *id033
+- id: H-345
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] Symmetric Threshold Scaling T_2^n, T_3^n (n = 4..7) & MAJ_7 Across MON, U_2, and B_2: Exhaustively verified threshold circuits for n = 4..7 map a sharply widening B_2 < MON separation on central thresholds (MAJ_5: 9 vs 10, T_3^6: 15 vs 17, MAJ_7: 18 vs 22) driven by XOR carry-save full adders, while T_2^n scales uniformly at 3n - 5 across all three bases.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Confirmed across all 9 symmetric threshold benchmarks (100% verified over 2^n inputs): T_2^n exhibits zero MON/U_2/B_2 separation along the exact 3n - 5 line (7, 10, 13, 16), whereas central thresholds open a widening B_2 < MON gap powered by XOR full adders: T_3^4 (7 vs 7, gap 0) -> MAJ_5 (9 vs 10, exact gap 1) -> T_3^6 (15 vs 17, gap 2) -> MAJ_7 = T_4^7 (18 B_2 via two 5-gate FAs + two 4-gate MAJ_3s vs 22 MON, gap 4!).'
+  revisited_nodes: *id033
+- id: H-346
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 33] Direct Single-Output U_2 < MON Hunt Across 6 Candidate Families at n = 6, 7, 8, 9: Systematically test 6 explicit monotone families at n = 6..9 (ST-CONN(K_4), 3-CLIQUE(K_4), CONN(K_4) 3-slice, OffDiag_4 bilinear, Boolean Perm_3(3x3), and ST-CONN(K_5 \ {st})) to locate or bound the single-output L_{U_2}(f) < L_mon(f) threshold.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Honest negative on single-output U_2 < MON at n <= 9, paired with three sharp positive results: (1) Closes Wave 28''s 3-CLIQUE(K_4) gap to EXACT L_mon(3-CLIQUE(K_4)) = 9 via live S_4 orbit-split r=8 UNSAT (Orbit A + Orbit B both UNSAT); (2) Certifies exact L_mon = L_{U_2} = 8 on ST-CONN(K_4); (3) Constructs 100%-verified 14-gate MON Perm_3 (matching the König single-var factoring bound 2*6+(3-1)=14) and 19-gate star-mesh MON ST-CONN(K_5 \ {st}) (2.53x compression over 48-gate DNF). Quantitative comparison on CONN(K_4) (20 MON vs 33 U_2) and OffDiag_4 (13 MON vs 29 U_2) shows why single-output U_2 < MON requires n >= 10+ to amortize slice/threshold negation overhead.'
+  revisited_nodes: *id033
+- id: H-347
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] Exact Markov (1958) Negation-Limited Inversion: 2-NOT 3-Bit & 3-NOT 7-Bit Inverters: Explicitly construct and exhaustively verify Markov''s optimal negation-limited inverters computing (!x_0, ..., !x_{n-1}) using ONLY ceil(log2(n+1)) NOT gates: 2 NOTs for n = 3 (8/8 inputs) and 3 NOTs for n = 7 (128/128 inputs).'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Confirmed with 100% exhaustive verification: Markov''s n=3 inverter computes (!x0,!x1,!x2) on 8/8 inputs using EXACTLY 2 NOT gates (+ 26 monotone gates, 0 XOR); Markov''s n=7 inverter computes (!x0,...,!x6) on 128/128 inputs using EXACTLY 3 NOT gates (cutting NOTs from 7 to 3, a 57.14% reduction, at a cost of 302 monotone AND/OR gates via 7-bit/6-bit sorting nets).'
+  revisited_nodes: *id033
+- id: H-348
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] Berkowitz (1982) Exact k-Slice NOT-Elimination Compiler Verified on 100% of Inputs: Automatic Berkowitz compilation (De Morgan double-rail + monotone pseudo-negation T_k^{n-1}(x \ {x_i}) + monotone clamping) eliminates 100% of NOT gates across 5 concrete k-slice functions (n = 5, 6, 7) with 100% truth-table equivalence.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: Confirmed across all 5 concrete k-slice benchmarks (n = 5, 6, 7; 100% truth-table equivalence over all 32/64/128 inputs with ZERO NOT gates and ZERO XOR gates), including automatic compilation of CONN(K_4) = T_4^6 | (T_3^6 & ~3-CLIQUE(K_4)) from a negated 3-CLIQUE circuit into a purely monotone DAG.
+  revisited_nodes: *id033
+- id: H-349
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] Exact Multiplicative Complexity MC(f) (AND-Count Over {AND, XOR, 1}) Across n = 4, 5, 6 Thresholds: Live C99 CDCL MC synthesis certifies exact MC(f) = 3 for T_1^4..T_4^4, MOD_3^4, MAJ_5, and T_2^5 (m=2 UNSAT, m=3 SAT) and synthesizes a verified 4-AND circuit for T_3^6 (3 <= MC <= 4 vs L_mon <= 17).'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Confirmed with 100% live C99 SAT proofs and exhaustive verification: MC(T_1^4) = MC(T_2^4) = MC(T_3^4) = MC(T_4^4) = MC(MOD_3^4) = MC(MAJ_5) = MC(T_2^5) = 3 (all m=2 UNSAT, m=3 SAT!), and T_3^6 is synthesized with ONLY 4 AND gates (64/64 verified; 4.25x fewer nonlinear gates than its 17-gate monotone circuit!).'
+  revisited_nodes: *id033
+- id: H-350
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] Monotone Formula Size vs. Monotone Circuit DAG Size: Exact Fan-Out Reuse Separation & D(5) Spectral Gap: Compute exact minimum monotone formula (tree) gate/leaf size vs. monotone circuit (DAG) size across MAJ_3, T_2^4, MAJ_5, 3-CLIQUE(K_4), ST-CONN(K_4), and Perm_3(3x3), quantifying exact DAG fan-out sharing.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Confirmed with a remarkable D(5) discovery: exact DP over ALL 7,579 non-constant 5-variable monotone functions proves MAJ_5 is the UNIQUE hardest function for monotone formulas at n=5 (exact formula = 13 gates / 14 leaves vs exact circuit DAG = 10 gates => 1.30x exact DAG fan-out sharing!), with a sharp spectral gap of ZERO functions at 12 gates. In contrast, MAJ_3 (4/4), T_2^4 (7/7), ST-CONN(K_4) (8/8), and 3-CLIQUE(K_4) (9/9) all achieve exact ratio 1.00x (zero DAG sharing needed!).'
+  revisited_nodes: *id033
+- id: H-351
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 33] 3-CLIQUE(K_5) (10 Edge Vars, 1,024 Inputs) Turán-Cover Monotone Optimization Frontier & Razborov 2-Edge Approximation: Construct and exhaustively verify optimized monotone, U_2, and B_2 circuits for 3-CLIQUE(K_5) (beating naive 29-gate DNF) and measure exact Razborov 2-edge approximation accuracy.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Honest partial result: our 100%-verified Turán-cover monotone circuit compresses naive 29-gate DNF down to 23 monotone gates (saving 6 gates, 20.69% compression), matching the exact single-edge-factored lower bound 2*10 + (4-1) = 23 (since Mantel/Turán forces minimum triangle-hitting edge cover = 4 and max pairwise triangle overlap = 1; analogously, H-346 proved the Turán-cover bound 2*4+(2-1)=9 is exact for 3-CLIQUE(K_4)!). We honestly did NOT achieve <= 19 monotone gates. Exact Razborov 2-edge approximations achieve at most 824/1024 (80.47%) accuracy and fail to separate triangles from complete bipartite graphs K_{a,b}.'
+  revisited_nodes: *id033
+- id: H-352
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 33] Lean 4.14.0 Zero-Axiom Constructive Certification of Wave 33 Circuit Theorems (DepthOption2.lean): Formally certify Markov''s 2-NOT 3-bit & 3-NOT 7-bit inverters, Berkowitz''s general k-slice pseudo-negation & clamping theorems, MAJ_5 MC <= 3 over {AND, XOR}, exact 13-gate MAJ_5 monotone formula, 23-gate 3-CLIQUE(K_5), 14-gate Boolean Perm_3, and 21-gate 7-output U_2 slice circuit in Lean 4.14.0 with ZERO Classical.choice and ZERO custom axioms.'
+  experiment: data/campaign_3_depth/wave_33.json (Wave 33)
+  outcome_summary: 'Confirmed: lean/PnpLab/DepthOption2.lean (504 lines, 23 proved theorems, SHA-256 abc92e646120dbeb...) compiles cleanly under Lean 4.14.0 with -DautoImplicit=false -DrelaxedAutoImplicit=false, ZERO warnings, ZERO sorry/admit/axiom/native_decide/Classical.choice; all 11 circuit & count theorems depend on literal empty [] axioms, and the 2 universal Berkowitz theorems depend only on constructive [propext]/[propext, Quot.sound].'
+  revisited_nodes: *id033
+- id: H-353
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 34] GCT Higher-Shift Syzygies SPD_{2,=1} & SPD_{1,=2} on Det_4 vs. Perm_4 vs. IMM_{2,4}: Compute exact dual-prime (P1=10^9+7, P2=10^9+9) higher-shift partial derivative dimensions SPD_{2,=1} (576 generators) and SPD_{1,=2} (2,176 generators) at n=4 to test whether the Perm_4 vs. Det_4 syzygy chasm explodes far past the linear gap of 24.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: 'Dual-prime verified (mod 1000000007 & 1000000009): reproducing Wave 26''s linear gap SPD_{1,=1}(Perm_4)-SPD_{1,=1}(Det_4) = 250-226 = 24, the higher-shift gaps explode to 96 (4.0x) at SPD_{2,=1} (512 vs 416 of 576) and 368 (15.33x!) at SPD_{1,=2} (2080 vs 1712 of 2,176). Perm_4 has exactly 96 = 16*6 quadratic syzygies (zero primitive quadratic syzygies beyond its 6 diagonal torus symmetries), while Det_4 has 464 quadratic syzygies (16*30 - 16 overlap). IMM_{2,4} (N=12) sits tightly compressed at SPD_{2,=1}=228/336, SPD_{1,=2}=744/936.'
+  revisited_nodes: &id034
+  - ppad-sos6-quantum-crypto-ip
+  - circuits-gct-spd-threshold
+  - lean-180-constructive-kernel
+- id: H-354
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 34] Symmetry-Reduced Exact SoS-2/4/6/8 on K_7 (& SoS-2..10 on K_9) — Laurent Parity Barrier: Exploit full S_n Terwilliger/Johnson block-diagonalization on K_7 (OPT=12) and K_9 (OPT=20) to certify with < 1e-8 primal-dual gap and full-matrix eigenvalue parity that SoS-2=SoS-4=SoS-6=12.25 -> SoS-8=12.00 on K_7 and SoS-2..SoS-8=20.25 -> SoS-10=20.00 on K_9.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: '100% primal-dual certified (max gap 1.55e-11) and cross-verified against full 64x64 / 99x99 (K_7) and 256x256 (K_9) moment matrices (max spectral err < 1e-12): K_7 stays flat at 49/4 = 12.2500 across THREE consecutive levels SoS-2/SoS-4/SoS-6 before snapping to OPT = 12.0000 at SoS-8 (r = k+1 = 4); K_9 stays flat at 81/4 = 20.2500 across FOUR levels SoS-2..SoS-8 before snapping to OPT = 20.0000 at SoS-10 (r = k+1 = 5), directly witnessing Laurent''s (2003) parity barrier.'
+  revisited_nodes: *id034
+- id: H-355
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 34] Exact SoS-4 Pseudo-Calibration (BHK+16 / MPW) & Degree-4 SoS Barrier on Planted Clique: Implement BHK+16 degree-4 pseudo-calibrated moment matrix M_4(G) on G(n, 1/2) (n=16..40) and exact SoS-4 SDP to measure the PSD threshold k_pseudo(n) vs. true omega(G).'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: 'Honest finite-n discovery (surprising twist!): exact BHK+16 degree-4 pseudo-calibration obeys the predicted Omega(n^{1/2-eps}) law k_pseudo(n) ~ 0.665 * n^{0.199} (MPW: 0.355 * n^{0.420}) across n=16..40 — confirming the asymptotic exponent — YET its constant prefactor c ~ 0.66 keeps raw closed-form k_pseudo (1.08..1.33) BELOW omega(G(n,1/2)) (~4.7..7.0) at n <= 40 because 2*log2(n) dominates sqrt(n) at small n! Meanwhile, exact optimal SoS-4 SDP strictly beats omega(G) on G(n,1/2) witnesses and opens a wide certified gap on quasi-random Paley(17): omega=3 vs. SoS-4=1.872 (theta=4.123, sqrt(17)=4.123).'
+  revisited_nodes: *id034
+- id: H-356
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 34] Exact Unimodular BKZ-beta (beta=2,4,6,8) vs. LLL on Kannan-Embedded LWE: Implement exact integer unimodular BKZ-beta (Schnorr-Euchner SVP enumeration + Euclidean unimodular insertion with Bareiss |det(U)|==1 on 100% of runs) and measure Hermite root factor contraction and critical noise decoding gain on LWE(n=10,m=20,q=257).'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: '100% Bareiss unimodular certified (|det(U)|==1 & U*B==B_red across all 192 runs): Hermite root factor contracts monotonically from gamma_0(LLL)=1.01085 down to gamma_0(BKZ-8)=1.00959, while Kannan LWE recoveries climb from 31/40 (LLL, sigma_crit=5.00) to 32/40 (BKZ-8, sigma_crit=4.50, gain +-0.50).'
+  revisited_nodes: *id034
+- id: H-357
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 34] Degree-4 Macaulay / XL GF(2) Attack on Goldreich P_5 at Linear Stretch m=1.5n & 2.0n: Extend Wave 28''s degree-3 Macaulay XL to sparse-bitset degree-4 XL (including degree-2 multiples of quadratic-sparsity syzygies x_d f_j, x_e f_j) across n=14,16,18,20 at linear stretch m=1.5n and 2.0n to test whether fixed d=4 cracks linear-stretch P_5.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: 'Exact GF(2) degree-4 Macaulay XL (with quadratic-syzygy lifts) across n=14..20: at linear stretch m=1.5n, d=4 rank ratio decays from 0.9995 (n=14, recovery 3/3) to 0.9939 (n=20, recovery 2/2, lin_pivs=20.0); at m=2.0n, recovery shifts from 3/3 (n=14) to 2/2 (n=20, ratio=0.9999) — revealing that degree-4 syzygy lifts penetrate even linear stretch at n=20!'
+  revisited_nodes: *id034
+- id: H-358
+  date: '2026-11-26'
+  status: surprising_twist
+  hypothesis: '[Wave 34] Non-Stoquastic XX / YY Quantum Mixers & Deep QAOA (p=1..5) on 2-Valley 3-CNF Trap: Add genuine sign-problem non-stoquastic XX and YY catalysts + deep QAOA (p=1..5) to the n=6,8 2-valley 3-CNF trap to test whether non-stoquastic catalysis widens Delta_min or eliminates exponential gap closing.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: 'Exact dense eigh on n=6 (64x64) & n=8 (256x256) 2-valley 3-CNF trap: stoquastic base gap drops from 0.01370 (n=6) to 0.001647 (n=8, gamma=1.528). Non-stoquastic XX catalysis gives 0.94x (n=6) and 4.26x (n=8, gamma=0.436) gap amplification; YY catalysis gives 12.28x (n=6) and 35.76x (n=8, gamma=0.757). Deep QAOA (p=1->5, exact unitarity < 1e-12) at n=8 boosts P(1^n) from 0.0625 to 0.1089 (X) and 0.2167 (X+XX).'
+  revisited_nodes: *id034
+- id: H-359
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 34] Non-Square m x 2m Savani-von Stengel & Unit-Vector Games — Dual Trap for LH & Support Enum: Construct non-square m x 2m Savani-von Stengel & unit-vector dual-cyclic games (3x6, 4x8, 5x10, 6x12) with exact 0/1 Fraction regret where BOTH Lemke-Howson pivots AND naive equal-support enumeration (bottom-up and top-down) explode simultaneously.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: '100% exact 0/1 Fraction regret verified across all games and all starting labels: unit-vector x dual-cyclic m x 2m games (3x6..5x10) trap support enumeration (83 -> 494 -> 3,002 supports) while LH stays linear (11 -> 17 pivots). In contrast, our dominance-free non-square embedded Savani-von Stengel games (unique NE exhaustively verified on 3x6, 4x8, 5x10; intermediate support d<2m) trap BOTH algorithms simultaneously: LH max pivots explode [9, 24, 26, 90] while support enumeration requires 2750 checks (bottom-up) / 1302 checks (top-down) at 5x10 (and 18,563 / 924 at 6x12).'
+  revisited_nodes: *id034
+- id: H-360
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 34] Fine-Grained APSP <-> Negative-Triangle <-> (min,+)-MM Exact Equivalence & 3-SUM Parity: Verify Vassilevska Williams & Williams (2010) sub-cubic equivalence between APSP, Negative Triangle, and (min,+)-Matrix Multiplication across n=16,24,32 (10 random + 10 planted graphs each), plus reverse NegTri-oracle -> (min,+)-MM recovery and 3-SUM parity.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: '100% exact bit-for-bit parity verified across all 60 graphs (n=16, 24, 32): APSP via ceil(log2(n-1)) (min,+)-squarings matches Floyd-Warshall on 30/30 instances, Negative-Triangle via min((A*A)+A^T)<0 matches brute-force on 60/60 instances with verified negative witnesses, the reverse tripartite NegTri-oracle recovers exact A*B on 9/9 trials, and O(n^2) 3-SUM matches O(n^3) brute-force on 20/20 instances.'
+  revisited_nodes: *id034
+- id: H-361
+  date: '2026-11-26'
+  status: partial
+  hypothesis: '[Wave 34] GKR Layered Arithmetic-Circuit Sum-Check over F_{1009} — O(|C| log |C|) Prover vs. LFKN O(2^n): Implement exact GKR (2008) with Thaler''s O(|C|) sum-check bookkeeping + 2-to-1 line reduction on depth-3 width-8,16,32 arithmetic circuits over F_{1009}, verifying 100% honest completeness (10/10), >= 98% cheating-prover rejection (100 trials), and quasi-linear O(|C| log |C|) Prover scaling vs. LFKN''s 2^n wall.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: '100% honest completeness (30/30 across k=3,4,5) and [''98/100'', ''98/100'', ''97/100''] cheating-prover rejection over F_1009: GKR Prover field ops scale cleanly as O(|C| log |C|) ([1500.0, 3350.0, 7248.0] ops for |C| = 32, 64, 128; ops/gate = [46.88, 52.34, 56.62], ratio 1.21x across 4x width!), whereas Wave 24''s LFKN Prover would require 2^32 = 4.29e9 evaluations at width 32.'
+  revisited_nodes: *id034
+- id: H-362
+  date: '2026-11-26'
+  status: confirmed
+  hypothesis: '[Wave 34] Lean 4.14.0 Constructive Certification of Wave 34 Deep-Theory Theorems (DepthOption4.lean): Formally certify in Lean 4.14.0 (0 sorry, 0 Classical.choice, 0 native_decide, 0 custom axioms, 0 warnings, autoImplicit:=false): K_5 & K_7 Max-Cut tight upper bounds, K_7 SoS-6 Laurent 49/4 > 12 integrality gap with exact integer-scaled S_7 Gram blocks, general Negative-Triangle <-> (min,+)-product equivalence & tropical monotonicity, and 3x3 BKZ unimodular determinant invariance.'
+  experiment: data/campaign_3_depth/wave_34.json (Wave 34)
+  outcome_summary: Lean 4.14.0 compiled `lean/PnpLab/DepthOption4.lean` cleanly with ZERO warnings, ZERO sorry, ZERO Classical.choice, ZERO native_decide, and ZERO custom axioms across all 11 constructive theorems (axioms strictly in {propext, Quot.sound} or empty), formally grounding H-354 (K_5/K_7 Max-Cut + K_7 SoS-6 49/4 > 12 gap), H-356 (3x3 BKZ unimodularity), and H-360 (Negative-Triangle <-> (min,+)-MM equivalence & tropical monotonicity).
+  revisited_nodes: *id034

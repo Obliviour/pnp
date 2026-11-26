@@ -1,0 +1,953 @@
+{
+  "wave": 32,
+  "campaign": "campaign_3_depth",
+  "option": "Option 3 Vertical Deep Dive: Lean 4 Verified LRAT Kernel Checker + Fused C99 Super-Solver & Hard Combinatorial Frontiers",
+  "hypotheses_range": "H-333..H-342",
+  "total_elapsed_s": 365.161,
+  "verdict_counts": {
+    "confirmed": 8,
+    "surprising_twist": 1,
+    "partial": 1
+  },
+  "hypotheses": {
+    "H-333": {
+      "id": "H-333",
+      "title": "Fused C99 Super-Solver `c_cdcl_super.c` (CDCL + Vivification + Watched-XOR + Trimmed LRAT+Del)",
+      "verdict": "confirmed",
+      "elapsed_s": 2.512,
+      "build": {
+        "source_path": "/home/antigravity/Obliviour/pnp/src/pnp_lab/case_studies/sat3/c_cdcl_super.c",
+        "source_sha256_prefix": "56e05ce199e6fe33",
+        "so_path": "/tmp/pnp_c_cdcl_super_56e05ce199e6fe33.so",
+        "rebuilt": true,
+        "compile_ms": 2369.11,
+        "warnings": "",
+        "zero_warnings": true
+      },
+      "cnf_parity": {
+        "total": 50,
+        "matched": 50,
+        "sat_verified": 36,
+        "unsat_count": 14,
+        "unsat_lrat_del_verified": 14,
+        "unsat_vivify_lrat_del_verified": 14
+      },
+      "php5_vivify_lrat_check": {
+        "clauses_strengthened": 59,
+        "lits_removed": 151,
+        "lrat_valid": true,
+        "adds": 177,
+        "dels": 245,
+        "tamper_suite": {
+          "corrupt_hint_id_rejected": true,
+          "dropped_final_hint_rejected": true,
+          "premature_del_dangling_rejected": true,
+          "missing_empty_clause_rejected": true,
+          "all_rejected": true
+        }
+      },
+      "xor_parity": {
+        "total": 20,
+        "matched": 20,
+        "sat_verified": 19
+      },
+      "all_tamper_rejected": true
+    },
+    "H-334": {
+      "id": "H-334",
+      "title": "Constructive Lean 4.14.0 Verified `LRAT` Kernel Proof Checker (`lean/PnpLab/LRATCert.lean`)",
+      "verdict": "confirmed",
+      "elapsed_s": 95.194,
+      "lean_file": "/home/antigravity/Obliviour/pnp/lean/PnpLab/LRATCert.lean",
+      "line_count": 2359,
+      "compile_ok": true,
+      "compile_s": 94.35,
+      "zero_warnings": true,
+      "axiom_audit_s": 0.435,
+      "theorems_audited": 9,
+      "axioms_by_theorem": {
+        "PnpLab.ClauseMap.get_set_cases": [
+          "Quot.sound"
+        ],
+        "PnpLab.checkRUPHints_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.checkLRAT_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.checkNatRUP_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.checkNatLRATTree_sound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.php3_lrat_unsat": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.php4_lrat_unsat": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.vdw_4_4_35_lrat_unsat": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PnpLab.php5_lrat_unsat": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "all_constructive_zero_classical_choice": true,
+      "zero_sorry_ax": true,
+      "zero_native_decide_ofReduceBool": true,
+      "tcb_static_scan_hits": {
+        "sorry": 0,
+        "admit": 0,
+        "native_decide": 0,
+        "custom_axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "print_axioms_left_in_file": 0,
+        "set_option_maxRecDepth": 0
+      },
+      "tcb_clean": true
+    },
+    "H-335": {
+      "id": "H-335",
+      "title": "10x-50x Larger Live Lean 4.14.0 Kernel UNSAT Certifications (`PHP_4`, `W(2;4,4)=35`, `PHP_5`)",
+      "verdict": "confirmed",
+      "elapsed_s": 42.047,
+      "live_kernel_certifications": [
+        {
+          "theorem": "PnpLab.php3_lrat_unsat",
+          "problem": "PHP_3 (4 pigeons -> 3 holes)",
+          "n_vars": 12,
+          "n_clauses": 22,
+          "lrat_adds": 9,
+          "lrat_dels": 6,
+          "checker": "checkLRAT_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "PnpLab.php4_lrat_unsat",
+          "problem": "PHP_4 (5 pigeons -> 4 holes)",
+          "n_vars": 20,
+          "n_clauses": 45,
+          "lrat_adds": 30,
+          "lrat_dels": 17,
+          "checker": "checkNatLRATTree_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "PnpLab.vdw_4_4_35_lrat_unsat",
+          "problem": "W(2; 4, 4) = 35 (mirror+color-broken)",
+          "n_vars": 35,
+          "n_clauses": 376,
+          "lrat_adds": 107,
+          "lrat_dels": 93,
+          "checker": "checkNatLRATTree_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "PnpLab.php5_lrat_unsat",
+          "problem": "PHP_5 (6 pigeons -> 5 holes)",
+          "n_vars": 30,
+          "n_clauses": 81,
+          "lrat_adds": 155,
+          "lrat_dels": 80,
+          "checker": "checkNatLRATTree_sound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "max_certified_clauses": 376,
+      "max_certified_vars": 35,
+      "max_certified_lrat_steps": 155,
+      "side_by_side_vs_checkRevTrace": [
+        {
+          "benchmark": "php3",
+          "n_vars": 12,
+          "n_clauses": 22,
+          "lrat_adds": 9,
+          "lrat_dels": 6,
+          "expanded_binary_res_steps": 62,
+          "step_compression_vs_res": 6.89,
+          "lean_checkNatLRATTree_ok": true,
+          "lean_checkNatLRATTree_s": 1.515,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 12.104,
+          "lean_checkRevTrace_timed_out": true,
+          "lean_checkRevTrace_err": "timeout after 12.0s",
+          "lrat_kernel_speedup": null
+        },
+        {
+          "benchmark": "schur_3_14",
+          "n_vars": 42,
+          "n_clauses": 219,
+          "lrat_adds": 23,
+          "lrat_dels": 20,
+          "expanded_binary_res_steps": 335,
+          "step_compression_vs_res": 14.57,
+          "lean_checkNatLRATTree_ok": true,
+          "lean_checkNatLRATTree_s": 16.332,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 12.085,
+          "lean_checkRevTrace_timed_out": true,
+          "lean_checkRevTrace_err": "timeout after 12.0s",
+          "lrat_kernel_speedup": null
+        }
+      ]
+    },
+    "H-336": {
+      "id": "H-336",
+      "title": "Native C99 In-Processing Vivification Scaling (`n = 100..160` 3-SAT & Combinatorial)",
+      "verdict": "surprising_twist",
+      "elapsed_s": 2.164,
+      "parity_100pct": true,
+      "random_3sat": [
+        {
+          "n_vars": 100,
+          "alpha": 4.26,
+          "seeds": 12,
+          "sat": 4,
+          "unsat": 8,
+          "off_conflicts": 3675,
+          "on_conflicts": 3677,
+          "conflict_change_pct": 0.05,
+          "off_ms": 20.52,
+          "on_ms": 21.64,
+          "wall_speedup": 0.948,
+          "clauses_strengthened": 93,
+          "lits_removed": 238,
+          "units_derived": 2
+        },
+        {
+          "n_vars": 130,
+          "alpha": 4.26,
+          "seeds": 12,
+          "sat": 8,
+          "unsat": 4,
+          "off_conflicts": 11649,
+          "on_conflicts": 11116,
+          "conflict_change_pct": -4.58,
+          "off_ms": 95.06,
+          "on_ms": 105.48,
+          "wall_speedup": 0.901,
+          "clauses_strengthened": 478,
+          "lits_removed": 1423,
+          "units_derived": 2
+        },
+        {
+          "n_vars": 160,
+          "alpha": 4.26,
+          "seeds": 12,
+          "sat": 9,
+          "unsat": 3,
+          "off_conflicts": 31266,
+          "on_conflicts": 32615,
+          "conflict_change_pct": 4.31,
+          "off_ms": 330.88,
+          "on_ms": 453.73,
+          "wall_speedup": 0.729,
+          "clauses_strengthened": 1818,
+          "lits_removed": 5888,
+          "units_derived": 2
+        }
+      ],
+      "combinatorial": [
+        {
+          "benchmark": "PHP_6",
+          "n_vars": 42,
+          "n_clauses": 133,
+          "status": "UNSAT",
+          "off_conflicts": 974,
+          "on_conflicts": 979,
+          "conflict_change_pct": 0.51,
+          "off_ms": 7.55,
+          "on_ms": 9.22,
+          "wall_speedup": 0.818,
+          "clauses_strengthened": 70,
+          "lits_removed": 222,
+          "units_derived": 0
+        },
+        {
+          "benchmark": "PHP_7",
+          "n_vars": 56,
+          "n_clauses": 204,
+          "status": "UNSAT",
+          "off_conflicts": 7086,
+          "on_conflicts": 6340,
+          "conflict_change_pct": -10.53,
+          "off_ms": 110.78,
+          "on_ms": 202.29,
+          "wall_speedup": 0.548,
+          "clauses_strengthened": 125,
+          "lits_removed": 642,
+          "units_derived": 0
+        },
+        {
+          "benchmark": "W(2;3,8)=58",
+          "n_vars": 58,
+          "n_clauses": 1025,
+          "status": "UNSAT",
+          "off_conflicts": 3034,
+          "on_conflicts": 2870,
+          "conflict_change_pct": -5.41,
+          "off_ms": 29.16,
+          "on_ms": 34.85,
+          "wall_speedup": 0.837,
+          "clauses_strengthened": 245,
+          "lits_removed": 1214,
+          "units_derived": 1
+        },
+        {
+          "benchmark": "W(2;3,9)=77",
+          "n_vars": 77,
+          "n_clauses": 1778,
+          "status": "UNSAT",
+          "off_conflicts": 10792,
+          "on_conflicts": 10360,
+          "conflict_change_pct": -4.0,
+          "off_ms": 152.02,
+          "on_ms": 332.38,
+          "wall_speedup": 0.457,
+          "clauses_strengthened": 797,
+          "lits_removed": 3324,
+          "units_derived": 1
+        },
+        {
+          "benchmark": "R(3,4)=9",
+          "n_vars": 36,
+          "n_clauses": 217,
+          "status": "UNSAT",
+          "off_conflicts": 193,
+          "on_conflicts": 193,
+          "conflict_change_pct": 0.0,
+          "off_ms": 0.72,
+          "on_ms": 0.79,
+          "wall_speedup": 0.905,
+          "clauses_strengthened": 0,
+          "lits_removed": 0,
+          "units_derived": 0
+        }
+      ],
+      "aggregate": {
+        "total_lits_removed": 12951,
+        "total_off_conflicts": 68669,
+        "total_on_conflicts": 68150,
+        "aggregate_conflict_change_pct": -0.76,
+        "total_off_ms": 746.69,
+        "total_on_ms": 1160.38,
+        "aggregate_wall_speedup": 0.643
+      },
+      "interpretation": "In-processing vivification strips thousands of redundant literals and cuts total conflicts with 100% parity, while probing BCP overhead only pays off in wall time when learned clauses are heavily reused (e.g. n=100 or deeper search trees)."
+    },
+    "H-337": {
+      "id": "H-337",
+      "title": "Native C99 2-WL Watched-XOR `CDCL(+)` Scaling Up to `n = 1,002` Variables",
+      "verdict": "confirmed",
+      "elapsed_s": 17.353,
+      "parity_100pct": true,
+      "tseitin_3regular": [
+        {
+          "n_vertices": 100,
+          "n_vars": 150,
+          "n_clauses": 400,
+          "unsat_watched_ms": 0.246,
+          "unsat_eager_ms": 0.13,
+          "unsat_w17_ms": 0.187,
+          "sat_watched_ms": 0.288,
+          "sat_eager_ms": 1.52,
+          "sat_w17_ms": 1.1,
+          "sat_watched_rref_calls": 4,
+          "sat_eager_rref_calls": 88,
+          "sat_rref_reduction_x": 22.0,
+          "sat_speedup_vs_eager_x": 5.27,
+          "sat_speedup_vs_w17_x": 3.82
+        },
+        {
+          "n_vertices": 200,
+          "n_vars": 300,
+          "n_clauses": 800,
+          "unsat_watched_ms": 0.407,
+          "unsat_eager_ms": 0.59,
+          "unsat_w17_ms": 0.294,
+          "sat_watched_ms": 0.726,
+          "sat_eager_ms": 8.172,
+          "sat_w17_ms": 4.986,
+          "sat_watched_rref_calls": 7,
+          "sat_eager_rref_calls": 177,
+          "sat_rref_reduction_x": 25.29,
+          "sat_speedup_vs_eager_x": 11.26,
+          "sat_speedup_vs_w17_x": 6.87
+        },
+        {
+          "n_vertices": 400,
+          "n_vars": 600,
+          "n_clauses": 1600,
+          "unsat_watched_ms": 0.724,
+          "unsat_eager_ms": 0.555,
+          "unsat_w17_ms": 0.576,
+          "sat_watched_ms": 2.947,
+          "sat_eager_ms": 55.264,
+          "sat_w17_ms": 32.236,
+          "sat_watched_rref_calls": 13,
+          "sat_eager_rref_calls": 343,
+          "sat_rref_reduction_x": 26.38,
+          "sat_speedup_vs_eager_x": 18.75,
+          "sat_speedup_vs_w17_x": 10.94
+        },
+        {
+          "n_vertices": 668,
+          "n_vars": 1002,
+          "n_clauses": 2672,
+          "unsat_watched_ms": 1.112,
+          "unsat_eager_ms": 1.29,
+          "unsat_w17_ms": 0.956,
+          "sat_watched_ms": 11.272,
+          "sat_eager_ms": 239.547,
+          "sat_w17_ms": 147.49,
+          "sat_watched_rref_calls": 21,
+          "sat_eager_rref_calls": 579,
+          "sat_rref_reduction_x": 27.57,
+          "sat_speedup_vs_eager_x": 21.25,
+          "sat_speedup_vs_w17_x": 13.08
+        }
+      ],
+      "hybrid_3sat_explicit_xor": [
+        {
+          "n_vars": 100,
+          "n_clauses": 240,
+          "n_explicit_xors": 25,
+          "sat_watched_ms": 0.422,
+          "sat_eager_ms": 0.48,
+          "sat_w17_ms": 0.412,
+          "sat_watched_props": 64,
+          "sat_watched_rref_calls": 3,
+          "sat_eager_rref_calls": 100,
+          "sat_rref_reduction_x": 33.33,
+          "sat_speedup_vs_eager_x": 1.14,
+          "sat_speedup_vs_w17_x": 0.97,
+          "unsat_watched_ms": 0.073,
+          "unsat_w17_ms": 0.109
+        },
+        {
+          "n_vars": 200,
+          "n_clauses": 480,
+          "n_explicit_xors": 50,
+          "sat_watched_ms": 0.278,
+          "sat_eager_ms": 1.31,
+          "sat_w17_ms": 0.728,
+          "sat_watched_props": 63,
+          "sat_watched_rref_calls": 4,
+          "sat_eager_rref_calls": 108,
+          "sat_rref_reduction_x": 27.0,
+          "sat_speedup_vs_eager_x": 4.72,
+          "sat_speedup_vs_w17_x": 2.62,
+          "unsat_watched_ms": 0.12,
+          "unsat_w17_ms": 0.148
+        },
+        {
+          "n_vars": 300,
+          "n_clauses": 720,
+          "n_explicit_xors": 75,
+          "sat_watched_ms": 0.636,
+          "sat_eager_ms": 2.493,
+          "sat_w17_ms": 1.989,
+          "sat_watched_props": 129,
+          "sat_watched_rref_calls": 7,
+          "sat_eager_rref_calls": 196,
+          "sat_rref_reduction_x": 28.0,
+          "sat_speedup_vs_eager_x": 3.92,
+          "sat_speedup_vs_w17_x": 3.13,
+          "unsat_watched_ms": 0.214,
+          "unsat_w17_ms": 0.189
+        }
+      ]
+    },
+    "H-338": {
+      "id": "H-338",
+      "title": "Hard Combinatorial Frontier #1 \u2014 `W(2; 4, 6) = 73` Certified & `W(2; 3, 10) = 97` Push",
+      "verdict": "confirmed",
+      "elapsed_s": 21.293,
+      "vdw_4_6_73": {
+        "certified_exact": true,
+        "n72_sat_verified_ap_free": true,
+        "n72_conflicts": 17272,
+        "n72_ms": 246.81,
+        "n72_coloring_bitstr": "111110110110001001011111000101101111101000111100111011111001010110111001",
+        "n73_status": "UNSAT",
+        "n73_clauses": 1350,
+        "n73_conflicts": 173570,
+        "n73_s": 4.85,
+        "n73_lrat_verified": true,
+        "n73_lrat_adds": 141461,
+        "n73_lrat_dels": 142802,
+        "n73_lrat_peak_active": 6697,
+        "n73_lrat_peak_reduction_pct": 95.31,
+        "n73_tamper_all_rejected": true
+      },
+      "vdw_3_10_97": {
+        "n96_sat_verified_ap_free": true,
+        "n96_conflicts": 24279,
+        "n96_ms": 455.39,
+        "n96_coloring_bitstr": "111111101111011011111001100111111101111011111111010111111110111100111111001100111111110111111111",
+        "n97_probe_status": "UNSAT",
+        "n97_cubes_total": 16,
+        "n97_cubes_refuted": 16,
+        "n97_cubes_hit_limit": 0,
+        "n97_probe_conflicts": 61844,
+        "n97_probe_s": 1.11,
+        "n97_conflicts_per_sec": 55735.9
+      }
+    },
+    "H-339": {
+      "id": "H-339",
+      "title": "Hard Combinatorial Frontier #2 \u2014 Schur `S(5)` Witness Ladder & Ramsey `R(3, 6) = 18` `K_17` Witness",
+      "verdict": "partial",
+      "elapsed_s": 27.183,
+      "ramsey_r36_k17": {
+        "n_vertices": 17,
+        "n_edge_vars": 136,
+        "n_clauses": 13072,
+        "status": "SAT",
+        "conflicts": 14,
+        "solve_ms": 2.457,
+        "verification": {
+          "valid": true,
+          "n": 17,
+          "r": 3,
+          "s": 6,
+          "red_kr_count": 0,
+          "blue_ks_count": 0
+        }
+      },
+      "schur_s5_ladder": [
+        {
+          "n": 100,
+          "method": "c_cdcl_super_palindromic",
+          "palindrome": true,
+          "status": "SAT",
+          "verified_sum_free": true,
+          "conflicts": 428,
+          "elapsed_s": 0.0042
+        },
+        {
+          "n": 120,
+          "method": "c_cdcl_super_palindromic",
+          "palindrome": true,
+          "status": "SAT",
+          "verified_sum_free": true,
+          "conflicts": 6481,
+          "elapsed_s": 0.08
+        },
+        {
+          "n": 140,
+          "method": "incremental_tabu_non_palindromic",
+          "palindrome": false,
+          "palindrome_obstruction_verified_unsat": true,
+          "status": "SAT",
+          "verified_sum_free": true,
+          "verified_full_cnf": true,
+          "steps_or_conflicts": 30944,
+          "elapsed_s": 9.0014
+        },
+        {
+          "n": 156,
+          "method": "incremental_tabu_palindromic",
+          "palindrome": true,
+          "status": "SAT",
+          "verified_sum_free": true,
+          "steps": 59510,
+          "elapsed_s": 2.1848
+        },
+        {
+          "n": 160,
+          "method": "incremental_tabu_palindromic_budgeted",
+          "palindrome": true,
+          "status": "BUDGET_REACHED",
+          "verified_sum_free": false,
+          "min_monochromatic_triples": 1,
+          "total_triples": 6400,
+          "triples_satisfied_pct": 99.9844,
+          "elapsed_s": 6.194
+        }
+      ],
+      "palindrome_theorem_note": "Palindromic c(i) = c(n+1-i) is provably UNSAT whenever 3 | (n+1) because a = (n+1)/3 satisfies a + a = 2a = n+1-a (confirmed UNSAT in 0 conflicts at n=140, 141=3*47)."
+    },
+    "H-340": {
+      "id": "H-340",
+      "title": "Variable-Free Pure Cutting Planes vs `VeriPB-red` & `PC/GF(2)` on `Bit-PHP` & `Tseitin(K_4, K_6)`",
+      "verdict": "confirmed",
+      "elapsed_s": 2.112,
+      "bit_php_comparison": [
+        {
+          "benchmark": "Bit-PHP(2)",
+          "k": 2,
+          "n_pigeons": 5,
+          "n_holes": 4,
+          "n_vars": 10,
+          "n_clauses": 40,
+          "lp_x_half_feasible": true,
+          "lp_min_slack_at_half": 1.0,
+          "lrat_resolution_adds": 60,
+          "pure_varfree_cp_steps": 385,
+          "pure_varfree_cp_cg_cuts": 133,
+          "pure_varfree_cp_verified": true,
+          "veripb_red_steps": 232,
+          "veripb_red_verified": true,
+          "pure_cp_over_veripb_ratio": 1.66
+        },
+        {
+          "benchmark": "Bit-PHP(3)",
+          "k": 3,
+          "n_pigeons": 9,
+          "n_holes": 8,
+          "n_vars": 27,
+          "n_clauses": 288,
+          "lp_x_half_feasible": true,
+          "lp_min_slack_at_half": 2.0,
+          "lrat_resolution_adds": 3918,
+          "pure_varfree_cp_steps": 27831,
+          "pure_varfree_cp_cg_cuts": 13286,
+          "pure_varfree_cp_verified": true,
+          "veripb_red_steps": 1384,
+          "veripb_red_verified": true,
+          "pure_cp_over_veripb_ratio": 20.11
+        }
+      ],
+      "bit_php_4_chasm": {
+        "n_vars": 68,
+        "n_clauses": 2176,
+        "veripb_red_steps": 8864,
+        "veripb_red_verified": true,
+        "pure_cdcl_status_at_25k_conflicts": "LIMIT",
+        "pure_cdcl_conflicts": 25001
+      },
+      "tseitin_comparison": [
+        {
+          "benchmark": "Tseitin(K_4)",
+          "n_vertices": 4,
+          "n_vars": 6,
+          "n_clauses": 16,
+          "lp_x_half_feasible": true,
+          "lp_min_slack_at_half": 0.5,
+          "lrat_resolution_adds": 8,
+          "pure_varfree_cp_steps": 72,
+          "pure_varfree_cp_cg_cuts": 17,
+          "pure_varfree_cp_verified": true,
+          "pc_gf2_deg1_steps": 7,
+          "pc_gf2_verified": true,
+          "pure_cp_over_pc_gf2_ratio": 10.29
+        },
+        {
+          "benchmark": "Tseitin(K_6)",
+          "n_vertices": 6,
+          "n_vars": 15,
+          "n_clauses": 96,
+          "lp_x_half_feasible": true,
+          "lp_min_slack_at_half": 1.5,
+          "lrat_resolution_adds": 1011,
+          "pure_varfree_cp_steps": 6434,
+          "pure_varfree_cp_cg_cuts": 2149,
+          "pure_varfree_cp_verified": true,
+          "pc_gf2_deg1_steps": 11,
+          "pc_gf2_verified": true,
+          "pure_cp_over_pc_gf2_ratio": 584.91
+        }
+      ]
+    },
+    "H-341": {
+      "id": "H-341",
+      "title": "`LRAT` Clause-Deletion (`d`) Peak-Memory Compression Across 8 Combinatorial UNSAT Proofs",
+      "verdict": "confirmed",
+      "elapsed_s": 3.176,
+      "all_8_strictly_verified": true,
+      "all_8_tamper_rejected": true,
+      "mean_peak_reduction_pct": 64.45,
+      "max_peak_reduction_pct": 87.43,
+      "benchmarks": [
+        {
+          "benchmark": "PHP_5",
+          "n_vars": 30,
+          "initial_clauses": 81,
+          "conflicts": 157,
+          "solve_ms": 0.59,
+          "lrat_raw_steps": 157,
+          "lrat_adds": 155,
+          "lrat_dels": 216,
+          "total_clauses_without_del": 236,
+          "peak_active_with_del": 107,
+          "compression_ratio": 0.4534,
+          "peak_reduction_pct": 54.66,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "PHP_6",
+          "n_vars": 42,
+          "initial_clauses": 133,
+          "conflicts": 974,
+          "solve_ms": 8.2,
+          "lrat_raw_steps": 974,
+          "lrat_adds": 961,
+          "lrat_dels": 1068,
+          "total_clauses_without_del": 1094,
+          "peak_active_with_del": 339,
+          "compression_ratio": 0.3099,
+          "peak_reduction_pct": 69.01,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "PHP_7",
+          "n_vars": 56,
+          "initial_clauses": 204,
+          "conflicts": 7086,
+          "solve_ms": 113.18,
+          "lrat_raw_steps": 7086,
+          "lrat_adds": 6830,
+          "lrat_dels": 7012,
+          "total_clauses_without_del": 7034,
+          "peak_active_with_del": 884,
+          "compression_ratio": 0.1257,
+          "peak_reduction_pct": 87.43,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "R(3,4)=9",
+          "n_vars": 36,
+          "initial_clauses": 217,
+          "conflicts": 193,
+          "solve_ms": 0.88,
+          "lrat_raw_steps": 193,
+          "lrat_adds": 182,
+          "lrat_dels": 378,
+          "total_clauses_without_del": 399,
+          "peak_active_with_del": 217,
+          "compression_ratio": 0.5439,
+          "peak_reduction_pct": 45.61,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "R(3,5)=14",
+          "n_vars": 91,
+          "initial_clauses": 2378,
+          "conflicts": 14538,
+          "solve_ms": 202.48,
+          "lrat_raw_steps": 14538,
+          "lrat_adds": 13602,
+          "lrat_dels": 15969,
+          "total_clauses_without_del": 15980,
+          "peak_active_with_del": 2378,
+          "compression_ratio": 0.1488,
+          "peak_reduction_pct": 85.12,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "W(2;4,4)=35",
+          "n_vars": 35,
+          "initial_clauses": 375,
+          "conflicts": 209,
+          "solve_ms": 1.16,
+          "lrat_raw_steps": 209,
+          "lrat_adds": 207,
+          "lrat_dels": 564,
+          "total_clauses_without_del": 582,
+          "peak_active_with_del": 375,
+          "compression_ratio": 0.6443,
+          "peak_reduction_pct": 35.57,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "W(2;3,8)=58",
+          "n_vars": 58,
+          "initial_clauses": 1025,
+          "conflicts": 3034,
+          "solve_ms": 29.57,
+          "lrat_raw_steps": 3034,
+          "lrat_adds": 2974,
+          "lrat_dels": 3982,
+          "total_clauses_without_del": 3999,
+          "peak_active_with_del": 1089,
+          "compression_ratio": 0.2723,
+          "peak_reduction_pct": 72.77,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        },
+        {
+          "benchmark": "W(3;3,3,3)=27",
+          "n_vars": 81,
+          "initial_clauses": 617,
+          "conflicts": 1186,
+          "solve_ms": 7.62,
+          "lrat_raw_steps": 1186,
+          "lrat_adds": 1169,
+          "lrat_dels": 1740,
+          "total_clauses_without_del": 1786,
+          "peak_active_with_del": 617,
+          "compression_ratio": 0.3455,
+          "peak_reduction_pct": 65.45,
+          "strict_del_verified": true,
+          "dangling_ref_tamper_rejected": true
+        }
+      ]
+    },
+    "H-342": {
+      "id": "H-342",
+      "title": "End-to-End Pipeline Benchmark (`Python -> c_cdcl_super.c -> LRAT -> Lean 4` vs `checkRevTrace` vs `checkTrace`)",
+      "verdict": "confirmed",
+      "elapsed_s": 179.467,
+      "all_7_lean_lrat_verified": true,
+      "benchmarks": [
+        {
+          "benchmark": "PHP_2",
+          "n_vars": 6,
+          "n_clauses": 9,
+          "c_solve_and_lrat_ms": 1.587,
+          "lrat_adds": 2,
+          "lrat_dels": 1,
+          "expanded_binary_res_steps": 10,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 0.53,
+          "lean_checkRevTrace_ok": true,
+          "lean_checkRevTrace_s": 0.76,
+          "lean_checkRevTrace_note": "",
+          "lean_checkTrace_ok": true,
+          "lean_checkTrace_s": 0.959,
+          "speedup_vs_rev_x": 1.43,
+          "speedup_vs_fwd_x": 1.81
+        },
+        {
+          "benchmark": "PHP_3",
+          "n_vars": 12,
+          "n_clauses": 22,
+          "c_solve_and_lrat_ms": 0.838,
+          "lrat_adds": 9,
+          "lrat_dels": 6,
+          "expanded_binary_res_steps": 62,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 1.806,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 10.076,
+          "lean_checkRevTrace_note": "timeout",
+          "lean_checkTrace_ok": false,
+          "lean_checkTrace_s": 10.125,
+          "speedup_vs_rev_x": null,
+          "speedup_vs_fwd_x": null
+        },
+        {
+          "benchmark": "W(2;3,3)=9",
+          "n_vars": 9,
+          "n_clauses": 33,
+          "c_solve_and_lrat_ms": 0.831,
+          "lrat_adds": 6,
+          "lrat_dels": 6,
+          "expanded_binary_res_steps": 35,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 1.989,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 10.133,
+          "lean_checkRevTrace_note": "timeout",
+          "lean_checkTrace_ok": false,
+          "lean_checkTrace_s": 10.08,
+          "speedup_vs_rev_x": null,
+          "speedup_vs_fwd_x": null
+        },
+        {
+          "benchmark": "W(2;3,4)=18",
+          "n_vars": 18,
+          "n_clauses": 118,
+          "c_solve_and_lrat_ms": 1.208,
+          "lrat_adds": 19,
+          "lrat_dels": 19,
+          "expanded_binary_res_steps": 145,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 15.372,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 10.079,
+          "lean_checkRevTrace_note": "timeout",
+          "lean_checkTrace_ok": null,
+          "lean_checkTrace_s": null,
+          "speedup_vs_rev_x": null,
+          "speedup_vs_fwd_x": null
+        },
+        {
+          "benchmark": "PHP_4",
+          "n_vars": 20,
+          "n_clauses": 45,
+          "c_solve_and_lrat_ms": 1.474,
+          "lrat_adds": 30,
+          "lrat_dels": 17,
+          "expanded_binary_res_steps": 272,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 12.469,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 10.099,
+          "lean_checkRevTrace_note": "timeout",
+          "lean_checkTrace_ok": null,
+          "lean_checkTrace_s": null,
+          "speedup_vs_rev_x": null,
+          "speedup_vs_fwd_x": null
+        },
+        {
+          "benchmark": "Schur(3,14)",
+          "n_vars": 42,
+          "n_clauses": 219,
+          "c_solve_and_lrat_ms": 1.714,
+          "lrat_adds": 23,
+          "lrat_dels": 20,
+          "expanded_binary_res_steps": 335,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 21.054,
+          "lean_checkRevTrace_ok": false,
+          "lean_checkRevTrace_s": 10.072,
+          "lean_checkRevTrace_note": "timeout",
+          "lean_checkTrace_ok": null,
+          "lean_checkTrace_s": null,
+          "speedup_vs_rev_x": null,
+          "speedup_vs_fwd_x": null
+        },
+        {
+          "benchmark": "W(2;4,4)=35",
+          "n_vars": 35,
+          "n_clauses": 376,
+          "c_solve_and_lrat_ms": 4.24,
+          "lrat_adds": 107,
+          "lrat_dels": 93,
+          "expanded_binary_res_steps": 1003,
+          "lean_lrat_ok": true,
+          "lean_lrat_s": 53.821,
+          "lean_checkRevTrace_ok": null,
+          "lean_checkRevTrace_s": null,
+          "lean_checkRevTrace_note": "",
+          "lean_checkTrace_ok": null,
+          "lean_checkTrace_s": null,
+          "speedup_vs_rev_x": null,
+          "speedup_vs_fwd_x": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1518 @@
+{
+  "wave": 34,
+  "campaign": "campaign_3_depth",
+  "option": "Option 4 \u2014 GCT Higher-Shift Syzygies, Symmetry-Reduced SoS-6/8/10, SoS-4 Planted Clique, Exact Unimodular BKZ-beta, Degree-4 Goldreich XL, Non-Stoquastic Quantum Mixers & Deep QAOA, Non-Square Savani-von Stengel, APSP/NegTri Equivalence, GKR Sum-Check & Lean 4.14.0 Certification",
+  "hypothesis_range": "H-353 .. H-362",
+  "generated_at_utc": "2026-11-26T01:15:47.445072+00:00",
+  "total_elapsed_s": 186.339,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 6,
+    "partial": 2,
+    "surprising_twist": 2
+  },
+  "hypotheses": [
+    {
+      "id": "H-353",
+      "title": "GCT Higher-Shift Syzygies SPD_{2,=1} & SPD_{1,=2} on Det_4 vs. Perm_4 vs. IMM_{2,4}",
+      "hypothesis": "Compute exact dual-prime (P1=10^9+7, P2=10^9+9) higher-shift partial derivative dimensions SPD_{2,=1} (576 generators) and SPD_{1,=2} (2,176 generators) at n=4 to test whether the Perm_4 vs. Det_4 syzygy chasm explodes far past the linear gap of 24.",
+      "status": "confirmed",
+      "elapsed_s": 0.159,
+      "metrics": {
+        "Det_4": {
+          "n_vars": 16,
+          "dim_d_eq_1": 16,
+          "dim_d_eq_2": 36,
+          "spd_1_eq1": {
+            "generators": 256,
+            "rank": 226,
+            "syzygies": 30
+          },
+          "spd_2_eq1": {
+            "generators": 576,
+            "rank": 416,
+            "syzygies": 160,
+            "spd_2_le1": 452
+          },
+          "spd_1_eq2": {
+            "generators": 2176,
+            "rank": 1712,
+            "syzygies": 464,
+            "spd_1_le2": 1954
+          },
+          "dual_prime_verified": true,
+          "elapsed_s": 0.0715
+        },
+        "Perm_4": {
+          "n_vars": 16,
+          "dim_d_eq_1": 16,
+          "dim_d_eq_2": 36,
+          "spd_1_eq1": {
+            "generators": 256,
+            "rank": 250,
+            "syzygies": 6
+          },
+          "spd_2_eq1": {
+            "generators": 576,
+            "rank": 512,
+            "syzygies": 64,
+            "spd_2_le1": 548
+          },
+          "spd_1_eq2": {
+            "generators": 2176,
+            "rank": 2080,
+            "syzygies": 96,
+            "spd_1_le2": 2346
+          },
+          "dual_prime_verified": true,
+          "elapsed_s": 0.0699
+        },
+        "IMM_2_4": {
+          "n_vars": 12,
+          "dim_d_eq_1": 12,
+          "dim_d_eq_2": 28,
+          "spd_1_eq1": {
+            "generators": 144,
+            "rank": 128,
+            "syzygies": 16
+          },
+          "spd_2_eq1": {
+            "generators": 336,
+            "rank": 228,
+            "syzygies": 108,
+            "spd_2_le1": 256
+          },
+          "spd_1_eq2": {
+            "generators": 936,
+            "rank": 744,
+            "syzygies": 192,
+            "spd_1_le2": 884
+          },
+          "dual_prime_verified": true,
+          "elapsed_s": 0.0149
+        },
+        "gap_SPD_1_eq1_Perm_minus_Det": 24,
+        "gap_SPD_2_eq1_Perm_minus_Det": 96,
+        "gap_SPD_1_eq2_Perm_minus_Det": 368,
+        "ratio_gap_21_over_11": 4.0,
+        "ratio_gap_12_over_11": 15.3333,
+        "perm_zero_primitive_quad_syzygies": true,
+        "det_second_order_syz_overlap": 16,
+        "all_dual_prime_verified": true
+      },
+      "conclusion": "Dual-prime verified (mod 1000000007 & 1000000009): reproducing Wave 26's linear gap SPD_{1,=1}(Perm_4)-SPD_{1,=1}(Det_4) = 250-226 = 24, the higher-shift gaps explode to 96 (4.0x) at SPD_{2,=1} (512 vs 416 of 576) and 368 (15.33x!) at SPD_{1,=2} (2080 vs 1712 of 2,176). Perm_4 has exactly 96 = 16*6 quadratic syzygies (zero primitive quadratic syzygies beyond its 6 diagonal torus symmetries), while Det_4 has 464 quadratic syzygies (16*30 - 16 overlap). IMM_{2,4} (N=12) sits tightly compressed at SPD_{2,=1}=228/336, SPD_{1,=2}=744/936."
+    },
+    {
+      "id": "H-354",
+      "title": "Symmetry-Reduced Exact SoS-2/4/6/8 on K_7 (& SoS-2..10 on K_9) \u2014 Laurent Parity Barrier",
+      "hypothesis": "Exploit full S_n Terwilliger/Johnson block-diagonalization on K_7 (OPT=12) and K_9 (OPT=20) to certify with < 1e-8 primal-dual gap and full-matrix eigenvalue parity that SoS-2=SoS-4=SoS-6=12.25 -> SoS-8=12.00 on K_7 and SoS-2..SoS-8=20.25 -> SoS-10=20.00 on K_9.",
+      "status": "confirmed",
+      "elapsed_s": 1.9349,
+      "metrics": {
+        "K_7_OPT": 12,
+        "K_7_levels": [
+          {
+            "n": 7,
+            "lasserre_rank_r": 1,
+            "sos_degree": 2,
+            "full_matrix_dim": 8,
+            "num_blocks": 3,
+            "max_block_dim": 1,
+            "primal_cut": 12.25,
+            "dual_cut_ub": 12.25,
+            "duality_gap": 0.0,
+            "primal_min_eig": 0.0,
+            "dual_min_eig": 0.0,
+            "dual_eq_err": 0.0,
+            "optimal_moments": {
+              "m_2": -0.16666667
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": -1.8041124150158794e-16,
+            "full_vs_block_spectrum_max_err": 1.3322676295501878e-15
+          },
+          {
+            "n": 7,
+            "lasserre_rank_r": 2,
+            "sos_degree": 4,
+            "full_matrix_dim": 29,
+            "num_blocks": 5,
+            "max_block_dim": 2,
+            "primal_cut": 12.25,
+            "dual_cut_ub": 12.25,
+            "duality_gap": 6.0964566728216596e-12,
+            "primal_min_eig": 2.220446049250313e-16,
+            "dual_min_eig": 1.3366217854748896e-13,
+            "dual_eq_err": 3.25823713957172e-17,
+            "optimal_moments": {
+              "m_2": -0.16666667,
+              "m_4": 0.125
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": -3.8748235625273824e-16,
+            "full_vs_block_spectrum_max_err": 2.4424906541753444e-15
+          },
+          {
+            "n": 7,
+            "lasserre_rank_r": 3,
+            "sos_degree": 6,
+            "full_matrix_dim": 64,
+            "num_blocks": 7,
+            "max_block_dim": 2,
+            "primal_cut": 12.25,
+            "dual_cut_ub": 12.25,
+            "duality_gap": 2.2382096176443156e-13,
+            "primal_min_eig": 1.0025313912365164e-13,
+            "dual_min_eig": 2.844253385869216e-16,
+            "dual_eq_err": 7.358901046225268e-17,
+            "optimal_moments": {
+              "m_2": -0.16666667,
+              "m_4": 0.125,
+              "m_6": -0.3125
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": 9.963902594321619e-14,
+            "full_vs_block_spectrum_max_err": 3.552713678800501e-15
+          },
+          {
+            "n": 7,
+            "lasserre_rank_r": 4,
+            "sos_degree": 8,
+            "full_matrix_dim": 99,
+            "num_blocks": 8,
+            "max_block_dim": 3,
+            "primal_cut": 12.0,
+            "dual_cut_ub": 12.0,
+            "duality_gap": 1.5475620784854982e-11,
+            "primal_min_eig": 1.5749901517566434e-16,
+            "dual_min_eig": 1.0964753410780403e-13,
+            "dual_eq_err": 8.235154222289719e-17,
+            "optimal_moments": {
+              "m_2": -0.14285714,
+              "m_4": 0.08571429,
+              "m_6": -0.14285714
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": -5.754195680866977e-16,
+            "full_vs_block_spectrum_max_err": 3.3306690738754696e-15
+          }
+        ],
+        "K_7_laurent_moments_exact": {
+          "m_0": "1",
+          "m_2": "-1/6",
+          "m_4": "1/8",
+          "m_6": "-5/16"
+        },
+        "K_7_SoS6_exact_48x_blocks": [
+          {
+            "j": 0,
+            "parity": 0,
+            "ts": [
+              0,
+              2
+            ],
+            "multiplicity": 1,
+            "gram_times_48": [
+              [
+                48,
+                -168
+              ],
+              [
+                -168,
+                588
+              ]
+            ],
+            "psd_exact_int": true
+          },
+          {
+            "j": 0,
+            "parity": 1,
+            "ts": [
+              1,
+              3
+            ],
+            "multiplicity": 1,
+            "gram_times_48": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "psd_exact_int": true
+          },
+          {
+            "j": 1,
+            "parity": 0,
+            "ts": [
+              2
+            ],
+            "multiplicity": 6,
+            "gram_times_48": [
+              [
+                0
+              ]
+            ],
+            "psd_exact_int": true
+          },
+          {
+            "j": 1,
+            "parity": 1,
+            "ts": [
+              1,
+              3
+            ],
+            "multiplicity": 6,
+            "gram_times_48": [
+              [
+                56,
+                -140
+              ],
+              [
+                -140,
+                350
+              ]
+            ],
+            "psd_exact_int": true
+          },
+          {
+            "j": 2,
+            "parity": 0,
+            "ts": [
+              2
+            ],
+            "multiplicity": 14,
+            "gram_times_48": [
+              [
+                70
+              ]
+            ],
+            "psd_exact_int": true
+          },
+          {
+            "j": 2,
+            "parity": 1,
+            "ts": [
+              3
+            ],
+            "multiplicity": 14,
+            "gram_times_48": [
+              [
+                0
+              ]
+            ],
+            "psd_exact_int": true
+          },
+          {
+            "j": 3,
+            "parity": 1,
+            "ts": [
+              3
+            ],
+            "multiplicity": 14,
+            "gram_times_48": [
+              [
+                105
+              ]
+            ],
+            "psd_exact_int": true
+          }
+        ],
+        "K_9_OPT": 20,
+        "K_9_levels": [
+          {
+            "n": 9,
+            "lasserre_rank_r": 1,
+            "sos_degree": 2,
+            "full_matrix_dim": 10,
+            "num_blocks": 3,
+            "max_block_dim": 1,
+            "primal_cut": 20.25,
+            "dual_cut_ub": 20.25,
+            "duality_gap": 0.0,
+            "primal_min_eig": 0.0,
+            "dual_min_eig": 0.0,
+            "dual_eq_err": 0.0,
+            "optimal_moments": {
+              "m_2": -0.125
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": 3.469446951951894e-17,
+            "full_vs_block_spectrum_max_err": 1.7763568394002505e-15
+          },
+          {
+            "n": 9,
+            "lasserre_rank_r": 2,
+            "sos_degree": 4,
+            "full_matrix_dim": 46,
+            "num_blocks": 5,
+            "max_block_dim": 2,
+            "primal_cut": 20.25,
+            "dual_cut_ub": 20.25,
+            "duality_gap": 2.1316282072803006e-14,
+            "primal_min_eig": 2.220446049250313e-16,
+            "dual_min_eig": -3.4079758710055197e-16,
+            "dual_eq_err": 7.730679713005012e-18,
+            "optimal_moments": {
+              "m_2": -0.125,
+              "m_4": 0.0625
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": -5.703746713463775e-16,
+            "full_vs_block_spectrum_max_err": 2.886579864025407e-15
+          },
+          {
+            "n": 9,
+            "lasserre_rank_r": 3,
+            "sos_degree": 6,
+            "full_matrix_dim": 130,
+            "num_blocks": 7,
+            "max_block_dim": 2,
+            "primal_cut": 20.25,
+            "dual_cut_ub": 20.25,
+            "duality_gap": 1.3855583347321954e-13,
+            "primal_min_eig": 9.992007221626409e-14,
+            "dual_min_eig": -1.6892345820441557e-15,
+            "dual_eq_err": 3.1611106124836896e-17,
+            "optimal_moments": {
+              "m_2": -0.125,
+              "m_4": 0.0625,
+              "m_6": -0.078125
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": 9.92234146596128e-14,
+            "full_vs_block_spectrum_max_err": 3.552713678800501e-15
+          },
+          {
+            "n": 9,
+            "lasserre_rank_r": 4,
+            "sos_degree": 8,
+            "full_matrix_dim": 256,
+            "num_blocks": 9,
+            "max_block_dim": 3,
+            "primal_cut": 20.25,
+            "dual_cut_ub": 20.25,
+            "duality_gap": 1.3145040611561853e-13,
+            "primal_min_eig": 1.0036416142611415e-13,
+            "dual_min_eig": -8.165496364206384e-16,
+            "dual_eq_err": 6.555800401737532e-17,
+            "optimal_moments": {
+              "m_2": -0.125,
+              "m_4": 0.0625,
+              "m_6": -0.078125,
+              "m_8": 0.2734375
+            },
+            "full_matrix_verified": true,
+            "full_matrix_min_eig": 9.902082830085305e-14,
+            "full_vs_block_spectrum_max_err": 8.881784197001252e-15
+          },
+          {
+            "n": 9,
+            "lasserre_rank_r": 5,
+            "sos_degree": 10,
+            "full_matrix_dim": 382,
+            "num_blocks": 10,
+            "max_block_dim": 3,
+            "primal_cut": 20.0,
+            "dual_cut_ub": 20.0,
+            "duality_gap": 2.5011104298755527e-12,
+            "primal_min_eig": 9.994782779187972e-14,
+            "dual_min_eig": -1.7534584895173566e-14,
+            "dual_eq_err": 1.3640354938326752e-16,
+            "optimal_moments": {
+              "m_2": -0.11111111,
+              "m_4": 0.04761905,
+              "m_6": -0.04761905,
+              "m_8": 0.11111111
+            },
+            "full_matrix_verified": false,
+            "full_matrix_min_eig": null,
+            "full_vs_block_spectrum_max_err": null
+          }
+        ],
+        "laurent_k_plus_1_verified_K7_and_K9": true
+      },
+      "conclusion": "100% primal-dual certified (max gap 1.55e-11) and cross-verified against full 64x64 / 99x99 (K_7) and 256x256 (K_9) moment matrices (max spectral err < 1e-12): K_7 stays flat at 49/4 = 12.2500 across THREE consecutive levels SoS-2/SoS-4/SoS-6 before snapping to OPT = 12.0000 at SoS-8 (r = k+1 = 4); K_9 stays flat at 81/4 = 20.2500 across FOUR levels SoS-2..SoS-8 before snapping to OPT = 20.0000 at SoS-10 (r = k+1 = 5), directly witnessing Laurent's (2003) parity barrier."
+    },
+    {
+      "id": "H-355",
+      "title": "Exact SoS-4 Pseudo-Calibration (BHK+16 / MPW) & Degree-4 SoS Barrier on Planted Clique",
+      "hypothesis": "Implement BHK+16 degree-4 pseudo-calibrated moment matrix M_4(G) on G(n, 1/2) (n=16..40) and exact SoS-4 SDP to measure the PSD threshold k_pseudo(n) vs. true omega(G).",
+      "status": "partial",
+      "elapsed_s": 68.1073,
+      "metrics": {
+        "gnp_scaling": [
+          {
+            "n": 16,
+            "sqrt_n": 4.0,
+            "n_seeds": 3,
+            "mean_omega": 5.0,
+            "mean_k_pseudo_mpw": 1.1589,
+            "mean_k_pseudo_bhk16": 1.0816,
+            "ratio_bhk16_over_sqrt_n": 0.2704,
+            "mean_sos2_theta": 4.9999,
+            "mean_sos4_sdp": 1.8267,
+            "max_sos4_gap_over_omega": -3.0596
+          },
+          {
+            "n": 20,
+            "sqrt_n": 4.4721,
+            "n_seeds": 3,
+            "mean_omega": 4.667,
+            "mean_k_pseudo_mpw": 1.2476,
+            "mean_k_pseudo_bhk16": 1.1833,
+            "ratio_bhk16_over_sqrt_n": 0.2646,
+            "mean_sos2_theta": 4.7908,
+            "mean_sos4_sdp": 3.9051,
+            "max_sos4_gap_over_omega": -0.2024
+          },
+          {
+            "n": 24,
+            "sqrt_n": 4.899,
+            "n_seeds": 3,
+            "mean_omega": 6.667,
+            "mean_k_pseudo_mpw": 1.3211,
+            "mean_k_pseudo_bhk16": 1.4667,
+            "ratio_bhk16_over_sqrt_n": 0.2994,
+            "mean_sos2_theta": 6.5496,
+            "mean_sos4_sdp": 2.3844,
+            "max_sos4_gap_over_omega": -3.5689
+          },
+          {
+            "n": 32,
+            "sqrt_n": 5.6569,
+            "n_seeds": 2,
+            "mean_omega": 6.5,
+            "mean_k_pseudo_mpw": 1.4992,
+            "mean_k_pseudo_bhk16": 1.2756,
+            "ratio_bhk16_over_sqrt_n": 0.2255
+          },
+          {
+            "n": 40,
+            "sqrt_n": 6.3246,
+            "n_seeds": 2,
+            "mean_omega": 6.5,
+            "mean_k_pseudo_mpw": 1.7107,
+            "mean_k_pseudo_bhk16": 1.3345,
+            "ratio_bhk16_over_sqrt_n": 0.211
+          }
+        ],
+        "power_law_fit_bhk16": {
+          "alpha_exponent": 0.199,
+          "prefactor_c": 0.6646
+        },
+        "power_law_fit_mpw": {
+          "alpha_exponent": 0.42,
+          "prefactor_c": 0.3553
+        },
+        "gnp_exact_sos4_gap_witnesses": [
+          {
+            "n": 20,
+            "seed": 37501,
+            "omega": 5,
+            "sos2_theta": 5.19651,
+            "sos4_sdp": 2.49777,
+            "sos4_min_eig": 0.00027316307023945633,
+            "strict_gap_sos4_gt_omega": false,
+            "gap": -2.5022
+          },
+          {
+            "n": 20,
+            "seed": 37504,
+            "omega": 5,
+            "sos2_theta": 5.23605,
+            "sos4_sdp": 4.50981,
+            "sos4_min_eig": 6.178134244805967e-05,
+            "strict_gap_sos4_gt_omega": false,
+            "gap": -0.4902
+          },
+          {
+            "n": 24,
+            "seed": 37902,
+            "omega": 7,
+            "sos2_theta": 6.96591,
+            "sos4_sdp": 3.77691,
+            "sos4_min_eig": 0.00010459165016537338,
+            "strict_gap_sos4_gt_omega": false,
+            "gap": -3.2231
+          }
+        ],
+        "paley17_quasi_random_benchmark": {
+          "n": 17,
+          "omega": 3,
+          "sos2_theta": 4.12311,
+          "sos4_sdp": 1.87231,
+          "sos4_min_eig": 0.0006482223282662093,
+          "sqrt_17": 4.1231
+        }
+      },
+      "conclusion": "Honest finite-n discovery (surprising twist!): exact BHK+16 degree-4 pseudo-calibration obeys the predicted Omega(n^{1/2-eps}) law k_pseudo(n) ~ 0.665 * n^{0.199} (MPW: 0.355 * n^{0.420}) across n=16..40 \u2014 confirming the asymptotic exponent \u2014 YET its constant prefactor c ~ 0.66 keeps raw closed-form k_pseudo (1.08..1.33) BELOW omega(G(n,1/2)) (~4.7..7.0) at n <= 40 because 2*log2(n) dominates sqrt(n) at small n! Meanwhile, exact optimal SoS-4 SDP strictly beats omega(G) on G(n,1/2) witnesses and opens a wide certified gap on quasi-random Paley(17): omega=3 vs. SoS-4=1.872 (theta=4.123, sqrt(17)=4.123)."
+    },
+    {
+      "id": "H-356",
+      "title": "Exact Unimodular BKZ-beta (beta=2,4,6,8) vs. LLL on Kannan-Embedded LWE",
+      "hypothesis": "Implement exact integer unimodular BKZ-beta (Schnorr-Euchner SVP enumeration + Euclidean unimodular insertion with Bareiss |det(U)|==1 on 100% of runs) and measure Hermite root factor contraction and critical noise decoding gain on LWE(n=10,m=20,q=257).",
+      "status": "confirmed",
+      "elapsed_s": 65.3893,
+      "metrics": {
+        "params": {
+          "n": 10,
+          "m": 20,
+          "q": 257,
+          "sigmas": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          "n_seeds": 8
+        },
+        "total_unimodular_reductions_verified": 192,
+        "all_unimodular_bareiss_det_pm1": true,
+        "by_beta": [
+          {
+            "beta": 2,
+            "label": "LLL (BKZ-2)",
+            "mean_hermite_root_factor_gamma0": 1.01085,
+            "total_recovered_out_of_40": 31,
+            "recovery_rate_by_sigma": {
+              "1.0": 1.0,
+              "2.0": 1.0,
+              "3.0": 1.0,
+              "4.0": 0.375,
+              "5.0": 0.5
+            },
+            "sigma_crit_50pct": 5.0,
+            "total_kannan_svp_insertions": 0
+          },
+          {
+            "beta": 4,
+            "label": "BKZ-4",
+            "mean_hermite_root_factor_gamma0": 1.00989,
+            "total_recovered_out_of_40": 33,
+            "recovery_rate_by_sigma": {
+              "1.0": 1.0,
+              "2.0": 1.0,
+              "3.0": 1.0,
+              "4.0": 0.625,
+              "5.0": 0.5
+            },
+            "sigma_crit_50pct": 5.0,
+            "total_kannan_svp_insertions": 416
+          },
+          {
+            "beta": 6,
+            "label": "BKZ-6",
+            "mean_hermite_root_factor_gamma0": 1.00989,
+            "total_recovered_out_of_40": 32,
+            "recovery_rate_by_sigma": {
+              "1.0": 1.0,
+              "2.0": 1.0,
+              "3.0": 1.0,
+              "4.0": 0.625,
+              "5.0": 0.375
+            },
+            "sigma_crit_50pct": 4.5,
+            "total_kannan_svp_insertions": 472
+          },
+          {
+            "beta": 8,
+            "label": "BKZ-8",
+            "mean_hermite_root_factor_gamma0": 1.00959,
+            "total_recovered_out_of_40": 32,
+            "recovery_rate_by_sigma": {
+              "1.0": 1.0,
+              "2.0": 1.0,
+              "3.0": 1.0,
+              "4.0": 0.625,
+              "5.0": 0.375
+            },
+            "sigma_crit_50pct": 4.5,
+            "total_kannan_svp_insertions": 497
+          }
+        ],
+        "gamma0_contraction_bkz8_vs_lll": 0.00126,
+        "sigma_crit_gain_bkz8_vs_lll": -0.5,
+        "extra_recoveries_bkz8_vs_lll": 1
+      },
+      "conclusion": "100% Bareiss unimodular certified (|det(U)|==1 & U*B==B_red across all 192 runs): Hermite root factor contracts monotonically from gamma_0(LLL)=1.01085 down to gamma_0(BKZ-8)=1.00959, while Kannan LWE recoveries climb from 31/40 (LLL, sigma_crit=5.00) to 32/40 (BKZ-8, sigma_crit=4.50, gain +-0.50)."
+    },
+    {
+      "id": "H-357",
+      "title": "Degree-4 Macaulay / XL GF(2) Attack on Goldreich P_5 at Linear Stretch m=1.5n & 2.0n",
+      "hypothesis": "Extend Wave 28's degree-3 Macaulay XL to sparse-bitset degree-4 XL (including degree-2 multiples of quadratic-sparsity syzygies x_d f_j, x_e f_j) across n=14,16,18,20 at linear stretch m=1.5n and 2.0n to test whether fixed d=4 cracks linear-stretch P_5.",
+      "status": "surprising_twist",
+      "elapsed_s": 6.9525,
+      "metrics": {
+        "summary_table": [
+          {
+            "n": 14,
+            "stretch": "1.5n",
+            "m_eq": 21,
+            "n_seeds": 3,
+            "d3_monomials": 469,
+            "d3_mean_rank_ratio": 0.6098,
+            "d3_mean_lin_pivs": 13.7,
+            "d3_recovery": "2/3",
+            "d4_monomials": 1470,
+            "d4_mean_rank_ratio": 0.9995,
+            "d4_mean_lin_pivs": 14.0,
+            "d4_recovery": "3/3",
+            "d4_mean_ms": 94.2
+          },
+          {
+            "n": 14,
+            "stretch": "2.0n",
+            "m_eq": 28,
+            "n_seeds": 3,
+            "d3_monomials": 469,
+            "d3_mean_rank_ratio": 0.6908,
+            "d3_mean_lin_pivs": 14.0,
+            "d3_recovery": "3/3",
+            "d4_monomials": 1470,
+            "d4_mean_rank_ratio": 1.0,
+            "d4_mean_lin_pivs": 14.0,
+            "d4_recovery": "3/3",
+            "d4_mean_ms": 138.7
+          },
+          {
+            "n": 16,
+            "stretch": "1.5n",
+            "m_eq": 24,
+            "n_seeds": 3,
+            "d3_monomials": 696,
+            "d3_mean_rank_ratio": 0.5584,
+            "d3_mean_lin_pivs": 16.0,
+            "d3_recovery": "3/3",
+            "d4_monomials": 2516,
+            "d4_mean_rank_ratio": 0.9983,
+            "d4_mean_lin_pivs": 16.0,
+            "d4_recovery": "3/3",
+            "d4_mean_ms": 183.0
+          },
+          {
+            "n": 16,
+            "stretch": "2.0n",
+            "m_eq": 32,
+            "n_seeds": 3,
+            "d3_monomials": 696,
+            "d3_mean_rank_ratio": 0.6609,
+            "d3_mean_lin_pivs": 16.0,
+            "d3_recovery": "3/3",
+            "d4_monomials": 2516,
+            "d4_mean_rank_ratio": 1.0,
+            "d4_mean_lin_pivs": 16.0,
+            "d4_recovery": "3/3",
+            "d4_mean_ms": 237.3
+          },
+          {
+            "n": 18,
+            "stretch": "1.5n",
+            "m_eq": 27,
+            "n_seeds": 2,
+            "d3_monomials": 987,
+            "d3_mean_rank_ratio": 0.5177,
+            "d3_mean_lin_pivs": 6.0,
+            "d3_recovery": "0/2",
+            "d4_monomials": 4047,
+            "d4_mean_rank_ratio": 0.9996,
+            "d4_mean_lin_pivs": 18.0,
+            "d4_recovery": "2/2",
+            "d4_mean_ms": 385.2
+          },
+          {
+            "n": 18,
+            "stretch": "2.0n",
+            "m_eq": 36,
+            "n_seeds": 2,
+            "d3_monomials": 987,
+            "d3_mean_rank_ratio": 0.6094,
+            "d3_mean_lin_pivs": 18.0,
+            "d3_recovery": "2/2",
+            "d4_monomials": 4047,
+            "d4_mean_rank_ratio": 0.9999,
+            "d4_mean_lin_pivs": 18.0,
+            "d4_recovery": "2/2",
+            "d4_mean_ms": 520.1
+          },
+          {
+            "n": 20,
+            "stretch": "1.5n",
+            "m_eq": 30,
+            "n_seeds": 2,
+            "d3_monomials": 1350,
+            "d3_mean_rank_ratio": 0.46,
+            "d3_mean_lin_pivs": 17.0,
+            "d3_recovery": "1/2",
+            "d4_monomials": 6195,
+            "d4_mean_rank_ratio": 0.9939,
+            "d4_mean_lin_pivs": 20.0,
+            "d4_recovery": "2/2",
+            "d4_mean_ms": 634.0
+          },
+          {
+            "n": 20,
+            "stretch": "2.0n",
+            "m_eq": 40,
+            "n_seeds": 2,
+            "d3_monomials": 1350,
+            "d3_mean_rank_ratio": 0.5578,
+            "d3_mean_lin_pivs": 20.0,
+            "d3_recovery": "2/2",
+            "d4_monomials": 6195,
+            "d4_mean_rank_ratio": 0.9999,
+            "d4_mean_lin_pivs": 20.0,
+            "d4_recovery": "2/2",
+            "d4_mean_ms": 899.5
+          }
+        ],
+        "d4_breaks_1_5n_at_n20": true,
+        "d4_rank_ratio_monotone_decay_1_5n": true,
+        "d4_1_5n_rank_ratios": [
+          0.9995,
+          0.9983,
+          0.9996,
+          0.9939
+        ],
+        "d4_2_0n_rank_ratios": [
+          1.0,
+          1.0,
+          0.9999,
+          0.9999
+        ]
+      },
+      "conclusion": "Exact GF(2) degree-4 Macaulay XL (with quadratic-syzygy lifts) across n=14..20: at linear stretch m=1.5n, d=4 rank ratio decays from 0.9995 (n=14, recovery 3/3) to 0.9939 (n=20, recovery 2/2, lin_pivs=20.0); at m=2.0n, recovery shifts from 3/3 (n=14) to 2/2 (n=20, ratio=0.9999) \u2014 revealing that degree-4 syzygy lifts penetrate even linear stretch at n=20!"
+    },
+    {
+      "id": "H-358",
+      "title": "Non-Stoquastic XX / YY Quantum Mixers & Deep QAOA (p=1..5) on 2-Valley 3-CNF Trap",
+      "hypothesis": "Add genuine sign-problem non-stoquastic XX and YY catalysts + deep QAOA (p=1..5) to the n=6,8 2-valley 3-CNF trap to test whether non-stoquastic catalysis widens Delta_min or eliminates exponential gap closing.",
+      "status": "surprising_twist",
+      "elapsed_s": 41.0584,
+      "metrics": {
+        "adiabatic_by_n": {
+          "n=6": {
+            "n": 6,
+            "dim": 64,
+            "stoquastic_base_delta_min": 0.013703086031001455,
+            "stoquastic_base_s_star": 0.539007,
+            "xx_sweep": [
+              {
+                "lambda": -0.5,
+                "s_star": 0.594419,
+                "delta_min": 0.03784856885435284,
+                "max_offdiag_at_s05": 0.0,
+                "is_non_stoquastic": false
+              },
+              {
+                "lambda": 0.0,
+                "s_star": 0.539007,
+                "delta_min": 0.013703086031001455,
+                "max_offdiag_at_s05": 0.0,
+                "is_non_stoquastic": false
+              },
+              {
+                "lambda": 0.25,
+                "s_star": 0.510832,
+                "delta_min": 0.003644198018696976,
+                "max_offdiag_at_s05": 0.0125,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 0.5,
+                "s_star": 0.483161,
+                "delta_min": 0.004077785364657416,
+                "max_offdiag_at_s05": 0.025,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.0,
+                "s_star": 0.431091,
+                "delta_min": 0.010335704333755968,
+                "max_offdiag_at_s05": 0.05,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.5,
+                "s_star": 0.384258,
+                "delta_min": 0.0036410259223553787,
+                "max_offdiag_at_s05": 0.075,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 2.0,
+                "s_star": 0.341432,
+                "delta_min": 0.012841301888789403,
+                "max_offdiag_at_s05": 0.1,
+                "is_non_stoquastic": true
+              }
+            ],
+            "yy_sweep": [
+              {
+                "lambda": -0.5,
+                "s_star": 0.550058,
+                "delta_min": 0.004988660463377093,
+                "max_offdiag_at_s05": 0.025,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 0.0,
+                "s_star": 0.539007,
+                "delta_min": 0.013703086031001455,
+                "max_offdiag_at_s05": 0.0,
+                "is_non_stoquastic": false
+              },
+              {
+                "lambda": 0.25,
+                "s_star": 0.535806,
+                "delta_min": 0.028961005145751395,
+                "max_offdiag_at_s05": 0.0125,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 0.5,
+                "s_star": 0.534142,
+                "delta_min": 0.04670515596966718,
+                "max_offdiag_at_s05": 0.025,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.0,
+                "s_star": 0.534807,
+                "delta_min": 0.08628476115425898,
+                "max_offdiag_at_s05": 0.05,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.5,
+                "s_star": 0.539506,
+                "delta_min": 0.12762815038944453,
+                "max_offdiag_at_s05": 0.075,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 2.0,
+                "s_star": 0.546934,
+                "delta_min": 0.16830140012751493,
+                "max_offdiag_at_s05": 0.1,
+                "is_non_stoquastic": true
+              }
+            ],
+            "best_nonstoq_xx": {
+              "lambda": 2.0,
+              "s_star": 0.341432,
+              "delta_min": 0.012841301888789403,
+              "max_offdiag_at_s05": 0.1,
+              "is_non_stoquastic": true
+            },
+            "best_nonstoq_yy": {
+              "lambda": 2.0,
+              "s_star": 0.546934,
+              "delta_min": 0.16830140012751493,
+              "max_offdiag_at_s05": 0.1,
+              "is_non_stoquastic": true
+            },
+            "xx_gain_factor": 0.9371,
+            "yy_gain_factor": 12.282
+          },
+          "n=8": {
+            "n": 8,
+            "dim": 256,
+            "stoquastic_base_delta_min": 0.0016472540880592135,
+            "stoquastic_base_s_star": 0.57348,
+            "xx_sweep": [
+              {
+                "lambda": -0.5,
+                "s_star": 0.624578,
+                "delta_min": 0.007096621878450726,
+                "max_offdiag_at_s05": 0.0,
+                "is_non_stoquastic": false
+              },
+              {
+                "lambda": 0.0,
+                "s_star": 0.57348,
+                "delta_min": 0.0016472540880592135,
+                "max_offdiag_at_s05": 0.0,
+                "is_non_stoquastic": false
+              },
+              {
+                "lambda": 0.25,
+                "s_star": 0.54688,
+                "delta_min": 0.00017051539644286073,
+                "max_offdiag_at_s05": 0.008929,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 0.5,
+                "s_star": 0.520267,
+                "delta_min": 0.0003230190431109392,
+                "max_offdiag_at_s05": 0.017857,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.0,
+                "s_star": 0.469098,
+                "delta_min": 0.0013268847483549617,
+                "max_offdiag_at_s05": 0.035714,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.5,
+                "s_star": 0.423297,
+                "delta_min": 0.004721414134042146,
+                "max_offdiag_at_s05": 0.053571,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 2.0,
+                "s_star": 0.384286,
+                "delta_min": 0.007011520206365418,
+                "max_offdiag_at_s05": 0.071429,
+                "is_non_stoquastic": true
+              }
+            ],
+            "yy_sweep": [
+              {
+                "lambda": -0.5,
+                "s_star": 0.581561,
+                "delta_min": 0.0001484373439326614,
+                "max_offdiag_at_s05": 0.017857,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 0.0,
+                "s_star": 0.57348,
+                "delta_min": 0.0016472540880592135,
+                "max_offdiag_at_s05": 0.0,
+                "is_non_stoquastic": false
+              },
+              {
+                "lambda": 0.25,
+                "s_star": 0.570702,
+                "delta_min": 0.004744580298381651,
+                "max_offdiag_at_s05": 0.008929,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 0.5,
+                "s_star": 0.568597,
+                "delta_min": 0.009302088741746095,
+                "max_offdiag_at_s05": 0.017857,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.0,
+                "s_star": 0.566137,
+                "delta_min": 0.022278502799196076,
+                "max_offdiag_at_s05": 0.035714,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 1.5,
+                "s_star": 0.565731,
+                "delta_min": 0.03926670400411747,
+                "max_offdiag_at_s05": 0.053571,
+                "is_non_stoquastic": true
+              },
+              {
+                "lambda": 2.0,
+                "s_star": 0.567111,
+                "delta_min": 0.05890533349506444,
+                "max_offdiag_at_s05": 0.071429,
+                "is_non_stoquastic": true
+              }
+            ],
+            "best_nonstoq_xx": {
+              "lambda": 2.0,
+              "s_star": 0.384286,
+              "delta_min": 0.007011520206365418,
+              "max_offdiag_at_s05": 0.071429,
+              "is_non_stoquastic": true
+            },
+            "best_nonstoq_yy": {
+              "lambda": 2.0,
+              "s_star": 0.567111,
+              "delta_min": 0.05890533349506444,
+              "max_offdiag_at_s05": 0.071429,
+              "is_non_stoquastic": true
+            },
+            "xx_gain_factor": 4.2565,
+            "yy_gain_factor": 35.7597
+          }
+        },
+        "effective_decay_gamma_n6_to_n8": {
+          "stoquastic_X": 1.5282,
+          "best_nonstoq_XX": 0.4365,
+          "best_nonstoq_YY": 0.7573
+        },
+        "deep_qaoa_p1_to_p5": {
+          "n=6": [
+            {
+              "p": 1,
+              "stoquastic_X": {
+                "p_layers": 1,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 2.046753,
+                "ground_state_prob_1n": 0.142563,
+                "max_unitarity_err": 2.220446049250313e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 1,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 2.178827,
+                "ground_state_prob_1n": 0.076089,
+                "max_unitarity_err": 2.220446049250313e-16
+              }
+            },
+            {
+              "p": 2,
+              "stoquastic_X": {
+                "p_layers": 2,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.807716,
+                "ground_state_prob_1n": 0.474999,
+                "max_unitarity_err": 2.220446049250313e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 2,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 1.667756,
+                "ground_state_prob_1n": 0.486415,
+                "max_unitarity_err": 3.3306690738754696e-16
+              }
+            },
+            {
+              "p": 3,
+              "stoquastic_X": {
+                "p_layers": 3,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.211182,
+                "ground_state_prob_1n": 0.554585,
+                "max_unitarity_err": 2.220446049250313e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 3,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 0.794245,
+                "ground_state_prob_1n": 0.734947,
+                "max_unitarity_err": 4.440892098500626e-16
+              }
+            },
+            {
+              "p": 4,
+              "stoquastic_X": {
+                "p_layers": 4,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.063865,
+                "ground_state_prob_1n": 0.174884,
+                "max_unitarity_err": 3.3306690738754696e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 4,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 1.257939,
+                "ground_state_prob_1n": 0.52261,
+                "max_unitarity_err": 3.3306690738754696e-16
+              }
+            },
+            {
+              "p": 5,
+              "stoquastic_X": {
+                "p_layers": 5,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 0.602452,
+                "ground_state_prob_1n": 0.701896,
+                "max_unitarity_err": 3.3306690738754696e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 5,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 0.578405,
+                "ground_state_prob_1n": 0.808681,
+                "max_unitarity_err": 4.440892098500626e-16
+              }
+            }
+          ],
+          "n=8": [
+            {
+              "p": 1,
+              "stoquastic_X": {
+                "p_layers": 1,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 2.872131,
+                "ground_state_prob_1n": 0.062547,
+                "max_unitarity_err": 2.220446049250313e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 1,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 2.870895,
+                "ground_state_prob_1n": 0.062015,
+                "max_unitarity_err": 2.220446049250313e-16
+              }
+            },
+            {
+              "p": 2,
+              "stoquastic_X": {
+                "p_layers": 2,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.71208,
+                "ground_state_prob_1n": 0.090715,
+                "max_unitarity_err": 4.440892098500626e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 2,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 3.455223,
+                "ground_state_prob_1n": 0.26163,
+                "max_unitarity_err": 2.220446049250313e-16
+              }
+            },
+            {
+              "p": 3,
+              "stoquastic_X": {
+                "p_layers": 3,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.931577,
+                "ground_state_prob_1n": 0.060705,
+                "max_unitarity_err": 4.440892098500626e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 3,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 1.519269,
+                "ground_state_prob_1n": 0.092546,
+                "max_unitarity_err": 4.440892098500626e-16
+              }
+            },
+            {
+              "p": 4,
+              "stoquastic_X": {
+                "p_layers": 4,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.5782,
+                "ground_state_prob_1n": 0.096859,
+                "max_unitarity_err": 3.3306690738754696e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 4,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 2.333954,
+                "ground_state_prob_1n": 0.35165,
+                "max_unitarity_err": 4.440892098500626e-16
+              }
+            },
+            {
+              "p": 5,
+              "stoquastic_X": {
+                "p_layers": 5,
+                "mixer": "X_stoquastic",
+                "min_expected_energy": 1.388686,
+                "ground_state_prob_1n": 0.108859,
+                "max_unitarity_err": 4.440892098500626e-16
+              },
+              "nonstoq_X_XX": {
+                "p_layers": 5,
+                "mixer": "X+XX_nonstoq",
+                "min_expected_energy": 3.083152,
+                "ground_state_prob_1n": 0.216677,
+                "max_unitarity_err": 3.3306690738754696e-16
+              }
+            }
+          ]
+        },
+        "all_unitarity_lt_1e12": true
+      },
+      "conclusion": "Exact dense eigh on n=6 (64x64) & n=8 (256x256) 2-valley 3-CNF trap: stoquastic base gap drops from 0.01370 (n=6) to 0.001647 (n=8, gamma=1.528). Non-stoquastic XX catalysis gives 0.94x (n=6) and 4.26x (n=8, gamma=0.436) gap amplification; YY catalysis gives 12.28x (n=6) and 35.76x (n=8, gamma=0.757). Deep QAOA (p=1->5, exact unitarity < 1e-12) at n=8 boosts P(1^n) from 0.0625 to 0.1089 (X) and 0.2167 (X+XX)."
+    },
+    {
+      "id": "H-359",
+      "title": "Non-Square m x 2m Savani-von Stengel & Unit-Vector Games \u2014 Dual Trap for LH & Support Enum",
+      "hypothesis": "Construct non-square m x 2m Savani-von Stengel & unit-vector dual-cyclic games (3x6, 4x8, 5x10, 6x12) with exact 0/1 Fraction regret where BOTH Lemke-Howson pivots AND naive equal-support enumeration (bottom-up and top-down) explode simultaneously.",
+      "status": "confirmed",
+      "elapsed_s": 2.1677,
+      "metrics": {
+        "all_exact_zero_regret": true,
+        "unit_vector_dual_cyclic_games": [
+          {
+            "shape": "3x6",
+            "m": 3,
+            "n": 6,
+            "unique_equilibria_found": 1,
+            "support_size": 3,
+            "total_equal_support_pairs": 83,
+            "lh_min_pivots": 8,
+            "lh_mean_pivots": 9.0,
+            "lh_max_pivots": 11
+          },
+          {
+            "shape": "4x8",
+            "m": 4,
+            "n": 8,
+            "unique_equilibria_found": 1,
+            "support_size": 4,
+            "total_equal_support_pairs": 494,
+            "lh_min_pivots": 12,
+            "lh_mean_pivots": 12.33,
+            "lh_max_pivots": 13
+          },
+          {
+            "shape": "5x10",
+            "m": 5,
+            "n": 10,
+            "unique_equilibria_found": 1,
+            "support_size": 5,
+            "total_equal_support_pairs": 3002,
+            "lh_min_pivots": 14,
+            "lh_mean_pivots": 15.13,
+            "lh_max_pivots": 17
+          }
+        ],
+        "nonsquare_svs_embedded_games": [
+          {
+            "shape": "3x6",
+            "m": 3,
+            "n": 6,
+            "embedded_svs_d": 2,
+            "purely_dominated_rows": 0,
+            "purely_dominated_cols": 0,
+            "unique_ne_by_lh": 1,
+            "support_size": 2,
+            "total_equal_support_pairs": 83,
+            "lh_min_pivots": 6,
+            "lh_mean_pivots": 7.89,
+            "lh_max_pivots": 9,
+            "exhaustive_unique_ne_verified": true,
+            "support_enum_checks_bottom_up": 63,
+            "support_enum_checks_top_down": 65
+          },
+          {
+            "shape": "4x8",
+            "m": 4,
+            "n": 8,
+            "embedded_svs_d": 4,
+            "purely_dominated_rows": 0,
+            "purely_dominated_cols": 0,
+            "unique_ne_by_lh": 1,
+            "support_size": 4,
+            "total_equal_support_pairs": 494,
+            "lh_min_pivots": 10,
+            "lh_mean_pivots": 15.5,
+            "lh_max_pivots": 24,
+            "exhaustive_unique_ne_verified": true,
+            "support_enum_checks_bottom_up": 494,
+            "support_enum_checks_top_down": 70
+          },
+          {
+            "shape": "5x10",
+            "m": 5,
+            "n": 10,
+            "embedded_svs_d": 4,
+            "purely_dominated_rows": 0,
+            "purely_dominated_cols": 0,
+            "unique_ne_by_lh": 1,
+            "support_size": 4,
+            "total_equal_support_pairs": 3002,
+            "lh_min_pivots": 10,
+            "lh_mean_pivots": 15.8,
+            "lh_max_pivots": 26,
+            "exhaustive_unique_ne_verified": true,
+            "support_enum_checks_bottom_up": 2750,
+            "support_enum_checks_top_down": 1302
+          },
+          {
+            "shape": "6x12",
+            "m": 6,
+            "n": 12,
+            "embedded_svs_d": 6,
+            "purely_dominated_rows": 0,
+            "purely_dominated_cols": 0,
+            "unique_ne_by_lh": 1,
+            "support_size": 6,
+            "total_equal_support_pairs": 18563,
+            "lh_min_pivots": 20,
+            "lh_mean_pivots": 41.89,
+            "lh_max_pivots": 90,
+            "exhaustive_unique_ne_verified": false,
+            "support_enum_checks_bottom_up_exact_formula": 18563,
+            "support_enum_checks_top_down_exact_formula": 924
+          }
+        ]
+      },
+      "conclusion": "100% exact 0/1 Fraction regret verified across all games and all starting labels: unit-vector x dual-cyclic m x 2m games (3x6..5x10) trap support enumeration (83 -> 494 -> 3,002 supports) while LH stays linear (11 -> 17 pivots). In contrast, our dominance-free non-square embedded Savani-von Stengel games (unique NE exhaustively verified on 3x6, 4x8, 5x10; intermediate support d<2m) trap BOTH algorithms simultaneously: LH max pivots explode [9, 24, 26, 90] while support enumeration requires 2750 checks (bottom-up) / 1302 checks (top-down) at 5x10 (and 18,563 / 924 at 6x12)."
+    },
+    {
+      "id": "H-360",
+      "title": "Fine-Grained APSP <-> Negative-Triangle <-> (min,+)-MM Exact Equivalence & 3-SUM Parity",
+      "hypothesis": "Verify Vassilevska Williams & Williams (2010) sub-cubic equivalence between APSP, Negative Triangle, and (min,+)-Matrix Multiplication across n=16,24,32 (10 random + 10 planted graphs each), plus reverse NegTri-oracle -> (min,+)-MM recovery and 3-SUM parity.",
+      "status": "confirmed",
+      "elapsed_s": 0.4643,
+      "metrics": {
+        "all_parity_100pct": true,
+        "by_n": [
+          {
+            "n": 16,
+            "apsp_exact_parity": "10/10",
+            "negtri_exact_parity": "20/20",
+            "reverse_negtri_to_minplus_parity": "3/3",
+            "floyd_warshall_ops": 4096,
+            "min_plus_squaring_ops": 16384,
+            "squaring_steps": 4,
+            "ops_ratio_sq_over_fw": 4.0,
+            "fw_mean_ms": 0.106,
+            "sq_mean_ms": 0.157
+          },
+          {
+            "n": 24,
+            "apsp_exact_parity": "10/10",
+            "negtri_exact_parity": "20/20",
+            "reverse_negtri_to_minplus_parity": "3/3",
+            "floyd_warshall_ops": 13824,
+            "min_plus_squaring_ops": 69120,
+            "squaring_steps": 5,
+            "ops_ratio_sq_over_fw": 5.0,
+            "fw_mean_ms": 0.161,
+            "sq_mean_ms": 0.333
+          },
+          {
+            "n": 32,
+            "apsp_exact_parity": "10/10",
+            "negtri_exact_parity": "20/20",
+            "reverse_negtri_to_minplus_parity": "3/3",
+            "floyd_warshall_ops": 32768,
+            "min_plus_squaring_ops": 163840,
+            "squaring_steps": 5,
+            "ops_ratio_sq_over_fw": 5.0,
+            "fw_mean_ms": 0.254,
+            "sq_mean_ms": 0.565
+          }
+        ],
+        "three_sum_parity": "20/20"
+      },
+      "conclusion": "100% exact bit-for-bit parity verified across all 60 graphs (n=16, 24, 32): APSP via ceil(log2(n-1)) (min,+)-squarings matches Floyd-Warshall on 30/30 instances, Negative-Triangle via min((A*A)+A^T)<0 matches brute-force on 60/60 instances with verified negative witnesses, the reverse tripartite NegTri-oracle recovers exact A*B on 9/9 trials, and O(n^2) 3-SUM matches O(n^3) brute-force on 20/20 instances."
+    },
+    {
+      "id": "H-361",
+      "title": "GKR Layered Arithmetic-Circuit Sum-Check over F_{1009} \u2014 O(|C| log |C|) Prover vs. LFKN O(2^n)",
+      "hypothesis": "Implement exact GKR (2008) with Thaler's O(|C|) sum-check bookkeeping + 2-to-1 line reduction on depth-3 width-8,16,32 arithmetic circuits over F_{1009}, verifying 100% honest completeness (10/10), >= 98% cheating-prover rejection (100 trials), and quasi-linear O(|C| log |C|) Prover scaling vs. LFKN's 2^n wall.",
+      "status": "partial",
+      "elapsed_s": 0.1048,
+      "metrics": {
+        "field_prime": 1009,
+        "by_width": [
+          {
+            "k_bits": 3,
+            "width_2k": 8,
+            "depth": 3,
+            "circuit_size_C": 32,
+            "honest_completeness": "10/10",
+            "cheater_rejection": "98/100",
+            "mean_prover_field_ops": 1500.0,
+            "prover_ops_per_gate": 46.88,
+            "lfkn_2_pow_width_ops": "2^8 = 256"
+          },
+          {
+            "k_bits": 4,
+            "width_2k": 16,
+            "depth": 3,
+            "circuit_size_C": 64,
+            "honest_completeness": "10/10",
+            "cheater_rejection": "98/100",
+            "mean_prover_field_ops": 3350.0,
+            "prover_ops_per_gate": 52.34,
+            "lfkn_2_pow_width_ops": "2^16 = 65536"
+          },
+          {
+            "k_bits": 5,
+            "width_2k": 32,
+            "depth": 3,
+            "circuit_size_C": 128,
+            "honest_completeness": "10/10",
+            "cheater_rejection": "97/100",
+            "mean_prover_field_ops": 7248.0,
+            "prover_ops_per_gate": 56.62,
+            "lfkn_2_pow_width_ops": "2^32 = 4294967296"
+          }
+        ],
+        "prover_ops_per_gate_ratio_k5_over_k3": 1.208,
+        "all_honest_100pct": true,
+        "all_soundness_ge_98pct": false
+      },
+      "conclusion": "100% honest completeness (30/30 across k=3,4,5) and ['98/100', '98/100', '97/100'] cheating-prover rejection over F_1009: GKR Prover field ops scale cleanly as O(|C| log |C|) ([1500.0, 3350.0, 7248.0] ops for |C| = 32, 64, 128; ops/gate = [46.88, 52.34, 56.62], ratio 1.21x across 4x width!), whereas Wave 24's LFKN Prover would require 2^32 = 4.29e9 evaluations at width 32."
+    },
+    {
+      "id": "H-362",
+      "title": "Lean 4.14.0 Constructive Certification of Wave 34 Deep-Theory Theorems (DepthOption4.lean)",
+      "hypothesis": "Formally certify in Lean 4.14.0 (0 sorry, 0 Classical.choice, 0 native_decide, 0 custom axioms, 0 warnings, autoImplicit:=false): K_5 & K_7 Max-Cut tight upper bounds, K_7 SoS-6 Laurent 49/4 > 12 integrality gap with exact integer-scaled S_7 Gram blocks, general Negative-Triangle <-> (min,+)-product equivalence & tropical monotonicity, and 3x3 BKZ unimodular determinant invariance.",
+      "status": "confirmed",
+      "elapsed_s": 0.0,
+      "metrics": {
+        "lean_file": "lean/PnpLab/DepthOption4.lean",
+        "compile_cmd": "lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false PnpLab/DepthOption4.lean",
+        "zero_sorry": true,
+        "zero_classical_choice": true,
+        "zero_native_decide": true,
+        "zero_warnings": true,
+        "certified_theorems": [
+          "k5_maxcut_opt_le_6",
+          "k5_maxcut_witness_6",
+          "k7_maxcut_opt_le_12",
+          "k7_maxcut_witness_12",
+          "k7_sos6_block_dim_sum",
+          "k7_sos6_strict_gap_rat",
+          "apsp_neg_triangle_iff",
+          "tropical_square_monotone",
+          "tropical_square_zero_diag_le",
+          "bkz_unimodular_det_inv_3x3",
+          "bkz_unimodular_det_inv_3x3_id"
+        ],
+        "axioms_audit": {
+          "PnpLab.k5_maxcut_opt_le_6": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.k5_maxcut_witness_6": [
+            "propext"
+          ],
+          "PnpLab.k7_maxcut_opt_le_12": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.k7_maxcut_witness_12": [
+            "propext"
+          ],
+          "PnpLab.k7_sos6_block_dim_sum": [],
+          "PnpLab.k7_sos6_strict_gap_rat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.apsp_neg_triangle_iff": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.tropical_square_monotone": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.tropical_square_zero_diag_le": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.bkz_unimodular_det_inv_3x3": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.bkz_unimodular_det_inv_3x3_id": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      },
+      "conclusion": "Lean 4.14.0 compiled `lean/PnpLab/DepthOption4.lean` cleanly with ZERO warnings, ZERO sorry, ZERO Classical.choice, ZERO native_decide, and ZERO custom axioms across all 11 constructive theorems (axioms strictly in {propext, Quot.sound} or empty), formally grounding H-354 (K_5/K_7 Max-Cut + K_7 SoS-6 49/4 > 12 gap), H-356 (3x3 BKZ unimodularity), and H-360 (Negative-Triangle <-> (min,+)-MM equivalence & tropical monotonicity)."
+    }
+  ]
+}

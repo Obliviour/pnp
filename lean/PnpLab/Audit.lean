@@ -22,6 +22,10 @@ import PnpLab.Campaign2Part1
 import PnpLab.Campaign2Part2
 import PnpLab.Campaign2Part3
 import PnpLab.Campaign2Part4
+import PnpLab.DepthOption1
+import PnpLab.LRATCert
+import PnpLab.DepthOption2
+import PnpLab.DepthOption4
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -203,6 +207,85 @@ import PnpLab.Campaign2Part4
 #print axioms PnpLab.sedenion_zero_divisor
 #print axioms PnpLab.tseitin_k4_unsat
 #print axioms PnpLab.bit_php2_unsat
-
-
-
+#print axioms PnpLab.finSum_zero
+#print axioms PnpLab.finSum_congr
+#print axioms PnpLab.finSum_add
+#print axioms PnpLab.finSum_sub
+#print axioms PnpLab.finSum_neg
+#print axioms PnpLab.finSum_mul_left
+#print axioms PnpLab.finSum_mul_right
+#print axioms PnpLab.finSum_comm
+#print axioms PnpLab.skipIdx_ne
+#print axioms PnpLab.skipIdx_zero
+#print axioms PnpLab.skipIdx_succ_zero
+#print axioms PnpLab.skipIdx_succ_succ
+#print axioms PnpLab.finSum_skipIdx_add
+#print axioms PnpLab.insertAt_self
+#print axioms PnpLab.insertAt_skipIdx
+#print axioms PnpLab.findNonzero_some
+#print axioms PnpLab.findNonzero_none
+#print axioms PnpLab.exists_nontrivial_z_combo_of_lt
+#print axioms PnpLab.bilin_rank_ge_of_scaled_indep_outputs
+#print axioms PnpLab.bilin_rank_ge_of_indep_outputs
+#print axioms PnpLab.skew3Mul_outputs_indep
+#print axioms PnpLab.skew3_int_rank_ge_9
+#print axioms PnpLab.subVec_ne
+#print axioms PnpLab.dot_subVec_kill
+#print axioms PnpLab.dot_subVec_push
+#print axioms PnpLab.substitution_kills_one_term
+#print axioms PnpLab.evalScheme_swapUV
+#print axioms PnpLab.substitution_kills_one_term_v
+#print axioms PnpLab.evalScheme_rotate_eq
+#print axioms PnpLab.bini_int_rank_ge_6
+#print axioms PnpLab.ut3_int_rank_ge_10
+#print axioms PnpLab.mat3_fast23_nnz141_correct
+#print axioms PnpLab.zorn_octonion_fast22_correct
+#print axioms PnpLab.ClauseMap.getAux_setAux_cases
+#print axioms PnpLab.ClauseMap.get_set_cases
+#print axioms PnpLab.checkRUPHints_sound
+#print axioms PnpLab.checkLRAT_sound
+#print axioms PnpLab.checkNatRUP_sound
+#print axioms PnpLab.checkNatLRATTree_sound
+#print axioms PnpLab.php3_lrat_unsat
+#print axioms PnpLab.php4_lrat_unsat
+#print axioms PnpLab.vdw_4_4_35_lrat_unsat
+#print axioms PnpLab.php5_lrat_unsat
+#print axioms PnpLab.markov_3bit_not_count
+#print axioms PnpLab.markov_3bit_xor_count
+#print axioms PnpLab.markov_3bit_inverter_2not
+#print axioms PnpLab.markov_7bit_inverter_3not
+#print axioms PnpLab.boolPopcount_eq_self_add_countOthers
+#print axioms PnpLab.berkowitz_slice_pseudonegation
+#print axioms PnpLab.berkowitz_slice_clamp_correct
+#print axioms PnpLab.maj5_mc3_and_count
+#print axioms PnpLab.maj5_mc3_or_count
+#print axioms PnpLab.maj5_mc3_not_count
+#print axioms PnpLab.maj5_mc3_anf_correct
+#print axioms PnpLab.maj5_mon_formula_13gate_correct
+#print axioms PnpLab.clique3_k5_mon_gate_count
+#print axioms PnpLab.clique3_k5_mon_not_count
+#print axioms PnpLab.clique3_k5_mon_xor_count
+#print axioms PnpLab.clique3_k5_mon_unfold
+#print axioms PnpLab.clique3_k5_monotone_correct
+#print axioms PnpLab.perm3_bool_mon_gate_count
+#print axioms PnpLab.perm3_bool_mon_not_count
+#print axioms PnpLab.perm3_bool_mon_xor_count
+#print axioms PnpLab.perm3_bool_mon_unfold
+#print axioms PnpLab.perm3_bool_monotone_correct
+#print axioms PnpLab.slice5_multi_u2_21gate_correct
+#print axioms PnpLab.cutPairsList_eq_mul
+#print axioms PnpLab.k5_maxcut_opt_le_6
+#print axioms PnpLab.k5_maxcut_witness_6
+#print axioms PnpLab.k7_maxcut_opt_le_12
+#print axioms PnpLab.k7_maxcut_witness_12
+#print axioms PnpLab.sym2_psd_of_det_nonneg
+#print axioms PnpLab.k7_sos6_block_dim_sum
+#print axioms PnpLab.k7_sos6_strict_gap_rat
+#print axioms PnpLab.minFin_le
+#print axioms PnpLab.exists_minFin
+#print axioms PnpLab.apsp_neg_triangle_iff
+#print axioms PnpLab.tropical_square_monotone
+#print axioms PnpLab.tropical_square_zero_diag_le
+#print axioms PnpLab.det3_applyBkz3Op
+#print axioms PnpLab.bkz_unimodular_det_inv_3x3
+#print axioms PnpLab.bkz_unimodular_det_inv_3x3_id
