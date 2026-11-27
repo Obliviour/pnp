@@ -1,5 +1,5 @@
-version: 11
-updated: '2026-11-26'
+version: 12
+updated: '2026-11-27'
 nodes:
 - id: p-vs-np-root
   label: P vs. NP (Main Area)
@@ -715,6 +715,16 @@ nodes:
   wiki_page: wiki/research/campaign3-vertical-depth-2026.md
   x: 0.32
   y: 0.14
+- id: nov2026-pbqp-crypto-rumors
+  label: Nov 2026 P=BQP & Crypto Rumors (Unverified)
+  area: cs06-eth-lean-frontier
+  kind: frontier
+  depth: deep
+  summary: 'Unverified rumor tracker for r/accelerate/1y6f1j9 (P=BQP tweet rumor, flagged as likely mistranslated Japanese tweet) & Scott Aaronson''s Nov 24-25 Shtetl-Optimized caveats (''fall well short of Factoring in P''; zero public proof/code/lab statement). Maps exact complexity implications: P=BQP implies BPP=P & asymptotic Factoring/DLP in P, must be non-relativizing (Raz-Tal BQP vs PH oracle separation), does NOT break post-quantum lattice Ring-LWE or settle P vs NP, and carries galactic/non-constructive caveats.'
+  key_takeaway: 'UNVERIFIED RUMOR (0 public proof/code): P=BQP would need non-relativization & does NOT break Ring-LWE or P vs NP'
+  wiki_page: wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md
+  x: 0.14
+  y: 0.24
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -1444,3 +1454,24 @@ edges:
   answer_summary: YES! DepthOption4.lean added 16 exported constructive theorems (0 Classical.choice) including k7_sos6_strict_gap_rat, apsp_neg_triangle_iff, and bkz_unimodular_det_inv_3x3.
   status: answered
   discovered_in: campaign3-wave-34
+- id: q-c3-quantum-to-pbqp-rumors
+  from: ppad-sos6-quantum-crypto-ip
+  to: nov2026-pbqp-crypto-rumors
+  question: If the unverified Nov 2026 P = BQP or Factoring-in-P rumors (r/accelerate/1y6f1j9) were true, what would actually break vs. survive?
+  answer_summary: UNVERIFIED (zero proof/code as of 2026-11-27). Asymptotically P=BQP implies BPP=P & Factoring/DLP in P (RSA/ECC if practical), yet does NOT break post-quantum Ring-LWE lattices (which are conjectured outside BQP) or settle P vs NP.
+  status: open
+  discovered_in: reddit-accelerate-pbqp-crypto-rumours-2026
+- id: q-c3-barriers-to-pbqp-rumors
+  from: pnp-three-barriers
+  to: nov2026-pbqp-crypto-rumors
+  question: What formal complexity barrier must ANY claimed proof of P = BQP overcome?
+  answer_summary: 'Non-relativization: Raz-Tal (2019) Forrelation & Simon''s problem give oracle separations between BQP and PH (BQP^O != P^O), so any P=BQP proof must exploit white-box uniform quantum circuit structure.'
+  status: answered
+  discovered_in: reddit-accelerate-pbqp-crypto-rumours-2026
+- id: q-c3-pbqp-rumors-to-root
+  from: nov2026-pbqp-crypto-rumors
+  to: p-vs-np-root
+  question: Does either P = BQP or Factoring in P resolve P vs. NP?
+  answer_summary: 'No: neither Factoring (in NP cap coNP) nor BQP is believed to contain NP-complete problems (consistent with our H-160/H-205 Grover & adiabatic tunneling lower bounds).'
+  status: answered
+  discovered_in: aaronson-nov2026-crypto-bombshells-blog

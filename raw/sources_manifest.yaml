@@ -353,6 +353,25 @@ sources:
     ingested_on: "2026-11-25"
     status: ingested
 
+  - id: reddit-accelerate-pbqp-crypto-rumours-2026
+    title: "So the cryptography rumours are most likely true? (r/accelerate thread on unverified P = BQP & cryptography rumors)"
+    author: "u/decreement1 & r/accelerate community"
+    kind: external_reference
+    url: "https://www.reddit.com/r/accelerate/comments/1y6f1j9/so_the_cryptography_rumours_are_most_likely_true/"
+    published: "2026-11-26"
+    ingested_on: "2026-11-27"
+    status: ingested
+
+  - id: aaronson-nov2026-crypto-bombshells-blog
+    title: "Shtetl-Optimized: Unverified AI-Lab Cryptography Rumors & Factoring-in-P Caveats"
+    author: "Scott Aaronson"
+    kind: external_reference
+    url: "https://scottaaronson.blog/?p=10379"
+    published: "2026-11-25"
+    ingested_on: "2026-11-27"
+    status: ingested
+
+
 
 
 

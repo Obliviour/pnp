@@ -117,6 +117,12 @@
 - **Option 4 (Wave 34 — `GCT`, `SoS-8/10`, `BKZ-8`, `d=4` XL, Quantum & `DepthOption4.lean`):** Dual-prime `SPD_{1,=2}` gap exploded `15.33×` to **`368`** (`Perm_4` has `0` primitive quadratic syzygies vs `464` for `Det_4`); symmetry-reduced SoS verified Laurent (2003) live on **`K_7` (`SoS-6=12.25 → SoS-8=12`)** and **`K_9` (`SoS-8=20.25 → SoS-10=20`)**; degree-4 XL penetrated linear `m=1.5n` Goldreich `P_5` at `n=20`; non-stoquastic **`YY` catalysis amplified 2-valley gap `35.76×` at `n=8`**; `192/192` unimodular `BKZ-8`; non-square Savani–von Stengel trapping both LH & support enumeration; `GKR` `O(|C| log |C|)`; and `+16` Lean 4 theorems (`DepthOption4.lean`: `k7_sos6_strict_gap_rat`, `apsp_neg_triangle_iff`, `bkz_unimodular_det_inv_3x3`).
 - **Lean 4.14.0 & Knowledge Graph v11:** Scaled to **262 exported (`636` total) constructive Lean 4.14.0 theorems across `20` modules (`15,851` lines, `0` `Classical.choice`)** and upgraded `wiki/graph/knowledge_graph.yaml` to **`v11` (`63` nodes / `104` driving questions)**, synced to dashboards and artifacts.
 
+## [2026-11-27] ingest | Nov 2026 `P = BQP` & AI Cryptography Rumors (`r/accelerate/1y6f1j9`) Epistemic Audit + KG v12
+- **Raw Manifest Ingest:** Registered `reddit-accelerate-pbqp-crypto-rumours-2026` (`r/accelerate/comments/1y6f1j9`) and `aaronson-nov2026-crypto-bombshells-blog` (*Shtetl-Optimized* `?p=10379`) in `raw/sources_manifest.yaml` (`42` total sources).
+- **Epistemic Audit Page:** Authored `wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md` clearly marking `P = BQP`, `Factoring ∈ P`, `ECC`, and `Ring-LWE` breaks as **unverified rumors** (zero public proof, code, or lab confirmation as of 2026-11-27; flagging the reported Japanese tweet mistranslation and Scott Aaronson's explicit caveat *"fall well short of Factoring in P"*).
+- **Complexity-Theoretic Clarifications & KG v12:** Mapped exact implications (`P = BQP` implies `BPP = P` & asymptotic `Factoring/DLP ∈ P`, requires non-relativizing methods past Raz–Tal's `BQP` vs. `PH` oracle separation, does **not** break post-quantum lattice `Ring-LWE` or settle `P vs. NP`, and carries galactic/non-constructive caveats) and upgraded `wiki/graph/knowledge_graph.yaml` to **`v12` (`64` nodes / `107` driving questions)**, synced to dashboards and artifacts.
+
+
 
 
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v11 (53 Nodes · 84 Questions · 19 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v12 (53 Nodes · 84 Questions · 19 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,7 +19,7 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v11</span>
+          <span>Inquiry Knowledge Graph v12</span>
           <span>•</span>
           <span>53 Nodes · 84 Questions · 19 Revisited ↺</span>
           <span>•</span>
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (63 nodes)</option>
+          <option value="all">All Areas (64 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">63 nodes · 84 question edges</span>
+          <span id="graph-stats" class="font-mono">64 nodes · 84 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -954,6 +954,86 @@
     "kind": "barrier",
     "depth": "deep",
     "summary": "Exact Fraction Savani-von Stengel Lemke-Howson hit exact Fibonacci pivots [4,20,88,376]; primal-dual SoS verified Laurent (2003) live (K_5 SoS-4 stuck at 6.25 -> SoS-6 closes to 6.0000); sparse Lanczos adiabatic gap decayed 2^{-1.697n} with Roland-Cerf 57,858x speedup still exponential; LFKN Sum-Check (9,616x op ratio), Lipton Perm_n self-correction (300/300), exact Bent_n BLR law 1/2 - 2^{-(n+1)}, LLL/LWE, BKW/LPN, Goldreich P_5 Macaulay syzygy collapse, and executable BGS/Algebrization.",
+    "key_takeaway": "SvS 376 pivots, K_5 SoS-6=6.0, Delta_min~2^{-1.7n}, LFKN 9,616x, Lipton 300/300",
+    "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
+    "x": 0.2,
+    "y": 0.1
+  },
+  {
+    "id": "lean-180-constructive-kernel",
+    "label": "262-Theorem Lean 4.14.0 Kernel",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "summary": "Four Campaign 2 formal sprints (Campaign2Part1..4.lean) scaled lean/PnpLab/ to 16 modules, 11,064 lines, and 180 exported constructive theorems (478 total incl. 298 private) with 0 sorry, 0 custom axioms, 0 native_decide, 0 Classical.choice, and frozen Basic.lean SHA-256 — certifying unit-Z Quat_8, nnz=147 <3,3,3>, Grenet 7x7, UT4/UT5, Laurent Bini/Schonhage-17, MAJ_5 9-gate B_2, general Huang/Sperner/Handshaking/7-8/BVA/BCE/DRAT/VeriPB/Sum-Check/BGS, and 10+ live kernel UNSAT proofs.",
+    "key_takeaway": "180 exported (478 total) Lean 4.14.0 theorems, 16 modules, 0 Classical.choice",
+    "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
+    "x": 0.78,
+    "y": 0.92,
+    "revisited_on": "2026-11-26",
+    "revisit_notes": "Campaign 3 (+82 theorems -> 262 exported / 636 total, 20 modules, 0 Classical.choice): DepthOption1 (tensor LBs), LRATCert (PHP_4/PHP_5/W(2;4,4)=35), DepthOption2 (Markov/Berkowitz), DepthOption4 (K_7 SoS-6 gap)."
+  },
+  {
+    "id": "zorn-octonions-lean-tensor-lbs",
+    "label": "Zorn Octonions 22 & Lean Tensor LBs",
+    "area": "cs04-sharp-3sat-tensors",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "summary": "C99 2-plus tunnel flip-graph smashed <3,3,3> sparsity to nnz=141 (deg=24), escaped Laderman mod 2 (2-plus 5/400 vs 1-plus 0/400), hit <2,4,5> optimal 33, and compressed Zorn split-Octonions to unit-Z rank 22 (shattering Octonions 64->22 across F_2..F_7, C via Peirce isomorphisms!). DepthOption1.lean (+33 theorems, 0 Classical.choice) formally proved ACTUAL tensor-rank LOWER BOUNDS: skew3_int_rank_ge_9, bini_int_rank_ge_6, ut3_int_rank_ge_10.",
+    "key_takeaway": "Zorn O=22 (F_2..F_7, C), <3,3,3> nnz=141, Lean lower bounds Skew3>=9, Bini>=6, UT3>=10",
+    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
+    "x": 0.96,
+    "y": 0.76
+  },
+  {
+    "id": "lean-lrat-kernel-super-cdcl",
+    "label": "Pure-Kernel Lean LRAT & Super-CDCL",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "summary": "Fused C99 c_cdcl_super.c (2-WL CDCL + native Vivification + Watched-XOR up to n=1,002 + trimmed LRAT+del) certified W(2;4,6)=73 (141k-add LRAT, 95.31% peak-RAM reduction), W(2;3,10)=97 (1.11s CnC), R(3,6)=18 K_17 (2.46ms), and S(5) up to n=156. LRATCert.lean (binary radix trie + balanced ProofTree, 0 native_decide, 0 Classical.choice) live kernel-certified PHP_3, PHP_4, W(2;4,4)=35 (376 cls), and PHP_5 (155 adds + 80 dels)!",
+    "key_takeaway": "Lean LRAT kernel certs PHP_4, PHP_5, W(2;4,4)=35; W(2;4,6)=73 & W(2;3,10)=97; n=1,002 XOR",
+    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
+    "x": 0.1,
+    "y": 0.86
+  },
+  {
+    "id": "dedekind5-markov-berkowitz-circuits",
+    "label": "D(5) Gap, Markov 3-NOT & Berkowitz",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Exhaustive DP over all 7,579 D(5) monotone functions proved MAJ_5 is the unique hardest n=5 formula (13 vs 10 DAG) with a 0-function gap at 12; closed L_mon(3-CLIQUE(K_4))=9, ST-CONN(K_4)=8, 4-bit sorter=10, MC=3 across 7 thresholds, multi-output U_2 < MON at n=5 (21 vs 26), Markov 3-NOT 7-bit inverter, and Berkowitz k-slice compiler (+23 Lean theorems in DepthOption2.lean).",
+    "key_takeaway": "D(5) unique MAJ_5 (0 funcs at 12), 3-CLIQUE(K_4)=9, Markov 3-NOT 7-bit in Lean 4",
+    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
+    "x": 0.62,
+    "y": 0.06
+  },
+  {
+    "id": "gct-syzygies-sos10-bkz-nonstoq",
+    "label": "GCT Syzygies, SoS-8/10, BKZ & YY-Q",
+    "area": "cs05-np-hard-beyond-np",
+    "kind": "barrier",
+    "depth": "deep",
+    "summary": "Dual-prime SPD_{1,=2} gap exploded 15.33x to 368 (Perm_4 has 0 primitive quadratic syzygies vs 464 for Det_4); symmetry-reduced SoS verified Laurent live on K_7 (SoS-6=12.25 -> SoS-8=12) and K_9 (SoS-8=20.25 -> SoS-10=20); d=4 Macaulay XL cracked linear Goldreich P_5 at n=20; non-stoquastic YY catalysis amplified 2-valley gap 35.76x at n=8; 192/192 unimodular BKZ-8; DepthOption4.lean (+16 theorems) formalized K_7 SoS-6 gap 49/4 > 12 & 3x3 BKZ.",
+    "key_takeaway": "SPD_{1,=2} gap=368, K_7 SoS-8 & K_9 SoS-10, YY gap 35.76x, K_7 SoS-6 gap in Lean 4",
+    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
+    "x": 0.32,
+    "y": 0.14
+  },
+  {
+    "id": "nov2026-pbqp-crypto-rumors",
+    "label": "Nov 2026 P=BQP & Crypto Rumors (Unverified)",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "frontier",
+    "depth": "deep",
+    "summary": "Unverified rumor tracker for r/accelerate/1y6f1j9 (P=BQP tweet rumor, flagged as likely mistranslated Japanese tweet) & Scott Aaronson's Nov 24-25 Shtetl-Optimized caveats ('fall well short of Factoring in P'; zero public proof/code/lab statement). Maps exact complexity implications: P=BQP implies BPP=P & asymptotic Factoring/DLP in P, must be non-relativizing (Raz-Tal BQP vs PH oracle separation), does NOT break post-quantum lattice Ring-LWE or settle P vs NP, and carries galactic/non-constructive caveats.",
+    "key_takeaway": "UNVERIFIED RUMOR (0 public proof/code): P=BQP would need non-relativization & does NOT break Ring-LWE or P vs NP",
+    "wiki_page": "wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md",
+    "x": 0.14,
+    "y": 0.24
+  }
+]; primal-dual SoS verified Laurent (2003) live (K_5 SoS-4 stuck at 6.25 -> SoS-6 closes to 6.0000); sparse Lanczos adiabatic gap decayed 2^{-1.697n} with Roland-Cerf 57,858x speedup still exponential; LFKN Sum-Check (9,616x op ratio), Lipton Perm_n self-correction (300/300), exact Bent_n BLR law 1/2 - 2^{-(n+1)}, LLL/LWE, BKW/LPN, Goldreich P_5 Macaulay syzygy collapse, and executable BGS/Algebrization.",
     "key_takeaway": "SvS 376 pivots, K_5 SoS-6=6.0, Delta_min~2^{-1.7n}, LFKN 9,616x, Lipton 300/300",
     "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
     "x": 0.2,
@@ -1867,6 +1947,145 @@
     "to": "ppad-sos6-quantum-crypto-ip",
     "question": "Where do SoS-4/SoS-6, PPAD Lemke-Howson, sparse adiabatic quantum tunneling, and interactive proofs hit exact phase boundaries?",
     "answer_summary": "Laurent (2003) verified live (K_5 SoS-4=6.25 -> SoS-6=6.0000); Savani-von Stengel hit exact Fibonacci pivots [4,20,88,376]; sparse Lanczos Delta_min ~ 2^{-1.697n} (Roland-Cerf still exponential); LFKN Sum-Check & Lipton Perm_n passed 100%.",
+    "status": "answered",
+    "discovered_in": "campaign2-waves-14-19-24"
+  },
+  {
+    "id": "q-c2-barriers-to-derand-bgs",
+    "from": "pnp-three-barriers",
+    "to": "ppad-sos6-quantum-crypto-ip",
+    "question": "Can we execute Baker-Gill-Solovay relativization, Aaronson-Wigderson algebrization, and 1,024x Max-3SAT derandomization live?",
+    "answer_summary": "YES! BGS diagonalization defeated 12/12 concrete O(n^2) oracle machines; multilinear Sum-Check broke it in 1 query; dual-Hamming [1|H_4]^T derandomized exact 7/8 Max-3SAT from 32,768 down to 32 strings (1,024x).",
+    "status": "answered",
+    "discovered_in": "campaign2-wave-28"
+  },
+  {
+    "id": "q-c2-comm-to-lean180",
+    "from": "comm-sensitivity-fourier-msp",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can universal communication/sensitivity/combinatorial theorems be formalized constructively without Classical.choice?",
+    "answer_summary": "YES! Proved huangEntry_sq_eq_n_id (forall n), fooling_set_cover_lower_bound, mod3_e2_agree_n8_eq_219, mod3_n6_nonsym_beats_sym, and bv_walsh_orthogonality (forall n) with 0 Classical.choice.",
+    "status": "answered",
+    "discovered_in": "campaign2-lean-sprints-15-20"
+  },
+  {
+    "id": "q-c2-ppad-to-lean180",
+    "from": "ppad-sos6-quantum-crypto-ip",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can Sperner/Handshaking PPAD parity, LLL unimodularity, BLR/Bent_4, Sum-Check completeness, and BGS pigeonhole be certified in Lean 4?",
+    "answer_summary": "YES! Proved sperner1d_parity, handshaking_sum_even, odd_degree_count_even, lll_ops_preserve_unimodular, bent4_blr_reject_eq_120, sumcheck_round_complete, bgs_unqueried_witness_exists, and exists_cut_ge_half_edges.",
+    "status": "answered",
+    "discovered_in": "campaign2-lean-sprints-15-20-25-30"
+  },
+  {
+    "id": "q-c2-circuits-to-lean180",
+    "from": "circuits-gct-spd-threshold",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can Grenet's 7x7 Perm_3 determinant, division-free Berkowitz det3, Fischer/Glynn identities, and MAJ_5's 9-gate B_2 circuit be formally proved?",
+    "answer_summary": "YES! Proved grenet7_perm3_correct, berkowitz_det3_divfree, cayley_hamilton_2x2, fischer_waring3_exact, glynn_perm3_exact, perm3_waring16_exact, and maj5_b2_9gate_correct ([] zero axioms).",
+    "status": "answered",
+    "discovered_in": "campaign2-lean-sprints-20-25-30"
+  },
+  {
+    "id": "q-c3-exactz-to-zorn-lbs",
+    "from": "c99-exact-z-tensors-border",
+    "to": "zorn-octonions-lean-tensor-lbs",
+    "question": "Can 2-plus C99 tunneling shatter nnz=147, split Octonions below 32, and prove actual tensor-rank LOWER BOUNDS in Lean 4?",
+    "answer_summary": "YES! Smashed <3,3,3> to nnz=141, compressed Zorn split-Octonions to unit-Z rank 22 (64->22 across F_2..F_7, C), hit <2,4,5>=33, and proved skew3>=9, bini>=6, ut3>=10 constructively in Lean 4.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-31"
+  },
+  {
+    "id": "q-c3-zorn-lbs-to-lean",
+    "from": "zorn-octonions-lean-tensor-lbs",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can constructive fraction-free integer elimination certify bilinear lower bounds without Classical.choice?",
+    "answer_summary": "YES! DepthOption1.lean added 33 exported constructive theorems (0 Classical.choice) proving general flattening/substitution LBs plus nnz=141 & Zorn-22 correctness.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-31"
+  },
+  {
+    "id": "q-c3-landmarks-to-lean-lrat",
+    "from": "c99-cdcl-veripb-comb-landmarks",
+    "to": "lean-lrat-kernel-super-cdcl",
+    "question": "Can a pure-kernel Lean 4 LRAT checker with O(1)/trie indexing + deletions certify PHP_4, PHP_5, and W(2;4,4)=35 live?",
+    "answer_summary": "YES! LRATCert.lean (binary radix trie + balanced ProofTree, 0 native_decide) kernel-certified PHP_3, PHP_4, W(2;4,4)=35 (376 cls), and PHP_5 (155 adds + 80 dels), while c_cdcl_super certified W(2;4,6)=73 & W(2;3,10)=97.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-32"
+  },
+  {
+    "id": "q-c3-lrat-to-lean",
+    "from": "lean-lrat-kernel-super-cdcl",
+    "to": "lean-180-constructive-kernel",
+    "question": "How much faster is pure-kernel Lean 4 checkNatLRATTree than checkRevTrace?",
+    "answer_summary": "6.89x-14.57x fewer steps and >10x faster: PHP_3 verifies in 1.515s where checkRevTrace timed out (>12s), scaling all the way to 376-clause W(2;4,4)=35 and PHP_5!",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-32"
+  },
+  {
+    "id": "q-c3-b2-to-d5-markov",
+    "from": "circuits-gct-spd-threshold",
+    "to": "dedekind5-markov-berkowitz-circuits",
+    "question": "What exact monotone vs U_2/B_2 circuit thresholds govern D(5), 3-CLIQUE(K_4), Markov inverters, and Berkowitz slices?",
+    "answer_summary": "MAJ_5 is the unique hardest D(5) formula (13 vs 10 DAG, 0-func gap at 12); 3-CLIQUE(K_4)=9 exact; multi-output U_2 < MON begins at n=5 (21 vs 26); Markov 3-NOT 7-bit & Berkowitz slice proved in DepthOption2.lean.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-33"
+  },
+  {
+    "id": "q-c3-d5-to-lean",
+    "from": "dedekind5-markov-berkowitz-circuits",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can Markov's 7-bit 3-NOT inverter and universal Berkowitz slice pseudo-negation be proved with zero Classical.choice?",
+    "answer_summary": "YES! DepthOption2.lean added 23 exported theorems (11+ pure [] zero-axiom) certifying markov_7bit_inverter_3not, general forall n k berkowitz_slice_pseudonegation, and maj5_mc3_anf_correct.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-33"
+  },
+  {
+    "id": "q-c3-ppad-to-gct-sos10",
+    "from": "ppad-sos6-quantum-crypto-ip",
+    "to": "gct-syzygies-sos10-bkz-nonstoq",
+    "question": "How do degree-2 GCT syzygies, K_7/K_9 SoS-8/10, BKZ-8, d=4 XL, and non-stoquastic YY quantum mixers push Option 4 walls?",
+    "answer_summary": "SPD_{1,=2} gap jumped 15.33x to 368; Laurent verified live on K_7 (SoS-8) & K_9 (SoS-10); d=4 XL cracked linear P_5 at n=20; YY catalysis widened 2-valley gap 35.76x at n=8.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-34"
+  },
+  {
+    "id": "q-c3-sos10-to-lean",
+    "from": "gct-syzygies-sos10-bkz-nonstoq",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can Laurent's K_7 SoS-6 integrality gap (49/4 > 12), APSP/NegTri equivalence, and 3x3 BKZ unimodularity be proved in Lean 4?",
+    "answer_summary": "YES! DepthOption4.lean added 16 exported constructive theorems (0 Classical.choice) including k7_sos6_strict_gap_rat, apsp_neg_triangle_iff, and bkz_unimodular_det_inv_3x3.",
+    "status": "answered",
+    "discovered_in": "campaign3-wave-34"
+  },
+  {
+    "id": "q-c3-quantum-to-pbqp-rumors",
+    "from": "ppad-sos6-quantum-crypto-ip",
+    "to": "nov2026-pbqp-crypto-rumors",
+    "question": "If the unverified Nov 2026 P = BQP or Factoring-in-P rumors (r/accelerate/1y6f1j9) were true, what would actually break vs. survive?",
+    "answer_summary": "UNVERIFIED (zero proof/code as of 2026-11-27). Asymptotically P=BQP implies BPP=P & Factoring/DLP in P (RSA/ECC if practical), yet does NOT break post-quantum Ring-LWE lattices (which are conjectured outside BQP) or settle P vs NP.",
+    "status": "open",
+    "discovered_in": "reddit-accelerate-pbqp-crypto-rumours-2026"
+  },
+  {
+    "id": "q-c3-barriers-to-pbqp-rumors",
+    "from": "pnp-three-barriers",
+    "to": "nov2026-pbqp-crypto-rumors",
+    "question": "What formal complexity barrier must ANY claimed proof of P = BQP overcome?",
+    "answer_summary": "Non-relativization: Raz-Tal (2019) Forrelation & Simon's problem give oracle separations between BQP and PH (BQP^O != P^O), so any P=BQP proof must exploit white-box uniform quantum circuit structure.",
+    "status": "answered",
+    "discovered_in": "reddit-accelerate-pbqp-crypto-rumours-2026"
+  },
+  {
+    "id": "q-c3-pbqp-rumors-to-root",
+    "from": "nov2026-pbqp-crypto-rumors",
+    "to": "p-vs-np-root",
+    "question": "Does either P = BQP or Factoring in P resolve P vs. NP?",
+    "answer_summary": "No: neither Factoring (in NP cap coNP) nor BQP is believed to contain NP-complete problems (consistent with our H-160/H-205 Grover & adiabatic tunneling lower bounds).",
+    "status": "answered",
+    "discovered_in": "aaronson-nov2026-crypto-bombshells-blog"
+  }
+]; sparse Lanczos Delta_min ~ 2^{-1.697n} (Roland-Cerf still exponential); LFKN Sum-Check & Lipton Perm_n passed 100%.",
     "status": "answered",
     "discovered_in": "campaign2-waves-14-19-24"
   },
