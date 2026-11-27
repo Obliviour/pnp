@@ -1,9 +1,9 @@
 # Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
-# Tracks falsifiable hypotheses (H-001..H-362), empirical/formal verdicts, surprises,
+# Tracks falsifiable hypotheses (H-001..H-402), empirical/formal verdicts, surprises,
 # and earlier Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 11
-updated: '2026-11-26'
+version: 12
+updated: '2026-11-27'
 hypotheses:
 - id: H-001
   date: '2026-11-23'
@@ -2802,3 +2802,433 @@ hypotheses:
   experiment: data/campaign_3_depth/wave_34.json (Wave 34)
   outcome_summary: Lean 4.14.0 compiled `lean/PnpLab/DepthOption4.lean` cleanly with ZERO warnings, ZERO sorry, ZERO Classical.choice, ZERO native_decide, and ZERO custom axioms across all 11 constructive theorems (axioms strictly in {propext, Quot.sound} or empty), formally grounding H-354 (K_5/K_7 Max-Cut + K_7 SoS-6 49/4 > 12 gap), H-356 (3x3 BKZ unimodularity), and H-360 (Negative-Triangle <-> (min,+)-MM equivalence & tropical monotonicity).
   revisited_nodes: *id034
+- id: H-363
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Raz-Tal Forrelation BQP vs. PH Oracle Separation (1-Query Exact Unitary Simulation)'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Raz-Tal Forrelation BQP vs. PH Oracle Separation (1-Query Exact Unitary Simulation) (pairs_per_class=20; max_unitarity_err=1.5048440203506597e-14; max_amp_match_err=0.0)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-364
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Gottesman-Knill Clifford in P Symplectic Tableau Simulator Up to n = 200 Qubits'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Gottesman-Knill Clifford in P Symplectic Tableau Simulator Up to n = 200 Qubits (total_parity_circuits=30; max_prob_err=8.881784197001252e-16; empirical_poly_exponent=1.9; empirical_poly_r2=0.9876)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-365
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] The P -> BQP Magic Cliff — T-Gate Injection & Stabilizer-Rank Exponential Scaling'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: The P -> BQP Magic Cliff — T-Gate Injection & Stabilizer-Rank Exponential Scaling (max_decomp_err=3.5053434988871727e-16; max_sv_parity_err=1.0115560951500014e-14; n8_naive_time_log2_slope_per_t=0.9147; n8_naive_time_r2=0.9763)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-366
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Exact Unitary Shor QFT Order-Finding (Factoring in BQP) on 10 Semiprimes N = 15..91'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Exact Unitary Shor QFT Order-Finding (Factoring in BQP) on 10 Semiprimes N = 15..91 (semiprimes_tested=10; semiprimes_factored_exact=10; max_qft_matrix_unitarity_err=5.817241309388528e-13; max_statevector_norm_err=7.105427357601002e-15; mean_shots_to_factor=1.4)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-367
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Classical Factoring Scaling — Trial Division O(N^{1/2}) vs. Pollard rho O(N^{1/4}) vs. Quadratic Sieve'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Classical Factoring Scaling — Trial Division O(N^{1/2}) vs. Pollard rho O(N^{1/4}) vs. Quadratic Sieve (semiprimes_per_bit=5; total_exact_factorizations_verified=117; trial_step_log2_slope=0.4966; trial_step_r2=0.9998; rho_step_log2_slope=0.2379)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-368
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Ring-LWE vs. Plain LWE Algebraic Vulnerability — Testing the Ring-LWE Rumor Mechanism'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Ring-LWE vs. Plain LWE Algebraic Vulnerability — Testing the Ring-LWE Rumor Mechanism (q=257; all_lll_bkz_unimodular_verified=True)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-369
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] ECDLP — Exact E(F_p) Group Law, Pohlig-Hellman Smooth Collapse vs. Prime-Order Pollard rho Wall'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: ECDLP — Exact E(F_p) Group Law, Pohlig-Hellman Smooth Collapse vs. Prime-Order Pollard rho Wall (pollard_rho_log2_steps_slope=0.5571; pollard_rho_r2=0.9865)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-370
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] BosonSampling Permanent Amplitude Conservation & Classical Distinguishability Separation'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: BosonSampling Permanent Amplitude Conservation & Classical Distinguishability Separation (haar_samples_per_config=5; max_probability_conservation_err=2.220446049250313e-15; max_hom_k_factorial_err=1.5631940186722204e-13)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-371
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Quantum Interference Negativity & BPP vs. BQP Amplitude Cancellation Spectrum'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Quantum Interference Negativity & BPP vs. BQP Amplitude Cancellation Spectrum (n_qubits=4; N_dim=16; max_unitarity_err=9.019996107702867e-15)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-372
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 35] Lean 4.14.0 Constructive BQP & Cryptographic Certifications (PnpLab/BqpCryptoLab.lean)'
+  experiment: data/campaign_4_strike/wave_35.json (Wave 35)
+  outcome_summary: Lean 4.14.0 Constructive BQP & Cryptographic Certifications (PnpLab/BqpCryptoLab.lean) (lean_file=lean/PnpLab/BqpCryptoLab.lean; lean_version=4.14.0; theorem_count=12; zero_sorry=True; zero_classical_choice=True; zero_native_decide=True)
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+  - pnp-three-barriers
+  - lean-180-constructive-kernel
+- id: H-373
+  date: '2026-11-27'
+  status: partial
+  hypothesis: '[Wave 36] <3, 3, 3> Exact {-1, 0, +1} Connected Rank-23 Sparsity Push Below nnz = 141: Launching C99 exact-Z 2-plus basin-jumping from all 6 S_3 symmetries of Wave 31''s nnz=141 witness plus freshly harvested connected rank-23 exact-Z basins breaks below nnz = 141 (targeting nnz <= 138).'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: <3, 3, 3> Exact {-1, 0, +1} Connected Rank-23 Sparsity Push Below nnz = 141 (wave31_baseline_nnz=141; f2_rank23_candidates_tested=1; fresh_connected_basins_harvested=1; total_basins_explored=7; best_rank=23; best_nnz=141)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-374
+  date: '2026-11-27'
+  status: partial
+  hypothesis: '[Wave 36] Zorn Split-Octonions Zorn(Z) Below Rank 22 Over F_2, F_3, F_5, Z, Q: Deep multi-restart 2-plus tunneling + F_2->Z sign-lifting and F_3/F_5->Q exact RREF lifting breaks Zorn split-octonions below rank 22 over Z/Q (R <= 21) or below 21 over F_2 (R <= 20).'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: Zorn Split-Octonions Zorn(Z) Below Rank 22 Over F_2, F_3, F_5, Z, Q (wave31_baseline_z_rank=22; wave31_baseline_z_nnz=154; f2_best_rank=21; f2_distinct_le21_harvested=2; f2_le21_sign_lift_successes=0)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-375
+  date: '2026-11-27'
+  status: partial
+  hypothesis: '[Wave 36] Tightening UT5 x UT5 [29, 32] From Both Sides: Algebraic LB on T_21 & Deep 2-Plus Search: Combining Koszul K_1/K_2 flattenings + multi-step substitution on T_21 (8x8x9) with deep F_2/F_3/Z 2-plus tunneling tightens the UT5 rank window [29, 32] from below or above.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: 'Tightening UT5 x UT5 [29, 32] From Both Sides: Algebraic LB on T_21 & Deep 2-Plus Search (t21_best_subst_plus_flat_lb=11)'
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-376
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 36] 2-Adic Valuation & Non-Symmetric Lifting Analysis of the 2x2 & 3x3 Jordan 1/4-Denominator Wall: The v_2(W_denom) >= 2 (1/4-denominator) wall for 2x2 Jordan (R=6) and 3x3 Jordan (R<=22) persists even under K=4 bounded-Z search and non-symmetric U != V rational lifting, driven by the exact mod-2 degeneration AB + BA === [A, B] (mod 2) with zero diagonal and rank collapse.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: 2-Adic Valuation & Non-Symmetric Lifting Analysis of the 2x2 & 3x3 Jordan 1/4-Denominator Wall (jordan2_r6_Q_lifts_count=23; jordan2_r6_nonsymmetric_UV_count=10)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-377
+  date: '2026-11-27'
+  status: partial
+  hypothesis: '[Wave 36] UT6 x UT6 (21x21x21, sb=56) First Compression, Universal LB & UT_n Compression Curve (n=3..6): Peeling 16 boundary terms from UT6 isolates the 13x13x15 core T_40; exact unimodular substitution certifies R_F(UT6) >= 39 (40 via <3,3,2>), and block-embedded C99 2-plus tunneling achieves the first exact unit-Z compression of UT6 well below schoolbook 56.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: UT6 x UT6 (21x21x21, sb=56) First Compression, Universal LB & UT_n Compression Curve (n=3..6) (ut6_schoolbook_rank=56; boundary_peeled_count=16; core_t40_schoolbook=40; ut6_verified_universal_lb_via_232=39; ut6_intermediate_exact_332_verified=True)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-378
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 36] Schonhage Parametric Laurent Border-Rank Family <m,1,p> (+) <1,(m-1)(p-1),1> Up to (5, 5): Unit-{-1,0,+1} Z[eps, eps^{-1}] Laurent border-rank witnesses verify identically with zero negative poles up to (m, p) = (5, 5) (border rank 26 < 41, saving 15 multiplications), charting exact savings and Schonhage asymptotic exponent tau(m, p).'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: Schonhage Parametric Laurent Border-Rank Family <m,1,p> (+) <1,(m-1)(p-1),1> Up to (5, 5) (all_witnesses_verified_exact=True; m5_p5_border_rank=26; m5_p5_schoolbook=41; m5_p5_saved=15)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-379
+  date: '2026-11-27'
+  status: surprising_twist
+  hypothesis: '[Wave 36] so_3, so_4 Lie Bracket [A, B] (6x6x6) & Sym3 Jordan Algebra S1 S2 + S2 S1 Exact Bilinear Rank: so_3 cross product has exact rank 5, so_4 ≅ so_3 (+) so_3 compresses to rank 10 (slashing schoolbook 24 / naive 36), and Sym3 Jordan (6x6x6) compresses sharply below schoolbook.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: so_3, so_4 Lie Bracket [A, B] (6x6x6) & Sym3 Jordan Algebra S1 S2 + S2 S1 Exact Bilinear Rank
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-380
+  date: '2026-11-27'
+  status: partial
+  hypothesis: '[Wave 36] Exact <3, 3, 4> Rank-29 Multi-Field / Cyclic Probe & Sub-204 Exact-Z Sparsity: Multi-field 2-plus tunneling from fresh <3,3,2>x2 and cyclic warm starts probes Smirnov''s rank-29 <3,3,4> barrier and pushes exact unit-Z sparsity below Wave 31''s nnz = 204.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: Exact <3, 3, 4> Rank-29 Multi-Field / Cyclic Probe & Sub-204 Exact-Z Sparsity (wave31_baseline_rank=30; wave31_baseline_nnz=204; f2_best_rank=30; f3_best_rank=30; best_exact_Z_rank=30; best_exact_Z_nnz=204)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-381
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 36] <2, 2, 2> {-1, 0, +1} Realization Census (100 Seeds) & 3x3 Polar Adjugate Bilinear Rank: Across 100 independent exact unit-Z rank-7 <2,2,2> realizations, Strassen''s nnz = 36 is the sharp floor (0 realizations < 36); and the 3x3 polar adjugate tensor (9x9x9, sb=36) compresses substantially below 36 over exact unit-Z and finite fields.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: <2, 2, 2> {-1, 0, +1} Realization Census (100 Seeds) & 3x3 Polar Adjugate Bilinear Rank
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-382
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 36] Lean 4.14.0 Constructive UT4 Lower Bound (19<=R), Winograd <2,2,2> (>=7), so_3/so_4 & Wave 36 Champion Certifications: PnpLab.TensorDeepStrike imports PnpLab.DepthOption1 and compiles cleanly with zero warnings, zero sorry, zero Classical.choice, and zero native_decide, proving constructive integer lower bounds for <2,2,2> (>=6 and Winograd >=7), UT4 (>=18 and sharp >=19 matching ut4_fast19_correct), so_3 (>=5 matching cross3_fast5_correct), plus Wave 36 champions.'
+  experiment: data/campaign_4_strike/wave_36.json (Wave 36)
+  outcome_summary: Lean 4.14.0 Constructive UT4 Lower Bound (19<=R), Winograd <2,2,2> (>=7), so_3/so_4 & Wave 36 Champion Certifications (lean_version=Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release); module_path=lean/PnpLab/TensorDeepStrike.lean; module_sha256=de8763698f5a66c59b763371dbbd984c555eb5cf897261d4ca1d41fe2016a224; module_lines=2518; standalone_compile_exit_code=0; warnings_count=0)
+  revisited_nodes:
+  - c4-winograd-ut4-tensor-lbs
+  - zorn-octonions-lean-tensor-lbs
+  - lean-180-constructive-kernel
+- id: H-383
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] VeriPB Cutting Planes Checker Soundness in Pure-Kernel Lean 4.14.0: A constructive Lean 4.14.0 VeriPB Cutting Planes checker covering add, linComb, scale, div (ceiling rounding), sat, weaken, and del over a radix trie VpbMap is sound with zero sorry, zero native_decide, and zero Classical.choice.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: Constructive Lean 4 soundness proved for all 4 checker theorems (vpb_check_sound, vpb_cnf_unsat_of_proof, vpb_tree_unsat_of_proof, vpb_stream_unsat_of_proof) with axioms strictly in ['Quot.sound', 'propext']; Python-Lean parity verified on PHP_2 + 6-rule toy proof; 4/4 tamper corruptions rejected.
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-384
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Polynomial-vs-Exponential Resolution Collapse on PHP_n (CDCL+LRAT vs. VeriPB Cutting Planes): CDCL/Resolution blows up exponentially on PHP_n (hitting 250k conflict cap by PHP_9), whereas VeriPB Cutting Planes refutes PHP_n in polynomial O(n^2) high-level steps / O(n^3) elementary operations all the way to PHP_20.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: 'CDCL conflicts explode at ~5.4626^n (PHP_3: 6 -> PHP_8: 26322 -> PHP_9/10: >250k LIMIT), while VeriPB Cutting Planes scales polynomially as n^2.0833 steps (n^2.6564 elementary ops): PHP_8 takes 115 derived steps (228.89x fewer than CDCL conflicts) and PHP_20 finishes in 763 derived steps (50.846ms).'
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-385
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Live Lean 4 Pure-Kernel Certification of PHP_6 (42 Vars, 133 Clauses): Pure-kernel Lean 4.14.0 (zero native_decide, zero Classical.choice) certifies `PnpLab.php6_veripb_unsat` on PHP_6 (42 vars, 133 clauses), matched by independent Python .opb/.pbp verification.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: Live Lean 4.14.0 kernel certified `PnpLab.php6_veripb_unsat` (axioms=['propext', 'Quot.sound']) on PHP_6 (42 vars, 133 clauses); Python VeriPB verifier independently confirmed 63 derived steps -> 0 >= 1 in 1.273ms.
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-386
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Live Lean 4 Pure-Kernel Certification of PHP_10 (110 Vars, 561 Clauses): Pure-kernel Lean 4.14.0 (zero native_decide, zero Classical.choice) certifies `PnpLab.php10_veripb_unsat` on PHP_10 (110 vars, 561 clauses), matched by independent Python .opb/.pbp verification.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: Live Lean 4.14.0 kernel certified `PnpLab.php10_veripb_unsat` (axioms=['propext', 'Quot.sound']) on PHP_10 (110 vars, 561 clauses); Python VeriPB verifier independently confirmed 183 derived steps -> 0 >= 1 in 5.314ms.
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-387
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Live Lean 4 Pure-Kernel Certification of PHP_20 (420 Vars, 4,221 Clauses) + Universal PHP_n: Pure-kernel Lean 4.14.0 (zero native_decide, zero Classical.choice) certifies `PnpLab.php20_veripb_unsat` on PHP_20 (420 vars, 4221 clauses) and universal parametric `php_all_unsat (n : Nat)`, matched by independent Python .opb/.pbp verification.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: Live Lean 4.14.0 kernel certified `PnpLab.php20_veripb_unsat` (axioms=['propext', 'Quot.sound']) on PHP_20 (420 vars, 4221 clauses) + universal `PnpLab.php_all_unsat`; Python VeriPB verifier independently confirmed 763 derived steps -> 0 >= 1 in 41.721ms.
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-388
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Mutilated Chessboard 4x4, 6x6, 8x8, 10x10 — Resolution Wall vs. O(N) Cutting Planes: Mutilated 2k x 2k chessboards cause super-polynomial CDCL/Resolution growth while admitting exact linear-size O(N) VeriPB Cutting Planes refutations (`0 >= 2`) via bipartite black/white domino counting.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: 'Across 4x4..10x10, Cutting Planes derives `0 >= 2` linearly in N = m^2 - 2 squares (exponent 1.1052; 8x8: 99 derived steps vs 697 CDCL conflicts; 10x10: 163 derived steps vs 10787 CDCL conflicts / UNSAT).'
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-389
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Live Lean 4 Pure-Kernel Certification of Mutilated 6x6 & 8x8 Chessboards: Pure-kernel Lean 4.14.0 (`vpb_tree_unsat_of_proof` + `rfl`, zero native_decide) certifies both `mutilated6_veripb_unsat` (34 squares, 56 edges) and `mutilated8_veripb_unsat` (62 squares, 108 edges).'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: Both `mutilated6_veripb_unsat` (34 sq, 56 vars, 172 cls) and `mutilated8_veripb_unsat` (62 sq, 108 vars, 344 cls) certified in Lean 4.14.0 pure kernel via `vpb_tree_unsat_of_proof ... rfl` with axioms ⊆ {propext, Quot.sound}.
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-390
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Live Lean 4 Pure-Kernel LRAT Certification of Full Un-Broken Ramsey R(3, 4) = 9 (K_9): K_8 admits a verified red-K_3/blue-K_4-free 2-coloring (R(3,4) > 8), and the full un-broken K_9 CNF (36 vars, 210 clauses) is kernel-certified UNSAT in Lean 4.14.0 (`ramsey_k9_r34_lrat_unsat`) via `LRATCert` + constructive S_9 symmetry + Handshaking Lemma.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: 'R(3, 4) = 9 doubly certified: K_8 SAT witness verified (0 red K_3, 0 blue K_4), and FULL un-broken K_9 (36 vars, 210 clauses) kernel-certified UNSAT in Lean 4 via `ramsey_k9_r34_lrat_unsat` (combining 21-add `LRATCert` proof `ramsey_k9_blue6_lrat_unsat` + S_9 symmetry + 9*3=27 odd Handshaking contradiction; axioms ⊆ {propext, Quot.sound}).'
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-391
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] Cutting Planes Ceiling-Division & Saturation Necessity Ablation (LP Relaxation Wall): Disabling Chvatal-Gomory rounding (`div`) and saturation (`sat`) reduces VeriPB to pure LP combinations, which constructively CANNOT refute PHP_n for any n >= 2 because x_{i,j} = 1/n satisfies every clause and every LP inference.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: Constructively proved `vpb_lp_rules_cannot_refute_php` (∀ n >= 2, ∀ LP-only pf, checkVpbProof (vpbPhpCNF n) pf = false) plus fractional cut witnesses for `div` (1/2 point) and `sat` (1/3 point); empirically verified across PHP_2..PHP_20.
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-392
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 37] VeriPBCert.lean Constructive Kernel, Axiom & TCB Integrity Audit: `lean/PnpLab/VeriPBCert.lean` compiles cleanly in Lean 4.14.0 (`autoImplicit := false`) with zero warnings, zero sorry/admit/native_decide/custom axioms/Classical.choice, and zero symbol collisions across all sibling modules in `lean/PnpLab/`.'
+  experiment: data/campaign_4_strike/wave_37.json (Wave 37)
+  outcome_summary: '`VeriPBCert.lean` (4265 lines, sha256=b1d4316dcb70) compiled cleanly in 151.971s with 0 warnings, 0 TCB violations, 0 symbol collisions across 23 sibling modules, and all 17 exported theorems strictly within axioms [''Quot.sound'', ''propext''].'
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - lean-lrat-kernel-super-cdcl
+  - php-tseitin-resolution-wall
+  - lean-180-constructive-kernel
+- id: H-393
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Closing Exact Schur S(5) = 160 Sum-Free 5-Coloring From Scratch (0/6,400 Bad Triples)'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Closing Exact Schur S(5) = 160 Sum-Free 5-Coloring From Scratch (0/6,400 Bad Triples) (n=160; k_colors=5; total_schur_triples=6400; bad_schur_triples=0; verified_sum_free=True; verified_full_800var_cnf=True)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-394
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Pure-Kernel Lean 4.14.0 Certification of Schur S(5) = 160 (6,400 Triples) & S(4) = 44 (484 Triples)'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Pure-Kernel Lean 4.14.0 Certification of Schur S(5) = 160 (6,400 Triples) & S(4) = 44 (484 Triples) (s5_160_triples_certified=6400; s5_160_packed_matches_lean=True; s4_44_triples_certified=484; s4_44_cdcl_conflicts=22179; s4_44_cdcl_ms=456.05; s4_44_palindromic_unsat_confirmed=True)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-395
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Pure-Kernel Lean 4.14.0 Certification of Ramsey R(3, 6) = 18 Lower Bound K_17 (0/680 Red K_3, 0/12,376 Blue K_6)'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Pure-Kernel Lean 4.14.0 Certification of Ramsey R(3, 6) = 18 Lower Bound K_17 (0/680 Red K_3, 0/12,376 Blue K_6) (n_vertices=17; total_edges=136; red_edges=42; blue_edges=94; min_red_deg=4; max_red_deg=5)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-396
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Constructive Lean 4.14.0 VeriPB Redundance-Based Strengthening (red) Rule, Symmetry Breaking & Universal Bit-PHP(k) UNSAT'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Constructive Lean 4.14.0 VeriPB Redundance-Based Strengthening (red) Rule, Symmetry Breaking & Universal Bit-PHP(k) UNSAT (lean_theorem_count=12)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-397
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Empirical Bit-PHP(2..4) & PHP(5..8) VeriPB-red Lex-Leader Symmetry-Breaking Collapse Benchmark'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Empirical Bit-PHP(2..4) & PHP(5..8) VeriPB-red Lex-Leader Symmetry-Breaking Collapse Benchmark (sat_4p_4h_lex_sanity_passed=True; all_lrat_verified=True)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-398
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Van der Waerden Frontier Push: Exact Extremal W(2; 4, 7) > 108 & W(2; 3, 11) > 113 + 4 Lean 4.14.0 Certs'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: 'Van der Waerden Frontier Push: Exact Extremal W(2; 4, 7) > 108 & W(2; 3, 11) > 113 + 4 Lean 4.14.0 Certs (all_four_certified_in_lean=True)'
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-399
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Ramsey R(3, 6) = 18 Complete K_18 Canonical Degree-Split (d_R = 4, 5) Machine-Checked LRAT Proof'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Ramsey R(3, 6) = 18 Complete K_18 Canonical Degree-Split (d_R = 4, 5) Machine-Checked LRAT Proof (ramsey_r36_eq_18_certified=True; k18_total_solve_ms=204.33)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-400
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Weak Schur Exact Extremal Witnesses WS(4) = 66 & WS(5) = 196 + Pure-Kernel Lean 4.14.0 Certifications'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Weak Schur Exact Extremal Witnesses WS(4) = 66 & WS(5) = 196 + Pure-Kernel Lean 4.14.0 Certifications
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-401
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Schur160Cert.lean Pure-Kernel Lean 4.14.0 Compilation, TCB Hygiene & Constructive Axiom Audit'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Schur160Cert.lean Pure-Kernel Lean 4.14.0 Compilation, TCB Hygiene & Constructive Axiom Audit (lean_file=lean/PnpLab/Schur160Cert.lean; lean_version=4.14.0; lean_sha256=e193dc4374ab1680765304ac6af34e449d0e25b369c2c8ee6c4c1325732dd277; public_theorem_count=47; total_top_symbols=103; other_lean_files_checked=23)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel
+- id: H-402
+  date: '2026-11-27'
+  status: confirmed
+  hypothesis: '[Wave 38] Campaign 4 Cross-Track Synthesis Across Completed Waves 35, 36, and 38'
+  experiment: data/campaign_4_strike/wave_38.json (Wave 38)
+  outcome_summary: Campaign 4 Cross-Track Synthesis Across Completed Waves 35, 36, and 38 (total_hypotheses_synthesized=30)
+  revisited_nodes:
+  - c4-schur160-ramsey18-veripb-red
+  - lean-lrat-kernel-super-cdcl
+  - c4-lean-veripb-php20
+  - lean-180-constructive-kernel

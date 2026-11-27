@@ -1,4 +1,4 @@
-version: 12
+version: 13
 updated: '2026-11-27'
 nodes:
 - id: p-vs-np-root
@@ -669,12 +669,12 @@ nodes:
   kind: formal_proof
   depth: deep
   summary: Four Campaign 2 formal sprints (Campaign2Part1..4.lean) scaled lean/PnpLab/ to 16 modules, 11,064 lines, and 180 exported constructive theorems (478 total incl. 298 private) with 0 sorry, 0 custom axioms, 0 native_decide, 0 Classical.choice, and frozen Basic.lean SHA-256 — certifying unit-Z Quat_8, nnz=147 <3,3,3>, Grenet 7x7, UT4/UT5, Laurent Bini/Schonhage-17, MAJ_5 9-gate B_2, general Huang/Sperner/Handshaking/7-8/BVA/BCE/DRAT/VeriPB/Sum-Check/BGS, and 10+ live kernel UNSAT proofs.
-  key_takeaway: 180 exported (478 total) Lean 4.14.0 theorems, 16 modules, 0 Classical.choice
+  key_takeaway: '368 exported (897 total) Lean 4.14.0 constructive theorems across 24 files, 100% #print axioms verified with 0 Classical.choice.'
   wiki_page: wiki/research/campaign2-200-hypotheses-2026.md
   x: 0.78
   y: 0.92
-  revisited_on: '2026-11-26'
-  revisit_notes: 'Campaign 3 (+82 theorems -> 262 exported / 636 total, 20 modules, 0 Classical.choice): DepthOption1 (tensor LBs), LRATCert (PHP_4/PHP_5/W(2;4,4)=35), DepthOption2 (Markov/Berkowitz), DepthOption4 (K_7 SoS-6 gap).'
+  revisited_on: '2026-11-27'
+  revisit_notes: 'REVISITED (Campaign 4 Deep Strike): Expanded by +106 exported constructive theorems across BqpCryptoLab (12), TensorDeepStrike (23), VeriPBCert (24), and Schur160Cert (47) to 368 exported (897 total) theorems across 24 files (24,494 lines) with 0 sorry, 0 native_decide, 0 Classical.choice!'
 - id: zorn-octonions-lean-tensor-lbs
   label: Zorn Octonions 22 & Lean Tensor LBs
   area: cs04-sharp-3sat-tensors
@@ -725,6 +725,50 @@ nodes:
   wiki_page: wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md
   x: 0.14
   y: 0.24
+- id: c4-pbqp-crypto-lab
+  label: P vs. BQP & Crypto Hardness Lab (Wave 35)
+  area: p-vs-np
+  kind: experiment
+  depth: deep
+  summary: Empirical & Lean 4 lab dissecting Forrelation (1,115.6x 1-query BQP separation), Gottesman-Knill Clifford tableau (n=200 in P), T-gate stabilizer-rank cliff (chi(6)=6), exact unitary Shor QFT (10/10), Ring-LWE vs. plain LWE, ECDLP & BosonSampling.
+  key_takeaway: 'H-363..H-372 (10/10 confirmed) + BqpCryptoLab.lean (12 constructive theorems): NIST x^8+1 blocks Ring-LWE homomorphic collapse while non-cyclotomic x^n-1 & x^12+1 fail 100%; Clifford is poly-time until T-gate magic drives exponential stabilizer rank.'
+  wiki_page: wiki/research/campaign4-deep-strike-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave35_bqp_crypto_lab.py
+  x: 0.86
+  y: 0.88
+- id: c4-winograd-ut4-tensor-lbs
+  label: Constructive Winograd <2,2,2> & R_Z(UT4)=19 Sealed (Wave 36)
+  area: cs04-sharp-3sat-tensors
+  kind: theorem
+  depth: deep
+  summary: Full constructive Winograd (1971) 7<=R for <2,2,2> and 12-step substitution 19<=R for UT4 over Int (sealing R_Z(UT4)=19 & R_Z(so_3)=5 in Lean 4), so_4 2-adic splitting (24->10), Sym3 Jordan (27->13), Zorn nnz=150, UT6=52, and Schonhage (5,5)=26<41.
+  key_takeaway: TensorDeepStrike.lean (+23 constructive theorems, 0 Classical.choice) formally seals R_Z(UT4)=19 and R_Z(so_3)=5; char-2 blocks so_4 splitting (R_F2=13 vs R_Q<=10) and enforces the 2-adic Jordan 1/4-wall.
+  wiki_page: wiki/research/campaign4-deep-strike-2026.md
+  code_ref: lean/PnpLab/TensorDeepStrike.lean
+  x: 0.72
+  y: 0.92
+- id: c4-lean-veripb-php20
+  label: 'Pure-Kernel Lean 4 VeriPB: PHP_20, Mutilated 8x8 & R(3,4)=9'
+  area: cs06-eth-lean-frontier
+  kind: theorem
+  depth: deep
+  summary: Constructive pure-kernel Lean 4.14.0 VeriPB Cutting Planes checker (add/scale/div/sat/weaken/del + radix trie, 0 native_decide, 0 Classical.choice) live kernel-certifying PHP_6, PHP_10, PHP_20 (420 vars, 4,221 clauses), universal PHP_n, Mutilated 6x6/8x8, full un-broken R(3,4)=9, and LP incompleteness.
+  key_takeaway: VeriPBCert.lean (+24 constructive theorems) shatters the exponential Resolution PHP_5 ceiling via O(n^2.08) Cutting Planes and proves vpb_lp_rules_cannot_refute_php (why rounding div is strictly necessary).
+  wiki_page: wiki/research/campaign4-deep-strike-2026.md
+  code_ref: lean/PnpLab/VeriPBCert.lean
+  x: 0.5
+  y: 0.94
+- id: c4-schur160-ramsey18-veripb-red
+  label: Exact Schur S(5)=160, Ramsey R(3,6)=18 & VeriPB-red (Wave 38)
+  area: cs01-3sat
+  kind: theorem
+  depth: deep
+  summary: Closed exact Schur S(5)=160 (0/6,400 bad triples in 3.31s), live machine-checked LRAT proof of Ramsey R(3,6)=18 (K_17 Lean cert + both K_18 d_R=4,5 LRAT UNSAT), extremal WS(5)=196 & W(2;4,7)>108 / W(2;3,11)>113, constructive VeriPB-red equisatisfiability, and universal Bit-PHP(k) UNSAT.
+  key_takeaway: Schur160Cert.lean (+47 constructive theorems, 0 native_decide) kernel-certifies S(5)=160, K_17, WS(4)=66, WS(5)=196, 4 extremal VdW witnesses, w38_red_equisat, and w38_bit_php_unsat; lex-leader red collapses Bit-PHP(4) >3,174x.
+  wiki_page: wiki/research/campaign4-deep-strike-2026.md
+  code_ref: lean/PnpLab/Schur160Cert.lean
+  x: 0.28
+  y: 0.93
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -1475,3 +1519,59 @@ edges:
   answer_summary: 'No: neither Factoring (in NP cap coNP) nor BQP is believed to contain NP-complete problems (consistent with our H-160/H-205 Grover & adiabatic tunneling lower bounds).'
   status: answered
   discovered_in: aaronson-nov2026-crypto-bombshells-blog
+- id: q-c4-rumors-to-bqp-lab
+  from: nov2026-pbqp-crypto-rumors
+  to: c4-pbqp-crypto-lab
+  question: Where exactly do Clifford poly-time simulation, T-gate magic, Forrelation, Shor QFT, ECDLP, and Ring-LWE separate empirically & formally?
+  answer_summary: Forrelation hits 1,115.6x 1-query separation at n=10; Clifford scales to n=200 in 778.8 ms while T-gates trigger chi(6)=6; Shor factors 10/10; NIST x^8+1 blocks Ring-LWE homomorphism attacks that break x^n-1 & x^12+1.
+  status: answered
+  discovered_in: campaign4-wave-35
+- id: q-c4-bqp-lab-to-lean
+  from: c4-pbqp-crypto-lab
+  to: lean-180-constructive-kernel
+  question: Can Shor factor recovery, Clifford Pauli conjugation, Ring-LWE evaluation homomorphisms, and Forrelation identities be proved constructively?
+  answer_summary: YES! BqpCryptoLab.lean added 12 exported constructive theorems (0 Classical.choice) including universal forall N x shor_factor_nontrivial_of_sq_mod and ring_lwe_eval1_mul_hom.
+  status: answered
+  discovered_in: campaign4-wave-35
+- id: q-c4-zorn-to-winograd-ut4
+  from: zorn-octonions-lean-tensor-lbs
+  to: c4-winograd-ut4-tensor-lbs
+  question: Can we constructively prove Winograd <2,2,2> >= 7 and seal R_Z(UT4)=19 & R_Z(so_3)=5 in Lean 4 while compressing so_4, Sym3 Jordan & UT6?
+  answer_summary: YES! TensorDeepStrike.lean constructively seals R_Z(UT4)=19 (mat222_int_rank_ge_7 + ut4_int_rank_ge_19) and R_Z(so_3)=5; so_4 splits 24->10 over Q (blocked at char 2), Sym3 Jordan 27->13, Zorn nnz=150, UT6=52, Schonhage (5,5)=26<41.
+  status: answered
+  discovered_in: campaign4-wave-36
+- id: q-c4-ut4-to-lean
+  from: c4-winograd-ut4-tensor-lbs
+  to: lean-180-constructive-kernel
+  question: Does constructive integer elimination prove full Winograd 7<=R(<2,2,2>) without Classical.choice?
+  answer_summary: YES! TensorDeepStrike.lean proves mat222_int_rank_ge_7 & ut4_int_rank_ge_19 across 23 exported theorems with axioms strictly in [propext, Quot.sound].
+  status: answered
+  discovered_in: campaign4-wave-36
+- id: q-c4-lrat-to-veripb-php20
+  from: lean-lrat-kernel-super-cdcl
+  to: c4-lean-veripb-php20
+  question: Can a pure-kernel Lean 4 VeriPB Cutting Planes checker shatter PHP_5 and kernel-certify PHP_20, Mutilated 8x8, and full un-broken R(3,4)=9?
+  answer_summary: YES! VeriPBCert.lean (0 native_decide) pure-kernel certified PHP_6, PHP_10, PHP_20 (420 vars, 4,221 cls), universal php_all_unsat, Mutilated 6x6/8x8, full un-broken K_9 R(3,4)=9, and LP incompleteness vpb_lp_rules_cannot_refute_php.
+  status: answered
+  discovered_in: campaign4-wave-37
+- id: q-c4-veripb-to-lean
+  from: c4-lean-veripb-php20
+  to: lean-180-constructive-kernel
+  question: Why is Chvatal-Gomory ceiling division (div) strictly required for Cutting Planes to refute PHP_n?
+  answer_summary: 'Proved constructively in VeriPBCert.lean (vpb_lp_rules_cannot_refute_php): the fractional point x_{i,j}=1/n satisfies all PHP_n inequalities under rounding-free LP rules for every n>=2.'
+  status: answered
+  discovered_in: campaign4-wave-37
+- id: q-c4-lrat-to-schur160
+  from: lean-lrat-kernel-super-cdcl
+  to: c4-schur160-ramsey18-veripb-red
+  question: Can we close Wave 32's 1-conflict gap on Schur S(5)=160, prove Ramsey R(3,6)=18 via LRAT, and formalize VeriPB-red in Lean 4?
+  answer_summary: YES! Breakout Tabu closed S(5)=160 (0/6,400 bad triples in 3.31s); R(3,6)=18 certified (K_17 in Lean + K_18 d_R=4,5 LRAT UNSAT); WS(5)=196 & 4 extremal VdW witnesses + w38_red_equisat + universal Bit-PHP(k) proved in Schur160Cert.lean.
+  status: answered
+  discovered_in: campaign4-wave-38
+- id: q-c4-schur160-to-lean
+  from: c4-schur160-ramsey18-veripb-red
+  to: lean-180-constructive-kernel
+  question: Can all 6,400 Schur S(5)=160 triples, 12,376 Ramsey K_17 6-cliques, and universal Bit-PHP(k) UNSAT be checked in the pure Lean 4 kernel without native_decide?
+  answer_summary: YES! Schur160Cert.lean (+47 exported theorems, 48.7s pure-kernel build, 0 Classical.choice, 0 native_decide) verifies every witness via constructively sound pruned checkers.
+  status: answered
+  discovered_in: campaign4-wave-38

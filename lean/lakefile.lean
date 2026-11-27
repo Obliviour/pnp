@@ -29,5 +29,9 @@ lean_lib «PnpLab» where
     `PnpLab.LRATCert,
     `PnpLab.DepthOption2,
     `PnpLab.DepthOption4,
+    `PnpLab.BqpCryptoLab,
+    `PnpLab.TensorDeepStrike,
+    `PnpLab.VeriPBCert,
+    `PnpLab.Schur160Cert,
     `PnpLab.Audit
   ]

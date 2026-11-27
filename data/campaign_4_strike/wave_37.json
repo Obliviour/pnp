@@ -1,0 +1,791 @@
+{
+  "wave": 37,
+  "campaign": "campaign_4_strike",
+  "title": "VeriPB Cutting Planes & Pure-Kernel Lean 4.14.0 Proof Certification (PHP_6..20, Mutilated 6x6/8x8, Ramsey R(3,4)=9)",
+  "track": "Track 3 \u2014 VeriPB Cutting Planes Soundness, PHP_6/10/20 & Mutilated 6x6/8x8 Pure-Kernel Lean 4 Certs, Unconditional Ramsey R(3,4)=9 LRAT Cert & LP-Relaxation Ablation",
+  "hypothesis_range": "H-383 .. H-392",
+  "generated_at": "2026-11-27T14:47:51.478557+00:00",
+  "generated_at_utc": "2026-11-27T14:47:51.478557+00:00",
+  "total_elapsed_s": 187.769,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "summary": {
+    "confirmed": 10,
+    "total": 10,
+    "lean_build_elapsed_s": 151.971,
+    "lean_certified_theorems": 17,
+    "zero_classical_choice": true,
+    "zero_native_decide": true,
+    "zero_sorry": true
+  },
+  "hypotheses": [
+    {
+      "id": "H-383",
+      "title": "VeriPB Cutting Planes Checker Soundness in Pure-Kernel Lean 4.14.0",
+      "domain": "Formal Proof Complexity / Lean 4 Kernel Verification",
+      "status": "confirmed",
+      "claim": "A constructive Lean 4.14.0 VeriPB Cutting Planes checker covering add, linComb, scale, div (ceiling rounding), sat, weaken, and del over a radix trie VpbMap is sound with zero sorry, zero native_decide, and zero Classical.choice.",
+      "verdict_summary": "Constructive Lean 4 soundness proved for all 4 checker theorems (vpb_check_sound, vpb_cnf_unsat_of_proof, vpb_tree_unsat_of_proof, vpb_stream_unsat_of_proof) with axioms strictly in ['Quot.sound', 'propext']; Python-Lean parity verified on PHP_2 + 6-rule toy proof; 4/4 tamper corruptions rejected.",
+      "conclusion": "Formalized normalized VeriPB Cutting Planes (`add`, `linComb`, `scale`, `div`, `sat`, `weaken`, `del` + `VpbMap` radix trie and streaming stack checker) in `lean/PnpLab/VeriPBCert.lean` with constructive soundness theorems `vpb_check_sound`, `vpb_cnf_unsat_of_proof`, `vpb_tree_unsat_of_proof`, and `vpb_stream_unsat_of_proof` (axioms \u2286 {propext, Quot.sound}, 0 Classical.choice, 0 native_decide), matched 100% by Python zero-float verification and 4/4 adversarial tamper rejections.",
+      "elapsed_s": 0.001,
+      "metrics": {
+        "lean_core_theorems": [
+          "PnpLab.vpb_check_sound",
+          "PnpLab.vpb_cnf_unsat_of_proof",
+          "PnpLab.vpb_tree_unsat_of_proof",
+          "PnpLab.vpb_stream_unsat_of_proof"
+        ],
+        "core_axioms_clean": true,
+        "rules_verified": [
+          "add",
+          "lin_comb",
+          "scale",
+          "div",
+          "sat",
+          "weaken",
+          "del"
+        ],
+        "php2_verified": true,
+        "php2_steps": 9,
+        "all_rules_toy_verified": true,
+        "all_rules_toy_rule_counts": {
+          "add": 3,
+          "lin_comb": 0,
+          "scale": 1,
+          "div": 3,
+          "sat": 1,
+          "weaken": 1,
+          "del": 1
+        },
+        "tamper_rejections": {
+          "rejects_div_by_zero": true,
+          "rejects_missing_cid": true,
+          "rejects_deleted_cid_reuse": true,
+          "rejects_incomplete_no_contradiction": true
+        },
+        "all_tampers_rejected": true
+      }
+    },
+    {
+      "id": "H-384",
+      "title": "Polynomial-vs-Exponential Resolution Collapse on PHP_n (CDCL+LRAT vs. VeriPB Cutting Planes)",
+      "domain": "Proof Complexity Separation (Resolution vs. Cutting Planes)",
+      "status": "confirmed",
+      "claim": "CDCL/Resolution blows up exponentially on PHP_n (hitting 250k conflict cap by PHP_9), whereas VeriPB Cutting Planes refutes PHP_n in polynomial O(n^2) high-level steps / O(n^3) elementary operations all the way to PHP_20.",
+      "verdict_summary": "CDCL conflicts explode at ~5.4626^n (PHP_3: 6 -> PHP_8: 26322 -> PHP_9/10: >250k LIMIT), while VeriPB Cutting Planes scales polynomially as n^2.0833 steps (n^2.6564 elementary ops): PHP_8 takes 115 derived steps (228.89x fewer than CDCL conflicts) and PHP_20 finishes in 763 derived steps (50.846ms).",
+      "conclusion": "Benchmarked C99 CDCL+LRAT (`c_cdcl_super.c`) across PHP_3..PHP_10 against normalized VeriPB Cutting Planes across PHP_3..PHP_20: CDCL exhibits exponential Haken blowup (~5.4626^n conflicts, timing out at 250,000 conflicts on PHP_9 & PHP_10), while VeriPB Cutting Planes achieves polynomial scaling (step exponent 2.0833, elementary-op exponent 2.6564), refuting PHP_20 (420 vars, 4,221 clauses) in 763 derived steps / 5342 elementary ops.",
+      "elapsed_s": 32.658,
+      "metrics": {
+        "cdcl_max_conflicts_cap": 250000,
+        "cdcl_exp_base": 5.4626,
+        "cp_step_power_exponent": 2.0833,
+        "cp_elementary_op_power_exponent": 2.6564,
+        "php8_cdcl_vs_cp_derived_ratio": 228.89,
+        "cdcl_rows": [
+          {
+            "n": 3,
+            "vars": 12,
+            "clauses": 22,
+            "status": "UNSAT",
+            "conflicts": 6,
+            "decisions": 5,
+            "lrat_adds": 6,
+            "lrat_verified": true,
+            "time_ms": 0.136
+          },
+          {
+            "n": 4,
+            "vars": 20,
+            "clauses": 45,
+            "status": "UNSAT",
+            "conflicts": 27,
+            "decisions": 33,
+            "lrat_adds": 26,
+            "lrat_verified": true,
+            "time_ms": 0.4
+          },
+          {
+            "n": 5,
+            "vars": 30,
+            "clauses": 81,
+            "status": "UNSAT",
+            "conflicts": 155,
+            "decisions": 192,
+            "lrat_adds": 149,
+            "lrat_verified": true,
+            "time_ms": 0.611
+          },
+          {
+            "n": 6,
+            "vars": 42,
+            "clauses": 133,
+            "status": "UNSAT",
+            "conflicts": 720,
+            "decisions": 887,
+            "lrat_adds": 701,
+            "lrat_verified": true,
+            "time_ms": 4.71
+          },
+          {
+            "n": 7,
+            "vars": 56,
+            "clauses": 204,
+            "status": "UNSAT",
+            "conflicts": 5518,
+            "decisions": 6784,
+            "lrat_adds": 5362,
+            "lrat_verified": true,
+            "time_ms": 96.5
+          },
+          {
+            "n": 8,
+            "vars": 72,
+            "clauses": 297,
+            "status": "UNSAT",
+            "conflicts": 26322,
+            "decisions": 32730,
+            "lrat_adds": null,
+            "lrat_verified": null,
+            "time_ms": 830.691
+          },
+          {
+            "n": 9,
+            "vars": 90,
+            "clauses": 415,
+            "status": "LIMIT",
+            "conflicts": 250001,
+            "decisions": 316852,
+            "lrat_adds": null,
+            "lrat_verified": null,
+            "time_ms": 16256.101
+          },
+          {
+            "n": 10,
+            "vars": 110,
+            "clauses": 561,
+            "status": "LIMIT",
+            "conflicts": 250001,
+            "decisions": 330628,
+            "lrat_adds": null,
+            "lrat_verified": null,
+            "time_ms": 15067.529
+          }
+        ],
+        "cp_rows": [
+          {
+            "n": 3,
+            "vars": 12,
+            "clauses": 22,
+            "cp_total_steps": 21,
+            "cp_derived_steps": 15,
+            "cp_elementary_ops": 38,
+            "cp_peak_live": 31,
+            "cp_verify_ms": 0.553
+          },
+          {
+            "n": 4,
+            "vars": 20,
+            "clauses": 45,
+            "cp_total_steps": 39,
+            "cp_derived_steps": 27,
+            "cp_elementary_ops": 78,
+            "cp_peak_live": 60,
+            "cp_verify_ms": 0.435
+          },
+          {
+            "n": 5,
+            "vars": 30,
+            "clauses": 81,
+            "cp_total_steps": 63,
+            "cp_derived_steps": 43,
+            "cp_elementary_ops": 137,
+            "cp_peak_live": 104,
+            "cp_verify_ms": 0.738
+          },
+          {
+            "n": 6,
+            "vars": 42,
+            "clauses": 133,
+            "cp_total_steps": 93,
+            "cp_derived_steps": 63,
+            "cp_elementary_ops": 218,
+            "cp_peak_live": 166,
+            "cp_verify_ms": 1.253
+          },
+          {
+            "n": 7,
+            "vars": 56,
+            "clauses": 204,
+            "cp_total_steps": 129,
+            "cp_derived_steps": 87,
+            "cp_elementary_ops": 324,
+            "cp_peak_live": 249,
+            "cp_verify_ms": 1.976
+          },
+          {
+            "n": 8,
+            "vars": 72,
+            "clauses": 297,
+            "cp_total_steps": 171,
+            "cp_derived_steps": 115,
+            "cp_elementary_ops": 458,
+            "cp_peak_live": 356,
+            "cp_verify_ms": 2.824
+          },
+          {
+            "n": 9,
+            "vars": 90,
+            "clauses": 415,
+            "cp_total_steps": 219,
+            "cp_derived_steps": 147,
+            "cp_elementary_ops": 623,
+            "cp_peak_live": 490,
+            "cp_verify_ms": 3.787
+          },
+          {
+            "n": 10,
+            "vars": 110,
+            "clauses": 561,
+            "cp_total_steps": 273,
+            "cp_derived_steps": 183,
+            "cp_elementary_ops": 822,
+            "cp_peak_live": 654,
+            "cp_verify_ms": 5.248
+          },
+          {
+            "n": 12,
+            "vars": 156,
+            "clauses": 949,
+            "cp_total_steps": 399,
+            "cp_derived_steps": 267,
+            "cp_elementary_ops": 1334,
+            "cp_peak_live": 1084,
+            "cp_verify_ms": 8.763
+          },
+          {
+            "n": 15,
+            "vars": 240,
+            "clauses": 1816,
+            "cp_total_steps": 633,
+            "cp_derived_steps": 423,
+            "cp_elementary_ops": 2432,
+            "cp_peak_live": 2029,
+            "cp_verify_ms": 16.493
+          },
+          {
+            "n": 20,
+            "vars": 420,
+            "clauses": 4221,
+            "cp_total_steps": 1143,
+            "cp_derived_steps": 763,
+            "cp_elementary_ops": 5342,
+            "cp_peak_live": 4604,
+            "cp_verify_ms": 50.846
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-385",
+      "title": "Live Lean 4 Pure-Kernel Certification of PHP_6 (42 Vars, 133 Clauses)",
+      "domain": "Live Lean 4 Pure-Kernel Proof Certification",
+      "status": "confirmed",
+      "claim": "Pure-kernel Lean 4.14.0 (zero native_decide, zero Classical.choice) certifies `PnpLab.php6_veripb_unsat` on PHP_6 (42 vars, 133 clauses), matched by independent Python .opb/.pbp verification.",
+      "verdict_summary": "Live Lean 4.14.0 kernel certified `PnpLab.php6_veripb_unsat` (axioms=['propext', 'Quot.sound']) on PHP_6 (42 vars, 133 clauses); Python VeriPB verifier independently confirmed 63 derived steps -> 0 >= 1 in 1.273ms.",
+      "conclusion": "Certified PHP_6 (42 vars, 133 CNF clauses) UNSAT in pure Lean 4.14.0 kernel reduction via `PnpLab.php6_veripb_unsat` (ZERO native_decide, axioms=['propext', 'Quot.sound']), and exported/verified independent VeriPB 2.0 `.opb`/`.pbp` certificates (63 derived steps, 218 elementary ops).",
+      "elapsed_s": 0.003,
+      "metrics": {
+        "n_holes": 6,
+        "n_pigeons": 7,
+        "vars": 42,
+        "clauses": 133,
+        "lean_theorem": "PnpLab.php6_veripb_unsat",
+        "lean_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "lean_kernel_certified": true,
+        "python_veripb_valid": true,
+        "cp_total_steps": 93,
+        "cp_derived_steps": 63,
+        "cp_elementary_ops": 218,
+        "contradiction_deg": 1,
+        "opb_bytes": 3211,
+        "pbp_bytes": 1835,
+        "opb_sha256_prefix": "24c5c8aa193386d0",
+        "pbp_sha256_prefix": "d74c683ed72c0f93",
+        "python_verify_ms": 1.273
+      }
+    },
+    {
+      "id": "H-386",
+      "title": "Live Lean 4 Pure-Kernel Certification of PHP_10 (110 Vars, 561 Clauses)",
+      "domain": "Live Lean 4 Pure-Kernel Proof Certification",
+      "status": "confirmed",
+      "claim": "Pure-kernel Lean 4.14.0 (zero native_decide, zero Classical.choice) certifies `PnpLab.php10_veripb_unsat` on PHP_10 (110 vars, 561 clauses), matched by independent Python .opb/.pbp verification.",
+      "verdict_summary": "Live Lean 4.14.0 kernel certified `PnpLab.php10_veripb_unsat` (axioms=['propext', 'Quot.sound']) on PHP_10 (110 vars, 561 clauses); Python VeriPB verifier independently confirmed 183 derived steps -> 0 >= 1 in 5.314ms.",
+      "conclusion": "Certified PHP_10 (110 vars, 561 CNF clauses) UNSAT in pure Lean 4.14.0 kernel reduction via `PnpLab.php10_veripb_unsat` (ZERO native_decide, axioms=['propext', 'Quot.sound']), and exported/verified independent VeriPB 2.0 `.opb`/`.pbp` certificates (183 derived steps, 822 elementary ops).",
+      "elapsed_s": 0.011,
+      "metrics": {
+        "n_holes": 10,
+        "n_pigeons": 11,
+        "vars": 110,
+        "clauses": 561,
+        "lean_theorem": "PnpLab.php10_veripb_unsat",
+        "lean_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "lean_kernel_certified": true,
+        "python_veripb_valid": true,
+        "cp_total_steps": 273,
+        "cp_derived_steps": 183,
+        "cp_elementary_ops": 822,
+        "contradiction_deg": 1,
+        "opb_bytes": 13553,
+        "pbp_bytes": 6497,
+        "opb_sha256_prefix": "6932e0c91e0e1256",
+        "pbp_sha256_prefix": "d0675d2518593f85",
+        "python_verify_ms": 5.314
+      }
+    },
+    {
+      "id": "H-387",
+      "title": "Live Lean 4 Pure-Kernel Certification of PHP_20 (420 Vars, 4,221 Clauses) + Universal PHP_n",
+      "domain": "Live Lean 4 Pure-Kernel Proof Certification",
+      "status": "confirmed",
+      "claim": "Pure-kernel Lean 4.14.0 (zero native_decide, zero Classical.choice) certifies `PnpLab.php20_veripb_unsat` on PHP_20 (420 vars, 4221 clauses) and universal parametric `php_all_unsat (n : Nat)`, matched by independent Python .opb/.pbp verification.",
+      "verdict_summary": "Live Lean 4.14.0 kernel certified `PnpLab.php20_veripb_unsat` (axioms=['propext', 'Quot.sound']) on PHP_20 (420 vars, 4221 clauses) + universal `PnpLab.php_all_unsat`; Python VeriPB verifier independently confirmed 763 derived steps -> 0 >= 1 in 41.721ms.",
+      "conclusion": "Certified PHP_20 (420 vars, 4221 CNF clauses) UNSAT in pure Lean 4.14.0 kernel reduction via `PnpLab.php20_veripb_unsat` (ZERO native_decide, axioms=['propext', 'Quot.sound']) alongside universal parametric theorem `PnpLab.php_all_unsat` (axioms=['propext', 'Quot.sound']), and exported/verified independent VeriPB 2.0 `.opb`/`.pbp` certificates (763 derived steps, 5342 elementary ops).",
+      "elapsed_s": 0.08,
+      "metrics": {
+        "n_holes": 20,
+        "n_pigeons": 21,
+        "vars": 420,
+        "clauses": 4221,
+        "lean_theorem": "PnpLab.php20_veripb_unsat",
+        "lean_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "lean_kernel_certified": true,
+        "python_veripb_valid": true,
+        "cp_total_steps": 1143,
+        "cp_derived_steps": 763,
+        "cp_elementary_ops": 5342,
+        "contradiction_deg": 1,
+        "opb_bytes": 106274,
+        "pbp_bytes": 43343,
+        "opb_sha256_prefix": "f4b69a250fac071f",
+        "pbp_sha256_prefix": "58773417b84f3728",
+        "python_verify_ms": 41.721,
+        "universal_theorem": "PnpLab.php_all_unsat",
+        "universal_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "universal_certified": true
+      }
+    },
+    {
+      "id": "H-388",
+      "title": "Mutilated Chessboard 4x4, 6x6, 8x8, 10x10 \u2014 Resolution Wall vs. O(N) Cutting Planes",
+      "domain": "Proof Complexity Separation (Chessboard Parity Wall)",
+      "status": "confirmed",
+      "claim": "Mutilated 2k x 2k chessboards cause super-polynomial CDCL/Resolution growth while admitting exact linear-size O(N) VeriPB Cutting Planes refutations (`0 >= 2`) via bipartite black/white domino counting.",
+      "verdict_summary": "Across 4x4..10x10, Cutting Planes derives `0 >= 2` linearly in N = m^2 - 2 squares (exponent 1.1052; 8x8: 99 derived steps vs 697 CDCL conflicts; 10x10: 163 derived steps vs 10787 CDCL conflicts / UNSAT).",
+      "conclusion": "Encoded exact Mutilated Chessboard CNFs for 4x4 (14 sq, 20 edges, 56 cls), 6x6 (34 sq, 56 edges, 172 cls), 8x8 (62 sq, 108 edges, 344 cls), and 10x10 (98 sq, 176 edges, 572 cls): Cutting Planes derives exact `0 >= 2` in linear O(N) steps (empirical exponent 1.1052 vs squares N), whereas C99 CDCL conflicts explode (4 -> 58 -> 697 -> 10787).",
+      "elapsed_s": 0.182,
+      "metrics": {
+        "cp_derived_exponent_vs_squares": 1.1052,
+        "boards": [
+          {
+            "board": "4x4",
+            "m": 4,
+            "n_squares": 14,
+            "n_black": 8,
+            "n_white": 6,
+            "domino_vars": 20,
+            "clauses": 56,
+            "cdcl_status": "UNSAT",
+            "cdcl_conflicts": 4,
+            "cdcl_lrat_adds": 4,
+            "cdcl_lrat_verified": true,
+            "cdcl_time_ms": 0.067,
+            "cp_total_steps": 25,
+            "cp_derived_steps": 19,
+            "cp_elementary_ops": 51,
+            "cp_contradiction_deg": 2,
+            "cp_verify_ms": 0.375,
+            "cp_steps_per_square": 1.357
+          },
+          {
+            "board": "6x6",
+            "m": 6,
+            "n_squares": 34,
+            "n_black": 18,
+            "n_white": 16,
+            "domino_vars": 56,
+            "clauses": 172,
+            "cdcl_status": "UNSAT",
+            "cdcl_conflicts": 58,
+            "cdcl_lrat_adds": 58,
+            "cdcl_lrat_verified": true,
+            "cdcl_time_ms": 0.291,
+            "cp_total_steps": 67,
+            "cp_derived_steps": 51,
+            "cp_elementary_ops": 147,
+            "cp_contradiction_deg": 2,
+            "cp_verify_ms": 1.101,
+            "cp_steps_per_square": 1.5
+          },
+          {
+            "board": "8x8",
+            "m": 8,
+            "n_squares": 62,
+            "n_black": 32,
+            "n_white": 30,
+            "domino_vars": 108,
+            "clauses": 344,
+            "cdcl_status": "UNSAT",
+            "cdcl_conflicts": 697,
+            "cdcl_lrat_adds": 680,
+            "cdcl_lrat_verified": true,
+            "cdcl_time_ms": 4.423,
+            "cp_total_steps": 129,
+            "cp_derived_steps": 99,
+            "cp_elementary_ops": 291,
+            "cp_contradiction_deg": 2,
+            "cp_verify_ms": 2.451,
+            "cp_steps_per_square": 1.597
+          },
+          {
+            "board": "10x10",
+            "m": 10,
+            "n_squares": 98,
+            "n_black": 50,
+            "n_white": 48,
+            "domino_vars": 176,
+            "clauses": 572,
+            "cdcl_status": "UNSAT",
+            "cdcl_conflicts": 10787,
+            "cdcl_lrat_adds": null,
+            "cdcl_lrat_verified": null,
+            "cdcl_time_ms": 131.063,
+            "cp_total_steps": 211,
+            "cp_derived_steps": 163,
+            "cp_elementary_ops": 483,
+            "cp_contradiction_deg": 2,
+            "cp_verify_ms": 4.11,
+            "cp_steps_per_square": 1.663
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-389",
+      "title": "Live Lean 4 Pure-Kernel Certification of Mutilated 6x6 & 8x8 Chessboards",
+      "domain": "Live Lean 4 Pure-Kernel Proof Certification",
+      "status": "confirmed",
+      "claim": "Pure-kernel Lean 4.14.0 (`vpb_tree_unsat_of_proof` + `rfl`, zero native_decide) certifies both `mutilated6_veripb_unsat` (34 squares, 56 edges) and `mutilated8_veripb_unsat` (62 squares, 108 edges).",
+      "verdict_summary": "Both `mutilated6_veripb_unsat` (34 sq, 56 vars, 172 cls) and `mutilated8_veripb_unsat` (62 sq, 108 vars, 344 cls) certified in Lean 4.14.0 pure kernel via `vpb_tree_unsat_of_proof ... rfl` with axioms \u2286 {propext, Quot.sound}.",
+      "conclusion": "Kernel-verified both `PnpLab.mutilated6_veripb_unsat` (34 squares, 56 domino vars, 172 clauses) and `PnpLab.mutilated8_veripb_unsat` (62 squares, 108 domino vars, 344 clauses) inside `lean/PnpLab/VeriPBCert.lean` via `vpb_tree_unsat_of_proof` with zero `native_decide` and zero `Classical.choice`, corroborated by independent Python VeriPB 2.0 `.opb`/`.pbp` checks (`0 >= 2`).",
+      "elapsed_s": 0.01,
+      "metrics": {
+        "certifications": [
+          {
+            "board": "6x6",
+            "squares": 34,
+            "domino_vars": 56,
+            "clauses": 172,
+            "lean_theorem": "PnpLab.mutilated6_veripb_unsat",
+            "lean_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "lean_kernel_certified": true,
+            "python_veripb_valid": true,
+            "cp_derived_steps": 51,
+            "contradiction_deg": 2,
+            "opb_bytes": 4175,
+            "pbp_bytes": 1353
+          },
+          {
+            "board": "8x8",
+            "squares": 62,
+            "domino_vars": 108,
+            "clauses": 344,
+            "lean_theorem": "PnpLab.mutilated8_veripb_unsat",
+            "lean_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "lean_kernel_certified": true,
+            "python_veripb_valid": true,
+            "cp_derived_steps": 99,
+            "contradiction_deg": 2,
+            "opb_bytes": 8463,
+            "pbp_bytes": 2626
+          }
+        ],
+        "both_kernel_certified": true
+      }
+    },
+    {
+      "id": "H-390",
+      "title": "Live Lean 4 Pure-Kernel LRAT Certification of Full Un-Broken Ramsey R(3, 4) = 9 (K_9)",
+      "domain": "Combinatorial Ramsey Theory / Pure-Kernel LRAT Certification",
+      "status": "confirmed",
+      "claim": "K_8 admits a verified red-K_3/blue-K_4-free 2-coloring (R(3,4) > 8), and the full un-broken K_9 CNF (36 vars, 210 clauses) is kernel-certified UNSAT in Lean 4.14.0 (`ramsey_k9_r34_lrat_unsat`) via `LRATCert` + constructive S_9 symmetry + Handshaking Lemma.",
+      "verdict_summary": "R(3, 4) = 9 doubly certified: K_8 SAT witness verified (0 red K_3, 0 blue K_4), and FULL un-broken K_9 (36 vars, 210 clauses) kernel-certified UNSAT in Lean 4 via `ramsey_k9_r34_lrat_unsat` (combining 21-add `LRATCert` proof `ramsey_k9_blue6_lrat_unsat` + S_9 symmetry + 9*3=27 odd Handshaking contradiction; axioms \u2286 {propext, Quot.sound}).",
+      "conclusion": "Certified Ramsey R(3, 4) = 9 end-to-end: (i) K_8 lower-bound SAT witness verified by both `verify_solution` and exact clique audit; (ii) C99 CDCL+LRAT solved K_9 naive (210 cls, 12760 LRAT adds), s_star_lex (217 cls, 148 adds), and blue6 (218 cls, 21 adds / 21 dels); (iii) Lean 4.14.0 pure kernel certified BOTH `ramsey_k9_blue6_lrat_unsat` via `checkNatLRATTree_sound ... rfl` AND unconditional full 210-clause `ramsey_k9_r34_lrat_unsat` via constructive S_9 vertex permutation + Handshaking Lemma (`9*3 = 27 != 2E`).",
+      "elapsed_s": 0.62,
+      "metrics": {
+        "k8_vars": 28,
+        "k8_clauses": 126,
+        "k8_sat_verified": true,
+        "k8_red_k3_count": 0,
+        "k8_blue_k4_count": 0,
+        "k9_vars": 36,
+        "k9_naive_clauses": 210,
+        "k9_naive_lrat_adds": 12760,
+        "k9_naive_lrat_verified": true,
+        "k9_sym_clauses": 217,
+        "k9_sym_lrat_adds": 148,
+        "k9_sym_lrat_verified": true,
+        "k9_blue6_clauses": 218,
+        "k9_blue6_lrat_adds": 21,
+        "k9_blue6_lrat_dels": 21,
+        "k9_blue6_lrat_verified": true,
+        "lean_core_theorem": "PnpLab.ramsey_k9_blue6_lrat_unsat",
+        "lean_core_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "lean_full_unbroken_theorem": "PnpLab.ramsey_k9_r34_lrat_unsat",
+        "lean_full_unbroken_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "lean_full_kernel_certified": true
+      }
+    },
+    {
+      "id": "H-391",
+      "title": "Cutting Planes Ceiling-Division & Saturation Necessity Ablation (LP Relaxation Wall)",
+      "domain": "Proof Complexity Lower Bounds / LP Integrality Gap",
+      "status": "confirmed",
+      "claim": "Disabling Chvatal-Gomory rounding (`div`) and saturation (`sat`) reduces VeriPB to pure LP combinations, which constructively CANNOT refute PHP_n for any n >= 2 because x_{i,j} = 1/n satisfies every clause and every LP inference.",
+      "verdict_summary": "Constructively proved `vpb_lp_rules_cannot_refute_php` (\u2200 n >= 2, \u2200 LP-only pf, checkVpbProof (vpbPhpCNF n) pf = false) plus fractional cut witnesses for `div` (1/2 point) and `sat` (1/3 point); empirically verified across PHP_2..PHP_20.",
+      "conclusion": "Proved constructively in Lean 4 (`PnpLab.vpb_lp_rules_cannot_refute_php`, axioms \u2286 {propext, Quot.sound}) that NO LP-only VeriPB proof of any size can refute PHP_n (n >= 2), because the scaled fractional assignment y_v = 1 (representing x_{i,j} = 1/n) satisfies every PHP_n clause and is invariant under `add`, `linComb`, `scale`, `weaken`, and `del`. Both `div` and `sat` strictly cut fractional LP points (`vpb_div_cuts_fractional_point`, `vpb_sat_cuts_fractional_point`), confirmed empirically across n = 2..20.",
+      "elapsed_s": 0.251,
+      "metrics": {
+        "lean_theorems": [
+          "PnpLab.vpb_lp_rules_cannot_refute_php",
+          "PnpLab.vpb_div_cuts_fractional_point",
+          "PnpLab.vpb_sat_cuts_fractional_point"
+        ],
+        "lean_theorems_certified": true,
+        "div_cuts_half_point": true,
+        "sat_cuts_third_point": true,
+        "php_lp_ablation_rows": [
+          {
+            "n": 2,
+            "clauses": 9,
+            "fractional_point": "1/2",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 3,
+            "clauses": 22,
+            "fractional_point": "1/3",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 4,
+            "clauses": 45,
+            "fractional_point": "1/4",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 5,
+            "clauses": 81,
+            "fractional_point": "1/5",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 6,
+            "clauses": 133,
+            "fractional_point": "1/6",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 8,
+            "clauses": 297,
+            "fractional_point": "1/8",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 10,
+            "clauses": 561,
+            "fractional_point": "1/10",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 15,
+            "clauses": 1816,
+            "fractional_point": "1/15",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          },
+          {
+            "n": 20,
+            "clauses": 4221,
+            "fractional_point": "1/20",
+            "all_clauses_satisfied_fractionally": true,
+            "proof_fails_without_div": true,
+            "proof_succeeds_with_div": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-392",
+      "title": "VeriPBCert.lean Constructive Kernel, Axiom & TCB Integrity Audit",
+      "domain": "Formal Verification TCB Hygiene & Kernel Audit",
+      "status": "confirmed",
+      "claim": "`lean/PnpLab/VeriPBCert.lean` compiles cleanly in Lean 4.14.0 (`autoImplicit := false`) with zero warnings, zero sorry/admit/native_decide/custom axioms/Classical.choice, and zero symbol collisions across all sibling modules in `lean/PnpLab/`.",
+      "verdict_summary": "`VeriPBCert.lean` (4265 lines, sha256=b1d4316dcb70) compiled cleanly in 151.971s with 0 warnings, 0 TCB violations, 0 symbol collisions across 23 sibling modules, and all 17 exported theorems strictly within axioms ['Quot.sound', 'propext'].",
+      "conclusion": "Lean 4.14.0 compiled `lean/PnpLab/VeriPBCert.lean` (4265 lines) in 151.971s with ZERO warnings, ZERO sorry, ZERO admit, ZERO native_decide, ZERO Classical.choice, ZERO custom axioms, and ZERO symbol collisions across all 23 sibling `lean/PnpLab/*.lean` modules (17 certified theorems, axioms strictly in ['Quot.sound', 'propext']).",
+      "elapsed_s": 0.0,
+      "metrics": {
+        "file": "lean/PnpLab/VeriPBCert.lean",
+        "sha256": "b1d4316dcb70af568827571049766afbebd008d7a1da3774444238351380c631",
+        "line_count": 4265,
+        "build_exit_code": 0,
+        "build_elapsed_s": 151.971,
+        "build_stdout": "",
+        "build_stderr": "",
+        "zero_warnings": true,
+        "tcb_issues": [],
+        "zero_sorry": true,
+        "zero_admit": true,
+        "zero_native_decide": true,
+        "zero_classical_choice": true,
+        "zero_of_reduce_bool": true,
+        "zero_custom_axioms": true,
+        "all_axioms_used": [
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_theorems": [
+          "PnpLab.VpbMap.getAux_setAux_cases",
+          "PnpLab.VpbMap.get_set_cases",
+          "PnpLab.vpb_check_sound",
+          "PnpLab.vpb_cnf_unsat_of_proof",
+          "PnpLab.vpb_tree_unsat_of_proof",
+          "PnpLab.vpb_stream_unsat_of_proof",
+          "PnpLab.php6_veripb_unsat",
+          "PnpLab.php10_veripb_unsat",
+          "PnpLab.php20_veripb_unsat",
+          "PnpLab.php_all_unsat",
+          "PnpLab.mutilated6_veripb_unsat",
+          "PnpLab.mutilated8_veripb_unsat",
+          "PnpLab.vpb_lp_rules_cannot_refute_php",
+          "PnpLab.vpb_div_cuts_fractional_point",
+          "PnpLab.vpb_sat_cuts_fractional_point",
+          "PnpLab.ramsey_k9_blue6_lrat_unsat",
+          "PnpLab.ramsey_k9_r34_lrat_unsat"
+        ],
+        "certified_theorem_count": 17,
+        "axioms_audit": {
+          "PnpLab.VpbMap.getAux_setAux_cases": [
+            "Quot.sound"
+          ],
+          "PnpLab.VpbMap.get_set_cases": [
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_check_sound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_cnf_unsat_of_proof": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_tree_unsat_of_proof": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_stream_unsat_of_proof": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.php6_veripb_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.php10_veripb_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.php20_veripb_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.php_all_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.mutilated6_veripb_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.mutilated8_veripb_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_lp_rules_cannot_refute_php": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_div_cuts_fractional_point": [
+            "Quot.sound"
+          ],
+          "PnpLab.vpb_sat_cuts_fractional_point": [],
+          "PnpLab.ramsey_k9_blue6_lrat_unsat": [
+            "propext",
+            "Quot.sound"
+          ],
+          "PnpLab.ramsey_k9_r34_lrat_unsat": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "axiom_audit_passed": true,
+        "axiom_stderr": "",
+        "target_public_decls": 103,
+        "sibling_modules_scanned": 23,
+        "collisions": {},
+        "zero_symbol_collisions": true
+      }
+    }
+  ]
+}

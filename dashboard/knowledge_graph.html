@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v12 (53 Nodes · 84 Questions · 19 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v13 (68 Nodes · 115 Questions · 21 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v12</span>
+          <span>Inquiry Knowledge Graph v13</span>
           <span>•</span>
-          <span>53 Nodes · 84 Questions · 19 Revisited ↺</span>
+          <span>68 Nodes · 115 Questions · 21 Revisited ↺</span>
           <span>•</span>
-          <span>490+ Tests · 101 Exported (152 Total) Lean 4.14.0 Theorems · 122 Hypotheses</span>
+          <span>729+ Tests · 368 Exported (897 Total) Lean 4.14.0 Theorems · 402 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -32,7 +32,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button onclick="showRevisited()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--warning)] text-black hover:opacity-90">
-          ↺ Show Revisited (19)
+          ↺ Show Revisited (21)
         </button>
         <button onclick="showOpenFrontiers()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--background)] text-[var(--error)] hover:opacity-90">
           Open Frontiers
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (64 nodes)</option>
+          <option value="all">All Areas (68 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">64 nodes · 84 question edges</span>
+          <span id="graph-stats" class="font-mono">68 nodes · 115 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
