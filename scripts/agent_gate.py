@@ -263,27 +263,8 @@ def main() -> int:
     print("  PNP-LAB MULTI-AGENT GATEKEEPER")
     print("=" * 68)
 
-    # 1. Pytest suite
-    ok_test, out_test = run_subprocess_check([python_exe, "-m", "pytest", "-q"], "pytest")
-    print(f"[1/4] Empirical & Parity Tests (pytest): {'PASS' if ok_test else 'FAIL'}")
-    if not ok_test:
-        print(out_test)
-        all_ok = False
-    else:
-        last_line = out_test.splitlines()[-1] if out_test else ""
-        print(f"      {last_line}")
-
-    # 2. Wiki linter
-    ok_wiki, out_wiki = run_subprocess_check(
-        [python_exe, str(REPO_ROOT / "scripts" / "wiki_lint.py")], "wiki_lint"
-    )
-    print(f"[2/4] Deterministic LLM Wiki Lint:       {'PASS' if ok_wiki else 'FAIL'}")
-    for line in out_wiki.splitlines():
-        print(f"      {line}")
-    if not ok_wiki:
-        all_ok = False
-
-    # 3. Lean 4 TCB Hygiene + live `lake build` + `#print axioms` audit
+    # 1. Lean 4 TCB Hygiene + live `lake build` + `#print axioms` audit
+    #    IMPORTANT: Runs BEFORE pytest so `.olean` artifacts exist on fresh checkouts!
     ok_lean, lean_errors = check_lean_hygiene()
     lake_bin = Path.home() / ".elan" / "bin" / "lake"
     lake_cmd = str(lake_bin) if lake_bin.exists() else "lake"
@@ -313,7 +294,7 @@ def main() -> int:
                     "Lean 4 `lake` binary not found (failing closed; pass --allow-no-lake to override)"
                 )
 
-    print(f"[3/4] Lean 4 TCB Hygiene & Build:        {'PASS' if ok_lean else 'FAIL'}")
+    print(f"[1/4] Lean 4 TCB Hygiene & Build:        {'PASS' if ok_lean else 'FAIL'}")
     if not ok_lean:
         for err in lean_errors:
             print(f"      ERROR: {err}")
@@ -329,6 +310,26 @@ def main() -> int:
             f"      Scanned {lean_count} Lean files — Basic.lean frozen SHA OK; "
             f"zero sorry/axiom/native_decide/unsafe; autoImplicit=false; {build_note}."
         )
+
+    # 2. Pytest suite (runs after `lake build` so Lean-bridge tests always have fresh `.olean`s)
+    ok_test, out_test = run_subprocess_check([python_exe, "-m", "pytest", "-q"], "pytest")
+    print(f"[2/4] Empirical & Parity Tests (pytest): {'PASS' if ok_test else 'FAIL'}")
+    if not ok_test:
+        print(out_test)
+        all_ok = False
+    else:
+        last_line = out_test.splitlines()[-1] if out_test else ""
+        print(f"      {last_line}")
+
+    # 3. Wiki linter
+    ok_wiki, out_wiki = run_subprocess_check(
+        [python_exe, str(REPO_ROOT / "scripts" / "wiki_lint.py")], "wiki_lint"
+    )
+    print(f"[3/4] Deterministic LLM Wiki Lint:       {'PASS' if ok_wiki else 'FAIL'}")
+    for line in out_wiki.splitlines():
+        print(f"      {line}")
+    if not ok_wiki:
+        all_ok = False
 
     # 4. Raw layer integrity
     ok_raw, raw_errors = check_raw_integrity()
