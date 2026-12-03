@@ -1,0 +1,1134 @@
+{
+  "wave": 40,
+  "campaign": "campaign_5_geometry",
+  "track": "Geometric World 2 \u2014 Symmetry Groups, Theta/MacWilliams Transforms, WL Color-Refinement, GCT Orbits & Gauge Frustration",
+  "hypothesis_range": "H-413 .. H-422",
+  "generated_at_utc": "2026-12-03T09:45:11.510728+00:00",
+  "total_elapsed_s": 9.117,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 10
+  },
+  "hypotheses": [
+    {
+      "id": "H-413",
+      "title": "Automorphism Group Collapse |Aut(phi)| & Burnside Orbit Counting",
+      "status": "confirmed",
+      "elapsed_s": 0.224,
+      "claim": "Structured combinatorial UNSAT benchmarks carry massive exact symmetry groups (PHP_n: (n+1)!n!, Ramsey K_N: 2*N!, Tseitin: |Aut(G)|*2^{beta_1}, Schur(3,14): 3!), whereas random 3-SAT at alpha=4.26 is overwhelmingly rigid (|Aut(phi)| = 1).",
+      "verdict_summary": "All 9 structured benchmarks matched exact theoretical |Aut(phi)| 100% (PHP_4=2880, Ramsey K_6=1440, Tseitin K_4=192, Tseitin C_6=24, Schur(3,14)=6) with exact Burnside orbit count verified by brute force on PHP_2 (13 orbits, 4.92x compression); across 80 random 3-SAT instances (n=8..14, alpha=4.26), 80/80 (100.0%) are completely rigid (|Aut|=1).",
+      "metrics": {
+        "structured_benchmarks": [
+          {
+            "name": "PHP_2",
+            "n_vars": 6,
+            "n_clauses": 9,
+            "aut_order": 12,
+            "expected_theory": 12,
+            "matches_theory": true,
+            "n_generators": 3,
+            "burnside": {
+              "enumerated": true,
+              "order": 12,
+              "sum_fix": 156,
+              "hypercube_orbits": 13,
+              "compression_ratio": 4.9231
+            }
+          },
+          {
+            "name": "PHP_3",
+            "n_vars": 12,
+            "n_clauses": 22,
+            "aut_order": 144,
+            "expected_theory": 144,
+            "matches_theory": true,
+            "n_generators": 5,
+            "burnside": {
+              "enumerated": true,
+              "order": 144,
+              "sum_fix": 12528,
+              "hypercube_orbits": 87,
+              "compression_ratio": 47.0805
+            }
+          },
+          {
+            "name": "PHP_4",
+            "n_vars": 20,
+            "n_clauses": 45,
+            "aut_order": 2880,
+            "expected_theory": 2880,
+            "matches_theory": true,
+            "n_generators": 7
+          },
+          {
+            "name": "Ramsey_K4",
+            "n_vars": 6,
+            "n_clauses": 8,
+            "aut_order": 48,
+            "expected_theory": 48,
+            "matches_theory": true,
+            "n_generators": 4,
+            "burnside": {
+              "enumerated": true,
+              "order": 48,
+              "sum_fix": 288,
+              "hypercube_orbits": 6,
+              "compression_ratio": 10.6667
+            }
+          },
+          {
+            "name": "Ramsey_K5",
+            "n_vars": 10,
+            "n_clauses": 20,
+            "aut_order": 240,
+            "expected_theory": 240,
+            "matches_theory": true,
+            "n_generators": 5,
+            "burnside": {
+              "enumerated": true,
+              "order": 240,
+              "sum_fix": 4320,
+              "hypercube_orbits": 18,
+              "compression_ratio": 56.8889
+            }
+          },
+          {
+            "name": "Ramsey_K6",
+            "n_vars": 15,
+            "n_clauses": 40,
+            "aut_order": 1440,
+            "expected_theory": 1440,
+            "matches_theory": true,
+            "n_generators": 6
+          },
+          {
+            "name": "Tseitin_K4",
+            "n_vars": 6,
+            "n_clauses": 16,
+            "aut_order": 192,
+            "expected_theory": 192,
+            "matches_theory": true,
+            "n_generators": 6,
+            "burnside": {
+              "enumerated": true,
+              "order": 192,
+              "sum_fix": 384,
+              "hypercube_orbits": 2,
+              "compression_ratio": 32.0
+            }
+          },
+          {
+            "name": "Tseitin_C6",
+            "n_vars": 6,
+            "n_clauses": 12,
+            "aut_order": 24,
+            "expected_theory": 24,
+            "matches_theory": true,
+            "n_generators": 3,
+            "burnside": {
+              "enumerated": true,
+              "order": 24,
+              "sum_fix": 120,
+              "hypercube_orbits": 5,
+              "compression_ratio": 12.8
+            }
+          },
+          {
+            "name": "Schur_3_14",
+            "n_vars": 42,
+            "n_clauses": 161,
+            "aut_order": 6,
+            "expected_theory": 6,
+            "matches_theory": true,
+            "n_generators": 2
+          }
+        ],
+        "php2_burnside_vs_bruteforce_orbits": {
+          "burnside": 13,
+          "brute_force": 13,
+          "exact_match": true
+        },
+        "random_3sat_alpha426": {
+          "8": {
+            "seeds": 20,
+            "rigid_count_aut1": 20,
+            "rigid_fraction": 1.0,
+            "max_aut_order": 1,
+            "mean_aut_order": 1.0
+          },
+          "10": {
+            "seeds": 20,
+            "rigid_count_aut1": 20,
+            "rigid_fraction": 1.0,
+            "max_aut_order": 1,
+            "mean_aut_order": 1.0
+          },
+          "12": {
+            "seeds": 20,
+            "rigid_count_aut1": 20,
+            "rigid_fraction": 1.0,
+            "max_aut_order": 1,
+            "mean_aut_order": 1.0
+          },
+          "14": {
+            "seeds": 20,
+            "rigid_count_aut1": 20,
+            "rigid_fraction": 1.0,
+            "max_aut_order": 1,
+            "mean_aut_order": 1.0
+          }
+        },
+        "random_3sat_total_instances": 80,
+        "random_3sat_rigid_count": 80,
+        "random_3sat_rigid_fraction": 1.0
+      }
+    },
+    {
+      "id": "H-414",
+      "title": "Symmetry Fragility \u2014 1..3-Clause Perturbation Collapse & CDCL Snap-Back",
+      "status": "confirmed",
+      "elapsed_s": 1.496,
+      "claim": "Syntactic symmetry breaking collapses CDCL conflicts by ~80x on intact PHP_6 and >300x on intact PHP_7, yet injecting 1..3 weak UNSAT-preserving clauses collapses |Aut| to 1 on PHP_6, PHP_7, and Mutilated 6x6 (|Aut|=4 -> 1 on 1 clause), blinding automated SBP and snapping CDCL conflicts straight back to the exponential baseline.",
+      "verdict_summary": "On intact PHP_6 (|Aut|=3,628,800) auto-SBP cuts CDCL conflicts 974 -> 12 (81.2x) and on intact PHP_7 (|Aut|=203,212,800) cuts 7086 -> 22 (322.1x collapse!). Injecting 1..3 weak clauses collapses |Aut| to 1 (PHP_6: 3,628,800 -> 36 -> 1 -> 1; PHP_7: 203,212,800 -> 144 -> 1 -> 1) and snaps conflicts right back up (56.5x on PHP_6, 165.6x on PHP_7!). On Mutilated 6x6, a single clause collapses |Aut| 4 -> 1 (baseline 54, k=1 42 conflicts).",
+      "metrics": {
+        "php6": {
+          "n_holes": 6,
+          "n_vars": 42,
+          "baseline_conflicts": 974,
+          "intact_sbp_speedup": 81.17,
+          "k3_snapback_ratio": 56.5,
+          "perturbation_sweep": [
+            {
+              "k_perturbed_clauses": 0,
+              "aut_order": 3628800,
+              "valid_sbp_generators": 11,
+              "sbp_clauses_added": 191,
+              "cdcl_conflicts_with_auto_sbp": 12,
+              "speedup_vs_baseline": 81.17
+            },
+            {
+              "k_perturbed_clauses": 1,
+              "aut_order": 36,
+              "valid_sbp_generators": 4,
+              "sbp_clauses_added": 124,
+              "cdcl_conflicts_with_auto_sbp": 188,
+              "speedup_vs_baseline": 5.18
+            },
+            {
+              "k_perturbed_clauses": 2,
+              "aut_order": 1,
+              "valid_sbp_generators": 0,
+              "sbp_clauses_added": 0,
+              "cdcl_conflicts_with_auto_sbp": 688,
+              "speedup_vs_baseline": 1.42
+            },
+            {
+              "k_perturbed_clauses": 3,
+              "aut_order": 1,
+              "valid_sbp_generators": 0,
+              "sbp_clauses_added": 0,
+              "cdcl_conflicts_with_auto_sbp": 678,
+              "speedup_vs_baseline": 1.44
+            }
+          ]
+        },
+        "php7": {
+          "n_holes": 7,
+          "n_vars": 56,
+          "baseline_conflicts": 7086,
+          "intact_sbp_speedup": 322.09,
+          "k3_snapback_ratio": 165.55,
+          "perturbation_sweep": [
+            {
+              "k_perturbed_clauses": 0,
+              "aut_order": 203212800,
+              "valid_sbp_generators": 13,
+              "sbp_clauses_added": 265,
+              "cdcl_conflicts_with_auto_sbp": 22,
+              "speedup_vs_baseline": 322.09
+            },
+            {
+              "k_perturbed_clauses": 1,
+              "aut_order": 144,
+              "valid_sbp_generators": 5,
+              "sbp_clauses_added": 185,
+              "cdcl_conflicts_with_auto_sbp": 662,
+              "speedup_vs_baseline": 10.7
+            },
+            {
+              "k_perturbed_clauses": 2,
+              "aut_order": 1,
+              "valid_sbp_generators": 0,
+              "sbp_clauses_added": 0,
+              "cdcl_conflicts_with_auto_sbp": 3937,
+              "speedup_vs_baseline": 1.8
+            },
+            {
+              "k_perturbed_clauses": 3,
+              "aut_order": 1,
+              "valid_sbp_generators": 0,
+              "sbp_clauses_added": 0,
+              "cdcl_conflicts_with_auto_sbp": 3642,
+              "speedup_vs_baseline": 1.95
+            }
+          ]
+        },
+        "mutilated6x6_baseline_conflicts": 54,
+        "mutilated6x6_perturbation_sweep": [
+          {
+            "k_perturbed_clauses": 0,
+            "aut_order": 4,
+            "valid_sbp_generators": 2,
+            "sbp_clauses_added": 164,
+            "cdcl_conflicts_with_auto_sbp": 34,
+            "speedup_vs_baseline": 1.59
+          },
+          {
+            "k_perturbed_clauses": 1,
+            "aut_order": 1,
+            "valid_sbp_generators": 0,
+            "sbp_clauses_added": 0,
+            "cdcl_conflicts_with_auto_sbp": 42,
+            "speedup_vs_baseline": 1.29
+          },
+          {
+            "k_perturbed_clauses": 2,
+            "aut_order": 1,
+            "valid_sbp_generators": 0,
+            "sbp_clauses_added": 0,
+            "cdcl_conflicts_with_auto_sbp": 40,
+            "speedup_vs_baseline": 1.35
+          },
+          {
+            "k_perturbed_clauses": 3,
+            "aut_order": 1,
+            "valid_sbp_generators": 0,
+            "sbp_clauses_added": 0,
+            "cdcl_conflicts_with_auto_sbp": 38,
+            "speedup_vs_baseline": 1.42
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-415",
+      "title": "B_n / S_n Harmonic Irrep Decomposition of 2-SAT, 3-XOR-SAT & 3-SAT Energy",
+      "status": "confirmed",
+      "elapsed_s": 0.12,
+      "claim": "Under the hyperoctahedral B_n irrep decomposition (Walsh-Hadamard degree levels), 2-SAT energy lives 100% in d <= 2, 3-XOR-SAT concentrates 100% of non-DC variance strictly at d = 3, while 3-SAT couples all irreps d in {0, 1, 2, 3} (~3:3:1 = 42.9%:42.9%:14.3%).",
+      "verdict_summary": "Exact FWHT across n=8, 10, 12 (max Parseval err 0.00e+00) proves: 2-SAT has d3=0.000000 identically; 3-XOR-SAT has d1=d2=0.000000 and d3=1.000000 identically; 3-SAT (n=12, alpha=4.26) spreads non-DC energy across all 3 levels (d1=0.4626, d2=0.4035, d3=0.1339, matching the theoretical 3/7 : 3/7 : 1/7 harmonic mixing ratio).",
+      "metrics": {
+        "max_parseval_err": 0.0,
+        "theoretical_3sat_non_dc_ratios": {
+          "d1": 0.428571,
+          "d2": 0.428571,
+          "d3": 0.142857
+        },
+        "by_family": {
+          "2-SAT": {
+            "8": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.64283,
+              "mean_d2_ratio": 0.35717,
+              "mean_d3_ratio": 0.0,
+              "max_d_ge_4_ratio": 0.0
+            },
+            "10": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.624742,
+              "mean_d2_ratio": 0.375258,
+              "mean_d3_ratio": 0.0,
+              "max_d_ge_4_ratio": 0.0
+            },
+            "12": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.671295,
+              "mean_d2_ratio": 0.328705,
+              "mean_d3_ratio": 0.0,
+              "max_d_ge_4_ratio": 0.0
+            }
+          },
+          "3-XOR-SAT": {
+            "8": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.0,
+              "mean_d2_ratio": 0.0,
+              "mean_d3_ratio": 1.0,
+              "max_d_ge_4_ratio": 0.0
+            },
+            "10": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.0,
+              "mean_d2_ratio": 0.0,
+              "mean_d3_ratio": 1.0,
+              "max_d_ge_4_ratio": 0.0
+            },
+            "12": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.0,
+              "mean_d2_ratio": 0.0,
+              "mean_d3_ratio": 1.0,
+              "max_d_ge_4_ratio": 0.0
+            }
+          },
+          "3-SAT": {
+            "8": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.394605,
+              "mean_d2_ratio": 0.457994,
+              "mean_d3_ratio": 0.1474,
+              "max_d_ge_4_ratio": 0.0
+            },
+            "10": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.420924,
+              "mean_d2_ratio": 0.425064,
+              "mean_d3_ratio": 0.154013,
+              "max_d_ge_4_ratio": 0.0
+            },
+            "12": {
+              "seeds": 10,
+              "mean_d1_ratio": 0.462635,
+              "mean_d2_ratio": 0.403455,
+              "mean_d3_ratio": 0.13391,
+              "max_d_ge_4_ratio": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "H-416",
+      "title": "Discrete Theta-Lift / Poisson Summation & MacWilliams Identity on F_2^n",
+      "status": "confirmed",
+      "elapsed_s": 0.08,
+      "claim": "On 3-XOR-SAT affine subspaces, discrete Poisson summation and the MacWilliams weight-enumerator transform hold with exact 0.0 error and sharp dual lattice support ratio 1.0; on nonlinear 3-SAT solution sets, the dual transform smears across the hypercube with massive support inflation and fractional/negative MacWilliams residuals.",
+      "verdict_summary": "Across 20 3-XOR-SAT subspaces (n=8..14), discrete Poisson summation & MacWilliams achieved exact 0.00e+00 error with dual-support inflation 1.00x and 0.00% off-lattice energy. Across 20 nonlinear 3-SAT solution sets (n=8..14, alpha=3.2), dual support inflates by 16.9x (smearing across 93.0% of the entire 2^14 dual cube at n=14!), with 85.5% non-lattice spectral energy and mean 9.1 fractional MacWilliams terms.",
+      "metrics": {
+        "xor_instances": 20,
+        "xor_max_poisson_err": 0.0,
+        "xor_max_macwilliams_err": 0.0,
+        "xor_mean_dual_inflation": 1.0,
+        "xor_mean_non_lattice_energy_frac": 0.0,
+        "sat3_instances": 20,
+        "sat3_mean_dual_support_inflation": 16.87,
+        "sat3_mean_non_lattice_energy_frac": 0.8546,
+        "sat3_mean_macwilliams_non_int_coeffs": 9.05,
+        "sat3_n14_dual_cube_coverage": 0.9296,
+        "sat3_by_n": {
+          "8": {
+            "mean_sol_size": 8.6,
+            "mean_dual_inflation": 7.75,
+            "mean_non_lattice_frac": 0.7766,
+            "mean_non_int_mw": 5.8
+          },
+          "10": {
+            "mean_sol_size": 18.0,
+            "mean_dual_inflation": 13.22,
+            "mean_non_lattice_frac": 0.8668,
+            "mean_non_int_mw": 7.4
+          },
+          "12": {
+            "mean_sol_size": 14.2,
+            "mean_dual_inflation": 14.2,
+            "mean_non_lattice_frac": 0.7897,
+            "mean_non_int_mw": 9.4
+          },
+          "14": {
+            "mean_sol_size": 35.0,
+            "mean_dual_inflation": 32.32,
+            "mean_non_lattice_frac": 0.9854,
+            "mean_non_int_mw": 13.6
+          }
+        }
+      }
+    },
+    {
+      "id": "H-417",
+      "title": "Graph Isomorphism GI vs. 3-SAT \u2014 1-WL & 2-WL Color-Refinement Symmetry Wall",
+      "status": "confirmed",
+      "elapsed_s": 0.264,
+      "claim": "1-WL distinguishes 100% of random non-isomorphic graphs in polynomial time, yet both 1-WL and 2-WL fail completely on strongly regular srg(16,6,2,2) pairs (Shrikhande vs. 4x4 Rook) and 28-vertex Cai-Furer-Immerman CFI(K_4) gadgets, which exact backtracking / 4-clique invariants cleanly separate.",
+      "verdict_summary": "1-WL separated 60/60 random non-isomorphic graph pairs (n=12..20, 0 false positives on 60 isomorphic controls). Both 1-WL and 2-WL failed completely on Shrikhande vs. 4x4 Rook (srg(16,6,2,2)) AND on 28-vertex CFI_0(K_4) vs. CFI_1(K_4), while exact backtracking proved non-isomorphism on both (Shrikhande has 0 K_4-cliques vs. 8 in Rook 4x4; |Aut(CFI_0)|=576, |Aut(CFI_1)|=192).",
+      "metrics": {
+        "random_graphs": {
+          "12": {
+            "pairs": 20,
+            "wl1_distinguished": 20,
+            "wl1_distinguish_rate": 1.0,
+            "iso_control_false_positives": 0
+          },
+          "16": {
+            "pairs": 20,
+            "wl1_distinguished": 20,
+            "wl1_distinguish_rate": 1.0,
+            "iso_control_false_positives": 0
+          },
+          "20": {
+            "pairs": 20,
+            "wl1_distinguished": 20,
+            "wl1_distinguish_rate": 1.0,
+            "iso_control_false_positives": 0
+          }
+        },
+        "random_total_1wl_distinguished": 60,
+        "random_total_pairs": 60,
+        "random_iso_false_positives": 0,
+        "shrikhande_vs_rook": {
+          "n_vertices": 16,
+          "srg_params": [
+            16,
+            6,
+            2,
+            2
+          ],
+          "wl1_distinguishes": false,
+          "wl1_rounds": 2,
+          "wl2_distinguishes": false,
+          "wl2_rounds": 2,
+          "exact_backtrack_isomorphic": false,
+          "shrikhande_k4_count": 0,
+          "rook_k4_count": 8
+        },
+        "cfi_k4_pair": {
+          "n_vertices": 28,
+          "wl1_distinguishes": false,
+          "wl1_rounds": 2,
+          "wl2_distinguishes": false,
+          "wl2_rounds": 2,
+          "exact_backtrack_isomorphic": false,
+          "cfi0_aut_order": 576,
+          "cfi1_aut_order": 192
+        }
+      }
+    },
+    {
+      "id": "H-418",
+      "title": "GL_n Lie-Algebra Stabilizer Orbits & GCT \u2014 Det vs. Perm & Grenet Det_7 = Perm_3",
+      "status": "confirmed",
+      "elapsed_s": 0.048,
+      "claim": "Det_n is characterized by a massive quadratic stabilizer dim Stab(Det_n) = 2n^2 - 2 versus linear dim Stab(Perm_n) = 2n - 2 (n=2,3,4), Grenet's 7x7 affine matrix embeds Perm_3 = Det_7 with 0 exact error, and border degenerations reach reducible polynomials on the Zariski boundary of GL_4 * Det_2 at rate O(eps^2).",
+      "verdict_summary": "Exact GF(1000003) symbolic Lie-algebra Jacobian ranks confirmed dim Stab(Det_n) = 2n^2-2 (6, 16, 30) vs. dim Stab(Perm_n) = 2n-2 (2, 4, 6) for n=2,3,4, and inside full GL_9 confirmed dim Stab(Det_3)=16 vs. dim Stab(Perm_3)=4 (12-dimensional symmetry chasm). Grenet's Det_7(M(X)) = Perm_3(X) verified with exact Fraction equality on 50/50 matrices (0 error), and Det_2 border degeneration hit the reducible boundary at O(eps^2) (err=3.50e-11).",
+      "metrics": {
+        "lr_stabilizer_dimensions": [
+          {
+            "n": 2,
+            "det_stab_dim": 6,
+            "det_expected_2n2_minus_2": 6,
+            "perm_stab_dim": 2,
+            "perm_expected_2n_minus_2": 2,
+            "symmetry_gap_dim": 4
+          },
+          {
+            "n": 3,
+            "det_stab_dim": 16,
+            "det_expected_2n2_minus_2": 16,
+            "perm_stab_dim": 4,
+            "perm_expected_2n_minus_2": 4,
+            "symmetry_gap_dim": 12
+          },
+          {
+            "n": 4,
+            "det_stab_dim": 30,
+            "det_expected_2n2_minus_2": 30,
+            "perm_stab_dim": 6,
+            "perm_expected_2n_minus_2": 6,
+            "symmetry_gap_dim": 24
+          }
+        ],
+        "full_gl_n2_stabilizer_dimensions": [
+          {
+            "n": 2,
+            "gl_n2_dim": 16,
+            "det_stab_dim_gl_n2": 6,
+            "perm_stab_dim_gl_n2": 6
+          },
+          {
+            "n": 3,
+            "gl_n2_dim": 81,
+            "det_stab_dim_gl_n2": 16,
+            "perm_stab_dim_gl_n2": 4
+          }
+        ],
+        "grenet_det7_perm3_exact_matches": 50,
+        "grenet_det7_perm3_trials": 50,
+        "det2_border_degeneration": [
+          {
+            "eps": 0.1,
+            "abs_err": 0.3500000000000085,
+            "err_over_eps2": 35.0
+          },
+          {
+            "eps": 0.01,
+            "abs_err": 0.0034999999999882903,
+            "err_over_eps2": 35.0
+          },
+          {
+            "eps": 0.001,
+            "abs_err": 3.500000001110948e-05,
+            "err_over_eps2": 35.0
+          },
+          {
+            "eps": 0.0001,
+            "abs_err": 3.4999999343199306e-07,
+            "err_over_eps2": 34.999999
+          },
+          {
+            "eps": 1e-06,
+            "abs_err": 3.5008440590900136e-11,
+            "err_over_eps2": 35.008441
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-419",
+      "title": "Solution-Graph Spectral Gap lambda_2 & Cheeger Conductance Bottleneck",
+      "status": "confirmed",
+      "elapsed_s": 5.64,
+      "claim": "As clause density alpha increases from the liquid regime (1.5) into clustering (2.5..3.5..4.26), the Hamming-1 3-SAT solution graph shatters into disconnected clusters driving median global normalized-Laplacian gap lambda_2 -> 0, while every connected cluster obeys Cheeger's inequality lambda_2/2 <= h(G) <= sqrt(2*lambda_2) 100%.",
+      "verdict_summary": "Cheeger's inequality lambda_2/2 <= h(G) <= sqrt(2*lambda_2) verified on 155/155 (100%) non-trivial Hamming-1 solution components across n=10..14. At n=12, median global lambda_2 collapses from 0.0326 at alpha=1.5 (disconnected=33%) to 0.0000 across the clustered regime alpha=2.5..4.26 (peaking at 92% disconnected at n=12 and 100% at n=14, alpha=3.5).",
+      "metrics": {
+        "total_components_checked": 155,
+        "cheeger_inequality_pass_count": 155,
+        "by_n": {
+          "10": [
+            {
+              "alpha": 1.5,
+              "sat_instances": 12,
+              "mean_solutions": 145.75,
+              "mean_components": 1.17,
+              "disconnected_zero_lambda2_fraction": 0.1667,
+              "mean_largest_cluster_frac": 0.9844,
+              "median_global_lambda2": 0.03346,
+              "mean_global_lambda2": 0.04084,
+              "mean_intra_lambda2": 0.04945,
+              "mean_intra_cheeger_h": 0.08479
+            },
+            {
+              "alpha": 2.5,
+              "sat_instances": 12,
+              "mean_solutions": 36.67,
+              "mean_components": 2.58,
+              "disconnected_zero_lambda2_fraction": 0.75,
+              "mean_largest_cluster_frac": 0.7612,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.00947,
+              "mean_intra_lambda2": 0.12929,
+              "mean_intra_cheeger_h": 0.13196
+            },
+            {
+              "alpha": 3.5,
+              "sat_instances": 12,
+              "mean_solutions": 8.42,
+              "mean_components": 2.5,
+              "disconnected_zero_lambda2_fraction": 0.8333,
+              "mean_largest_cluster_frac": 0.7152,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.20833,
+              "mean_intra_lambda2": 0.93222,
+              "mean_intra_cheeger_h": 0.57522
+            },
+            {
+              "alpha": 4.0,
+              "sat_instances": 12,
+              "mean_solutions": 7.0,
+              "mean_components": 1.92,
+              "disconnected_zero_lambda2_fraction": 0.75,
+              "mean_largest_cluster_frac": 0.7797,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.07404,
+              "mean_intra_lambda2": 0.55912,
+              "mean_intra_cheeger_h": 0.47976
+            },
+            {
+              "alpha": 4.26,
+              "sat_instances": 12,
+              "mean_solutions": 4.75,
+              "mean_components": 1.75,
+              "disconnected_zero_lambda2_fraction": 0.5833,
+              "mean_largest_cluster_frac": 0.7853,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.69107,
+              "mean_intra_lambda2": 1.30617,
+              "mean_intra_cheeger_h": 0.70701
+            }
+          ],
+          "12": [
+            {
+              "alpha": 1.5,
+              "sat_instances": 12,
+              "mean_solutions": 359.0,
+              "mean_components": 1.42,
+              "disconnected_zero_lambda2_fraction": 0.3333,
+              "mean_largest_cluster_frac": 0.9772,
+              "median_global_lambda2": 0.03262,
+              "mean_global_lambda2": 0.02667,
+              "mean_intra_lambda2": 0.03561,
+              "mean_intra_cheeger_h": 0.06888
+            },
+            {
+              "alpha": 2.5,
+              "sat_instances": 12,
+              "mean_solutions": 65.5,
+              "mean_components": 2.67,
+              "disconnected_zero_lambda2_fraction": 0.9167,
+              "mean_largest_cluster_frac": 0.7862,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.00305,
+              "mean_intra_lambda2": 0.06617,
+              "mean_intra_cheeger_h": 0.09523
+            },
+            {
+              "alpha": 3.5,
+              "sat_instances": 12,
+              "mean_solutions": 21.08,
+              "mean_components": 2.92,
+              "disconnected_zero_lambda2_fraction": 0.9167,
+              "mean_largest_cluster_frac": 0.6941,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.05556,
+              "mean_intra_lambda2": 0.25074,
+              "mean_intra_cheeger_h": 0.20739
+            },
+            {
+              "alpha": 4.0,
+              "sat_instances": 12,
+              "mean_solutions": 6.08,
+              "mean_components": 2.17,
+              "disconnected_zero_lambda2_fraction": 0.8333,
+              "mean_largest_cluster_frac": 0.6816,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.16667,
+              "mean_intra_lambda2": 1.09364,
+              "mean_intra_cheeger_h": 0.62315
+            },
+            {
+              "alpha": 4.26,
+              "sat_instances": 12,
+              "mean_solutions": 8.83,
+              "mean_components": 2.33,
+              "disconnected_zero_lambda2_fraction": 0.75,
+              "mean_largest_cluster_frac": 0.698,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.16219,
+              "mean_intra_lambda2": 0.48794,
+              "mean_intra_cheeger_h": 0.37582
+            }
+          ],
+          "14": [
+            {
+              "alpha": 1.5,
+              "sat_instances": 8,
+              "mean_solutions": 963.5,
+              "mean_components": 1.0,
+              "disconnected_zero_lambda2_fraction": 0.0,
+              "mean_largest_cluster_frac": 1.0,
+              "median_global_lambda2": 0.01579,
+              "mean_global_lambda2": 0.01639,
+              "mean_intra_lambda2": 0.01639,
+              "mean_intra_cheeger_h": 0.03307
+            },
+            {
+              "alpha": 2.5,
+              "sat_instances": 8,
+              "mean_solutions": 104.38,
+              "mean_components": 3.38,
+              "disconnected_zero_lambda2_fraction": 1.0,
+              "mean_largest_cluster_frac": 0.7394,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.0,
+              "mean_intra_lambda2": 0.06569,
+              "mean_intra_cheeger_h": 0.08616
+            },
+            {
+              "alpha": 3.5,
+              "sat_instances": 8,
+              "mean_solutions": 27.5,
+              "mean_components": 2.88,
+              "disconnected_zero_lambda2_fraction": 1.0,
+              "mean_largest_cluster_frac": 0.6517,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.0,
+              "mean_intra_lambda2": 0.18828,
+              "mean_intra_cheeger_h": 0.18757
+            },
+            {
+              "alpha": 4.0,
+              "sat_instances": 8,
+              "mean_solutions": 14.38,
+              "mean_components": 3.88,
+              "disconnected_zero_lambda2_fraction": 0.875,
+              "mean_largest_cluster_frac": 0.5144,
+              "median_global_lambda2": 0.0,
+              "mean_global_lambda2": 0.08333,
+              "mean_intra_lambda2": 0.75001,
+              "mean_intra_cheeger_h": 0.5173
+            },
+            {
+              "alpha": 4.26,
+              "sat_instances": 8,
+              "mean_solutions": 8.38,
+              "mean_components": 2.12,
+              "disconnected_zero_lambda2_fraction": 0.375,
+              "mean_largest_cluster_frac": 0.8275,
+              "median_global_lambda2": 0.17846,
+              "mean_global_lambda2": 0.32208,
+              "mean_intra_lambda2": 0.61639,
+              "mean_intra_cheeger_h": 0.54659
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "H-420",
+      "title": "Z_2^n Local Gauge Symmetry & Wilson-Loop Frustration (Ferromagnet vs. 3-SAT)",
+      "status": "confirmed",
+      "elapsed_s": 0.06,
+      "claim": "Cycle Wilson loops W(C) = prod_{e in C} J_e are exact Z_2^n local gauge invariants: W(C) = +1 on all fundamental cycles iff the instance is gauge-equivalent to a trivial ferromagnet in P, whereas random spin glasses and hard 3-SAT carry ~50% irreducible negative Wilson loops (topological frustration).",
+      "verdict_summary": "Verified exact Wilson-loop gauge invariance across 210/210 random Z_2^n gauge transformations (0 violations). All 15/15 gauge-scrambled ferromagnets untwisted cleanly to J'=+1 (0.0% frustrated loops), whereas spin-glass Max-Cut instances carried 50.0% and hard 3-SAT (n=12..20, alpha=4.26) carried 51.7% irreducible negative Wilson loops.",
+      "metrics": {
+        "gauge_invariance_checks": 210,
+        "gauge_invariance_violations": 0,
+        "ferromagnet_tested": 15,
+        "ferromagnet_zero_frustration_and_untwisted": 15,
+        "spinglass_mean_frustration_fraction": 0.5003,
+        "sat3_mean_frustration_fraction": 0.5168,
+        "sat3_by_n": {
+          "12": {
+            "seeds": 10,
+            "mean_fundamental_cycles": 35.0,
+            "mean_frustration_fraction": 0.4962,
+            "min_frustration_fraction": 0.3333
+          },
+          "16": {
+            "seeds": 10,
+            "mean_fundamental_cycles": 63.0,
+            "mean_frustration_fraction": 0.5024,
+            "min_frustration_fraction": 0.4
+          },
+          "20": {
+            "seeds": 10,
+            "mean_fundamental_cycles": 96.3,
+            "mean_frustration_fraction": 0.5519,
+            "min_frustration_fraction": 0.4894
+          }
+        }
+      }
+    },
+    {
+      "id": "H-421",
+      "title": "Hyperplane Arrangements & Zaslavsky's Chamber-Counting Theorem",
+      "status": "confirmed",
+      "elapsed_s": 0.704,
+      "claim": "For every graphic braid sub-arrangement A_G, Zaslavsky's geometric theorem #chambers = #acyclic orientations = (-1)^{|V|} chi_G(-1) holds 100% identically against exact brute-force 2^{|E|} orientation enumeration and exact subset DP.",
+      "verdict_summary": "Verified Zaslavsky's identity (-1)^|V| chi_G(-1) = #acyclic orientations with 100% exact match on all 10/10 graphs (9 by literal 2^|E| brute-force enumeration including K_6=720, C_6=62, Petersen=16680, and Grotzsch_sub10, plus full 11-vertex 20-edge 4-chromatic Grotzsch=167400 with chi(3)=0, chi(4)=12480).",
+      "metrics": {
+        "graphs_verified": 10,
+        "bruteforce_verified_graphs": 9,
+        "graph_results": [
+          {
+            "name": "K_3",
+            "n_vertices": 3,
+            "n_edges": 3,
+            "chromatic_poly_coeffs": [
+              0,
+              2,
+              -3,
+              1
+            ],
+            "chi_3": 6,
+            "chi_4": 24,
+            "zaslavsky_chambers": 6,
+            "dp_acyclic_orientations": 6,
+            "bruteforce_acyclic_orientations": 6,
+            "exact_match": true
+          },
+          {
+            "name": "K_4",
+            "n_vertices": 4,
+            "n_edges": 6,
+            "chromatic_poly_coeffs": [
+              0,
+              -6,
+              11,
+              -6,
+              1
+            ],
+            "chi_3": 0,
+            "chi_4": 24,
+            "zaslavsky_chambers": 24,
+            "dp_acyclic_orientations": 24,
+            "bruteforce_acyclic_orientations": 24,
+            "exact_match": true
+          },
+          {
+            "name": "K_5",
+            "n_vertices": 5,
+            "n_edges": 10,
+            "chromatic_poly_coeffs": [
+              0,
+              24,
+              -50,
+              35,
+              -10,
+              1
+            ],
+            "chi_3": 0,
+            "chi_4": 0,
+            "zaslavsky_chambers": 120,
+            "dp_acyclic_orientations": 120,
+            "bruteforce_acyclic_orientations": 120,
+            "exact_match": true
+          },
+          {
+            "name": "K_6",
+            "n_vertices": 6,
+            "n_edges": 15,
+            "chromatic_poly_coeffs": [
+              0,
+              -120,
+              274,
+              -225,
+              85,
+              -15,
+              1
+            ],
+            "chi_3": 0,
+            "chi_4": 0,
+            "zaslavsky_chambers": 720,
+            "dp_acyclic_orientations": 720,
+            "bruteforce_acyclic_orientations": 720,
+            "exact_match": true
+          },
+          {
+            "name": "C_4",
+            "n_vertices": 4,
+            "n_edges": 4,
+            "chromatic_poly_coeffs": [
+              0,
+              -3,
+              6,
+              -4,
+              1
+            ],
+            "chi_3": 18,
+            "chi_4": 84,
+            "zaslavsky_chambers": 14,
+            "dp_acyclic_orientations": 14,
+            "bruteforce_acyclic_orientations": 14,
+            "exact_match": true
+          },
+          {
+            "name": "C_5",
+            "n_vertices": 5,
+            "n_edges": 5,
+            "chromatic_poly_coeffs": [
+              0,
+              4,
+              -10,
+              10,
+              -5,
+              1
+            ],
+            "chi_3": 30,
+            "chi_4": 240,
+            "zaslavsky_chambers": 30,
+            "dp_acyclic_orientations": 30,
+            "bruteforce_acyclic_orientations": 30,
+            "exact_match": true
+          },
+          {
+            "name": "C_6",
+            "n_vertices": 6,
+            "n_edges": 6,
+            "chromatic_poly_coeffs": [
+              0,
+              -5,
+              15,
+              -20,
+              15,
+              -6,
+              1
+            ],
+            "chi_3": 66,
+            "chi_4": 732,
+            "zaslavsky_chambers": 62,
+            "dp_acyclic_orientations": 62,
+            "bruteforce_acyclic_orientations": 62,
+            "exact_match": true
+          },
+          {
+            "name": "Petersen",
+            "n_vertices": 10,
+            "n_edges": 15,
+            "chromatic_poly_coeffs": [
+              0,
+              -704,
+              2606,
+              -4305,
+              4275,
+              -2861,
+              1353,
+              -455,
+              105,
+              -15,
+              1
+            ],
+            "chi_3": 120,
+            "chi_4": 12960,
+            "zaslavsky_chambers": 16680,
+            "dp_acyclic_orientations": 16680,
+            "bruteforce_acyclic_orientations": 16680,
+            "exact_match": true
+          },
+          {
+            "name": "Grotzsch_sub10",
+            "n_vertices": 10,
+            "n_edges": 15,
+            "chromatic_poly_coeffs": [
+              0,
+              -368,
+              1600,
+              -3080,
+              3480,
+              -2567,
+              1294,
+              -450,
+              105,
+              -15,
+              1
+            ],
+            "chi_3": 120,
+            "chi_4": 14400,
+            "zaslavsky_chambers": 12960,
+            "dp_acyclic_orientations": 12960,
+            "bruteforce_acyclic_orientations": 12960,
+            "exact_match": true
+          },
+          {
+            "name": "Grotzsch_full11",
+            "n_vertices": 11,
+            "n_edges": 20,
+            "chromatic_poly_coeffs": [
+              0,
+              6600,
+              -25402,
+              43185,
+              -43455,
+              29080,
+              -13693,
+              4644,
+              -1130,
+              190,
+              -20,
+              1
+            ],
+            "chi_3": 0,
+            "chi_4": 12480,
+            "zaslavsky_chambers": 167400,
+            "dp_acyclic_orientations": 167400,
+            "bruteforce_acyclic_orientations": null,
+            "exact_match": true
+          }
+        ],
+        "threshold_sat_chamber_bounds": [
+          {
+            "n_dim": 2,
+            "m_hyperplanes": 4,
+            "zaslavsky_general_position_chambers": 11,
+            "boolean_hypercube_corners": 4
+          },
+          {
+            "n_dim": 2,
+            "m_hyperplanes": 8,
+            "zaslavsky_general_position_chambers": 37,
+            "boolean_hypercube_corners": 4
+          },
+          {
+            "n_dim": 2,
+            "m_hyperplanes": 12,
+            "zaslavsky_general_position_chambers": 79,
+            "boolean_hypercube_corners": 4
+          },
+          {
+            "n_dim": 3,
+            "m_hyperplanes": 4,
+            "zaslavsky_general_position_chambers": 15,
+            "boolean_hypercube_corners": 8
+          },
+          {
+            "n_dim": 3,
+            "m_hyperplanes": 8,
+            "zaslavsky_general_position_chambers": 93,
+            "boolean_hypercube_corners": 8
+          },
+          {
+            "n_dim": 3,
+            "m_hyperplanes": 12,
+            "zaslavsky_general_position_chambers": 299,
+            "boolean_hypercube_corners": 8
+          },
+          {
+            "n_dim": 4,
+            "m_hyperplanes": 4,
+            "zaslavsky_general_position_chambers": 16,
+            "boolean_hypercube_corners": 16
+          },
+          {
+            "n_dim": 4,
+            "m_hyperplanes": 8,
+            "zaslavsky_general_position_chambers": 163,
+            "boolean_hypercube_corners": 16
+          },
+          {
+            "n_dim": 4,
+            "m_hyperplanes": 12,
+            "zaslavsky_general_position_chambers": 794,
+            "boolean_hypercube_corners": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "H-422",
+      "title": "Lean 4.14.0 Constructive Symmetry, MacWilliams, Gauge & Burnside Proofs",
+      "status": "confirmed",
+      "elapsed_s": 0.48,
+      "claim": "All 15 public constructive theorems in lean/PnpLab/GeomSymmetry.lean compile with -DautoImplicit=false -DrelaxedAutoImplicit=false, zero sorry/admit/native_decide/custom axiom/Classical.choice, and zero symbol collisions across lean/PnpLab/.",
+      "verdict_summary": "Verified 15 public constructive Lean 4.14.0 theorems in lean/PnpLab/GeomSymmetry.lean (B_n=Z_2^n\u22caS_n CNF invariance, Z_2^n 3- & 4-cycle Wilson-loop gauge invariance, Walsh orthogonality, F_2^3 discrete Poisson summation, MacWilliams weight-enumerator identity, universal Burnside double-sum identity, and Shrikhande vs. 4x4 Rook srg(16,6,2,2) non-isomorphism), 0 TCB errors, 0 collisions.",
+      "metrics": {
+        "lean_file": "lean/PnpLab/GeomSymmetry.lean",
+        "public_theorem_count": 15,
+        "public_theorems": [
+          "gs_perm_verify_iff",
+          "gs_perm_sat_iff",
+          "gs_flip_verify_iff",
+          "gs_flip_sat_iff",
+          "gs_bn_sat_iff",
+          "gs_wilson_triangle_gauge_invariant",
+          "gs_wilson_cycle4_gauge_invariant",
+          "gs_wilson_ferromagnet_unfrustrated",
+          "gs_walsh_orthogonal_n2",
+          "gs_walsh_orthogonal_n3",
+          "gs_poisson_linear_code_n3",
+          "gs_macwilliams_parity_code_n3",
+          "gs_burnside_sum_identity",
+          "gs_shrikhande_rook_srg_params",
+          "gs_shrikhande_not_iso_rook"
+        ],
+        "total_public_declarations": 41,
+        "tcb_hygiene_errors": 0,
+        "symbol_collisions_across_pnplab": 0,
+        "non_gs_prefixed_symbols": 0,
+        "allowed_axioms_verified_subset": [
+          "propext",
+          "Quot.sound"
+        ],
+        "classical_choice_used": false,
+        "native_decide_used": false
+      }
+    }
+  ]
+}

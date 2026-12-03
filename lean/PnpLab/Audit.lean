@@ -30,6 +30,11 @@ import PnpLab.BqpCryptoLab
 import PnpLab.TensorDeepStrike
 import PnpLab.VeriPBCert
 import PnpLab.Schur160Cert
+import PnpLab.GeomPolytope
+import PnpLab.GeomSymmetry
+import PnpLab.GeomSpheres
+import PnpLab.GeomSpectral
+import PnpLab.GeomSynthesis
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -399,3 +404,92 @@ import PnpLab.Schur160Cert
 #print axioms PnpLab.w38_bit_php_unsat
 #print axioms PnpLab.w38_bit_php2_unsat
 #print axioms PnpLab.w38_bit_php3_unsat
+#print axioms PnpLab.gp_int_point_lp_iff_clause
+#print axioms PnpLab.gp_int_point_lp_iff_verify
+#print axioms PnpLab.gp_half_center_satisfies_all_3clauses
+#print axioms PnpLab.gp_half_center_slack_pos
+#print axioms PnpLab.gp_unsat_3cnf_lp_gap_witness
+#print axioms PnpLab.gp_slack_matrix_nonneg
+#print axioms PnpLab.gp_fooling_set_rank_bound
+#print axioms PnpLab.gp_tropical_clause_iff
+#print axioms PnpLab.gp_tropical_sat_iff
+#print axioms PnpLab.gp_tropical_sat_exists_iff
+#print axioms PnpLab.gp_boundary_sq_zero
+#print axioms PnpLab.gp_boundary_sq_zero_chain
+#print axioms PnpLab.gp_boundary2_boundary3_sq_zero
+#print axioms PnpLab.gp_euler_poincare_universal
+#print axioms PnpLab.gp_euler_poincare_triangle
+#print axioms PnpLab.gp_euler_poincare_tetrahedron
+#print axioms PnpLab.gp_forman_ricci_bipartite_negative
+#print axioms PnpLab.gp_forman_ricci_clique_positive
+#print axioms PnpLab.gs_perm_verify_iff
+#print axioms PnpLab.gs_perm_sat_iff
+#print axioms PnpLab.gs_flip_verify_iff
+#print axioms PnpLab.gs_flip_sat_iff
+#print axioms PnpLab.gs_bn_sat_iff
+#print axioms PnpLab.gs_wilson_triangle_gauge_invariant
+#print axioms PnpLab.gs_wilson_cycle4_gauge_invariant
+#print axioms PnpLab.gs_wilson_ferromagnet_unfrustrated
+#print axioms PnpLab.gs_walsh_orthogonal_n2
+#print axioms PnpLab.gs_walsh_orthogonal_n3
+#print axioms PnpLab.gs_poisson_linear_code_n3
+#print axioms PnpLab.gs_macwilliams_parity_code_n3
+#print axioms PnpLab.gs_burnside_sum_identity
+#print axioms PnpLab.gs_shrikhande_rook_srg_params
+#print axioms PnpLab.gs_shrikhande_not_iso_rook
+#print axioms PnpLab.gsph_dot_comm
+#print axioms PnpLab.gsph_normSq_nonneg
+#print axioms PnpLab.gsph_lagrange_identity
+#print axioms PnpLab.gsph_cauchy_schwarz_int
+#print axioms PnpLab.gsph_gram2_det_nonneg
+#print axioms PnpLab.gsph_vec_add3_normSq
+#print axioms PnpLab.gsph_k3_spherical_sum_ge
+#print axioms PnpLab.gsph_k3_sdp_cut_upper
+#print axioms PnpLab.gsph_k3_sdp_tight_witness
+#print axioms PnpLab.gsph_k3_int_cut_le_2
+#print axioms PnpLab.gsph_k3_sdp_gt_int
+#print axioms PnpLab.gsph_poly_energy_nonneg
+#print axioms PnpLab.gsph_poly_energy_zero_iff_sat
+#print axioms PnpLab.gsph_poly_energy_sat_exists_iff
+#print axioms PnpLab.gsph_convex_quadratic_mid
+#print axioms PnpLab.gsph_3sat_nonconvex_witness
+#print axioms PnpLab.gsph_poincare_metric_arg_ge_one
+#print axioms PnpLab.gsph_hamming_barrier_witness
+#print axioms PnpLab.gsp_laplacian_quad_nonneg
+#print axioms PnpLab.gsp_laplacian_quad_const_zero
+#print axioms PnpLab.gsp_laplacian_quad_eq_zero_iff
+#print axioms PnpLab.gsp_laplacian_quad_shift_invariant
+#print axioms PnpLab.gsp_glauber_dirichlet_nonneg
+#print axioms PnpLab.gsp_hodge_curl_grad_zero
+#print axioms PnpLab.gsp_hodge_curl_grad_triangle_zero
+#print axioms PnpLab.gsp_hodge_nonzero_curl_not_grad
+#print axioms PnpLab.gsp_hodge_inner_grad_curl_zero
+#print axioms PnpLab.gsp_hodge_pythagoras_q2
+#print axioms PnpLab.gsp_parallelogram_int
+#print axioms PnpLab.gsp_parseval_n2
+#print axioms PnpLab.gsp_parseval_n3
+#print axioms PnpLab.gsp_wh_involution_n2
+#print axioms PnpLab.gsp_lagrange_variance_identity
+#print axioms PnpLab.gsp_variance_nonneg
+#print axioms PnpLab.gsp_schmidt_rank1_product_zero_entanglement
+#print axioms PnpLab.gsp_bell_state_nonzero_entanglement
+#print axioms PnpLab.gsp_berry_plaquette_gauge_invariant
+#print axioms PnpLab.gsy_all_assignments_length
+#print axioms PnpLab.gsy_unsat_count_le_length
+#print axioms PnpLab.gsy_unsat_count_eq_zero_iff
+#print axioms PnpLab.gsy_sharp_sat_le_pow
+#print axioms PnpLab.gsy_theta_eq_sharp_sat_at_zero
+#print axioms PnpLab.gsy_theta_ge_sharp_sat
+#print axioms PnpLab.gsy_theta_le_upper_bound
+#print axioms PnpLab.gsy_theta_mono
+#print axioms PnpLab.gsy_theta_at_diag
+#print axioms PnpLab.gsy_3lin_random_half_sum
+#print axioms PnpLab.gsy_3lin_pairwise_balanced
+#print axioms PnpLab.gsy_3lin_flip_involution
+#print axioms PnpLab.gsy_3sat_random_7_8_sum
+#print axioms PnpLab.gsy_symm_preserves_verify
+#print axioms PnpLab.gsy_symm_preserves_unsat_count
+#print axioms PnpLab.gsy_symm_preserves_theta_term
+#print axioms PnpLab.gsy_double_sum_swap
+#print axioms PnpLab.gsy_bipartite_quotient_collapse_unsat
+#print axioms PnpLab.gsy_php_quotient_collapse_unsat

@@ -33,5 +33,10 @@ lean_lib «PnpLab» where
     `PnpLab.TensorDeepStrike,
     `PnpLab.VeriPBCert,
     `PnpLab.Schur160Cert,
+    `PnpLab.GeomPolytope,
+    `PnpLab.GeomSymmetry,
+    `PnpLab.GeomSpheres,
+    `PnpLab.GeomSpectral,
+    `PnpLab.GeomSynthesis,
     `PnpLab.Audit
   ]

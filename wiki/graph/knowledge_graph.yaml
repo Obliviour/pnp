@@ -1,5 +1,5 @@
-version: 13
-updated: '2026-11-27'
+version: 14
+updated: '2026-12-03'
 nodes:
 - id: p-vs-np-root
   label: P vs. NP (Main Area)
@@ -669,12 +669,12 @@ nodes:
   kind: formal_proof
   depth: deep
   summary: Four Campaign 2 formal sprints (Campaign2Part1..4.lean) scaled lean/PnpLab/ to 16 modules, 11,064 lines, and 180 exported constructive theorems (478 total incl. 298 private) with 0 sorry, 0 custom axioms, 0 native_decide, 0 Classical.choice, and frozen Basic.lean SHA-256 — certifying unit-Z Quat_8, nnz=147 <3,3,3>, Grenet 7x7, UT4/UT5, Laurent Bini/Schonhage-17, MAJ_5 9-gate B_2, general Huang/Sperner/Handshaking/7-8/BVA/BCE/DRAT/VeriPB/Sum-Check/BGS, and 10+ live kernel UNSAT proofs.
-  key_takeaway: '368 exported (897 total) Lean 4.14.0 constructive theorems across 24 files, 100% #print axioms verified with 0 Classical.choice.'
+  key_takeaway: '457 exported (1,041 total) Lean 4.14.0 constructive theorems across 29 files, 100% #print axioms verified with 0 Classical.choice.'
   wiki_page: wiki/research/campaign2-200-hypotheses-2026.md
   x: 0.78
   y: 0.92
-  revisited_on: '2026-11-27'
-  revisit_notes: 'REVISITED (Campaign 4 Deep Strike): Expanded by +106 exported constructive theorems across BqpCryptoLab (12), TensorDeepStrike (23), VeriPBCert (24), and Schur160Cert (47) to 368 exported (897 total) theorems across 24 files (24,494 lines) with 0 sorry, 0 native_decide, 0 Classical.choice!'
+  revisited_on: '2026-12-03'
+  revisit_notes: 'REVISITED (Campaign 5 Geometric & Symmetry Lens): Expanded by +89 exported constructive theorems across GeomPolytope (18), GeomSymmetry (15), GeomSpheres (18), GeomSpectral (19), and GeomSynthesis (19) to 457 exported (1,041 total!) theorems across 29 files (27,255 lines), 0 sorry, 0 native_decide, 0 Classical.choice!'
 - id: zorn-octonions-lean-tensor-lbs
   label: Zorn Octonions 22 & Lean Tensor LBs
   area: cs04-sharp-3sat-tensors
@@ -769,6 +769,61 @@ nodes:
   code_ref: lean/PnpLab/Schur160Cert.lean
   x: 0.28
   y: 0.93
+- id: c5-geom-polytope-homology
+  label: 'World 1: Hypercube Carving, Homology & Ricci (Wave 39)'
+  area: cs01-3sat
+  kind: experiment
+  depth: deep
+  summary: Polytope 1/2-center LP trap (60/60 UNSAT 3-SAT), Chvatal-Gomory shrinking, Yannakakis slack matrices, Tropical dequantization, exact F_2 Betti numbers (beta_1=4 VR_2 1-holes), and Forman-Ricci curvature (-12.68 on 3-SAT vs -0.81 on 2-SAT).
+  key_takeaway: 'H-403..H-412 (10/10 confirmed) + GeomPolytope.lean (+18 theorems): Forman-Ricci hyperbolicity tracks CDCL conflicts (r=0.873), and exact F_2 homology proves d1*d2=0 & d2*d3=0 in Lean 4.'
+  wiki_page: wiki/research/campaign5-geometric-symmetry-lens-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave39_geom_polytopes_topology.py
+  x: 0.14
+  y: 0.84
+- id: c5-geom-symmetry-theta
+  label: 'World 2: Symmetry Orbits, MacWilliams Theta-Lift & Gauge (Wave 40)'
+  area: p-vs-np
+  kind: experiment
+  depth: deep
+  summary: Automorphism rigidity (80/80 random 3-SAT have |Aut|=1; 2 clauses shatter PHP_7 |Aut| from 203M to 1), MacWilliams discrete Theta-lift (0% error on 3-XOR-SAT vs 93% dual smearing on 3-SAT), 1-WL/2-WL wall (Shrikhande vs Rook), and Z_2^n Wilson-loop frustration (51.7%).
+  key_takeaway: 'H-413..H-422 (10/10 confirmed) + GeomSymmetry.lean (+15 theorems, 6 zero-axiom): explains geometrically why linear Theta lifts & symmetry quotients collapse on rigid nonlinear 3-SAT.'
+  wiki_page: wiki/research/campaign5-geometric-symmetry-lens-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave40_geom_symmetry_orbits.py
+  x: 0.32
+  y: 0.84
+- id: c5-geom-spheres-chaos-h2
+  label: 'World 3: Spheres, Morse Chaos & Hyperbolic H^2 (Wave 41)'
+  area: cs04-sharp-3sat-tensors
+  kind: experiment
+  depth: deep
+  summary: Goemans-Williamson S^{n-1} SDP (C_5=4.52254; 3-XOR invisible to pairwise SDP), Morse spurious minima (0%->28.3%), CTDS fractal chaos (62.5% chaotic, 24x24 slices), Bethe Hessian collapse (+1.19->-1.34), Hyperbolic H^2 (11.63x tree gain vs 3-SAT expander wall), and Ramanujan spectral gap (181x).
+  key_takeaway: 'H-423..H-432 (10/10 confirmed) + GeomSpheres.lean (+18 theorems incl. universal Cauchy-Schwarz & SDP(K_3)=9/4>2): random 3-SAT expanders resist BOTH Euclidean R^2 and Hyperbolic H^2.'
+  wiki_page: wiki/research/campaign5-geometric-symmetry-lens-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave41_geom_spheres_flows.py
+  x: 0.5
+  y: 0.84
+- id: c5-geom-spectral-quantum-hodge
+  label: 'World 4: Fubini-Study QGT, Hodge Curl & GOE Chaos (Wave 42)'
+  area: cs06-eth-lean-frontier
+  kind: experiment
+  depth: deep
+  summary: Quantum Fubini-Study metric explodes to 731,171.9 (91,396x) at avoided crossing; Berry curvature concentrates 14.6x; Banded Area Law vs Random Volume Law; WalkSAT carries 13.39% discrete Hodge curl; spectral dim collapses 4.32->0.60; RMT saturates Wigner-Dyson GOE (<r>=0.5360) on hard 3-SAT.
+  key_takeaway: 'H-433..H-442 (10/10 confirmed) + GeomSpectral.lean (+19 theorems): hard 3-SAT behaves like a maximally chaotic Wigner-Dyson GOE quantum system with non-gradient Hodge eddies.'
+  wiki_page: wiki/research/campaign5-geometric-symmetry-lens-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave42_geom_spectral_quantum.py
+  x: 0.68
+  y: 0.84
+- id: c5-geom-fingerprint-theta-atlas
+  label: 'World 5: 10-Invariant Fingerprint, Barriers & Theta_phi Wall (Wave 43)'
+  area: p-vs-np
+  kind: theorem
+  depth: deep
+  summary: Unified 6x10 Geometric Fingerprint Matrix separating all 6 SAT families; 5-round Feistel PRFs collapse to 0.54 sigma (Natural Proofs barrier); discrete Theta_phi(t) Laplace inversion hits cond 10^18.1; Fiedler compresses bandwidth 4.68x yet dynamic VSIDS stays invariant; O(1) symmetry-quotiented CP.
+  key_takeaway: 'H-443..H-452 (9 confirmed, 1 surprising_twist) + GeomSynthesis.lean (+19 theorems) + interactive Geometric SAT Atlas: every tractable class has a geometric degeneracy that random 3-SAT simultaneously blocks.'
+  wiki_page: wiki/research/campaign5-geometric-symmetry-lens-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave43_geom_barriers_synthesis.py
+  x: 0.86
+  y: 0.78
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -1575,3 +1630,73 @@ edges:
   answer_summary: YES! Schur160Cert.lean (+47 exported theorems, 48.7s pure-kernel build, 0 Classical.choice, 0 native_decide) verifies every witness via constructively sound pruned checkers.
   status: answered
   discovered_in: campaign4-wave-38
+- id: q-c5-sat-to-polytopes
+  from: sat3-switches
+  to: c5-geom-polytope-homology
+  question: What happens geometrically when every 3-SAT clause carves a corner off [0,1]^n, and what Betti topology & curvature emerge?
+  answer_summary: 100% of UNSAT 3-SAT keeps the (1/2,...,1/2) LP center (+0.5 slack), solution spaces shatter with genuine VR_2 1-holes (beta_1=4), and Forman-Ricci drops to -12.68 (r=0.873 vs CDCL).
+  status: answered
+  discovered_in: campaign5-wave-39
+- id: q-c5-poly-to-lean
+  from: c5-geom-polytope-homology
+  to: lean-180-constructive-kernel
+  question: Can the 1/2-center LP trap, Tropical SAT equivalence, and simplicial homology d_1 d_2 = 0 be proved constructively in Lean 4?
+  answer_summary: YES! GeomPolytope.lean added 18 constructive theorems (0 Classical.choice) including gp_half_center_satisfies_all_3clauses, gp_tropical_sat_iff, gp_boundary_sq_zero, gp_boundary2_boundary3_sq_zero.
+  status: answered
+  discovered_in: campaign5-wave-39
+- id: q-c5-xor-to-theta-symm
+  from: xor-gf2
+  to: c5-geom-symmetry-theta
+  question: Why does a discrete Theta-lift / MacWilliams Poisson transform work on 3-XOR-SAT and PHP symmetry yet fail on random 3-SAT?
+  answer_summary: 3-XOR-SAT has a 0-error dual lattice, whereas 3-SAT smears 93% across the dual cube; 80/80 random 3-SAT are rigid (|Aut|=1) and carry 51.7% irreducible negative Wilson loops.
+  status: answered
+  discovered_in: campaign5-wave-40
+- id: q-c5-symm-to-lean
+  from: c5-geom-symmetry-theta
+  to: lean-180-constructive-kernel
+  question: Can B_n equisatisfiability, Wilson-loop gauge invariance, Burnside Lemma, and Shrikhande != Rook be proved with zero axioms?
+  answer_summary: YES! GeomSymmetry.lean added 15 constructive theorems (6 with literally empty axiom sets) certifying all four.
+  status: answered
+  discovered_in: campaign5-wave-40
+- id: q-c5-poly-to-spheres
+  from: c5-geom-polytope-homology
+  to: c5-geom-spheres-chaos-h2
+  question: What happens when binary switches are lifted to spheres S^{n-1}, smooth Morse flows, CTDS ODEs, and Hyperbolic H^2?
+  answer_summary: Pairwise SDP captures Max-2-SAT (0.98) yet goes blind on 3-XOR/3-SAT; Morse spurious minima jump to 28.3%; CTDS turns chaotic; H^2 cuts tree distortion 11.63x while 3-SAT expanders resist both R^2 & H^2.
+  status: answered
+  discovered_in: campaign5-wave-41
+- id: q-c5-spheres-to-lean
+  from: c5-geom-spheres-chaos-h2
+  to: lean-180-constructive-kernel
+  question: Can arbitrary-dimension Cauchy-Schwarz, SDP(K_3)=9/4 > 2, and 3-SAT energy non-convexity be proved constructively?
+  answer_summary: YES! GeomSpheres.lean added 18 constructive theorems (0 Classical.choice) including gsph_cauchy_schwarz_int and gsph_k3_sdp_gt_int.
+  status: answered
+  discovered_in: campaign5-wave-41
+- id: q-c5-spheres-to-spectral
+  from: c5-geom-spheres-chaos-h2
+  to: c5-geom-spectral-quantum-hodge
+  question: How do quantum Fubini-Study curvature, Berry phase, discrete Hodge curl, entanglement, and RMT chaos behave on hard 3-SAT?
+  answer_summary: Fubini-Study spikes 91,396x (731,172) at avoided crossings, WalkSAT carries 13.39% Hodge curl, random 3-SAT obeys Volume-Law entanglement, and bulk eigenvalues hit Wigner-Dyson GOE (<r>=0.5360).
+  status: answered
+  discovered_in: campaign5-wave-42
+- id: q-c5-spectral-to-lean
+  from: c5-geom-spectral-quantum-hodge
+  to: lean-180-constructive-kernel
+  question: Can universal Graph Laplacian PSD, Hodge orthogonality, Parseval, and U(1) Berry gauge invariance be proved in Lean 4?
+  answer_summary: YES! GeomSpectral.lean added 19 constructive theorems (0 Classical.choice) certifying all four.
+  status: answered
+  discovered_in: campaign5-wave-42
+- id: q-c5-barriers-to-fingerprint
+  from: pnp-three-barriers
+  to: c5-geom-fingerprint-theta-atlas
+  question: Why haven't geometric & symmetry invariants cracked P vs. NP yet, and what happens to a literal discrete Theta_phi(t) transform?
+  answer_summary: 5-round Feistel PRFs collapse to 0.54 sigma on all 5 geometric invariants (Natural Proofs barrier!), degree-2 SDP is blind to 3-LIN, and inverting poly-time Theta_phi(t) moments hits cond 10^18.1.
+  status: answered
+  discovered_in: campaign5-wave-43
+- id: q-c5-fingerprint-to-lean
+  from: c5-geom-fingerprint-theta-atlas
+  to: lean-180-constructive-kernel
+  question: Can exact discrete Theta_phi sandwich bounds, 3-LIN 1/2 balance, and O(1) symmetry-quotiented PHP UNSAT be proved in Lean 4?
+  answer_summary: YES! GeomSynthesis.lean added 19 constructive theorems (0 Classical.choice), pushing the lab past 1,041 total (457 exported) constructive Lean 4.14.0 theorems!
+  status: answered
+  discovered_in: campaign5-wave-43
