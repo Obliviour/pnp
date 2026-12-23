@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v14 (73 Nodes · 125 Questions · 21 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v15 (75 Nodes · 130 Questions · 23 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v14</span>
+          <span>Inquiry Knowledge Graph v15</span>
           <span>•</span>
-          <span>73 Nodes · 125 Questions · 21 Revisited ↺</span>
+          <span>75 Nodes · 130 Questions · 23 Revisited ↺</span>
           <span>•</span>
-          <span>779+ Tests · 457 Exported (1,041 Total) Lean 4.14.0 Theorems · 452 Hypotheses</span>
+          <span>780+ Tests · 457 Exported (1,041 Total) Lean 4.14.0 Theorems · 462 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -32,7 +32,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button onclick="showRevisited()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--warning)] text-black hover:opacity-90">
-          ↺ Show Revisited (21)
+          ↺ Show Revisited (23)
         </button>
         <button onclick="showOpenFrontiers()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--background)] text-[var(--error)] hover:opacity-90">
           Open Frontiers
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (73 nodes)</option>
+          <option value="all">All Areas (75 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">73 nodes · 125 question edges</span>
+          <span id="graph-stats" class="font-mono">75 nodes · 130 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -966,12 +966,12 @@
     "kind": "formal_proof",
     "depth": "deep",
     "summary": "Four Campaign 2 formal sprints (Campaign2Part1..4.lean) scaled lean/PnpLab/ to 16 modules, 11,064 lines, and 180 exported constructive theorems (478 total incl. 298 private) with 0 sorry, 0 custom axioms, 0 native_decide, 0 Classical.choice, and frozen Basic.lean SHA-256 — certifying unit-Z Quat_8, nnz=147 <3,3,3>, Grenet 7x7, UT4/UT5, Laurent Bini/Schonhage-17, MAJ_5 9-gate B_2, general Huang/Sperner/Handshaking/7-8/BVA/BCE/DRAT/VeriPB/Sum-Check/BGS, and 10+ live kernel UNSAT proofs.",
-    "key_takeaway": "180 exported (478 total) Lean 4.14.0 theorems, 16 modules, 0 Classical.choice",
+    "key_takeaway": "457 exported (1,041 total) Lean 4.14.0 constructive theorems across 29 files, 100% #print axioms verified with 0 Classical.choice.",
     "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
     "x": 0.78,
     "y": 0.92,
-    "revisited_on": "2026-11-26",
-    "revisit_notes": "Campaign 3 (+82 theorems -> 262 exported / 636 total, 20 modules, 0 Classical.choice): DepthOption1 (tensor LBs), LRATCert (PHP_4/PHP_5/W(2;4,4)=35), DepthOption2 (Markov/Berkowitz), DepthOption4 (K_7 SoS-6 gap)."
+    "revisited_on": "2026-12-03",
+    "revisit_notes": "REVISITED (Campaign 5 Geometric & Symmetry Lens): Expanded by +89 exported constructive theorems across GeomPolytope (18), GeomSymmetry (15), GeomSpheres (18), GeomSpectral (19), and GeomSynthesis (19) to 457 exported (1,041 total!) theorems across 29 files (27,255 lines), 0 sorry, 0 native_decide, 0 Classical.choice!"
   },
   {
     "id": "zorn-octonions-lean-tensor-lbs",
@@ -1031,7 +1031,154 @@
     "key_takeaway": "UNVERIFIED RUMOR (0 public proof/code): P=BQP would need non-relativization & does NOT break Ring-LWE or P vs NP",
     "wiki_page": "wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md",
     "x": 0.14,
-    "y": 0.24
+    "y": 0.24,
+    "revisited_on": "2026-12-23",
+    "revisit_notes": "REVISITED (2026-12-23 Daily Pulse, H-453 .. H-462): Scott Aaronson's Dec 5 'BQP lives another day!' debunked the viral P=BQP claim, while Dec 2026 preprints shifted focus to subexponential L[1/2] ECDLP & galactic (>2^1000) lattice bounds — all cross-checked live in our ECDLP, galactic crossover, and Ring-LWE experiments."
+  },
+  {
+    "id": "c4-pbqp-crypto-lab",
+    "label": "P vs. BQP & Crypto Hardness Lab (Wave 35)",
+    "area": "p-vs-np",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Empirical & Lean 4 lab dissecting Forrelation (1,115.6x 1-query BQP separation), Gottesman-Knill Clifford tableau (n=200 in P), T-gate stabilizer-rank cliff (chi(6)=6), exact unitary Shor QFT (10/10), Ring-LWE vs. plain LWE, ECDLP & BosonSampling.",
+    "key_takeaway": "H-363..H-372 (10/10 confirmed) + BqpCryptoLab.lean (12 constructive theorems): NIST x^8+1 blocks Ring-LWE homomorphic collapse while non-cyclotomic x^n-1 & x^12+1 fail 100%; Clifford is poly-time until T-gate magic drives exponential stabilizer rank.",
+    "wiki_page": "wiki/research/campaign4-deep-strike-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave35_bqp_crypto_lab.py",
+    "x": 0.86,
+    "y": 0.88,
+    "revisited_on": "2026-12-23",
+    "revisit_notes": "REVISITED (2026-12-23 Daily Pulse, H-453 .. H-462): ingested 12 new source(s) & re-verified live metrics on themes [ecdlp_crypto, galactic_constants, matmul_tensors]."
+  },
+  {
+    "id": "c4-winograd-ut4-tensor-lbs",
+    "label": "Constructive Winograd <2,2,2> & R_Z(UT4)=19 Sealed (Wave 36)",
+    "area": "cs04-sharp-3sat-tensors",
+    "kind": "theorem",
+    "depth": "deep",
+    "summary": "Full constructive Winograd (1971) 7<=R for <2,2,2> and 12-step substitution 19<=R for UT4 over Int (sealing R_Z(UT4)=19 & R_Z(so_3)=5 in Lean 4), so_4 2-adic splitting (24->10), Sym3 Jordan (27->13), Zorn nnz=150, UT6=52, and Schonhage (5,5)=26<41.",
+    "key_takeaway": "TensorDeepStrike.lean (+23 constructive theorems, 0 Classical.choice) formally seals R_Z(UT4)=19 and R_Z(so_3)=5; char-2 blocks so_4 splitting (R_F2=13 vs R_Q<=10) and enforces the 2-adic Jordan 1/4-wall.",
+    "wiki_page": "wiki/research/campaign4-deep-strike-2026.md",
+    "code_ref": "lean/PnpLab/TensorDeepStrike.lean",
+    "x": 0.72,
+    "y": 0.92
+  },
+  {
+    "id": "c4-lean-veripb-php20",
+    "label": "Pure-Kernel Lean 4 VeriPB: PHP_20, Mutilated 8x8 & R(3,4)=9",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "theorem",
+    "depth": "deep",
+    "summary": "Constructive pure-kernel Lean 4.14.0 VeriPB Cutting Planes checker (add/scale/div/sat/weaken/del + radix trie, 0 native_decide, 0 Classical.choice) live kernel-certifying PHP_6, PHP_10, PHP_20 (420 vars, 4,221 clauses), universal PHP_n, Mutilated 6x6/8x8, full un-broken R(3,4)=9, and LP incompleteness.",
+    "key_takeaway": "VeriPBCert.lean (+24 constructive theorems) shatters the exponential Resolution PHP_5 ceiling via O(n^2.08) Cutting Planes and proves vpb_lp_rules_cannot_refute_php (why rounding div is strictly necessary).",
+    "wiki_page": "wiki/research/campaign4-deep-strike-2026.md",
+    "code_ref": "lean/PnpLab/VeriPBCert.lean",
+    "x": 0.5,
+    "y": 0.94
+  },
+  {
+    "id": "c4-schur160-ramsey18-veripb-red",
+    "label": "Exact Schur S(5)=160, Ramsey R(3,6)=18 & VeriPB-red (Wave 38)",
+    "area": "cs01-3sat",
+    "kind": "theorem",
+    "depth": "deep",
+    "summary": "Closed exact Schur S(5)=160 (0/6,400 bad triples in 3.31s), live machine-checked LRAT proof of Ramsey R(3,6)=18 (K_17 Lean cert + both K_18 d_R=4,5 LRAT UNSAT), extremal WS(5)=196 & W(2;4,7)>108 / W(2;3,11)>113, constructive VeriPB-red equisatisfiability, and universal Bit-PHP(k) UNSAT.",
+    "key_takeaway": "Schur160Cert.lean (+47 constructive theorems, 0 native_decide) kernel-certifies S(5)=160, K_17, WS(4)=66, WS(5)=196, 4 extremal VdW witnesses, w38_red_equisat, and w38_bit_php_unsat; lex-leader red collapses Bit-PHP(4) >3,174x.",
+    "wiki_page": "wiki/research/campaign4-deep-strike-2026.md",
+    "code_ref": "lean/PnpLab/Schur160Cert.lean",
+    "x": 0.28,
+    "y": 0.93
+  },
+  {
+    "id": "c5-geom-polytope-homology",
+    "label": "World 1: Hypercube Carving, Homology & Ricci (Wave 39)",
+    "area": "cs01-3sat",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Polytope 1/2-center LP trap (60/60 UNSAT 3-SAT), Chvatal-Gomory shrinking, Yannakakis slack matrices, Tropical dequantization, exact F_2 Betti numbers (beta_1=4 VR_2 1-holes), and Forman-Ricci curvature (-12.68 on 3-SAT vs -0.81 on 2-SAT).",
+    "key_takeaway": "H-403..H-412 (10/10 confirmed) + GeomPolytope.lean (+18 theorems): Forman-Ricci hyperbolicity tracks CDCL conflicts (r=0.873), and exact F_2 homology proves d1*d2=0 & d2*d3=0 in Lean 4.",
+    "wiki_page": "wiki/research/campaign5-geometric-symmetry-lens-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave39_geom_polytopes_topology.py",
+    "x": 0.14,
+    "y": 0.84
+  },
+  {
+    "id": "c5-geom-symmetry-theta",
+    "label": "World 2: Symmetry Orbits, MacWilliams Theta-Lift & Gauge (Wave 40)",
+    "area": "p-vs-np",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Automorphism rigidity (80/80 random 3-SAT have |Aut|=1; 2 clauses shatter PHP_7 |Aut| from 203M to 1), MacWilliams discrete Theta-lift (0% error on 3-XOR-SAT vs 93% dual smearing on 3-SAT), 1-WL/2-WL wall (Shrikhande vs Rook), and Z_2^n Wilson-loop frustration (51.7%).",
+    "key_takeaway": "H-413..H-422 (10/10 confirmed) + GeomSymmetry.lean (+15 theorems, 6 zero-axiom): explains geometrically why linear Theta lifts & symmetry quotients collapse on rigid nonlinear 3-SAT.",
+    "wiki_page": "wiki/research/campaign5-geometric-symmetry-lens-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave40_geom_symmetry_orbits.py",
+    "x": 0.32,
+    "y": 0.84
+  },
+  {
+    "id": "c5-geom-spheres-chaos-h2",
+    "label": "World 3: Spheres, Morse Chaos & Hyperbolic H^2 (Wave 41)",
+    "area": "cs04-sharp-3sat-tensors",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Goemans-Williamson S^{n-1} SDP (C_5=4.52254; 3-XOR invisible to pairwise SDP), Morse spurious minima (0%->28.3%), CTDS fractal chaos (62.5% chaotic, 24x24 slices), Bethe Hessian collapse (+1.19->-1.34), Hyperbolic H^2 (11.63x tree gain vs 3-SAT expander wall), and Ramanujan spectral gap (181x).",
+    "key_takeaway": "H-423..H-432 (10/10 confirmed) + GeomSpheres.lean (+18 theorems incl. universal Cauchy-Schwarz & SDP(K_3)=9/4>2): random 3-SAT expanders resist BOTH Euclidean R^2 and Hyperbolic H^2.",
+    "wiki_page": "wiki/research/campaign5-geometric-symmetry-lens-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave41_geom_spheres_flows.py",
+    "x": 0.5,
+    "y": 0.84
+  },
+  {
+    "id": "c5-geom-spectral-quantum-hodge",
+    "label": "World 4: Fubini-Study QGT, Hodge Curl & GOE Chaos (Wave 42)",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Quantum Fubini-Study metric explodes to 731,171.9 (91,396x) at avoided crossing; Berry curvature concentrates 14.6x; Banded Area Law vs Random Volume Law; WalkSAT carries 13.39% discrete Hodge curl; spectral dim collapses 4.32->0.60; RMT saturates Wigner-Dyson GOE (<r>=0.5360) on hard 3-SAT.",
+    "key_takeaway": "H-433..H-442 (10/10 confirmed) + GeomSpectral.lean (+19 theorems): hard 3-SAT behaves like a maximally chaotic Wigner-Dyson GOE quantum system with non-gradient Hodge eddies.",
+    "wiki_page": "wiki/research/campaign5-geometric-symmetry-lens-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave42_geom_spectral_quantum.py",
+    "x": 0.68,
+    "y": 0.84
+  },
+  {
+    "id": "c5-geom-fingerprint-theta-atlas",
+    "label": "World 5: 10-Invariant Fingerprint, Barriers & Theta_phi Wall (Wave 43)",
+    "area": "p-vs-np",
+    "kind": "theorem",
+    "depth": "deep",
+    "summary": "Unified 6x10 Geometric Fingerprint Matrix separating all 6 SAT families; 5-round Feistel PRFs collapse to 0.54 sigma (Natural Proofs barrier); discrete Theta_phi(t) Laplace inversion hits cond 10^18.1; Fiedler compresses bandwidth 4.68x yet dynamic VSIDS stays invariant; O(1) symmetry-quotiented CP.",
+    "key_takeaway": "H-443..H-452 (9 confirmed, 1 surprising_twist) + GeomSynthesis.lean (+19 theorems) + interactive Geometric SAT Atlas: every tractable class has a geometric degeneracy that random 3-SAT simultaneously blocks.",
+    "wiki_page": "wiki/research/campaign5-geometric-symmetry-lens-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave43_geom_barriers_synthesis.py",
+    "x": 0.86,
+    "y": 0.78
+  },
+  {
+    "id": "daily-auto-pulse",
+    "label": "Daily 9AM PT Automated Research Pulse",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Scheduled GitHub Actions automation (9:00 a.m. PT, DST-safe) that ingests Reddit/arXiv leads, executes the adaptive Top-10 experiment battery, updates the wiki & Knowledge Graph, passes agent_gate.py, and pushes to GitHub.",
+    "key_takeaway": "Keeps pnp-lab continuously synced with new complexity/crypto/Lean claims while guarding epistemic honesty (unverified_discussion vs. verified metrics).",
+    "wiki_page": "wiki/research/daily-research-digest.md",
+    "code_ref": "scripts/daily_research_pipeline.py",
+    "x": 0.08,
+    "y": 0.94
+  },
+  {
+    "id": "daily-20261223",
+    "label": "Daily Pulse 2026-12-23 (H-453 .. H-462)",
+    "area": "p-vs-np",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Ingested 12 new source(s) (themes: ecdlp_crypto, galactic_constants, matmul_tensors) and executed 10 fresh verifier-checked experiments (H-453 .. H-462).",
+    "key_takeaway": "Verdicts: {'confirmed': 9, 'partial': 1}; top source: Shtetl-Optimized: BQP lives another day! (Debunking viral Dec 2026 P = BQP claim).",
+    "wiki_page": "wiki/research/daily-research-digest.md",
+    "code_ref": "data/daily_runs/2026-12-23.json",
+    "x": 0.18,
+    "y": 0.95
   }
 ]; primal-dual SoS verified Laurent (2003) live (K_5 SoS-4 stuck at 6.25 -> SoS-6 closes to 6.0000); sparse Lanczos adiabatic gap decayed 2^{-1.697n} with Roland-Cerf 57,858x speedup still exponential; LFKN Sum-Check (9,616x op ratio), Lipton Perm_n self-correction (300/300), exact Bent_n BLR law 1/2 - 2^{-(n+1)}, LLL/LWE, BKW/LPN, Goldreich P_5 Macaulay syzygy collapse, and executable BGS/Algebrization.",
     "key_takeaway": "SvS 376 pivots, K_5 SoS-6=6.0, Delta_min~2^{-1.7n}, LFKN 9,616x, Lipton 300/300",
@@ -2084,6 +2231,213 @@
     "answer_summary": "No: neither Factoring (in NP cap coNP) nor BQP is believed to contain NP-complete problems (consistent with our H-160/H-205 Grover & adiabatic tunneling lower bounds).",
     "status": "answered",
     "discovered_in": "aaronson-nov2026-crypto-bombshells-blog"
+  },
+  {
+    "id": "q-c4-rumors-to-bqp-lab",
+    "from": "nov2026-pbqp-crypto-rumors",
+    "to": "c4-pbqp-crypto-lab",
+    "question": "Where exactly do Clifford poly-time simulation, T-gate magic, Forrelation, Shor QFT, ECDLP, and Ring-LWE separate empirically & formally?",
+    "answer_summary": "Forrelation hits 1,115.6x 1-query separation at n=10; Clifford scales to n=200 in 778.8 ms while T-gates trigger chi(6)=6; Shor factors 10/10; NIST x^8+1 blocks Ring-LWE homomorphism attacks that break x^n-1 & x^12+1.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-35"
+  },
+  {
+    "id": "q-c4-bqp-lab-to-lean",
+    "from": "c4-pbqp-crypto-lab",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can Shor factor recovery, Clifford Pauli conjugation, Ring-LWE evaluation homomorphisms, and Forrelation identities be proved constructively?",
+    "answer_summary": "YES! BqpCryptoLab.lean added 12 exported constructive theorems (0 Classical.choice) including universal forall N x shor_factor_nontrivial_of_sq_mod and ring_lwe_eval1_mul_hom.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-35"
+  },
+  {
+    "id": "q-c4-zorn-to-winograd-ut4",
+    "from": "zorn-octonions-lean-tensor-lbs",
+    "to": "c4-winograd-ut4-tensor-lbs",
+    "question": "Can we constructively prove Winograd <2,2,2> >= 7 and seal R_Z(UT4)=19 & R_Z(so_3)=5 in Lean 4 while compressing so_4, Sym3 Jordan & UT6?",
+    "answer_summary": "YES! TensorDeepStrike.lean constructively seals R_Z(UT4)=19 (mat222_int_rank_ge_7 + ut4_int_rank_ge_19) and R_Z(so_3)=5; so_4 splits 24->10 over Q (blocked at char 2), Sym3 Jordan 27->13, Zorn nnz=150, UT6=52, Schonhage (5,5)=26<41.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-36"
+  },
+  {
+    "id": "q-c4-ut4-to-lean",
+    "from": "c4-winograd-ut4-tensor-lbs",
+    "to": "lean-180-constructive-kernel",
+    "question": "Does constructive integer elimination prove full Winograd 7<=R(<2,2,2>) without Classical.choice?",
+    "answer_summary": "YES! TensorDeepStrike.lean proves mat222_int_rank_ge_7 & ut4_int_rank_ge_19 across 23 exported theorems with axioms strictly in [propext, Quot.sound].",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-36"
+  },
+  {
+    "id": "q-c4-lrat-to-veripb-php20",
+    "from": "lean-lrat-kernel-super-cdcl",
+    "to": "c4-lean-veripb-php20",
+    "question": "Can a pure-kernel Lean 4 VeriPB Cutting Planes checker shatter PHP_5 and kernel-certify PHP_20, Mutilated 8x8, and full un-broken R(3,4)=9?",
+    "answer_summary": "YES! VeriPBCert.lean (0 native_decide) pure-kernel certified PHP_6, PHP_10, PHP_20 (420 vars, 4,221 cls), universal php_all_unsat, Mutilated 6x6/8x8, full un-broken K_9 R(3,4)=9, and LP incompleteness vpb_lp_rules_cannot_refute_php.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-37"
+  },
+  {
+    "id": "q-c4-veripb-to-lean",
+    "from": "c4-lean-veripb-php20",
+    "to": "lean-180-constructive-kernel",
+    "question": "Why is Chvatal-Gomory ceiling division (div) strictly required for Cutting Planes to refute PHP_n?",
+    "answer_summary": "Proved constructively in VeriPBCert.lean (vpb_lp_rules_cannot_refute_php): the fractional point x_{i,j}=1/n satisfies all PHP_n inequalities under rounding-free LP rules for every n>=2.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-37"
+  },
+  {
+    "id": "q-c4-lrat-to-schur160",
+    "from": "lean-lrat-kernel-super-cdcl",
+    "to": "c4-schur160-ramsey18-veripb-red",
+    "question": "Can we close Wave 32's 1-conflict gap on Schur S(5)=160, prove Ramsey R(3,6)=18 via LRAT, and formalize VeriPB-red in Lean 4?",
+    "answer_summary": "YES! Breakout Tabu closed S(5)=160 (0/6,400 bad triples in 3.31s); R(3,6)=18 certified (K_17 in Lean + K_18 d_R=4,5 LRAT UNSAT); WS(5)=196 & 4 extremal VdW witnesses + w38_red_equisat + universal Bit-PHP(k) proved in Schur160Cert.lean.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-38"
+  },
+  {
+    "id": "q-c4-schur160-to-lean",
+    "from": "c4-schur160-ramsey18-veripb-red",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can all 6,400 Schur S(5)=160 triples, 12,376 Ramsey K_17 6-cliques, and universal Bit-PHP(k) UNSAT be checked in the pure Lean 4 kernel without native_decide?",
+    "answer_summary": "YES! Schur160Cert.lean (+47 exported theorems, 48.7s pure-kernel build, 0 Classical.choice, 0 native_decide) verifies every witness via constructively sound pruned checkers.",
+    "status": "answered",
+    "discovered_in": "campaign4-wave-38"
+  },
+  {
+    "id": "q-c5-sat-to-polytopes",
+    "from": "sat3-switches",
+    "to": "c5-geom-polytope-homology",
+    "question": "What happens geometrically when every 3-SAT clause carves a corner off [0,1]^n, and what Betti topology & curvature emerge?",
+    "answer_summary": "100% of UNSAT 3-SAT keeps the (1/2,...,1/2) LP center (+0.5 slack), solution spaces shatter with genuine VR_2 1-holes (beta_1=4), and Forman-Ricci drops to -12.68 (r=0.873 vs CDCL).",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-39"
+  },
+  {
+    "id": "q-c5-poly-to-lean",
+    "from": "c5-geom-polytope-homology",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can the 1/2-center LP trap, Tropical SAT equivalence, and simplicial homology d_1 d_2 = 0 be proved constructively in Lean 4?",
+    "answer_summary": "YES! GeomPolytope.lean added 18 constructive theorems (0 Classical.choice) including gp_half_center_satisfies_all_3clauses, gp_tropical_sat_iff, gp_boundary_sq_zero, gp_boundary2_boundary3_sq_zero.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-39"
+  },
+  {
+    "id": "q-c5-xor-to-theta-symm",
+    "from": "xor-gf2",
+    "to": "c5-geom-symmetry-theta",
+    "question": "Why does a discrete Theta-lift / MacWilliams Poisson transform work on 3-XOR-SAT and PHP symmetry yet fail on random 3-SAT?",
+    "answer_summary": "3-XOR-SAT has a 0-error dual lattice, whereas 3-SAT smears 93% across the dual cube; 80/80 random 3-SAT are rigid (|Aut|=1) and carry 51.7% irreducible negative Wilson loops.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-40"
+  },
+  {
+    "id": "q-c5-symm-to-lean",
+    "from": "c5-geom-symmetry-theta",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can B_n equisatisfiability, Wilson-loop gauge invariance, Burnside Lemma, and Shrikhande != Rook be proved with zero axioms?",
+    "answer_summary": "YES! GeomSymmetry.lean added 15 constructive theorems (6 with literally empty axiom sets) certifying all four.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-40"
+  },
+  {
+    "id": "q-c5-poly-to-spheres",
+    "from": "c5-geom-polytope-homology",
+    "to": "c5-geom-spheres-chaos-h2",
+    "question": "What happens when binary switches are lifted to spheres S^{n-1}, smooth Morse flows, CTDS ODEs, and Hyperbolic H^2?",
+    "answer_summary": "Pairwise SDP captures Max-2-SAT (0.98) yet goes blind on 3-XOR/3-SAT; Morse spurious minima jump to 28.3%; CTDS turns chaotic; H^2 cuts tree distortion 11.63x while 3-SAT expanders resist both R^2 & H^2.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-41"
+  },
+  {
+    "id": "q-c5-spheres-to-lean",
+    "from": "c5-geom-spheres-chaos-h2",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can arbitrary-dimension Cauchy-Schwarz, SDP(K_3)=9/4 > 2, and 3-SAT energy non-convexity be proved constructively?",
+    "answer_summary": "YES! GeomSpheres.lean added 18 constructive theorems (0 Classical.choice) including gsph_cauchy_schwarz_int and gsph_k3_sdp_gt_int.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-41"
+  },
+  {
+    "id": "q-c5-spheres-to-spectral",
+    "from": "c5-geom-spheres-chaos-h2",
+    "to": "c5-geom-spectral-quantum-hodge",
+    "question": "How do quantum Fubini-Study curvature, Berry phase, discrete Hodge curl, entanglement, and RMT chaos behave on hard 3-SAT?",
+    "answer_summary": "Fubini-Study spikes 91,396x (731,172) at avoided crossings, WalkSAT carries 13.39% Hodge curl, random 3-SAT obeys Volume-Law entanglement, and bulk eigenvalues hit Wigner-Dyson GOE (<r>=0.5360).",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-42"
+  },
+  {
+    "id": "q-c5-spectral-to-lean",
+    "from": "c5-geom-spectral-quantum-hodge",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can universal Graph Laplacian PSD, Hodge orthogonality, Parseval, and U(1) Berry gauge invariance be proved in Lean 4?",
+    "answer_summary": "YES! GeomSpectral.lean added 19 constructive theorems (0 Classical.choice) certifying all four.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-42"
+  },
+  {
+    "id": "q-c5-barriers-to-fingerprint",
+    "from": "pnp-three-barriers",
+    "to": "c5-geom-fingerprint-theta-atlas",
+    "question": "Why haven't geometric & symmetry invariants cracked P vs. NP yet, and what happens to a literal discrete Theta_phi(t) transform?",
+    "answer_summary": "5-round Feistel PRFs collapse to 0.54 sigma on all 5 geometric invariants (Natural Proofs barrier!), degree-2 SDP is blind to 3-LIN, and inverting poly-time Theta_phi(t) moments hits cond 10^18.1.",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-43"
+  },
+  {
+    "id": "q-c5-fingerprint-to-lean",
+    "from": "c5-geom-fingerprint-theta-atlas",
+    "to": "lean-180-constructive-kernel",
+    "question": "Can exact discrete Theta_phi sandwich bounds, 3-LIN 1/2 balance, and O(1) symmetry-quotiented PHP UNSAT be proved in Lean 4?",
+    "answer_summary": "YES! GeomSynthesis.lean added 19 constructive theorems (0 Classical.choice), pushing the lab past 1,041 total (457 exported) constructive Lean 4.14.0 theorems!",
+    "status": "answered",
+    "discovered_in": "campaign5-wave-43"
+  },
+  {
+    "id": "q-root-to-daily-pulse",
+    "from": "p-vs-np-root",
+    "to": "daily-auto-pulse",
+    "question": "How do we continuously ingest new Reddit/arXiv developments, test the top 10 live hypotheses, and revisit our map every morning?",
+    "answer_summary": "Via daily-pnp-research.yml (9:00 a.m. PT DST-safe cron) -> daily_research_pipeline.py -> agent_gate.py (4/4 checks).",
+    "status": "answered",
+    "discovered_in": "daily-auto-pulse"
+  },
+  {
+    "id": "q-pulse-to-daily-20261223",
+    "from": "daily-auto-pulse",
+    "to": "daily-20261223",
+    "question": "What did the 2026-12-23 morning pulse ingest and confirm across its Top 10 live experiments?",
+    "answer_summary": "12 new source(s) and 10 experiments (H-453 .. H-462, themes: ecdlp_crypto, galactic_constants, matmul_tensors).",
+    "status": "answered",
+    "discovered_in": "daily-20261223"
+  },
+  {
+    "id": "q-daily-20261223-to-nov2026-pbqp-crypto-rumors",
+    "from": "daily-20261223",
+    "to": "nov2026-pbqp-crypto-rumors",
+    "question": "How do the 2026-12-23 Reddit/arXiv signals and fresh experiments update our view of nov2026-pbqp-crypto-rumors?",
+    "answer_summary": "Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.",
+    "status": "answered",
+    "discovered_in": "daily-20261223"
+  },
+  {
+    "id": "q-daily-20261223-to-c4-pbqp-crypto-lab",
+    "from": "daily-20261223",
+    "to": "c4-pbqp-crypto-lab",
+    "question": "How do the 2026-12-23 Reddit/arXiv signals and fresh experiments update our view of c4-pbqp-crypto-lab?",
+    "answer_summary": "Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.",
+    "status": "answered",
+    "discovered_in": "daily-20261223"
+  },
+  {
+    "id": "q-daily-20261223-to-cdcl-frontier",
+    "from": "daily-20261223",
+    "to": "cdcl-frontier",
+    "question": "How do the 2026-12-23 Reddit/arXiv signals and fresh experiments update our view of cdcl-frontier?",
+    "answer_summary": "Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.",
+    "status": "answered",
+    "discovered_in": "daily-20261223"
   }
 ]; sparse Lanczos Delta_min ~ 2^{-1.697n} (Roland-Cerf still exponential); LFKN Sum-Check & Lipton Perm_n passed 100%.",
     "status": "answered",

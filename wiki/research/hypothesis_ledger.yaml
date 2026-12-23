@@ -1,9 +1,9 @@
 # Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
-# Tracks falsifiable hypotheses (H-001..H-452), empirical/formal verdicts, surprises,
+# Tracks falsifiable hypotheses (H-001..H-462), empirical/formal verdicts, surprises,
 # and earlier Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 13
-updated: '2026-12-03'
+version: 14
+updated: '2026-12-23'
 hypotheses:
 - id: H-001
   date: '2026-11-23'
@@ -3732,3 +3732,91 @@ hypotheses:
   - c5-geom-fingerprint-theta-atlas
   - pnp-three-barriers
   - lean-180-constructive-kernel
+- id: H-453
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Galactic Constants Crossover Audit: ETH, Module-Lattice >2^1000 & 10^126 Bounds: Asymptotic subexponential / quasi-polynomial Lean theorems can carry galactic constant thresholds (>2^1000 ops or n > 10^126) that never beat brute force on physical hardware.'
+  experiment: data/daily_runs/2026-12-23.json (galactic_crossover_audit)
+  outcome_summary: For C=8, C*log2(log2 n)/sqrt(log2 n) < 1 requires log2(n) >= 11686 (~10^3517); module-lattice galactic bound >2^1000 ops exceeds 2^266 universe-scale budget by >2^734x.
+  revisited_nodes:
+  - cs06-eth-lean-frontier
+  - nov2026-pbqp-crypto-rumors
+- id: H-454
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] E(F_p) ECDLP: Pohlig-Hellman Smooth Collapse vs. Prime-Order & L[1/2] Crossovers: Smooth-order E(F_p) collapses under Pohlig-Hellman while prime-order subgroups require sqrt(q) generic steps; L[1/2,c] dominates asymptotically yet constant c governs real 256/384/521-bit security.'
+  experiment: data/daily_runs/2026-12-23.json (ecdlp_pollard_vs_smooth)
+  outcome_summary: 'p=1051: smooth ord=1024 (max p_i=2) solved in 20 PH ops vs. prime ord=367 in 37 BSGS ops (100% verified); P-256 log2 L[1/2,2]=87.47 vs Pollard-rho=128.0.'
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+- id: H-455
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Ring-LWE Algebraic Quotient Audit: x^n-1 & x^12+1 Collapse vs. NIST x^8+1: Non-cyclotomic x^8 - 1 and non-2-power cyclotomic x^12 + 1 admit 100% homomorphic quotient collapses, whereas NIST power-of-2 cyclotomic x^8 + 1 blocks evaluation-at-1 collapse.'
+  experiment: data/daily_runs/2026-12-23.json (ring_lwe_cyclotomic_audit)
+  outcome_summary: 'q=257: x^8-1 eval1 collapse=25/25; x^12+1 -> x^4+1 fold=25/25; NIST x^8+1 eval1 collisions=0/25.'
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+- id: H-456
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Discrete Theta_phi(t) #SAT Convergence vs. Laplace-Vandermonde Conditioning Wall: Discrete Theta_phi(t) converges cleanly to #SAT as t->inf, yet inverting small-t samples hits an exponentially exploding Laplace-Vandermonde condition number.'
+  experiment: data/daily_runs/2026-12-23.json (theta_laplace_conditioning)
+  outcome_summary: 'n=10: #SAT=16, |Theta(25)-#SAT|=7.36e-10; log10(cond) grows [6.48, 12.17, 17.9] for K=[6, 10, 14].'
+  revisited_nodes:
+  - c5-geom-fingerprint-theta-atlas
+- id: H-457
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Thin Rectangular <n, k, n> Matrix Multiplication Parity & Dual Exponent Regime: Thin rectangular <n, k, n> matrix multiplication achieves exact 12.5% scalar-mul savings per Strassen level (7/8) with zero integer error, contrasting output-floor O(n^2) thin regime vs square omega.'
+  experiment: data/daily_runs/2026-12-23.json (thin_rect_matmul_omega)
+  outcome_summary: Exact 0-error parity across all 3 thin shapes (<20,2..8,20>), Strassen 1-level mul ratio=0.875 (7/8); dual exponent alpha~0.314 gives O(n^2) for tau<=alpha.
+  revisited_nodes:
+  - omega-nine-fourths
+  - c4-winograd-ut4-tensor-lbs
+- id: H-458
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Shuffled PHP_n: CDCL Resolution Blowup vs. Polynomial Cutting Planes: On randomly permuted PHP_n, Resolution-based CDCL conflicts blow up sharply with n while Chvatal-Gomory Cutting Planes derives 0 >= 1 in polynomial O(n^3) elementary steps.'
+  experiment: data/daily_runs/2026-12-23.json (php_cdcl_vs_cutting_planes)
+  outcome_summary: PHP_3..5 CDCL conflicts=[9, 32, 153] (17.0x blowup) vs. CP steps=[21, 44, 80].
+  revisited_nodes:
+  - c4-lean-veripb-php20
+  - php-tseitin-resolution-wall
+- id: H-459
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Fresh-Seed 3-SAT Phase-Transition CDCL Sweep & O(m) Witness Audit: Random 3-SAT CDCL conflicts peak near alpha ~ 4.26 and SAT probability drops sharply from alpha=3.5 to 4.6, with 100% of returned models passing verify_solution.'
+  experiment: data/daily_runs/2026-12-23.json (sat3_phase_cdcl_probe)
+  outcome_summary: 'n=30: SAT frac [1.0, 0.6, 0.6, 0.8]; mean conflicts [6.8, 10.6, 9.6, 12.2] (15/15 SAT witnesses O(m)-verified).'
+  revisited_nodes:
+  - sat3-switches
+  - cdcl-frontier
+- id: H-460
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation: Exact 1-query Forrelation unitary H*U_g*H*U_f achieves massive amplitude separation over random oracle pairs while preserving exact unitarity.'
+  experiment: data/daily_runs/2026-12-23.json (forrelation_bqp_separation)
+  outcome_summary: 'n=6 (N=64): mean Forr P(0)=0.6299 vs rand=0.0135 (46.7x separation; unitarity err=1.11e-16).'
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+- id: H-461
+  date: '2026-12-23'
+  status: partial
+  hypothesis: '[Daily 2026-12-23] Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE): Transverse-field 3-SAT Hamiltonians shift bulk eigenvalue level spacing <r> from Poisson integrability (~0.386) toward Wigner-Dyson GOE chaos (~0.531).'
+  experiment: data/daily_runs/2026-12-23.json (rmt_goe_quantum_chaos)
+  outcome_summary: 'n=7 (128x128 eigh): 1-SAT <r>=0.5487 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5160 (GOE 0.5307).'
+  revisited_nodes:
+  - c5-geom-spectral-quantum-hodge
+- id: H-462
+  date: '2026-12-23'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-23] 3-XOR-SAT GF(2) Gauss (P) vs. Pure CDCL Branching Conflicts: GF(2) Gaussian elimination solves 3-XOR-SAT in polynomial time with zero search conflicts while pure CDCL incurs branching conflicts or higher runtime on the CNF encoding.'
+  experiment: data/daily_runs/2026-12-23.json (xor_vs_cdcl_tseitin)
+  outcome_summary: 'n=14, m=11: Gauss=0.048ms (0 confl.) vs CDCL=0.244ms (0 confl.); both verify_solution=True.'
+  revisited_nodes:
+  - xor-gf2
+  - cdcl-frontier

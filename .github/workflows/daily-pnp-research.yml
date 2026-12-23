@@ -1,0 +1,176 @@
+name: Daily 9AM PT P vs. NP Research Pulse
+
+on:
+  schedule:
+    # 9:00 a.m. PDT (UTC-7) during daylight saving time
+    - cron: '0 16 * * *'
+    # 9:00 a.m. PST (UTC-8) during standard time
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run ingestion + Top-10 experiments without committing or pushing'
+        type: boolean
+        required: false
+        default: false
+      force_run:
+        description: 'Re-run even if today (Pacific Time) already has a daily_runs JSON'
+        type: boolean
+        required: false
+        default: false
+      open_pr:
+        description: 'Open a Pull Request instead of pushing directly to main'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-pnp-research
+  cancel-in-progress: false
+
+jobs:
+  daily-pulse:
+    name: "Daily 9:00 a.m. PT Ingest + Top-10 Experiments + KG + Gatekeeper"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: DST-Safe Pacific Time Guard (Run Once Daily at 9:00 a.m. PT)
+        id: tz_guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Manual trigger — running regardless of PST/PDT."
+            exit 0
+          fi
+          PT_TZ="$(TZ=America/Los_Angeles date +%Z)"
+          CRON_EXPR="${{ github.event.schedule }}"
+          echo "Detected Pacific timezone: $PT_TZ (trigger cron: $CRON_EXPR)"
+          if [ "$PT_TZ" = "PDT" ] && [ "$CRON_EXPR" = "0 16 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$PT_TZ" = "PST" ] && [ "$CRON_EXPR" = "0 17 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping non-9AM-PT cron slot ($CRON_EXPR during $PT_TZ)."
+          fi
+
+      - name: Check out repository
+        if: steps.tz_guard.outputs.run == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        if: steps.tz_guard.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        if: steps.tz_guard.outputs.run == 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q --upgrade pip
+          .venv/bin/pip install -q -e ".[dev]"
+
+      - name: Cache Lean 4.14.0 toolchain & compiled .oleans
+        if: steps.tz_guard.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/build
+          key: lean-4.14.0-${{ runner.os }}-${{ hashFiles('lean/lakefile.lean', 'lean/lean-toolchain', 'lean/PnpLab/**/*.lean') }}
+          restore-keys: |
+            lean-4.14.0-${{ runner.os }}-
+
+      - name: Ensure Lean 4.14.0 (elan) is installed
+        if: steps.tz_guard.outputs.run == 'true'
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run Daily Research Pipeline (Reddit/arXiv Ingest + Top-10 Experiments + Wiki/KG)
+        if: steps.tz_guard.outputs.run == 'true'
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS+=(--dry-run)
+          fi
+          if [ "${{ inputs.force_run }}" = "true" ]; then
+            EXTRA_ARGS+=(--force)
+          fi
+          .venv/bin/python scripts/daily_research_pipeline.py "${EXTRA_ARGS[@]}"
+
+      - name: Optional LLM Deep-Synthesis Hook (requires ENABLE_LLM_DAILY_SYNTHESIS=true & API key)
+        if: |
+          steps.tz_guard.outputs.run == 'true'
+          && vars.ENABLE_LLM_DAILY_SYNTHESIS == 'true'
+          && inputs.dry_run != true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          WEEKLY_LIMIT="${{ vars.WEEKLY_BUDGET_USD || '25.0' }}"
+          if ! .venv/bin/python scripts/research_budget.py check --weekly-limit-usd "$WEEKLY_LIMIT" --min-remaining-pct 40.0; then
+            echo "Budget floor reached; keeping deterministic daily digest."
+            exit 0
+          fi
+          PROMPT="Review today's new section at the top of wiki/research/daily-research-digest.md and add a concise 3-bullet epistemic synthesis connecting the findings to wiki/graph/knowledge_graph.yaml. Do not weaken tests or modify raw/."
+          if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+            npx -y @anthropic-ai/claude-code -p "$PROMPT" --allowedTools "Read,Edit"
+          elif [ -n "${GEMINI_API_KEY:-}" ]; then
+            npx -y @google/gemini-cli -p "$PROMPT" --yolo
+          elif [ -n "${OPENAI_API_KEY:-}" ]; then
+            npx -y @openai/codex exec "$PROMPT"
+          else
+            echo "No LLM API secret configured; keeping deterministic daily digest."
+            exit 0
+          fi
+          CYCLE_COST="${{ vars.ESTIMATED_CYCLE_COST_USD || '0.50' }}"
+          .venv/bin/python scripts/research_budget.py record --spent-usd "$CYCLE_COST" --note "daily-llm-synthesis"
+
+      - name: Run 4-Check Multi-Agent Gatekeeper (Lean 4 -> Pytest -> Wiki Lint -> Raw Immutability)
+        if: steps.tz_guard.outputs.run == 'true'
+        run: .venv/bin/python scripts/agent_gate.py
+
+      - name: Commit & Push Daily Update to GitHub
+        if: steps.tz_guard.outputs.run == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No repository changes produced (already up to date for today)."
+            exit 0
+          fi
+          DATE_PT="$(TZ=America/Los_Angeles date +%Y-%m-%d)"
+          git config user.name "pnp-lab-bot[bot]"
+          git config user.email "pnp-lab-bot[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Daily 9AM PT Pulse ($DATE_PT): Reddit/arXiv ingest, Top-10 experiments & KG sync"
+          if [ "${{ inputs.open_pr }}" = "true" ]; then
+            BRANCH="daily/$DATE_PT"
+            git checkout -B "$BRANCH"
+            git push -u origin "$BRANCH" --force-with-lease
+            gh pr create \
+              --title "[Daily 9AM PT Pulse] $DATE_PT — Reddit/arXiv Ingest & Top-10 Experiments" \
+              --body "Automated daily research run completed and passed all 4/4 checks in \`scripts/agent_gate.py\`. See \`wiki/research/daily-research-digest.md\` and \`data/daily_runs/$DATE_PT.json\`." \
+              || echo "PR may already exist for $BRANCH."
+          else
+            git pull --rebase origin main
+            git push origin main
+          fi

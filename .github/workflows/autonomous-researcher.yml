@@ -1,9 +1,6 @@
 name: Curious LLM Researcher & CI Gatekeeper
 
 on:
-  schedule:
-    # Triggers an autonomous Curious LLM Researcher cycle every 8 hours (when enabled & >=40% budget)
-    - cron: '0 */8 * * *'
   workflow_dispatch:
     inputs:
       research_focus:
@@ -21,7 +18,7 @@ permissions:
 
 jobs:
   ci-gatekeeper:
-    name: "1. Gatekeeper (198 Tests + Wiki/Graph Lint + Live Lean 4.14.0)"
+    name: "1. Gatekeeper (Lean 4.14.0 + Pytest + Wiki/Graph Lint + Raw)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +27,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
 
       - name: Install Python dependencies
         run: |
@@ -37,9 +35,21 @@ jobs:
           .venv/bin/pip install -q --upgrade pip
           .venv/bin/pip install -q -e ".[dev]"
 
+      - name: Cache Lean 4.14.0 toolchain & compiled .oleans
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/build
+          key: lean-4.14.0-${{ runner.os }}-${{ hashFiles('lean/lakefile.lean', 'lean/lean-toolchain', 'lean/PnpLab/**/*.lean') }}
+          restore-keys: |
+            lean-4.14.0-${{ runner.os }}-
+
       - name: Install Lean 4.14.0 (elan)
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Run 4-Check Multi-Agent Gatekeeper

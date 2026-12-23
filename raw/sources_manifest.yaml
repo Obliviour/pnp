@@ -371,8 +371,122 @@ sources:
     ingested_on: "2026-11-27"
     status: ingested
 
+  - id: scottaaronson-bqp-lives-dec2026
+    title: 'Shtetl-Optimized: BQP lives another day! (Debunking viral Dec 2026 P = BQP claim)'
+    author: Scott Aaronson
+    kind: external_reference
+    url: https://scottaaronson.blog/?p=10454
+    published: '2026-12-05'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: expert_commentary
 
+  - id: reddit-crypto-subexp-ecdlp-dec2026
+    title: A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm (Akshima et al. / r/crypto)
+    author: Akshima, R. Bacho, Y.-H. Huang et al. (discussed on r/crypto)
+    kind: external_reference
+    url: https://raw.githubusercontent.com/bochum-crypto/subexponential-ecdl/main/subexponential-ecdl.pdf
+    published: '2026-12-02'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
 
+  - id: hexagon-ecdlp-lhalf-dec2026
+    title: Elliptic Curve Discrete Logarithms in L[1/2] Time / Without Galactic Constants (Hexagon 2612.02490v1)
+    author: Hexagon Preprints
+    kind: external_reference
+    url: https://hexagonmath.org/2612.02490v1
+    published: '2026-12-16'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
 
+  - id: reddit-accelerate-1ycpm75-postai-crypto
+    title: Anthropic 541-Page Lean 4 Module-Lattice Quantum Research vs. NSA PP-26-4956 Advisory (r/accelerate 1ycpm75)
+    author: r/accelerate community
+    kind: external_reference
+    url: https://www.reddit.com/r/accelerate/comments/1ycpm75/i_asked_gemini_4_neon_to_reverseengineer_the
+    published: '2026-12-04'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: unverified_discussion
 
+  - id: reddit-accelerate-1yjbz27-galactic-lean
+    title: The Lean math proofs are outrunning the engineers! Galactic 3-SAT & Primality Constants (r/accelerate 1yjbz27)
+    author: r/accelerate community
+    kind: external_reference
+    url: https://www.reddit.com/r/accelerate/comments/1yjbz27/the_lean_math_proofs_are_outrunning_the_engineers
+    published: '2026-12-12'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: unverified_discussion
 
+  - id: reddit-compsci-thin-matmul-dec2026
+    title: Thin Matrix Multiplication in O(N^2) Time [D] (r/compsci)
+    author: u/Public-Feedback-6705 (r/compsci)
+    kind: external_reference
+    url: https://www.reddit.com/r/compsci/new
+    published: '2026-12-17'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: reddit-accelerate-1yk0h12-riemann-encabulator
+    title: 'Update 3: Riemann Hypothesis Proof Engine Discovering Mathematics (Structured Rank & Noncommuting Products, r/accelerate 1yk0h12)'
+    author: r/accelerate community
+    kind: external_reference
+    url: https://www.reddit.com/r/accelerate/comments/1yk0h12/update_3_my_riemann_hypothesis_proof_engine_has
+    published: '2026-12-13'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: arxiv-lower-bounds-for-the-weisfeiler-lema-20261223
+    title: Lower Bounds for the Weisfeiler--Leman Algorithm via Implicit Parity Systems
+    author: Radu Curticapean, Mingjun Liu, Daniel Neuen et al.
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.37711v1
+    published: '2026-12-22'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: reddit-thin-matrix-multiplication-in-o-n-ti-20261223
+    title: Thin Matrix Multiplication in O(N²) Time [D] (r/compsci via RSS)
+    author: r/compsci community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMinAFBVV95cUxOWDJMRXBIVUNLVVdVU29Yd1A5Y0pEWmRmajZfSGFLWTdudjBodGZUa0FSWnFHb213eC12Z2E2eFNDUmNXVGdKMEZxczViek9DUU1rR2lRRkZWTnQzQ0lIN053cFF4by1YR21YY2ZyQzJkMnZadWJPUE1pRFZTR3lWWE5KZmNFTnNGWUtvaV9icGpKSFFiY1hDQ2RYamc?oc=5
+    published: '2026-12-17'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: arxiv-hitting-is-nullstellensatz-in-disgui-20261223
+    title: Hitting is Nullstellensatz in disguise
+    author: Grigorii Braulov, Yuval Filmus, Alexander V. Smal
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.37676v1
+    published: '2026-12-22'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: reddit-microsoft-ceo-shares-update-on-the-c-20261223
+    title: Microsoft CEO shares update on the company's transition to post-quantum cryptography (r/crypto via RSS)
+    author: r/crypto community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMimAFBVV95cUxPRHhUZTgySTlqeEloLTB1M1o3OG5jaVFoUVV0TnhVWFdRRmxPYnlQZHVmNW16Rk5SZ1RJWjZiTVFhMy14QUtucm1aWVo5bElXWWZrVmpqeFMtWnNsR2N4RGxaMDVGZHBvQkRsQm02bC1teldiemFaSVFlN0hpMGdMR1pSYkV3UlpYNG5WM20wNDFoc25iQzU1Tw?oc=5
+    published: '2026-12-21'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: arxiv-exact-subexponential-counting-of-lin-20261223
+    title: Exact subexponential counting of linear extensions
+    author: Karan Tandon
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.36006v1
+    published: '2026-12-21'
+    ingested_on: '2026-12-23'
+    status: ingested
+    epistemic_tag: preprint_unreviewed

@@ -1,5 +1,5 @@
-version: 14
-updated: '2026-12-03'
+version: 15
+updated: '2026-12-23'
 nodes:
 - id: p-vs-np-root
   label: P vs. NP (Main Area)
@@ -725,6 +725,8 @@ nodes:
   wiki_page: wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md
   x: 0.14
   y: 0.24
+  revisited_on: '2026-12-23'
+  revisit_notes: 'REVISITED (2026-12-23 Daily Pulse, H-453 .. H-462): Scott Aaronson''s Dec 5 ''BQP lives another day!'' debunked the viral P=BQP claim, while Dec 2026 preprints shifted focus to subexponential L[1/2] ECDLP & galactic (>2^1000) lattice bounds — all cross-checked live in our ECDLP, galactic crossover, and Ring-LWE experiments.'
 - id: c4-pbqp-crypto-lab
   label: P vs. BQP & Crypto Hardness Lab (Wave 35)
   area: p-vs-np
@@ -736,6 +738,8 @@ nodes:
   code_ref: src/pnp_lab/case_studies/algebraic/wave35_bqp_crypto_lab.py
   x: 0.86
   y: 0.88
+  revisited_on: '2026-12-23'
+  revisit_notes: 'REVISITED (2026-12-23 Daily Pulse, H-453 .. H-462): ingested 12 new source(s) & re-verified live metrics on themes [ecdlp_crypto, galactic_constants, matmul_tensors].'
 - id: c4-winograd-ut4-tensor-lbs
   label: Constructive Winograd <2,2,2> & R_Z(UT4)=19 Sealed (Wave 36)
   area: cs04-sharp-3sat-tensors
@@ -824,6 +828,28 @@ nodes:
   code_ref: src/pnp_lab/case_studies/algebraic/wave43_geom_barriers_synthesis.py
   x: 0.86
   y: 0.78
+- id: daily-auto-pulse
+  label: Daily 9AM PT Automated Research Pulse
+  area: p-vs-np
+  kind: mechanism
+  depth: deep
+  summary: Scheduled GitHub Actions automation (9:00 a.m. PT, DST-safe) that ingests Reddit/arXiv leads, executes the adaptive Top-10 experiment battery, updates the wiki & Knowledge Graph, passes agent_gate.py, and pushes to GitHub.
+  key_takeaway: Keeps pnp-lab continuously synced with new complexity/crypto/Lean claims while guarding epistemic honesty (unverified_discussion vs. verified metrics).
+  wiki_page: wiki/research/daily-research-digest.md
+  code_ref: scripts/daily_research_pipeline.py
+  x: 0.08
+  y: 0.94
+- id: daily-20261223
+  label: Daily Pulse 2026-12-23 (H-453 .. H-462)
+  area: p-vs-np
+  kind: experiment
+  depth: deep
+  summary: 'Ingested 12 new source(s) (themes: ecdlp_crypto, galactic_constants, matmul_tensors) and executed 10 fresh verifier-checked experiments (H-453 .. H-462).'
+  key_takeaway: 'Verdicts: {''confirmed'': 9, ''partial'': 1}; top source: Shtetl-Optimized: BQP lives another day! (Debunking viral Dec 2026 P = BQP claim).'
+  wiki_page: wiki/research/daily-research-digest.md
+  code_ref: data/daily_runs/2026-12-23.json
+  x: 0.18
+  y: 0.95
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -1700,3 +1726,38 @@ edges:
   answer_summary: YES! GeomSynthesis.lean added 19 constructive theorems (0 Classical.choice), pushing the lab past 1,041 total (457 exported) constructive Lean 4.14.0 theorems!
   status: answered
   discovered_in: campaign5-wave-43
+- id: q-root-to-daily-pulse
+  from: p-vs-np-root
+  to: daily-auto-pulse
+  question: How do we continuously ingest new Reddit/arXiv developments, test the top 10 live hypotheses, and revisit our map every morning?
+  answer_summary: Via daily-pnp-research.yml (9:00 a.m. PT DST-safe cron) -> daily_research_pipeline.py -> agent_gate.py (4/4 checks).
+  status: answered
+  discovered_in: daily-auto-pulse
+- id: q-pulse-to-daily-20261223
+  from: daily-auto-pulse
+  to: daily-20261223
+  question: What did the 2026-12-23 morning pulse ingest and confirm across its Top 10 live experiments?
+  answer_summary: '12 new source(s) and 10 experiments (H-453 .. H-462, themes: ecdlp_crypto, galactic_constants, matmul_tensors).'
+  status: answered
+  discovered_in: daily-20261223
+- id: q-daily-20261223-to-nov2026-pbqp-crypto-rumors
+  from: daily-20261223
+  to: nov2026-pbqp-crypto-rumors
+  question: How do the 2026-12-23 Reddit/arXiv signals and fresh experiments update our view of nov2026-pbqp-crypto-rumors?
+  answer_summary: Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261223
+- id: q-daily-20261223-to-c4-pbqp-crypto-lab
+  from: daily-20261223
+  to: c4-pbqp-crypto-lab
+  question: How do the 2026-12-23 Reddit/arXiv signals and fresh experiments update our view of c4-pbqp-crypto-lab?
+  answer_summary: Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261223
+- id: q-daily-20261223-to-cdcl-frontier
+  from: daily-20261223
+  to: cdcl-frontier
+  question: How do the 2026-12-23 Reddit/arXiv signals and fresh experiments update our view of cdcl-frontier?
+  answer_summary: Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261223
