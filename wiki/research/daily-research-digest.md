@@ -5,7 +5,7 @@ category: research
 area: p-vs-np
 status: active
 created: '2026-12-23'
-updated: '2026-12-23'
+updated: '2026-12-24'
 sources:
 - handoff-google-doc
 - scottaaronson-bqp-lives-dec2026
@@ -20,11 +20,51 @@ sources:
 - arxiv-hitting-is-nullstellensatz-in-disgui-20261223
 - reddit-microsoft-ceo-shares-update-on-the-c-20261223
 - arxiv-exact-subexponential-counting-of-lin-20261223
+- arxiv-complexity-of-real-time-quantum-impu-20261224
+- arxiv-high-order-unitary-designs-with-opti-20261224
+- reddit-a-subexponential-quantum-algorithm-f-20261224
+- arxiv-gradient-descent-is-optimal-for-nonc-20261224
+- arxiv-euclidean-tensor-geometry-bounds-fid-20261224
+- reddit-announcing-verified-garbage-an-exper-20261224
+- reddit-a-statement-from-cryptography-resear-20261224
+- arxiv-average-case-hardness-of-planted-k-x-20261224
 ---
 
 # Daily 9:00 a.m. PT Research Pulse — Automated Reddit/arXiv Ingest & Top-10 Experiments
 
 > **Living Digest:** Automatically updated once daily at **9:00 a.m. Pacific Time** by [`.github/workflows/daily-pnp-research.yml`](../../.github/workflows/daily-pnp-research.yml) and [`scripts/daily_research_pipeline.py`](../../scripts/daily_research_pipeline.py). External Reddit posts are tagged `unverified_discussion` and arXiv preprints `preprint_unreviewed` until independently reproduced or formally verified in Lean 4.
+
+## 2026-12-24 — 8 New Sources & Top-10 Experiments (`H-463 .. H-472`)
+
+- **Data Artifact:** [`data/daily_runs/2026-12-24.json`](../../data/daily_runs/2026-12-24.json) (`0.12s` total runtime)
+- **Detected Daily Themes:** `quantum_bqp` (4), `ecdlp_crypto` (3), `natural_proofs_barriers` (2), `galactic_constants` (1), `geometry_topology` (1), `matmul_tensors` (1)
+- **Verdicts:** `{"confirmed": 9, "partial": 1}`
+
+### Ingested External Sources
+| ID | Title | Published | Epistemic Status |
+| :--- | :--- | :---: | :---: |
+| `arxiv-complexity-of-real-time-quantum-impu-20261224` | [Complexity of Real-Time Quantum Impurity Dynamics](http://arxiv.org/abs/2612.39674v1) | 2026-12-23 | `preprint_unreviewed` |
+| `arxiv-high-order-unitary-designs-with-opti-20261224` | [High-order unitary designs with optimal gate count and depth](http://arxiv.org/abs/2612.39543v1) | 2026-12-23 | `preprint_unreviewed` |
+| `reddit-a-subexponential-quantum-algorithm-f-20261224` | [A subexponential quantum algorithm for the supersingular endomorphism ring problem (r/crypto via RSS)](https://news.google.com/rss/articles/CBMilwFBVV95cUxNUWlWdVp3aWNOMXljY19xOVpkVFZGd09nUUw4SlhVbXhPZ1g3bHVNcXdEbVlhMGtpNG5QSEVqVFI5YWVNZVpMRlEyNnduMmpLRTFzekRlVnphdFBlYjFYMmhQMTVqMEpRTkJVT2J2cTlIWEFOQUhVem5HeVp2dEc5MTRoYkphVDBfUE1JUklJWDhQVmYzdm5F?oc=5) | 2026-12-23 | `unverified_discussion` |
+| `arxiv-gradient-descent-is-optimal-for-nonc-20261224` | [Gradient Descent is Optimal for Nonconvex Optimization when $d \geq 7$](http://arxiv.org/abs/2612.39689v1) | 2026-12-23 | `preprint_unreviewed` |
+| `arxiv-euclidean-tensor-geometry-bounds-fid-20261224` | [Euclidean tensor geometry bounds fidelity of post-selected circuits](http://arxiv.org/abs/2612.39574v1) | 2026-12-23 | `preprint_unreviewed` |
+| `reddit-announcing-verified-garbage-an-exper-20261224` | [Announcing Verified Garbage: An experimental formally verified cryptography library (r/crypto via RSS)](https://news.google.com/rss/articles/CBMimAFBVV95cUxQRTB1Z2lWSU1fWE9ydWZEQndtVGJnS1RIMURDNmFOX3l1MUlia3FRWTJVek1kTzZkeTJoQmgtWHZTTG9RRmd6QTJ1Wk55YWduOWlYZXlmZ0ZQNnRGMzVTU3dqb2lRTGpJbUZEd1JSaTRGMGJYRGtaWDgwekZ5ZnI1WktsaDdkcGstM2Z5aTJ4SGJhZkJNZFV1Sw?oc=5) | 2026-12-11 | `unverified_discussion` |
+| `reddit-a-statement-from-cryptography-resear-20261224` | [A Statement from Cryptography Researchers (r/crypto via RSS)](https://news.google.com/rss/articles/CBMilgFBVV95cUxOTnBydzRHSE9pd2ZBbldXM0Noa0ZYS3JLcTJQNmxicm9wT3Vrd0JsY0VOVlB5Z29ZZE5JdVd4STdvd1Y5RGVBTEoxZnFZYURLVUEzNTVaTXJwQWxITWRBUi1JdGpnRmZxZnZCSVlKb0VBZWpCQktHTjlXLVJWWlQxV2VVRUxDQ29OY1dSOEpLcUpCNEdVSkE?oc=5) | 2026-12-11 | `unverified_discussion` |
+| `arxiv-average-case-hardness-of-planted-k-x-20261224` | [Average-Case Hardness of Planted $k$-XOR and $k$-SUM in AC$^0$ with Applications to Fine-Grained Cryptography](http://arxiv.org/abs/2612.39335v1) | 2026-12-23 | `preprint_unreviewed` |
+
+### Top-10 Live Experiments Executed
+| Hypothesis | Domain | Experiment | Status | Verified Outcome |
+| :--- | :--- | :--- | :---: | :--- |
+| `H-463` | `complexity` | Galactic Constants Crossover Audit: ETH, Module-Lattice >2^1000 & 10^126 Bounds | `confirmed` | For C=8, C*log2(log2 n)/sqrt(log2 n) < 1 requires log2(n) >= 11686 (~10^3517); module-lattice galactic bound >2^1000 ops exceeds 2^266 universe-scale budget by >2^734x. |
+| `H-464` | `quantum` | Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE) | `partial` | n=7 (128x128 eigh): 1-SAT <r>=0.5715 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5143 (GOE 0.5307). |
+| `H-465` | `quantum` | Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation | `confirmed` | n=6 (N=64): mean Forr P(0)=0.6450 vs rand=0.0156 (41.4x separation; unitarity err=1.11e-16). |
+| `H-466` | `crypto` | E(F_p) ECDLP: Pohlig-Hellman Smooth Collapse vs. Prime-Order & L[1/2] Crossovers | `confirmed` | p=1013: smooth ord=252 (max p_i=7) solved in 12 PH ops vs. prime ord=1063 in 46 BSGS ops (100% verified); P-256 log2 L[1/2,2]=87.47 vs Pollard-rho=128.0. |
+| `H-467` | `crypto` | Ring-LWE Algebraic Quotient Audit: x^n-1 & x^12+1 Collapse vs. NIST x^8+1 | `confirmed` | q=257: x^8-1 eval1 collapse=25/25; x^12+1 -> x^4+1 fold=25/25; NIST x^8+1 eval1 collisions=0/25. |
+| `H-468` | `barriers` | Razborov-Rudich Natural Proofs Barrier: AC^0 vs. 5-Round Feistel PRF vs. Random | `confirmed` | n=8: W_{<=2} AC^0=0.812 (22.0 sigma), Feistel-5=0.148 (0.37 sigma), Random=0.136. |
+| `H-469` | `geometry` | Discrete Theta_phi(t) #SAT Convergence vs. Laplace-Vandermonde Conditioning Wall | `confirmed` | n=10: #SAT=4, \|Theta(25)-#SAT\|=4.44e-10; log10(cond) grows [6.48, 12.17, 17.9] for K=[6, 10, 14]. |
+| `H-470` | `algebraic` | Thin Rectangular <n, k, n> Matrix Multiplication Parity & Dual Exponent Regime | `confirmed` | Exact 0-error parity across all 3 thin shapes (<16,2..8,16>), Strassen 1-level mul ratio=0.875 (7/8); dual exponent alpha~0.314 gives O(n^2) for tau<=alpha. |
+| `H-471` | `geometry` | Hypercube Solution VR_2 Homology (d1*d2=0) & Forman-Ricci Curvature | `confirmed` | n=10: Ricci 2-SAT=-0.60 vs 3-SAT=-10.44; VR_2 (V=36, E=164, T=288) gives beta_0=1, beta_1=0 (d1*d2=0 verified). |
+| `H-472` | `symmetry` | Discrete Poisson / MacWilliams Theta-Lift: 3-XOR-SAT Lattice vs. 3-SAT Smearing | `confirmed` | n=10: XOR dual supp=16/1024 (off-lattice=0.0000) vs 3-SAT supp=760/1024 (off-lattice=0.973). |
 
 ## 2026-12-23 — 12 New Sources & Top-10 Experiments (`H-453 .. H-462`)
 
@@ -61,4 +101,3 @@ sources:
 | `H-460` | `quantum` | Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation | `confirmed` | n=6 (N=64): mean Forr P(0)=0.6299 vs rand=0.0135 (46.7x separation; unitarity err=1.11e-16). |
 | `H-461` | `quantum` | Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE) | `partial` | n=7 (128x128 eigh): 1-SAT <r>=0.5487 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5160 (GOE 0.5307). |
 | `H-462` | `sat3` | 3-XOR-SAT GF(2) Gauss (P) vs. Pure CDCL Branching Conflicts | `confirmed` | n=14, m=11: Gauss=0.048ms (0 confl.) vs CDCL=0.244ms (0 confl.); both verify_solution=True. |
-

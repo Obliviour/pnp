@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-24",
+  "run_index": 1,
+  "campaign": "daily_auto_pulse",
+  "hypothesis_range": "H-463 .. H-472",
+  "total_elapsed_s": 0.118,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 9,
+    "partial": 1
+  },
+  "theme_weights": {
+    "quantum_bqp": 4,
+    "ecdlp_crypto": 3,
+    "natural_proofs_barriers": 2,
+    "galactic_constants": 1,
+    "geometry_topology": 1,
+    "matmul_tensors": 1,
+    "symmetry_orbits": 1
+  },
+  "sources_ingested_ids": [
+    "arxiv-complexity-of-real-time-quantum-impu-20261224",
+    "arxiv-high-order-unitary-designs-with-opti-20261224",
+    "reddit-a-subexponential-quantum-algorithm-f-20261224",
+    "arxiv-gradient-descent-is-optimal-for-nonc-20261224",
+    "arxiv-euclidean-tensor-geometry-bounds-fid-20261224",
+    "reddit-announcing-verified-garbage-an-exper-20261224",
+    "reddit-a-statement-from-cryptography-resear-20261224",
+    "arxiv-average-case-hardness-of-planted-k-x-20261224"
+  ],
+  "hypotheses": [
+    {
+      "id": "H-463",
+      "key": "galactic_crossover_audit",
+      "title": "Galactic Constants Crossover Audit: ETH, Module-Lattice >2^1000 & 10^126 Bounds",
+      "domain": "complexity",
+      "themes": [
+        "galactic_constants",
+        "ecdlp_crypto",
+        "quantum_bqp"
+      ],
+      "kg_nodes": [
+        "cs06-eth-lean-frontier",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 2089466134,
+      "status": "confirmed",
+      "elapsed_s": 0.002,
+      "claim": "Asymptotic subexponential / quasi-polynomial Lean theorems can carry galactic constant thresholds (>2^1000 ops or n > 10^126) that never beat brute force on physical hardware.",
+      "verdict_summary": "For C=8, C*log2(log2 n)/sqrt(log2 n) < 1 requires log2(n) >= 11686 (~10^3517); module-lattice galactic bound >2^1000 ops exceeds 2^266 universe-scale budget by >2^734x.",
+      "metrics": {
+        "constant_C": 8.0,
+        "crossover_log2_n": 11686,
+        "universe_ops_log2": 266.0,
+        "galactic_lattice_log2": 1000.0,
+        "samples": {
+          "n=100": {
+            "log2_n": 6.64,
+            "subexp_over_brute_exponent_ratio": 8.479,
+            "beats_brute_force": false
+          },
+          "n=1000": {
+            "log2_n": 9.97,
+            "subexp_over_brute_exponent_ratio": 8.406,
+            "beats_brute_force": false
+          },
+          "n=10^126": {
+            "log2_n": 418.56,
+            "subexp_over_brute_exponent_ratio": 3.406,
+            "beats_brute_force": false
+          }
+        }
+      }
+    },
+    {
+      "id": "H-464",
+      "key": "rmt_goe_quantum_chaos",
+      "title": "Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE)",
+      "domain": "quantum",
+      "themes": [
+        "quantum_bqp",
+        "geometry_topology"
+      ],
+      "kg_nodes": [
+        "c5-geom-spectral-quantum-hodge"
+      ],
+      "seed": 2089476107,
+      "status": "partial",
+      "elapsed_s": 0.023,
+      "claim": "Transverse-field 3-SAT Hamiltonians shift bulk eigenvalue level spacing <r> from Poisson integrability (~0.386) toward Wigner-Dyson GOE chaos (~0.531).",
+      "verdict_summary": "n=7 (128x128 eigh): 1-SAT <r>=0.5715 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5143 (GOE 0.5307).",
+      "metrics": {
+        "n": 7,
+        "mean_r_1sat": 0.5715,
+        "mean_r_3sat": 0.5143,
+        "poisson_ref": 0.3863,
+        "goe_ref": 0.5307
+      }
+    },
+    {
+      "id": "H-465",
+      "key": "forrelation_bqp_separation",
+      "title": "Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation",
+      "domain": "quantum",
+      "themes": [
+        "quantum_bqp"
+      ],
+      "kg_nodes": [
+        "c4-pbqp-crypto-lab",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 2089486080,
+      "status": "confirmed",
+      "elapsed_s": 0.001,
+      "claim": "Exact 1-query Forrelation unitary H*U_g*H*U_f achieves massive amplitude separation over random oracle pairs while preserving exact unitarity.",
+      "verdict_summary": "n=6 (N=64): mean Forr P(0)=0.6450 vs rand=0.0156 (41.4x separation; unitarity err=1.11e-16).",
+      "metrics": {
+        "n": 6,
+        "dim": 64,
+        "unitarity_err": 1.1102230246251565e-16,
+        "mean_forr_p0": 0.64497,
+        "mean_rand_p0": 0.01558,
+        "separation_ratio": 41.39
+      }
+    },
+    {
+      "id": "H-466",
+      "key": "ecdlp_pollard_vs_smooth",
+      "title": "E(F_p) ECDLP: Pohlig-Hellman Smooth Collapse vs. Prime-Order & L[1/2] Crossovers",
+      "domain": "crypto",
+      "themes": [
+        "ecdlp_crypto",
+        "galactic_constants"
+      ],
+      "kg_nodes": [
+        "c4-pbqp-crypto-lab",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 2089496053,
+      "status": "confirmed",
+      "elapsed_s": 0.055,
+      "claim": "Smooth-order E(F_p) collapses under Pohlig-Hellman while prime-order subgroups require sqrt(q) generic steps; L[1/2,c] dominates asymptotically yet constant c governs real 256/384/521-bit security.",
+      "verdict_summary": "p=1013: smooth ord=252 (max p_i=7) solved in 12 PH ops vs. prime ord=1063 in 46 BSGS ops (100% verified); P-256 log2 L[1/2,2]=87.47 vs Pollard-rho=128.0.",
+      "metrics": {
+        "prime_p": 1013,
+        "smooth": {
+          "order": 252,
+          "largest_prime": 7,
+          "ph_ops": 12,
+          "verified": true
+        },
+        "prime_subgroup": {
+          "subgroup_order": 1063,
+          "bsgs_ops": 46,
+          "verified": true
+        },
+        "l_half_crossovers_log2": {
+          "256": {
+            "pollard_rho_log2": 128.0,
+            "L_half_c1_log2": 43.73,
+            "L_half_c2_log2": 87.47
+          },
+          "384": {
+            "pollard_rho_log2": 192.0,
+            "L_half_c1_log2": 55.62,
+            "L_half_c2_log2": 111.24
+          },
+          "521": {
+            "pollard_rho_log2": 260.5,
+            "L_half_c1_log2": 66.53,
+            "L_half_c2_log2": 133.07
+          }
+        }
+      }
+    },
+    {
+      "id": "H-467",
+      "key": "ring_lwe_cyclotomic_audit",
+      "title": "Ring-LWE Algebraic Quotient Audit: x^n-1 & x^12+1 Collapse vs. NIST x^8+1",
+      "domain": "crypto",
+      "themes": [
+        "ecdlp_crypto"
+      ],
+      "kg_nodes": [
+        "c4-pbqp-crypto-lab",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 2089506026,
+      "status": "confirmed",
+      "elapsed_s": 0.008,
+      "claim": "Non-cyclotomic x^8 - 1 and non-2-power cyclotomic x^12 + 1 admit 100% homomorphic quotient collapses, whereas NIST power-of-2 cyclotomic x^8 + 1 blocks evaluation-at-1 collapse.",
+      "verdict_summary": "q=257: x^8-1 eval1 collapse=25/25; x^12+1 -> x^4+1 fold=25/25; NIST x^8+1 eval1 collisions=0/25.",
+      "metrics": {
+        "q": 257,
+        "trials": 25,
+        "xn_minus_1_collapse_frac": 1.0,
+        "x12_plus_1_fold_frac": 1.0,
+        "nist_x8_plus_1_eval1_frac": 0.0
+      }
+    },
+    {
+      "id": "H-468",
+      "key": "natural_proofs_feistel_prf",
+      "title": "Razborov-Rudich Natural Proofs Barrier: AC^0 vs. 5-Round Feistel PRF vs. Random",
+      "domain": "barriers",
+      "themes": [
+        "natural_proofs_barriers"
+      ],
+      "kg_nodes": [
+        "pnp-three-barriers",
+        "c5-geom-fingerprint-theta-atlas"
+      ],
+      "seed": 2089515999,
+      "status": "confirmed",
+      "elapsed_s": 0.011,
+      "claim": "Low-degree Fourier geometry sharply separates AC^0 DNFs from random functions yet fails to distinguish P-computable 5-round reversible Feistel PRFs (Natural Proofs barrier).",
+      "verdict_summary": "n=8: W_{<=2} AC^0=0.812 (22.0 sigma), Feistel-5=0.148 (0.37 sigma), Random=0.136.",
+      "metrics": {
+        "n": 8,
+        "ac0_mean_w2": 0.8124,
+        "feistel5_mean_w2": 0.1475,
+        "random_mean_w2": 0.1362,
+        "z_ac0_vs_random": 21.96,
+        "z_feistel5_vs_random": 0.37
+      }
+    },
+    {
+      "id": "H-469",
+      "key": "theta_laplace_conditioning",
+      "title": "Discrete Theta_phi(t) #SAT Convergence vs. Laplace-Vandermonde Conditioning Wall",
+      "domain": "geometry",
+      "themes": [
+        "galactic_constants",
+        "geometry_topology"
+      ],
+      "kg_nodes": [
+        "c5-geom-fingerprint-theta-atlas"
+      ],
+      "seed": 2089525972,
+      "status": "confirmed",
+      "elapsed_s": 0.003,
+      "claim": "Discrete Theta_phi(t) converges cleanly to #SAT as t->inf, yet inverting small-t samples hits an exponentially exploding Laplace-Vandermonde condition number.",
+      "verdict_summary": "n=10: #SAT=4, |Theta(25)-#SAT|=4.44e-10; log10(cond) grows [6.48, 12.17, 17.9] for K=[6, 10, 14].",
+      "metrics": {
+        "n": 10,
+        "sharp_sat": 4,
+        "theta_25_err": 4.4441517133009256e-10,
+        "log10_vandermonde_cond": {
+          "6": 6.48,
+          "10": 12.17,
+          "14": 17.9
+        }
+      }
+    },
+    {
+      "id": "H-470",
+      "key": "thin_rect_matmul_omega",
+      "title": "Thin Rectangular <n, k, n> Matrix Multiplication Parity & Dual Exponent Regime",
+      "domain": "algebraic",
+      "themes": [
+        "matmul_tensors"
+      ],
+      "kg_nodes": [
+        "omega-nine-fourths",
+        "c4-winograd-ut4-tensor-lbs"
+      ],
+      "seed": 2089535945,
+      "status": "confirmed",
+      "elapsed_s": 0.0,
+      "claim": "Thin rectangular <n, k, n> matrix multiplication achieves exact 12.5% scalar-mul savings per Strassen level (7/8) with zero integer error, contrasting output-floor O(n^2) thin regime vs square omega.",
+      "verdict_summary": "Exact 0-error parity across all 3 thin shapes (<16,2..8,16>), Strassen 1-level mul ratio=0.875 (7/8); dual exponent alpha~0.314 gives O(n^2) for tau<=alpha.",
+      "metrics": {
+        "n": 16,
+        "shapes": [
+          {
+            "shape": "<16,2,16>",
+            "exact_err": 0,
+            "naive_muls": 512,
+            "strassen_1lvl_muls": 448,
+            "ratio": 0.875
+          },
+          {
+            "shape": "<16,4,16>",
+            "exact_err": 0,
+            "naive_muls": 1024,
+            "strassen_1lvl_muls": 896,
+            "ratio": 0.875
+          },
+          {
+            "shape": "<16,8,16>",
+            "exact_err": 0,
+            "naive_muls": 2048,
+            "strassen_1lvl_muls": 1792,
+            "ratio": 0.875
+          }
+        ],
+        "rect_omega_model": {
+          "0.25": 2.0,
+          "0.31": 2.0,
+          "0.5": 2.0931,
+          "1.0": 2.3431
+        }
+      }
+    },
+    {
+      "id": "H-471",
+      "key": "hypercube_homology_ricci",
+      "title": "Hypercube Solution VR_2 Homology (d1*d2=0) & Forman-Ricci Curvature",
+      "domain": "geometry",
+      "themes": [
+        "geometry_topology"
+      ],
+      "kg_nodes": [
+        "c5-geom-polytope-homology"
+      ],
+      "seed": 2089545918,
+      "status": "confirmed",
+      "elapsed_s": 0.005,
+      "claim": "Critical 3-SAT exhibits strongly more negative Forman-Ricci curvature than 2-SAT, and its VR_2 solution complex satisfies exact F_2 chain identity d1*d2=0.",
+      "verdict_summary": "n=10: Ricci 2-SAT=-0.60 vs 3-SAT=-10.44; VR_2 (V=36, E=164, T=288) gives beta_0=1, beta_1=0 (d1*d2=0 verified).",
+      "metrics": {
+        "n": 10,
+        "ricci_2sat": -0.6,
+        "ricci_3sat": -10.444,
+        "vr2_vertices": 36,
+        "vr2_edges": 164,
+        "vr2_triangles": 288,
+        "beta_0": 1,
+        "beta_1": 0,
+        "d1_d2_zero_verified": true
+      }
+    },
+    {
+      "id": "H-472",
+      "key": "macwilliams_theta_dual",
+      "title": "Discrete Poisson / MacWilliams Theta-Lift: 3-XOR-SAT Lattice vs. 3-SAT Smearing",
+      "domain": "symmetry",
+      "themes": [
+        "symmetry_orbits"
+      ],
+      "kg_nodes": [
+        "c5-geom-symmetry-theta",
+        "xor-gf2"
+      ],
+      "seed": 2089555891,
+      "status": "confirmed",
+      "elapsed_s": 0.003,
+      "claim": "Discrete Poisson/MacWilliams duality collapses linear 3-XOR-SAT onto an exact 0-error dual lattice, whereas nonlinear 3-SAT smears across the dual hypercube.",
+      "verdict_summary": "n=10: XOR dual supp=16/1024 (off-lattice=0.0000) vs 3-SAT supp=760/1024 (off-lattice=0.973).",
+      "metrics": {
+        "n": 10,
+        "xor_size": 64,
+        "xor_dual_support": 16,
+        "xor_off_lattice_frac": 0.0,
+        "sat3_size": 14,
+        "sat3_dual_support": 760,
+        "sat3_dual_frac_of_cube": 0.7422,
+        "sat3_off_lattice_frac": 0.9727
+      }
+    }
+  ]
+}

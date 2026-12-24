@@ -1,9 +1,9 @@
 # Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
-# Tracks falsifiable hypotheses (H-001..H-462), empirical/formal verdicts, surprises,
+# Tracks falsifiable hypotheses (H-001..H-472), empirical/formal verdicts, surprises,
 # and earlier Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 14
-updated: '2026-12-23'
+version: 15
+updated: '2026-12-24'
 hypotheses:
 - id: H-001
   date: '2026-11-23'
@@ -3820,3 +3820,90 @@ hypotheses:
   revisited_nodes:
   - xor-gf2
   - cdcl-frontier
+- id: H-463
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Galactic Constants Crossover Audit: ETH, Module-Lattice >2^1000 & 10^126 Bounds: Asymptotic subexponential / quasi-polynomial Lean theorems can carry galactic constant thresholds (>2^1000 ops or n > 10^126) that never beat brute force on physical hardware.'
+  experiment: data/daily_runs/2026-12-24.json (galactic_crossover_audit)
+  outcome_summary: For C=8, C*log2(log2 n)/sqrt(log2 n) < 1 requires log2(n) >= 11686 (~10^3517); module-lattice galactic bound >2^1000 ops exceeds 2^266 universe-scale budget by >2^734x.
+  revisited_nodes:
+  - cs06-eth-lean-frontier
+  - nov2026-pbqp-crypto-rumors
+- id: H-464
+  date: '2026-12-24'
+  status: partial
+  hypothesis: '[Daily 2026-12-24] Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE): Transverse-field 3-SAT Hamiltonians shift bulk eigenvalue level spacing <r> from Poisson integrability (~0.386) toward Wigner-Dyson GOE chaos (~0.531).'
+  experiment: data/daily_runs/2026-12-24.json (rmt_goe_quantum_chaos)
+  outcome_summary: 'n=7 (128x128 eigh): 1-SAT <r>=0.5715 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5143 (GOE 0.5307).'
+  revisited_nodes:
+  - c5-geom-spectral-quantum-hodge
+- id: H-465
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation: Exact 1-query Forrelation unitary H*U_g*H*U_f achieves massive amplitude separation over random oracle pairs while preserving exact unitarity.'
+  experiment: data/daily_runs/2026-12-24.json (forrelation_bqp_separation)
+  outcome_summary: 'n=6 (N=64): mean Forr P(0)=0.6450 vs rand=0.0156 (41.4x separation; unitarity err=1.11e-16).'
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+- id: H-466
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] E(F_p) ECDLP: Pohlig-Hellman Smooth Collapse vs. Prime-Order & L[1/2] Crossovers: Smooth-order E(F_p) collapses under Pohlig-Hellman while prime-order subgroups require sqrt(q) generic steps; L[1/2,c] dominates asymptotically yet constant c governs real 256/384/521-bit security.'
+  experiment: data/daily_runs/2026-12-24.json (ecdlp_pollard_vs_smooth)
+  outcome_summary: 'p=1013: smooth ord=252 (max p_i=7) solved in 12 PH ops vs. prime ord=1063 in 46 BSGS ops (100% verified); P-256 log2 L[1/2,2]=87.47 vs Pollard-rho=128.0.'
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+- id: H-467
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Ring-LWE Algebraic Quotient Audit: x^n-1 & x^12+1 Collapse vs. NIST x^8+1: Non-cyclotomic x^8 - 1 and non-2-power cyclotomic x^12 + 1 admit 100% homomorphic quotient collapses, whereas NIST power-of-2 cyclotomic x^8 + 1 blocks evaluation-at-1 collapse.'
+  experiment: data/daily_runs/2026-12-24.json (ring_lwe_cyclotomic_audit)
+  outcome_summary: 'q=257: x^8-1 eval1 collapse=25/25; x^12+1 -> x^4+1 fold=25/25; NIST x^8+1 eval1 collisions=0/25.'
+  revisited_nodes:
+  - c4-pbqp-crypto-lab
+  - nov2026-pbqp-crypto-rumors
+- id: H-468
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Razborov-Rudich Natural Proofs Barrier: AC^0 vs. 5-Round Feistel PRF vs. Random: Low-degree Fourier geometry sharply separates AC^0 DNFs from random functions yet fails to distinguish P-computable 5-round reversible Feistel PRFs (Natural Proofs barrier).'
+  experiment: data/daily_runs/2026-12-24.json (natural_proofs_feistel_prf)
+  outcome_summary: 'n=8: W_{<=2} AC^0=0.812 (22.0 sigma), Feistel-5=0.148 (0.37 sigma), Random=0.136.'
+  revisited_nodes:
+  - pnp-three-barriers
+  - c5-geom-fingerprint-theta-atlas
+- id: H-469
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Discrete Theta_phi(t) #SAT Convergence vs. Laplace-Vandermonde Conditioning Wall: Discrete Theta_phi(t) converges cleanly to #SAT as t->inf, yet inverting small-t samples hits an exponentially exploding Laplace-Vandermonde condition number.'
+  experiment: data/daily_runs/2026-12-24.json (theta_laplace_conditioning)
+  outcome_summary: 'n=10: #SAT=4, |Theta(25)-#SAT|=4.44e-10; log10(cond) grows [6.48, 12.17, 17.9] for K=[6, 10, 14].'
+  revisited_nodes:
+  - c5-geom-fingerprint-theta-atlas
+- id: H-470
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Thin Rectangular <n, k, n> Matrix Multiplication Parity & Dual Exponent Regime: Thin rectangular <n, k, n> matrix multiplication achieves exact 12.5% scalar-mul savings per Strassen level (7/8) with zero integer error, contrasting output-floor O(n^2) thin regime vs square omega.'
+  experiment: data/daily_runs/2026-12-24.json (thin_rect_matmul_omega)
+  outcome_summary: Exact 0-error parity across all 3 thin shapes (<16,2..8,16>), Strassen 1-level mul ratio=0.875 (7/8); dual exponent alpha~0.314 gives O(n^2) for tau<=alpha.
+  revisited_nodes:
+  - omega-nine-fourths
+  - c4-winograd-ut4-tensor-lbs
+- id: H-471
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Hypercube Solution VR_2 Homology (d1*d2=0) & Forman-Ricci Curvature: Critical 3-SAT exhibits strongly more negative Forman-Ricci curvature than 2-SAT, and its VR_2 solution complex satisfies exact F_2 chain identity d1*d2=0.'
+  experiment: data/daily_runs/2026-12-24.json (hypercube_homology_ricci)
+  outcome_summary: 'n=10: Ricci 2-SAT=-0.60 vs 3-SAT=-10.44; VR_2 (V=36, E=164, T=288) gives beta_0=1, beta_1=0 (d1*d2=0 verified).'
+  revisited_nodes:
+  - c5-geom-polytope-homology
+- id: H-472
+  date: '2026-12-24'
+  status: confirmed
+  hypothesis: '[Daily 2026-12-24] Discrete Poisson / MacWilliams Theta-Lift: 3-XOR-SAT Lattice vs. 3-SAT Smearing: Discrete Poisson/MacWilliams duality collapses linear 3-XOR-SAT onto an exact 0-error dual lattice, whereas nonlinear 3-SAT smears across the dual hypercube.'
+  experiment: data/daily_runs/2026-12-24.json (macwilliams_theta_dual)
+  outcome_summary: 'n=10: XOR dual supp=16/1024 (off-lattice=0.0000) vs 3-SAT supp=760/1024 (off-lattice=0.973).'
+  revisited_nodes:
+  - c5-geom-symmetry-theta
+  - xor-gf2

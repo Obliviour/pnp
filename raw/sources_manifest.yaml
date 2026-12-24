@@ -490,3 +490,83 @@ sources:
     ingested_on: '2026-12-23'
     status: ingested
     epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-complexity-of-real-time-quantum-impu-20261224
+    title: Complexity of Real-Time Quantum Impurity Dynamics
+    author: Aaron Trowbridge
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.39674v1
+    published: '2026-12-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-high-order-unitary-designs-with-opti-20261224
+    title: High-order unitary designs with optimal gate count and depth
+    author: Zimu Li, Zhengyi Han, Hexuan Li et al.
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.39543v1
+    published: '2026-12-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: reddit-a-subexponential-quantum-algorithm-f-20261224
+    title: A subexponential quantum algorithm for the supersingular endomorphism ring problem (r/crypto via RSS)
+    author: r/crypto community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMilwFBVV95cUxNUWlWdVp3aWNOMXljY19xOVpkVFZGd09nUUw4SlhVbXhPZ1g3bHVNcXdEbVlhMGtpNG5QSEVqVFI5YWVNZVpMRlEyNnduMmpLRTFzekRlVnphdFBlYjFYMmhQMTVqMEpRTkJVT2J2cTlIWEFOQUhVem5HeVp2dEc5MTRoYkphVDBfUE1JUklJWDhQVmYzdm5F?oc=5
+    published: '2026-12-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: arxiv-gradient-descent-is-optimal-for-nonc-20261224
+    title: Gradient Descent is Optimal for Nonconvex Optimization when $d \geq 7$
+    author: Huanjian Zhou, Chengchang Liu, Taiji Suzuki
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.39689v1
+    published: '2026-12-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-euclidean-tensor-geometry-bounds-fid-20261224
+    title: Euclidean tensor geometry bounds fidelity of post-selected circuits
+    author: Xiang Rao
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.39574v1
+    published: '2026-12-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: reddit-announcing-verified-garbage-an-exper-20261224
+    title: 'Announcing Verified Garbage: An experimental formally verified cryptography library (r/crypto via RSS)'
+    author: r/crypto community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMimAFBVV95cUxQRTB1Z2lWSU1fWE9ydWZEQndtVGJnS1RIMURDNmFOX3l1MUlia3FRWTJVek1kTzZkeTJoQmgtWHZTTG9RRmd6QTJ1Wk55YWduOWlYZXlmZ0ZQNnRGMzVTU3dqb2lRTGpJbUZEd1JSaTRGMGJYRGtaWDgwekZ5ZnI1WktsaDdkcGstM2Z5aTJ4SGJhZkJNZFV1Sw?oc=5
+    published: '2026-12-11'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: reddit-a-statement-from-cryptography-resear-20261224
+    title: A Statement from Cryptography Researchers (r/crypto via RSS)
+    author: r/crypto community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMilgFBVV95cUxOTnBydzRHSE9pd2ZBbldXM0Noa0ZYS3JLcTJQNmxicm9wT3Vrd0JsY0VOVlB5Z29ZZE5JdVd4STdvd1Y5RGVBTEoxZnFZYURLVUEzNTVaTXJwQWxITWRBUi1JdGpnRmZxZnZCSVlKb0VBZWpCQktHTjlXLVJWWlQxV2VVRUxDQ29OY1dSOEpLcUpCNEdVSkE?oc=5
+    published: '2026-12-11'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: arxiv-average-case-hardness-of-planted-k-x-20261224
+    title: Average-Case Hardness of Planted $k$-XOR and $k$-SUM in AC$^0$ with Applications to Fine-Grained Cryptography
+    author: Haoxing Lin
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.39335v1
+    published: '2026-12-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed

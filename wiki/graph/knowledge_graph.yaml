@@ -1,5 +1,5 @@
-version: 15
-updated: '2026-12-23'
+version: 16
+updated: '2026-12-24'
 nodes:
 - id: p-vs-np-root
   label: P vs. NP (Main Area)
@@ -725,8 +725,8 @@ nodes:
   wiki_page: wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md
   x: 0.14
   y: 0.24
-  revisited_on: '2026-12-23'
-  revisit_notes: 'REVISITED (2026-12-23 Daily Pulse, H-453 .. H-462): Scott Aaronson''s Dec 5 ''BQP lives another day!'' debunked the viral P=BQP claim, while Dec 2026 preprints shifted focus to subexponential L[1/2] ECDLP & galactic (>2^1000) lattice bounds — all cross-checked live in our ECDLP, galactic crossover, and Ring-LWE experiments.'
+  revisited_on: '2026-12-24'
+  revisit_notes: 'REVISITED (2026-12-24 Daily Pulse, H-463 .. H-472): ingested 8 new source(s) & re-verified live metrics on themes [quantum_bqp, ecdlp_crypto, natural_proofs_barriers].'
 - id: c4-pbqp-crypto-lab
   label: P vs. BQP & Crypto Hardness Lab (Wave 35)
   area: p-vs-np
@@ -738,8 +738,8 @@ nodes:
   code_ref: src/pnp_lab/case_studies/algebraic/wave35_bqp_crypto_lab.py
   x: 0.86
   y: 0.88
-  revisited_on: '2026-12-23'
-  revisit_notes: 'REVISITED (2026-12-23 Daily Pulse, H-453 .. H-462): ingested 12 new source(s) & re-verified live metrics on themes [ecdlp_crypto, galactic_constants, matmul_tensors].'
+  revisited_on: '2026-12-24'
+  revisit_notes: 'REVISITED (2026-12-24 Daily Pulse, H-463 .. H-472): ingested 8 new source(s) & re-verified live metrics on themes [quantum_bqp, ecdlp_crypto, natural_proofs_barriers].'
 - id: c4-winograd-ut4-tensor-lbs
   label: Constructive Winograd <2,2,2> & R_Z(UT4)=19 Sealed (Wave 36)
   area: cs04-sharp-3sat-tensors
@@ -849,6 +849,17 @@ nodes:
   wiki_page: wiki/research/daily-research-digest.md
   code_ref: data/daily_runs/2026-12-23.json
   x: 0.18
+  y: 0.95
+- id: daily-20261224
+  label: Daily Pulse 2026-12-24 (H-463 .. H-472)
+  area: p-vs-np
+  kind: experiment
+  depth: deep
+  summary: 'Ingested 8 new source(s) (themes: quantum_bqp, ecdlp_crypto, natural_proofs_barriers) and executed 10 fresh verifier-checked experiments (H-463 .. H-472).'
+  key_takeaway: 'Verdicts: {''confirmed'': 9, ''partial'': 1}; top source: Complexity of Real-Time Quantum Impurity Dynamics.'
+  wiki_page: wiki/research/daily-research-digest.md
+  code_ref: data/daily_runs/2026-12-24.json
+  x: 0.275
   y: 0.95
 edges:
 - id: q-root-to-3sat
@@ -1761,3 +1772,31 @@ edges:
   answer_summary: Cross-checked via H-453 .. H-462 (ecdlp_crypto, galactic_constants, matmul_tensors); see wiki/research/daily-research-digest.md.
   status: answered
   discovered_in: daily-20261223
+- id: q-pulse-to-daily-20261224
+  from: daily-auto-pulse
+  to: daily-20261224
+  question: What did the 2026-12-24 morning pulse ingest and confirm across its Top 10 live experiments?
+  answer_summary: '8 new source(s) and 10 experiments (H-463 .. H-472, themes: quantum_bqp, ecdlp_crypto, natural_proofs_barriers).'
+  status: answered
+  discovered_in: daily-20261224
+- id: q-daily-20261224-to-nov2026-pbqp-crypto-rumors
+  from: daily-20261224
+  to: nov2026-pbqp-crypto-rumors
+  question: How do the 2026-12-24 Reddit/arXiv signals and fresh experiments update our view of nov2026-pbqp-crypto-rumors?
+  answer_summary: Cross-checked via H-463 .. H-472 (quantum_bqp, ecdlp_crypto, natural_proofs_barriers); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261224
+- id: q-daily-20261224-to-c4-pbqp-crypto-lab
+  from: daily-20261224
+  to: c4-pbqp-crypto-lab
+  question: How do the 2026-12-24 Reddit/arXiv signals and fresh experiments update our view of c4-pbqp-crypto-lab?
+  answer_summary: Cross-checked via H-463 .. H-472 (quantum_bqp, ecdlp_crypto, natural_proofs_barriers); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261224
+- id: q-daily-20261224-to-c5-geom-fingerprint-theta-atlas
+  from: daily-20261224
+  to: c5-geom-fingerprint-theta-atlas
+  question: How do the 2026-12-24 Reddit/arXiv signals and fresh experiments update our view of c5-geom-fingerprint-theta-atlas?
+  answer_summary: Cross-checked via H-463 .. H-472 (quantum_bqp, ecdlp_crypto, natural_proofs_barriers); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261224

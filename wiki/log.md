@@ -143,3 +143,8 @@
 - **Ingested Sources (12):** `scottaaronson-bqp-lives-dec2026`, `reddit-crypto-subexp-ecdlp-dec2026`, `hexagon-ecdlp-lhalf-dec2026`, `reddit-accelerate-1ycpm75-postai-crypto`, `reddit-accelerate-1yjbz27-galactic-lean`, `reddit-compsci-thin-matmul-dec2026` (+6 more) (append-only in `raw/sources_manifest.yaml`).
 - **Top-10 Adaptive Experiments (`H-453 .. H-462`):** Executed via `scripts/daily_research_pipeline.py` in `0.18s` -> `data/daily_runs/2026-12-23.json` (verdicts: `{"confirmed": 9, "partial": 1}`).
 - **Knowledge Graph & Digest Sync:** Updated `wiki/research/daily-research-digest.md`, `wiki/research/hypothesis_ledger.yaml`, `wiki/graph/knowledge_graph.yaml` (revisited: `nov2026-pbqp-crypto-rumors`, `c4-pbqp-crypto-lab`), and `dashboard/knowledge_graph.html`.
+
+## [2026-12-24] ingest | Daily 9AM PT Research Pulse — 8 New Sources & Top-10 Experiments (H-463 .. H-472)
+- **Ingested Sources (8):** `arxiv-complexity-of-real-time-quantum-impu-20261224`, `arxiv-high-order-unitary-designs-with-opti-20261224`, `reddit-a-subexponential-quantum-algorithm-f-20261224`, `arxiv-gradient-descent-is-optimal-for-nonc-20261224`, `arxiv-euclidean-tensor-geometry-bounds-fid-20261224`, `reddit-announcing-verified-garbage-an-exper-20261224` (+2 more) (append-only in `raw/sources_manifest.yaml`).
+- **Top-10 Adaptive Experiments (`H-463 .. H-472`):** Executed via `scripts/daily_research_pipeline.py` in `0.12s` -> `data/daily_runs/2026-12-24.json` (verdicts: `{"confirmed": 9, "partial": 1}`).
+- **Knowledge Graph & Digest Sync:** Updated `wiki/research/daily-research-digest.md`, `wiki/research/hypothesis_ledger.yaml`, `wiki/graph/knowledge_graph.yaml` (revisited: `nov2026-pbqp-crypto-rumors`, `c4-pbqp-crypto-lab`), and `dashboard/knowledge_graph.html`.
