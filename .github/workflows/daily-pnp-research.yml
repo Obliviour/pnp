@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Run ingestion + Top-10 experiments without committing or pushing'
+        description: 'Run ingestion + experiments without committing or pushing'
         type: boolean
         required: false
         default: false
@@ -19,14 +19,13 @@ on:
         required: false
         default: false
       open_pr:
-        description: 'Open a Pull Request instead of pushing directly to main'
+        description: 'Always open a Pull Request (auto-enabled whenever Gemini writes new code)'
         type: boolean
         required: false
         default: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: daily-pnp-research
@@ -34,7 +33,14 @@ concurrency:
 
 jobs:
   daily-pulse:
-    name: "Daily 9:00 a.m. PT Ingest + Top-10 Experiments + KG + Gatekeeper"
+    name: "Daily 9:00 a.m. PT Ingest + Top-10 + Air-Gapped Gemini Agent + Gatekeeper"
+    # Strict security lock: ONLY official repo on schedule or triggered directly by Obliviour
+    if: github.repository == 'Obliviour/pnp' && (github.event_name == 'schedule' || github.actor == 'Obliviour')
+    # Locked by GitHub backend to `main` branch ONLY (PRs/forks cannot access environment secrets)
+    environment: daily-gemini-agent
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -43,7 +49,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Manual trigger — running regardless of PST/PDT."
+            echo "Manual trigger by ${{ github.actor }} — running regardless of PST/PDT."
             exit 0
           fi
           PT_TZ="$(TZ=America/Los_Angeles date +%Z)"
@@ -113,41 +119,43 @@ jobs:
           fi
           .venv/bin/python scripts/daily_research_pipeline.py "${EXTRA_ARGS[@]}"
 
-      - name: Optional LLM Deep-Synthesis Hook (requires ENABLE_LLM_DAILY_SYNTHESIS=true & API key)
-        if: |
-          steps.tz_guard.outputs.run == 'true'
-          && vars.ENABLE_LLM_DAILY_SYNTHESIS == 'true'
-          && inputs.dry_run != true
+      - name: Phase A — Air-Gapped Gemini Design (Secret-Isolated, Zero Code Execution)
+        if: steps.tz_guard.outputs.run == 'true' && inputs.dry_run != true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # ONLY GEMINI_API_KEY is exposed here — NO GH_TOKEN, NO shell-executing LLM CLI, NO eval/exec
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-pro' }}
         run: |
           set -euo pipefail
-          WEEKLY_LIMIT="${{ vars.WEEKLY_BUDGET_USD || '25.0' }}"
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "GEMINI_API_KEY secret not configured in daily-gemini-agent environment — running deterministic mode only."
+            exit 0
+          fi
+          WEEKLY_LIMIT="${{ vars.WEEKLY_BUDGET_USD || '10.0' }}"
           if ! .venv/bin/python scripts/research_budget.py check --weekly-limit-usd "$WEEKLY_LIMIT" --min-remaining-pct 40.0; then
-            echo "Budget floor reached; keeping deterministic daily digest."
+            echo "Weekly budget floor (>=40% remaining) reached — skipping Gemini call."
             exit 0
           fi
-          PROMPT="Review today's new section at the top of wiki/research/daily-research-digest.md and add a concise 3-bullet epistemic synthesis connecting the findings to wiki/graph/knowledge_graph.yaml. Do not weaken tests or modify raw/."
-          if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
-            npx -y @anthropic-ai/claude-code -p "$PROMPT" --allowedTools "Read,Edit"
-          elif [ -n "${GEMINI_API_KEY:-}" ]; then
-            npx -y @google/gemini-cli -p "$PROMPT" --yolo
-          elif [ -n "${OPENAI_API_KEY:-}" ]; then
-            npx -y @openai/codex exec "$PROMPT"
-          else
-            echo "No LLM API secret configured; keeping deterministic daily digest."
-            exit 0
+          .venv/bin/python scripts/gemini_daily_researcher.py design --proposal-out /tmp/gemini_proposal.json
+          if [ -f /tmp/gemini_proposal.json ]; then
+            CYCLE_COST="${{ vars.ESTIMATED_CYCLE_COST_USD || '0.10' }}"
+            .venv/bin/python scripts/research_budget.py record --spent-usd "$CYCLE_COST" --note "daily-gemini-agent"
           fi
-          CYCLE_COST="${{ vars.ESTIMATED_CYCLE_COST_USD || '0.50' }}"
-          .venv/bin/python scripts/research_budget.py record --spent-usd "$CYCLE_COST" --note "daily-llm-synthesis"
 
-      - name: Run 4-Check Multi-Agent Gatekeeper (Lean 4 -> Pytest -> Wiki Lint -> Raw Immutability)
+      - name: Phase B — Execute AST-Sandboxed Novel Experiment (ZERO Secrets in Environment)
+        if: steps.tz_guard.outputs.run == 'true' && inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          if [ -f /tmp/gemini_proposal.json ]; then
+            .venv/bin/python scripts/gemini_daily_researcher.py execute --proposal-in /tmp/gemini_proposal.json
+            rm -f /tmp/gemini_proposal.json
+          fi
+
+      - name: Phase C — Run 4-Check Multi-Agent Gatekeeper (Lean 4 -> Pytest -> Wiki Lint -> Raw)
         if: steps.tz_guard.outputs.run == 'true'
         run: .venv/bin/python scripts/agent_gate.py
 
-      - name: Commit & Push Daily Update to GitHub
+      - name: Phase D — Enforce Strict Path Allowlist & Push / Open PR
         if: steps.tz_guard.outputs.run == 'true' && inputs.dry_run != true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -157,19 +165,29 @@ jobs:
             echo "No repository changes produced (already up to date for today)."
             exit 0
           fi
+          # Hard-block any modification to .github/workflows/, scripts/, lean/, tests/, etc.
+          .venv/bin/python scripts/gemini_daily_researcher.py check-diff-allowlist
+
           DATE_PT="$(TZ=America/Los_Angeles date +%Y-%m-%d)"
+          HAS_NEW_CODE="false"
+          if git status --porcelain | grep -q "src/pnp_lab/daily_experiments/"; then
+            HAS_NEW_CODE="true"
+          fi
+
           git config user.name "pnp-lab-bot[bot]"
           git config user.email "pnp-lab-bot[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Daily 9AM PT Pulse ($DATE_PT): Reddit/arXiv ingest, Top-10 experiments & KG sync"
-          if [ "${{ inputs.open_pr }}" = "true" ]; then
+          git commit -m "Daily 9AM PT Pulse ($DATE_PT): Reddit/arXiv ingest, Top-10 + Gemini novel experiment & KG sync"
+
+          # Always open a PR for human review whenever Gemini writes new Python experiment code
+          if [ "${{ inputs.open_pr }}" = "true" ] || [ "$HAS_NEW_CODE" = "true" ]; then
             BRANCH="daily/$DATE_PT"
             git checkout -B "$BRANCH"
             git push -u origin "$BRANCH" --force-with-lease
             gh pr create \
-              --title "[Daily 9AM PT Pulse] $DATE_PT — Reddit/arXiv Ingest & Top-10 Experiments" \
-              --body "Automated daily research run completed and passed all 4/4 checks in \`scripts/agent_gate.py\`. See \`wiki/research/daily-research-digest.md\` and \`data/daily_runs/$DATE_PT.json\`." \
-              || echo "PR may already exist for $BRANCH."
+              --title "[Daily 9AM PT Pulse] $DATE_PT — Reddit/arXiv Ingest & Gemini Novel Experiment" \
+              --body "Automated 9:00 a.m. PT daily research run completed.\n\n- Air-gapped Gemini design + AST-sandboxed execution (zero secret exposure)\n- Strict path allowlist verified\n- Passed all 4/4 checks in \`scripts/agent_gate.py\`\n- Review \`wiki/research/daily-research-digest.md\` and \`src/pnp_lab/daily_experiments/\` before merging." \
+              || echo "PR already exists for $BRANCH (updated branch)."
           else
             git pull --rebase origin main
             git push origin main
