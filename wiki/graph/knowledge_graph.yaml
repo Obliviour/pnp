@@ -1,5 +1,5 @@
-version: 17
-updated: '2026-12-24'
+version: 18
+updated: '2026-12-25'
 nodes:
 - id: p-vs-np-root
   label: P vs. NP (Main Area)
@@ -725,8 +725,8 @@ nodes:
   wiki_page: wiki/research/nov2026-pbqp-cryptography-rumors-analysis.md
   x: 0.14
   y: 0.24
-  revisited_on: '2026-12-24'
-  revisit_notes: 'REVISITED (2026-12-24 Daily Pulse, H-463 .. H-472): ingested 8 new source(s) & re-verified live metrics on themes [quantum_bqp, ecdlp_crypto, natural_proofs_barriers].'
+  revisited_on: '2026-12-25'
+  revisit_notes: 'REVISITED (2026-12-25 Daily Pulse, H-503 .. H-512): ingested 8 new source(s) & re-verified live metrics on themes [ecdlp_crypto, quantum_bqp, geometry_topology].'
 - id: c4-pbqp-crypto-lab
   label: P vs. BQP & Crypto Hardness Lab (Wave 35)
   area: p-vs-np
@@ -738,8 +738,8 @@ nodes:
   code_ref: src/pnp_lab/case_studies/algebraic/wave35_bqp_crypto_lab.py
   x: 0.86
   y: 0.88
-  revisited_on: '2026-12-24'
-  revisit_notes: 'REVISITED (2026-12-24 Daily Pulse, H-463 .. H-472): ingested 8 new source(s) & re-verified live metrics on themes [quantum_bqp, ecdlp_crypto, natural_proofs_barriers].'
+  revisited_on: '2026-12-25'
+  revisit_notes: 'REVISITED (2026-12-25 Daily Pulse, H-503 .. H-512): ingested 8 new source(s) & re-verified live metrics on themes [ecdlp_crypto, quantum_bqp, geometry_topology].'
 - id: c4-winograd-ut4-tensor-lbs
   label: Constructive Winograd <2,2,2> & R_Z(UT4)=19 Sealed (Wave 36)
   area: cs04-sharp-3sat-tensors
@@ -879,6 +879,17 @@ nodes:
   status: explored
   summary: 'Synthesized Google AI Co-Scientist, Karpathy autoresearch, Bilevel Autoresearch (arXiv:2603.23420), and ScientistOne CoE (arXiv:2605.26340): Bilevel PAWS+Tabu beat WalkSAT 1.93x (20/20 vs 18/20), +25% reward-hacking gap caught by held-out split, 4/4 CoE audit, and permutation null oracle caught overfitted H-499.'
   wiki_page: wiki/research/campaign6-agentic-frontier-dec2026.md
+- id: daily-20261225
+  label: Daily Pulse 2026-12-25 (H-503 .. H-512)
+  area: p-vs-np
+  kind: experiment
+  depth: deep
+  summary: 'Ingested 8 new source(s) (themes: ecdlp_crypto, quantum_bqp, geometry_topology) and executed 10 fresh verifier-checked experiments (H-503 .. H-512).'
+  key_takeaway: 'Verdicts: {''confirmed'': 9, ''partial'': 1}; top source: A Superquadratic Quantum Speedup in the Random Oracle Model.'
+  wiki_page: wiki/research/daily-research-digest.md
+  code_ref: data/daily_runs/2026-12-25.json
+  x: 0.37
+  y: 0.95
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -1860,3 +1871,31 @@ edges:
   answer_summary: 'Ranked #2 unexplored frontier from H-502 (priority 0.9075) bridging ETH/SETH (CS06) and Dec 2026 AC^0 fine-grained cryptography.'
   status: open
   discovered_in: campaign-6
+- id: q-pulse-to-daily-20261225
+  from: daily-auto-pulse
+  to: daily-20261225
+  question: What did the 2026-12-25 morning pulse ingest and confirm across its Top 10 live experiments?
+  answer_summary: '8 new source(s) and 10 experiments (H-503 .. H-512, themes: ecdlp_crypto, quantum_bqp, geometry_topology).'
+  status: answered
+  discovered_in: daily-20261225
+- id: q-daily-20261225-to-nov2026-pbqp-crypto-rumors
+  from: daily-20261225
+  to: nov2026-pbqp-crypto-rumors
+  question: How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of nov2026-pbqp-crypto-rumors?
+  answer_summary: Cross-checked via H-503 .. H-512 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261225
+- id: q-daily-20261225-to-c4-pbqp-crypto-lab
+  from: daily-20261225
+  to: c4-pbqp-crypto-lab
+  question: How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of c4-pbqp-crypto-lab?
+  answer_summary: Cross-checked via H-503 .. H-512 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261225
+- id: q-daily-20261225-to-c5-geom-spectral-quantum-hodge
+  from: daily-20261225
+  to: c5-geom-spectral-quantum-hodge
+  question: How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of c5-geom-spectral-quantum-hodge?
+  answer_summary: Cross-checked via H-503 .. H-512 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261225

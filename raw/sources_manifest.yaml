@@ -651,3 +651,82 @@ sources:
     status: ingested
     epistemic_tag: technical_brief
 
+  - id: arxiv-a-superquadratic-quantum-speedup-in-20261225
+    title: A Superquadratic Quantum Speedup in the Random Oracle Model
+    author: Andrew M. Childs, Amin Shiraz Gilani
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.41299v1
+    published: '2026-12-24'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-don-t-trust-certify-neuro-symbolic-t-20261225
+    title: 'Don''t Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography'
+    author: Lei Zhang
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.40263v1
+    published: '2026-12-24'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-from-one-bit-selection-to-total-sear-20261225
+    title: From One-Bit Selection to Total Search with Few Solutions
+    author: Valery, Grishin, Aryeh Lev Zabokritskiy
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.40947v1
+    published: '2026-12-24'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-complexity-of-clearance-constrained-20261225
+    title: Complexity of Clearance-Constrained Geometric Matching
+    author: Damir Hasić, Adis Alihodžić, Damir Hasanspahić
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.40661v1
+    published: '2026-12-24'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-settling-the-complexity-of-computing-20261225
+    title: Settling the Complexity of Computing Approximate Nash Equilibria in Anonymous Games
+    author: Yu Cheng
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.41106v1
+    published: '2026-12-24'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: arxiv-edge-disjoint-stable-matchings-in-th-20261225
+    title: 'Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy'
+    author: Dhanyamol Antony, Amber Rajesh Borse
+    kind: external_reference
+    url: http://arxiv.org/abs/2612.40845v1
+    published: '2026-12-24'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: reddit-open-source-pqc-migration-kit-20261225
+    title: Open Source PQC Migration Kit (r/crypto via RSS)
+    author: r/crypto community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMihgFBVV95cUxNMGppMUlxdTAyejhEZDJ6SkxCUUU3UG1ubHJ4YnhWN1BIanlPWXZWZ3U1Q2pkNzFYZU54dGp5NFhILWpFOEd1M0JKQ24yanlNeElOUEZtSTgwQTFGamlZMFc5NmZIVUhmcjBrdFNNRnNzOTh6ajJnNHBqdFhVbUVaTkYxZXJhUQ?oc=5
+    published: '2026-12-13'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: unverified_discussion
+
+  - id: reddit-meet-in-the-middle-meets-guess-and-d-20261225
+    title: 'Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES (r/crypto via RSS)'
+    author: r/crypto community
+    kind: external_reference
+    url: https://news.google.com/rss/articles/CBMingFBVV95cUxPZVhIUExxZkJBVS0tblZQUEtRU2hzNW9fSzFlOFZwR3BQTVZ2Ri1YTUpYRDlLLUlySElxV1RWZmVVaWtjdHpETjRGdU5EWVlhdEdQZUhYQUVuSGhaNk9WLWZkeTBzVGRxMlBTc0ZycHBUWk1POXk1bWRrd3pobjRCQlRycXNXZjVzRGNRcG1mdW5objJ1YUlmTm45aG9jdw?oc=5
+    published: '2026-12-20'
+    ingested_on: '2026-12-25'
+    status: ingested
+    epistemic_tag: unverified_discussion

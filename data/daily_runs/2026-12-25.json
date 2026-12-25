@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-25",
+  "run_index": 2,
+  "campaign": "daily_auto_pulse",
+  "hypothesis_range": "H-503 .. H-512",
+  "total_elapsed_s": 0.093,
+  "hypotheses_count": 10,
+  "verdict_counts": {
+    "confirmed": 9,
+    "partial": 1
+  },
+  "theme_weights": {
+    "ecdlp_crypto": 5,
+    "quantum_bqp": 3,
+    "geometry_topology": 1,
+    "matmul_tensors": 1,
+    "proof_complexity_cp": 1,
+    "sat_phase_cdcl": 1
+  },
+  "sources_ingested_ids": [
+    "arxiv-a-superquadratic-quantum-speedup-in-20261225",
+    "arxiv-don-t-trust-certify-neuro-symbolic-t-20261225",
+    "arxiv-from-one-bit-selection-to-total-sear-20261225",
+    "arxiv-complexity-of-clearance-constrained-20261225",
+    "arxiv-settling-the-complexity-of-computing-20261225",
+    "arxiv-edge-disjoint-stable-matchings-in-th-20261225",
+    "reddit-open-source-pqc-migration-kit-20261225",
+    "reddit-meet-in-the-middle-meets-guess-and-d-20261225"
+  ],
+  "hypotheses": [
+    {
+      "id": "H-503",
+      "key": "galactic_crossover_audit",
+      "title": "Galactic Constants Crossover Audit: ETH, Module-Lattice >2^1000 & 10^126 Bounds",
+      "domain": "complexity",
+      "themes": [
+        "galactic_constants",
+        "ecdlp_crypto",
+        "quantum_bqp"
+      ],
+      "kg_nodes": [
+        "cs06-eth-lean-frontier",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 863277264,
+      "status": "confirmed",
+      "elapsed_s": 0.003,
+      "claim": "Asymptotic subexponential / quasi-polynomial Lean theorems can carry galactic constant thresholds (>2^1000 ops or n > 10^126) that never beat brute force on physical hardware.",
+      "verdict_summary": "For C=10, C*log2(log2 n)/sqrt(log2 n) < 1 requires log2(n) >= 20520 (~10^6177); module-lattice galactic bound >2^1000 ops exceeds 2^266 universe-scale budget by >2^734x.",
+      "metrics": {
+        "constant_C": 10.0,
+        "crossover_log2_n": 20520,
+        "universe_ops_log2": 266.0,
+        "galactic_lattice_log2": 1000.0,
+        "samples": {
+          "n=100": {
+            "log2_n": 6.64,
+            "subexp_over_brute_exponent_ratio": 10.599,
+            "beats_brute_force": false
+          },
+          "n=1000": {
+            "log2_n": 9.97,
+            "subexp_over_brute_exponent_ratio": 10.507,
+            "beats_brute_force": false
+          },
+          "n=10^126": {
+            "log2_n": 418.56,
+            "subexp_over_brute_exponent_ratio": 4.257,
+            "beats_brute_force": false
+          }
+        }
+      }
+    },
+    {
+      "id": "H-504",
+      "key": "ring_lwe_cyclotomic_audit",
+      "title": "Ring-LWE Algebraic Quotient Audit: x^n-1 & x^12+1 Collapse vs. NIST x^8+1",
+      "domain": "crypto",
+      "themes": [
+        "ecdlp_crypto"
+      ],
+      "kg_nodes": [
+        "c4-pbqp-crypto-lab",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 863287237,
+      "status": "confirmed",
+      "elapsed_s": 0.004,
+      "claim": "Non-cyclotomic x^8 - 1 and non-2-power cyclotomic x^12 + 1 admit 100% homomorphic quotient collapses, whereas NIST power-of-2 cyclotomic x^8 + 1 blocks evaluation-at-1 collapse.",
+      "verdict_summary": "q=257: x^8-1 eval1 collapse=25/25; x^12+1 -> x^4+1 fold=25/25; NIST x^8+1 eval1 collisions=0/25.",
+      "metrics": {
+        "q": 257,
+        "trials": 25,
+        "xn_minus_1_collapse_frac": 1.0,
+        "x12_plus_1_fold_frac": 1.0,
+        "nist_x8_plus_1_eval1_frac": 0.0
+      }
+    },
+    {
+      "id": "H-505",
+      "key": "ecdlp_pollard_vs_smooth",
+      "title": "E(F_p) ECDLP: Pohlig-Hellman Smooth Collapse vs. Prime-Order & L[1/2] Crossovers",
+      "domain": "crypto",
+      "themes": [
+        "ecdlp_crypto",
+        "galactic_constants"
+      ],
+      "kg_nodes": [
+        "c4-pbqp-crypto-lab",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 863297210,
+      "status": "confirmed",
+      "elapsed_s": 0.01,
+      "claim": "Smooth-order E(F_p) collapses under Pohlig-Hellman while prime-order subgroups require sqrt(q) generic steps; L[1/2,c] dominates asymptotically yet constant c governs real 256/384/521-bit security.",
+      "verdict_summary": "p=1039: smooth ord=988 (max p_i=19) solved in 16 PH ops vs. prime ord=271 in 20 BSGS ops (100% verified); P-256 log2 L[1/2,2]=87.47 vs Pollard-rho=128.0.",
+      "metrics": {
+        "prime_p": 1039,
+        "smooth": {
+          "order": 988,
+          "largest_prime": 19,
+          "ph_ops": 16,
+          "verified": true
+        },
+        "prime_subgroup": {
+          "subgroup_order": 271,
+          "bsgs_ops": 20,
+          "verified": true
+        },
+        "l_half_crossovers_log2": {
+          "256": {
+            "pollard_rho_log2": 128.0,
+            "L_half_c1_log2": 43.73,
+            "L_half_c2_log2": 87.47
+          },
+          "384": {
+            "pollard_rho_log2": 192.0,
+            "L_half_c1_log2": 55.62,
+            "L_half_c2_log2": 111.24
+          },
+          "521": {
+            "pollard_rho_log2": 260.5,
+            "L_half_c1_log2": 66.53,
+            "L_half_c2_log2": 133.07
+          }
+        }
+      }
+    },
+    {
+      "id": "H-506",
+      "key": "rmt_goe_quantum_chaos",
+      "title": "Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE)",
+      "domain": "quantum",
+      "themes": [
+        "quantum_bqp",
+        "geometry_topology"
+      ],
+      "kg_nodes": [
+        "c5-geom-spectral-quantum-hodge"
+      ],
+      "seed": 863307183,
+      "status": "partial",
+      "elapsed_s": 0.021,
+      "claim": "Transverse-field 3-SAT Hamiltonians shift bulk eigenvalue level spacing <r> from Poisson integrability (~0.386) toward Wigner-Dyson GOE chaos (~0.531).",
+      "verdict_summary": "n=7 (128x128 eigh): 1-SAT <r>=0.4961 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5299 (GOE 0.5307).",
+      "metrics": {
+        "n": 7,
+        "mean_r_1sat": 0.4961,
+        "mean_r_3sat": 0.5299,
+        "poisson_ref": 0.3863,
+        "goe_ref": 0.5307
+      }
+    },
+    {
+      "id": "H-507",
+      "key": "forrelation_bqp_separation",
+      "title": "Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation",
+      "domain": "quantum",
+      "themes": [
+        "quantum_bqp"
+      ],
+      "kg_nodes": [
+        "c4-pbqp-crypto-lab",
+        "nov2026-pbqp-crypto-rumors"
+      ],
+      "seed": 863317156,
+      "status": "confirmed",
+      "elapsed_s": 0.001,
+      "claim": "Exact 1-query Forrelation unitary H*U_g*H*U_f achieves massive amplitude separation over random oracle pairs while preserving exact unitarity.",
+      "verdict_summary": "n=6 (N=64): mean Forr P(0)=0.6220 vs rand=0.0162 (38.3x separation; unitarity err=1.11e-16).",
+      "metrics": {
+        "n": 6,
+        "dim": 64,
+        "unitarity_err": 1.1102230246251565e-16,
+        "mean_forr_p0": 0.62197,
+        "mean_rand_p0": 0.01623,
+        "separation_ratio": 38.32
+      }
+    },
+    {
+      "id": "H-508",
+      "key": "sat3_phase_cdcl_probe",
+      "title": "Fresh-Seed 3-SAT Phase-Transition CDCL Sweep & O(m) Witness Audit",
+      "domain": "sat3",
+      "themes": [
+        "sat_phase_cdcl"
+      ],
+      "kg_nodes": [
+        "sat3-switches",
+        "cdcl-frontier"
+      ],
+      "seed": 863327129,
+      "status": "confirmed",
+      "elapsed_s": 0.03,
+      "claim": "Random 3-SAT CDCL conflicts peak near alpha ~ 4.26 and SAT probability drops sharply from alpha=3.5 to 4.6, with 100% of returned models passing verify_solution.",
+      "verdict_summary": "n=30: SAT frac [1.0, 1.0, 0.8, 0.6]; mean conflicts [4.2, 3.4, 16.8, 12.8] (17/17 SAT witnesses O(m)-verified).",
+      "metrics": {
+        "n": 30,
+        "rows": [
+          {
+            "alpha": 3.5,
+            "m": 105,
+            "sat_frac": 1.0,
+            "mean_conflicts": 4.2
+          },
+          {
+            "alpha": 4.0,
+            "m": 120,
+            "sat_frac": 1.0,
+            "mean_conflicts": 3.4
+          },
+          {
+            "alpha": 4.26,
+            "m": 128,
+            "sat_frac": 0.8,
+            "mean_conflicts": 16.8
+          },
+          {
+            "alpha": 4.6,
+            "m": 138,
+            "sat_frac": 0.6,
+            "mean_conflicts": 12.8
+          }
+        ],
+        "verified_sat_models": 17
+      }
+    },
+    {
+      "id": "H-509",
+      "key": "php_cdcl_vs_cutting_planes",
+      "title": "Shuffled PHP_n: CDCL Resolution Blowup vs. Polynomial Cutting Planes",
+      "domain": "proof-complexity",
+      "themes": [
+        "proof_complexity_cp"
+      ],
+      "kg_nodes": [
+        "c4-lean-veripb-php20",
+        "php-tseitin-resolution-wall"
+      ],
+      "seed": 863337102,
+      "status": "confirmed",
+      "elapsed_s": 0.011,
+      "claim": "On randomly permuted PHP_n, Resolution-based CDCL conflicts blow up sharply with n while Chvatal-Gomory Cutting Planes derives 0 >= 1 in polynomial O(n^3) elementary steps.",
+      "verdict_summary": "PHP_3..5 CDCL conflicts=[9, 31, 151] (16.8x blowup) vs. CP steps=[21, 44, 80].",
+      "metrics": {
+        "rows": [
+          {
+            "holes": 3,
+            "pigeons": 4,
+            "n_vars": 12,
+            "n_clauses": 22,
+            "cdcl_conflicts": 9,
+            "cp_derived_steps_upper": 21
+          },
+          {
+            "holes": 4,
+            "pigeons": 5,
+            "n_vars": 20,
+            "n_clauses": 45,
+            "cdcl_conflicts": 31,
+            "cp_derived_steps_upper": 44
+          },
+          {
+            "holes": 5,
+            "pigeons": 6,
+            "n_vars": 30,
+            "n_clauses": 81,
+            "cdcl_conflicts": 151,
+            "cp_derived_steps_upper": 80
+          }
+        ],
+        "cdcl_blowup_3_to_5": 16.78
+      }
+    },
+    {
+      "id": "H-510",
+      "key": "hypercube_homology_ricci",
+      "title": "Hypercube Solution VR_2 Homology (d1*d2=0) & Forman-Ricci Curvature",
+      "domain": "geometry",
+      "themes": [
+        "geometry_topology"
+      ],
+      "kg_nodes": [
+        "c5-geom-polytope-homology"
+      ],
+      "seed": 863347075,
+      "status": "confirmed",
+      "elapsed_s": 0.003,
+      "claim": "Critical 3-SAT exhibits strongly more negative Forman-Ricci curvature than 2-SAT, and its VR_2 solution complex satisfies exact F_2 chain identity d1*d2=0.",
+      "verdict_summary": "n=10: Ricci 2-SAT=-1.40 vs 3-SAT=-10.24; VR_2 (V=18, E=41, T=26) gives beta_0=1, beta_1=2 (d1*d2=0 verified).",
+      "metrics": {
+        "n": 10,
+        "ricci_2sat": -1.4,
+        "ricci_3sat": -10.241,
+        "vr2_vertices": 18,
+        "vr2_edges": 41,
+        "vr2_triangles": 26,
+        "beta_0": 1,
+        "beta_1": 2,
+        "d1_d2_zero_verified": true
+      }
+    },
+    {
+      "id": "H-511",
+      "key": "hodge_curl_local_search",
+      "title": "Discrete Hodge Decomposition on Q_5: Exact Gradient vs. WalkSAT Curl Eddies",
+      "domain": "geometry",
+      "themes": [
+        "geometry_topology"
+      ],
+      "kg_nodes": [
+        "c5-geom-spectral-quantum-hodge"
+      ],
+      "seed": 863357048,
+      "status": "confirmed",
+      "elapsed_s": 0.003,
+      "claim": "On the hypercube Q_5, exact energy gradient descent has 0% discrete Hodge curl while WalkSAT clause-biased local-search drift carries non-zero cyclic curl energy.",
+      "verdict_summary": "Q_5 (d1*d0 err=0.0e+00): exact gradient curl=3.07e-29% vs WalkSAT drift curl=16.64%.",
+      "metrics": {
+        "n": 5,
+        "d1_d0_err": 0.0,
+        "grad_curl_frac": 3.068664626325297e-31,
+        "walksat_curl_frac": 0.1664
+      }
+    },
+    {
+      "id": "H-512",
+      "key": "xor_vs_cdcl_tseitin",
+      "title": "3-XOR-SAT GF(2) Gauss (P) vs. Pure CDCL Branching Conflicts",
+      "domain": "sat3",
+      "themes": [
+        "sat_phase_cdcl"
+      ],
+      "kg_nodes": [
+        "xor-gf2",
+        "cdcl-frontier"
+      ],
+      "seed": 863367021,
+      "status": "confirmed",
+      "elapsed_s": 0.001,
+      "claim": "GF(2) Gaussian elimination solves 3-XOR-SAT in polynomial time with zero search conflicts while pure CDCL incurs branching conflicts or higher runtime on the CNF encoding.",
+      "verdict_summary": "n=14, m=11: Gauss=0.041ms (0 confl.) vs CDCL=0.203ms (2 confl.); both verify_solution=True.",
+      "metrics": {
+        "n": 14,
+        "m": 11,
+        "xor_ms": 0.041,
+        "cdcl_ms": 0.203,
+        "cdcl_conflicts": 2
+      }
+    }
+  ]
+}

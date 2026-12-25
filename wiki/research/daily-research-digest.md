@@ -5,7 +5,7 @@ category: research
 area: p-vs-np
 status: active
 created: '2026-12-23'
-updated: '2026-12-24'
+updated: '2026-12-25'
 sources:
 - handoff-google-doc
 - scottaaronson-bqp-lives-dec2026
@@ -28,11 +28,51 @@ sources:
 - reddit-announcing-verified-garbage-an-exper-20261224
 - reddit-a-statement-from-cryptography-resear-20261224
 - arxiv-average-case-hardness-of-planted-k-x-20261224
+- arxiv-a-superquadratic-quantum-speedup-in-20261225
+- arxiv-don-t-trust-certify-neuro-symbolic-t-20261225
+- arxiv-from-one-bit-selection-to-total-sear-20261225
+- arxiv-complexity-of-clearance-constrained-20261225
+- arxiv-settling-the-complexity-of-computing-20261225
+- arxiv-edge-disjoint-stable-matchings-in-th-20261225
+- reddit-open-source-pqc-migration-kit-20261225
+- reddit-meet-in-the-middle-meets-guess-and-d-20261225
 ---
 
 # Daily 9:00 a.m. PT Research Pulse — Automated Reddit/arXiv Ingest & Top-10 Experiments
 
 > **Living Digest:** Automatically updated once daily at **9:00 a.m. Pacific Time** by [`.github/workflows/daily-pnp-research.yml`](../../.github/workflows/daily-pnp-research.yml) and [`scripts/daily_research_pipeline.py`](../../scripts/daily_research_pipeline.py). External Reddit posts are tagged `unverified_discussion` and arXiv preprints `preprint_unreviewed` until independently reproduced or formally verified in Lean 4.
+
+## 2026-12-25 — 8 New Sources & Top-10 Experiments (`H-503 .. H-512`)
+
+- **Data Artifact:** [`data/daily_runs/2026-12-25.json`](../../data/daily_runs/2026-12-25.json) (`0.09s` total runtime)
+- **Detected Daily Themes:** `ecdlp_crypto` (5), `quantum_bqp` (3), `geometry_topology` (1), `matmul_tensors` (1), `proof_complexity_cp` (1), `sat_phase_cdcl` (1)
+- **Verdicts:** `{"confirmed": 9, "partial": 1}`
+
+### Ingested External Sources
+| ID | Title | Published | Epistemic Status |
+| :--- | :--- | :---: | :---: |
+| `arxiv-a-superquadratic-quantum-speedup-in-20261225` | [A Superquadratic Quantum Speedup in the Random Oracle Model](http://arxiv.org/abs/2612.41299v1) | 2026-12-24 | `preprint_unreviewed` |
+| `arxiv-don-t-trust-certify-neuro-symbolic-t-20261225` | [Don't Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography](http://arxiv.org/abs/2612.40263v1) | 2026-12-24 | `preprint_unreviewed` |
+| `arxiv-from-one-bit-selection-to-total-sear-20261225` | [From One-Bit Selection to Total Search with Few Solutions](http://arxiv.org/abs/2612.40947v1) | 2026-12-24 | `preprint_unreviewed` |
+| `arxiv-complexity-of-clearance-constrained-20261225` | [Complexity of Clearance-Constrained Geometric Matching](http://arxiv.org/abs/2612.40661v1) | 2026-12-24 | `preprint_unreviewed` |
+| `arxiv-settling-the-complexity-of-computing-20261225` | [Settling the Complexity of Computing Approximate Nash Equilibria in Anonymous Games](http://arxiv.org/abs/2612.41106v1) | 2026-12-24 | `preprint_unreviewed` |
+| `arxiv-edge-disjoint-stable-matchings-in-th-20261225` | [Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy](http://arxiv.org/abs/2612.40845v1) | 2026-12-24 | `preprint_unreviewed` |
+| `reddit-open-source-pqc-migration-kit-20261225` | [Open Source PQC Migration Kit (r/crypto via RSS)](https://news.google.com/rss/articles/CBMihgFBVV95cUxNMGppMUlxdTAyejhEZDJ6SkxCUUU3UG1ubHJ4YnhWN1BIanlPWXZWZ3U1Q2pkNzFYZU54dGp5NFhILWpFOEd1M0JKQ24yanlNeElOUEZtSTgwQTFGamlZMFc5NmZIVUhmcjBrdFNNRnNzOTh6ajJnNHBqdFhVbUVaTkYxZXJhUQ?oc=5) | 2026-12-13 | `unverified_discussion` |
+| `reddit-meet-in-the-middle-meets-guess-and-d-20261225` | [Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES (r/crypto via RSS)](https://news.google.com/rss/articles/CBMingFBVV95cUxPZVhIUExxZkJBVS0tblZQUEtRU2hzNW9fSzFlOFZwR3BQTVZ2Ri1YTUpYRDlLLUlySElxV1RWZmVVaWtjdHpETjRGdU5EWVlhdEdQZUhYQUVuSGhaNk9WLWZkeTBzVGRxMlBTc0ZycHBUWk1POXk1bWRrd3pobjRCQlRycXNXZjVzRGNRcG1mdW5objJ1YUlmTm45aG9jdw?oc=5) | 2026-12-20 | `unverified_discussion` |
+
+### Top-10 Live Experiments Executed
+| Hypothesis | Domain | Experiment | Status | Verified Outcome |
+| :--- | :--- | :--- | :---: | :--- |
+| `H-503` | `complexity` | Galactic Constants Crossover Audit: ETH, Module-Lattice >2^1000 & 10^126 Bounds | `confirmed` | For C=10, C*log2(log2 n)/sqrt(log2 n) < 1 requires log2(n) >= 20520 (~10^6177); module-lattice galactic bound >2^1000 ops exceeds 2^266 universe-scale budget by >2^734x. |
+| `H-504` | `crypto` | Ring-LWE Algebraic Quotient Audit: x^n-1 & x^12+1 Collapse vs. NIST x^8+1 | `confirmed` | q=257: x^8-1 eval1 collapse=25/25; x^12+1 -> x^4+1 fold=25/25; NIST x^8+1 eval1 collisions=0/25. |
+| `H-505` | `crypto` | E(F_p) ECDLP: Pohlig-Hellman Smooth Collapse vs. Prime-Order & L[1/2] Crossovers | `confirmed` | p=1039: smooth ord=988 (max p_i=19) solved in 16 PH ops vs. prime ord=271 in 20 BSGS ops (100% verified); P-256 log2 L[1/2,2]=87.47 vs Pollard-rho=128.0. |
+| `H-506` | `quantum` | Random-Matrix Quantum Chaos: Integrable 1-SAT (Poisson) vs. 3-SAT (GOE) | `partial` | n=7 (128x128 eigh): 1-SAT <r>=0.4961 (Poisson 0.3863) vs 3-SAT@4.26 <r>=0.5299 (GOE 0.5307). |
+| `H-507` | `quantum` | Raz-Tal Forrelation 1-Query Exact Unitary BQP Separation | `confirmed` | n=6 (N=64): mean Forr P(0)=0.6220 vs rand=0.0162 (38.3x separation; unitarity err=1.11e-16). |
+| `H-508` | `sat3` | Fresh-Seed 3-SAT Phase-Transition CDCL Sweep & O(m) Witness Audit | `confirmed` | n=30: SAT frac [1.0, 1.0, 0.8, 0.6]; mean conflicts [4.2, 3.4, 16.8, 12.8] (17/17 SAT witnesses O(m)-verified). |
+| `H-509` | `proof-complexity` | Shuffled PHP_n: CDCL Resolution Blowup vs. Polynomial Cutting Planes | `confirmed` | PHP_3..5 CDCL conflicts=[9, 31, 151] (16.8x blowup) vs. CP steps=[21, 44, 80]. |
+| `H-510` | `geometry` | Hypercube Solution VR_2 Homology (d1*d2=0) & Forman-Ricci Curvature | `confirmed` | n=10: Ricci 2-SAT=-1.40 vs 3-SAT=-10.24; VR_2 (V=18, E=41, T=26) gives beta_0=1, beta_1=2 (d1*d2=0 verified). |
+| `H-511` | `geometry` | Discrete Hodge Decomposition on Q_5: Exact Gradient vs. WalkSAT Curl Eddies | `confirmed` | Q_5 (d1*d0 err=0.0e+00): exact gradient curl=3.07e-29% vs WalkSAT drift curl=16.64%. |
+| `H-512` | `sat3` | 3-XOR-SAT GF(2) Gauss (P) vs. Pure CDCL Branching Conflicts | `confirmed` | n=14, m=11: Gauss=0.041ms (0 confl.) vs CDCL=0.203ms (2 confl.); both verify_solution=True. |
 
 ## 2026-12-24 — 8 New Sources & Top-10 Experiments (`H-463 .. H-472`)
 
