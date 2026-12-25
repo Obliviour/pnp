@@ -38,5 +38,6 @@ lean_lib «PnpLab» where
     `PnpLab.GeomSpheres,
     `PnpLab.GeomSpectral,
     `PnpLab.GeomSynthesis,
+    `PnpLab.FrontierDec2026,
     `PnpLab.Audit
   ]

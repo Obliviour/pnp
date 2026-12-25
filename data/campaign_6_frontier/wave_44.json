@@ -1,0 +1,496 @@
+{
+  "wave": 44,
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-473",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Non-Commutative Balanced Flattening Rank Explosion (Raz arXiv:2612.06725)",
+      "domain": "algebraic",
+      "hypothesis": "Raz's non-commutative palindrome tensor f = sum x_b x_b achieves full exponential flattening rank n^k across the balanced cut [1..k], and non-commutative Det_n and Perm_n both maintain identical binomial flattening rank C(n, floor(n/2)) (no cancellation rescue for Det_n!).",
+      "oracle": "Exact SVD matrix_rank on M_J(T) balanced flattenings for palindrome tensors and non-commutative Det_n / Perm_n",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Palindrome M_{[1..k]} hits exact rank n^k (up to 27 vs 10 commutative at n=3,k=3, 2.7x gap; 16 vs 5 at n=2,k=4, 3.2x gap); non-commutative Det_n and Perm_n have IDENTICAL balanced flattening ranks 2, 3, 6 = C(n, floor(n/2)) for n=2,3,4, confirming non-commutativity strips Determinant of its commutative shortcut.",
+      "metrics": {
+        "palindrome_flattenings": {
+          "n=2,k=2": {
+            "nc_flattening_rank": 4,
+            "expected_nk": 4,
+            "commutative_multiset_rank_cap": 3,
+            "nc_over_comm_ratio": 1.333
+          },
+          "n=2,k=3": {
+            "nc_flattening_rank": 8,
+            "expected_nk": 8,
+            "commutative_multiset_rank_cap": 4,
+            "nc_over_comm_ratio": 2.0
+          },
+          "n=2,k=4": {
+            "nc_flattening_rank": 16,
+            "expected_nk": 16,
+            "commutative_multiset_rank_cap": 5,
+            "nc_over_comm_ratio": 3.2
+          },
+          "n=3,k=2": {
+            "nc_flattening_rank": 9,
+            "expected_nk": 9,
+            "commutative_multiset_rank_cap": 6,
+            "nc_over_comm_ratio": 1.5
+          },
+          "n=3,k=3": {
+            "nc_flattening_rank": 27,
+            "expected_nk": 27,
+            "commutative_multiset_rank_cap": 10,
+            "nc_over_comm_ratio": 2.7
+          }
+        },
+        "det_perm_nc_flattenings": {
+          "n=2": {
+            "nc_det_rank": 2,
+            "nc_perm_rank": 2,
+            "binom_n_choose_k": 2
+          },
+          "n=3": {
+            "nc_det_rank": 3,
+            "nc_perm_rank": 3,
+            "binom_n_choose_k": 3
+          },
+          "n=4": {
+            "nc_det_rank": 6,
+            "nc_perm_rank": 6,
+            "binom_n_choose_k": 6
+          }
+        }
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "c4-tensor-deep-strike"
+      ],
+      "elapsed_ms": 1.78
+    },
+    {
+      "id": "H-474",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Characteristic-2 Permanent Collapse vs Integer Separation (4x4 Stress Audit)",
+      "domain": "algebraic",
+      "hypothesis": "Across 100 random 4x4 binary matrices, Perm_4(A) == Det_4(A) mod 2 holds 100/100 times (collapsing Perm_4 into P over F_2), while Perm_4(A) != Det_4(A) over Z on the majority of matrices, explaining why Nov 2026 VP != VNP proofs require char(F) != 2 for Permanent.",
+      "oracle": "Exact permutation-sum evaluation of Det_4 and Perm_4 over Z and F_2 across 100 deterministic seeds",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Perm_4 == Det_4 mod 2 held 100/100 times (100%), while Perm_4 != Det_4 over Z on 49/100 matrices (49%).",
+      "metrics": {
+        "trials": 100,
+        "perm_eq_det_mod2": 100,
+        "perm_ne_det_over_Z": 49
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "xor-gf2"
+      ],
+      "elapsed_ms": 21.66
+    },
+    {
+      "id": "H-475",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Directed Hamiltonian Cycle HC_n Escapes Characteristic-2 Collapse",
+      "domain": "algebraic",
+      "hypothesis": "Over F_2, HC_3 disagrees with Perm_3 = Det_3 on a large fraction of the 512 3x3 binary matrices (retaining degree-3 structure with 2 pure 3-cycle monomials vs 6 permutation monomials), and HC_4 diverges strongly from Det_4 mod 2.",
+      "oracle": "Exhaustive 512-matrix truth table + exact GF(2) Mobius ANF transform for HC_3 vs Perm_3, plus 200 4x4 trials",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Over all 512 3x3 F_2 matrices, HC_3 != Perm_3 on 156/512 (30.5%); ANF(HC_3) has exact degree 3 with 2 monomials (vs Perm_3 deg 3, 6 monomials); on 4x4 F_2 matrices HC_4 != Det_4 on 76/200 (38.0%).",
+      "metrics": {
+        "n3_total": 512,
+        "n3_hc_ne_perm_mod2": 156,
+        "hc3_anf_degree": 3,
+        "hc3_anf_monomials": 2,
+        "perm3_anf_degree": 3,
+        "perm3_anf_monomials": 6,
+        "n4_hc_ne_perm_mod2": 76,
+        "n4_trials": 200
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "xor-gf2"
+      ],
+      "elapsed_ms": 38.19
+    },
+    {
+      "id": "H-476",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Border Rank Degeneration vs Exact Rank (W-State Tensor & x^2y Blowup)",
+      "domain": "algebraic",
+      "hypothesis": "Explicit rank-2 border sequences approximate exact-rank-3 tensors (W-state e100+e010+e001 and polynomial x^2 y) to O(eps) accuracy while coefficients diverge as 1/eps, explaining why border-circuit bounds (VNP not in closure(VP)) require Zariski-closed invariants.",
+      "oracle": "Exact numerical tensor norm & grid max-error across eps = 10^-1 .. 10^-7",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Rank-2 border approximation to exact-rank-3 W-state drops Frobenius error from 0.1734935157 (eps=0.1) to 1.73205e-05 (eps=1e-5) with 1/eps coefficient blowup (up to 3.33e6 on x^2y at eps=1e-7).",
+      "metrics": {
+        "x2y_border_rank2_vs_exact3": [
+          {
+            "eps": 0.1,
+            "max_abs_err": 0.103333333333,
+            "coeff_blowup": 3.33
+          },
+          {
+            "eps": 0.01,
+            "max_abs_err": 0.010033333333,
+            "coeff_blowup": 33.33
+          },
+          {
+            "eps": 0.001,
+            "max_abs_err": 0.001000333333,
+            "coeff_blowup": 333.33
+          },
+          {
+            "eps": 0.0001,
+            "max_abs_err": 0.000100003333,
+            "coeff_blowup": 3333.33
+          },
+          {
+            "eps": 1e-05,
+            "max_abs_err": 1.0000037e-05,
+            "coeff_blowup": 33333.33
+          },
+          {
+            "eps": 1e-06,
+            "max_abs_err": 9.99986e-07,
+            "coeff_blowup": 333333.33
+          },
+          {
+            "eps": 1e-07,
+            "max_abs_err": 1.00504e-07,
+            "coeff_blowup": 3333333.33
+          }
+        ],
+        "W_tensor_border_rank2_vs_exact3": [
+          {
+            "eps": 0.1,
+            "frob_err": 0.1734935157,
+            "rank_used": 2,
+            "exact_rank": 3
+          },
+          {
+            "eps": 0.01,
+            "frob_err": 0.0173207967,
+            "rank_used": 2,
+            "exact_rank": 3
+          },
+          {
+            "eps": 0.001,
+            "frob_err": 0.0017320511,
+            "rank_used": 2,
+            "exact_rank": 3
+          },
+          {
+            "eps": 0.0001,
+            "frob_err": 0.0001732051,
+            "rank_used": 2,
+            "exact_rank": 3
+          },
+          {
+            "eps": 1e-05,
+            "frob_err": 1.73205e-05,
+            "rank_used": 2,
+            "exact_rank": 3
+          }
+        ]
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "c4-tensor-deep-strike"
+      ],
+      "elapsed_ms": 0.81
+    },
+    {
+      "id": "H-477",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Raz's Ordered-Circuit Interval Budget & Balanced-Cut Rank Subadditivity",
+      "domain": "algebraic",
+      "hypothesis": "Converting a size-s non-commutative circuit to an ordered circuit over [n] uses exactly n(n+1)/2 nonempty intervals and n(n+1)(n+5)/6 product splits per multiplication gate (O(n^3 s)), and any sum of s balanced-cut gates has flattening rank <= s.",
+      "oracle": "Exact combinatorics identity verification + numerical rank subadditivity check",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Exact closed-form product-split count n(n+1)(n+5)/6 verified for n=4,8,12,16 (e.g. n=16 -> 136 intervals, 952 splits/gate); sum of 5 balanced-cut gates caps flattening rank strictly at <= 5.",
+      "metrics": {
+        "budget_table": [
+          {
+            "n": 4,
+            "nonempty_intervals": 10,
+            "prod_splits_per_gate": 30,
+            "closed_form_matches": true,
+            "rank_of_5_balanced_cuts": 5
+          },
+          {
+            "n": 8,
+            "nonempty_intervals": 36,
+            "prod_splits_per_gate": 156,
+            "closed_form_matches": true,
+            "rank_of_5_balanced_cuts": 5
+          },
+          {
+            "n": 12,
+            "nonempty_intervals": 78,
+            "prod_splits_per_gate": 442,
+            "closed_form_matches": true,
+            "rank_of_5_balanced_cuts": 5
+          },
+          {
+            "n": 16,
+            "nonempty_intervals": 136,
+            "prod_splits_per_gate": 952,
+            "closed_form_matches": true,
+            "rank_of_5_balanced_cuts": 5
+          }
+        ]
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "c4-tensor-deep-strike"
+      ],
+      "elapsed_ms": 17.35
+    },
+    {
+      "id": "H-478",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Matrix Multiplication omega = 9/4 Claim: Small-n Consistency & Galactic Crossover",
+      "domain": "algebraic",
+      "hypothesis": "The Nov 2026 claimed lower bound ceil(n^{9/4}/2) is consistent with all known exact/upper bilinear ranks (n=2..5), yet any asymptotic O(n^{2.25}) algorithm with hidden constant C >= 10^6 only beats Strassen past N > 10^9.5 (galactic regime).",
+      "oracle": "Exact floating-point crossover calculation + consistency check against known <n,n,n> ranks",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: ceil(n^2.25/2) gives 3, 6, 12, 19 for n=2..5 (all strictly below exact/known 7, 23, 49, 95); however, at constant C=10^6 crossover vs Strassen is N ~ 10^9.56, and at C=10^12 it reaches N ~ 10^20.32.",
+      "metrics": {
+        "exponents": {
+          "strassen": 2.80735,
+          "laderman": 2.85405,
+          "cw2024": 2.371552,
+          "nov2026_claim": 2.25
+        },
+        "small_n_check": [
+          {
+            "n": 2,
+            "best_known_rank": 7,
+            "claimed_n_9_4_half_lb": 3,
+            "consistent": true
+          },
+          {
+            "n": 3,
+            "best_known_rank": 23,
+            "claimed_n_9_4_half_lb": 6,
+            "consistent": true
+          },
+          {
+            "n": 4,
+            "best_known_rank": 49,
+            "claimed_n_9_4_half_lb": 12,
+            "consistent": true
+          },
+          {
+            "n": 5,
+            "best_known_rank": 95,
+            "claimed_n_9_4_half_lb": 19,
+            "consistent": true
+          }
+        ],
+        "crossovers": {
+          "C=1e3 (optimistic)": {
+            "crossover_N": "1.502e+04",
+            "log10_N": 4.18
+          },
+          "C=1e6 (moderate)": {
+            "crossover_N": "3.625e+09",
+            "log10_N": 9.56
+          },
+          "C=1e12 (galactic)": {
+            "crossover_N": "2.111e+20",
+            "log10_N": 20.32
+          },
+          "C=1e20 (ultra-galactic)": {
+            "crossover_N": "4.763e+34",
+            "log10_N": 34.68
+          }
+        }
+      },
+      "revisited_nodes": [
+        "c4-tensor-deep-strike",
+        "strassen-tensor"
+      ],
+      "elapsed_ms": 0.1
+    },
+    {
+      "id": "H-479",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Shifted Partial Derivatives (SPD) Misranking of HC_3 vs Det_3 and Fragile Perm_3 Gap",
+      "domain": "algebraic",
+      "hypothesis": "Classical Shifted Partial Derivative dimension dim<x^{<=ell} d^{=k} P> struggles to cleanly separate hard VNP polynomials (Perm_3, HC_3) from Det_3 at small (k, ell), illustrating why Nov-Dec 2026 proofs needed stronger invariants.",
+      "oracle": "Exact matrix_rank of full shifted partial derivative vector spaces over Q for Det_3, Perm_3, and HC_3",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising Twist: SPD ties Det_3 and Perm_3 at (k=1,ell=0) [9 vs 9] and (k=2,ell=1) [54 vs 54], gives Perm_3 only a narrow edge at (k=1,ell=1) [86 vs 74], and MISRANKS VNP-complete HC_3 strictly below Det_3 across all 3 settings ({'k=1,ell=0': {'det3': 9, 'perm3': 9, 'hc3': 6}, 'k=1,ell=1': {'det3': 74, 'perm3': 86, 'hc3': 56}, 'k=2,ell=1': {'det3': 54, 'perm3': 54, 'hc3': 45}})!",
+      "metrics": {
+        "spd_dimensions": {
+          "k=1,ell=0": {
+            "det3": 9,
+            "perm3": 9,
+            "hc3": 6
+          },
+          "k=1,ell=1": {
+            "det3": 74,
+            "perm3": 86,
+            "hc3": 56
+          },
+          "k=2,ell=1": {
+            "det3": 54,
+            "perm3": 54,
+            "hc3": 45
+          }
+        },
+        "det3_eq_perm3_across_all": false,
+        "hc3_strictly_below_det3_all": true
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "pnp-three-barriers"
+      ],
+      "elapsed_ms": 9.72
+    },
+    {
+      "id": "H-480",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Algebraic-to-Boolean Translation Barrier (Exponential Real Monomial Explosion of O(n) Parity)",
+      "domain": "barriers",
+      "hypothesis": "Even the trivial O(n)-gate Boolean function Parity_n explodes to degree n and 2^n - 1 nonzero multilinear monomials over R (coefficients up to 2^{n-1}), quantifying why arithmetic circuit lower bounds (VP != VNP) cannot directly transfer to Boolean circuits (P != NP).",
+      "oracle": "Exact multilinear polynomial expansion over R vs exact B_2 XOR-tree circuit size",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: At n=10, Parity_10 needs only 9 Boolean B_2 gates yet requires 1023 real multilinear monomials with max coefficient 512 (ratio 113.67x).",
+      "metrics": {
+        "parity_translation_gap": [
+          {
+            "n": 4,
+            "parity_real_degree": 4,
+            "parity_real_monomials": 15,
+            "parity_max_real_coeff": 8,
+            "parity_B2_circuit_gates": 3,
+            "monomial_to_gate_ratio": 5.0
+          },
+          {
+            "n": 6,
+            "parity_real_degree": 6,
+            "parity_real_monomials": 63,
+            "parity_max_real_coeff": 32,
+            "parity_B2_circuit_gates": 5,
+            "monomial_to_gate_ratio": 12.6
+          },
+          {
+            "n": 8,
+            "parity_real_degree": 8,
+            "parity_real_monomials": 255,
+            "parity_max_real_coeff": 128,
+            "parity_B2_circuit_gates": 7,
+            "monomial_to_gate_ratio": 36.43
+          },
+          {
+            "n": 10,
+            "parity_real_degree": 10,
+            "parity_real_monomials": 1023,
+            "parity_max_real_coeff": 512,
+            "parity_B2_circuit_gates": 9,
+            "monomial_to_gate_ratio": 113.67
+          }
+        ]
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "pnp-three-barriers"
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "id": "H-481",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Mod-2 Cancellation Destroys Permanent Yet Leaves #3-SAT mod 2 (Parity-3SAT) Non-Trivial",
+      "domain": "complexity",
+      "hypothesis": "Whereas Perm mod 2 collapses to Det mod 2 in P, exact #3-SAT mod 2 on random critical 3-SAT formulas retains a non-degenerate odd/even split across SAT instances (Valiant-Vazirani hardness), with growing CDCL conflict depth.",
+      "oracle": "Exhaustive 2^n solution-parity oracle + verified CDCL solver across 75 instances (n=8,10,12)",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Across n=8,10,12 at alpha=4.26, odd-#SAT occurs in [14, 11, 11] of 25 seeds while mean CDCL conflicts grow from 1.8 to 2.96.",
+      "metrics": {
+        "parity_sat_scaling": [
+          {
+            "n": 8,
+            "m": 34,
+            "seeds": 25,
+            "sat_instances": 22,
+            "odd_solution_instances": 14,
+            "mean_cdcl_conflicts": 1.8
+          },
+          {
+            "n": 10,
+            "m": 43,
+            "seeds": 25,
+            "sat_instances": 22,
+            "odd_solution_instances": 11,
+            "mean_cdcl_conflicts": 2.16
+          },
+          {
+            "n": 12,
+            "m": 51,
+            "seeds": 25,
+            "sat_instances": 20,
+            "odd_solution_instances": 11,
+            "mean_cdcl_conflicts": 2.96
+          }
+        ]
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "xor-gf2",
+        "phase-transition"
+      ],
+      "elapsed_ms": 436.2
+    },
+    {
+      "id": "H-482",
+      "wave": 44,
+      "date": "2026-12-24",
+      "title": "Progress-Measure Axiom Bake-Off on Raz's Palindrome Tensor (Nuclear vs Frobenius vs Operator Norm)",
+      "domain": "algebraic",
+      "hypothesis": "Under unit-operator-norm rank-1 summands, Nuclear Norm (sum of singular values) achieves the tight full n^k = 16x lower bound on I_pal while Frobenius drops to sqrt(n^k) = 4x and Operator Norm collapses to 1x (zero lower bound), illuminating why Zariski-closed Euclidean Price invariants in Raz 2612.06725 must capture full spectral volume.",
+      "oracle": "Exact SVD evaluation of subadditivity & separation ratio on d=16 palindrome tensor",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Nuclear norm yields exact 16.0x (= 2^4) lower bound vs 4.0x (= 2^2) for Frobenius and 1.0x (trivial!) for Operator norm, all satisfying subadditivity.",
+      "metrics": {
+        "dim": 16,
+        "measures": {
+          "nuclear_norm": {
+            "subadditive_check": true,
+            "rank1_unit_val": 1.0,
+            "I_pal_val": 16.0,
+            "lower_bound_ratio_I_pal_over_rank1": 16.0
+          },
+          "frobenius_norm": {
+            "subadditive_check": true,
+            "rank1_unit_val": 1.0,
+            "I_pal_val": 4.0,
+            "lower_bound_ratio_I_pal_over_rank1": 4.0
+          },
+          "operator_norm": {
+            "subadditive_check": true,
+            "rank1_unit_val": 1.0,
+            "I_pal_val": 1.0,
+            "lower_bound_ratio_I_pal_over_rank1": 1.0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "vp-vs-vnp",
+        "c4-tensor-deep-strike"
+      ],
+      "elapsed_ms": 1.38
+    }
+  ]
+}

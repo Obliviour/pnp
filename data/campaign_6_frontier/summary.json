@@ -1,0 +1,30 @@
+{
+  "campaign": 6,
+  "title": "Agentic Frontier Investigation: Dec 2026 Circuit Lower Bounds & Bilevel Autoresearch Lab",
+  "date": "2026-12-24",
+  "id_range": "H-473..H-502",
+  "total_experiments": 30,
+  "verdict_counts": {
+    "confirmed": 27,
+    "surprising_twist": 2,
+    "refuted": 1
+  },
+  "total_elapsed_s": 13.918,
+  "waves": {
+    "44": {
+      "name": "Dec 2026 Non-Commutative Circuits, VP != VNP & Border Rank",
+      "range": "H-473..H-482",
+      "count": 10
+    },
+    "45": {
+      "name": "Dec 2026 Shallow Quantum QAC^0 Localization & Binary 3-SAT (17/7)n",
+      "range": "H-483..H-492",
+      "count": 10
+    },
+    "46": {
+      "name": "Bilevel Autoresearch, Reward-Hacking, CoE Audit & Blindspot Lab",
+      "range": "H-493..H-502",
+      "count": 10
+    }
+  }
+}

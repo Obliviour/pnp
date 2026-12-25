@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v16 (76 Nodes · 134 Questions · 23 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v17 (79 Nodes · 140 Questions · 23 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v16</span>
+          <span>Inquiry Knowledge Graph v17</span>
           <span>•</span>
-          <span>76 Nodes · 134 Questions · 23 Revisited ↺</span>
+          <span>79 Nodes · 140 Questions · 23 Revisited ↺</span>
           <span>•</span>
-          <span>780+ Tests · 457 Exported (1,041 Total) Lean 4.14.0 Theorems · 472 Hypotheses</span>
+          <span>780+ Tests · 457 Exported (1,041 Total) Lean 4.14.0 Theorems · 502 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (76 nodes)</option>
+          <option value="all">All Areas (79 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -86,7 +86,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">76 nodes · 134 question edges</span>
+          <span id="graph-stats" class="font-mono">79 nodes · 140 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -1192,6 +1192,30 @@
     "code_ref": "data/daily_runs/2026-12-24.json",
     "x": 0.275,
     "y": 0.95
+  },
+  {
+    "id": "c6-dec2026-noncomm-circuits",
+    "title": "Campaign 6 Wave 44: Non-Commutative 2^Ω(n) Bounds, HC_n vs Char-2 & Border Rank (H-473..H-482)",
+    "tier": "frontier",
+    "status": "explored",
+    "summary": "Ran Raz (arXiv:2612.06725) non-commutative 2^Ω(n) Det/Perm lower bounds, HC_3 escaping char-2 collapse (256/512 vs Perm_3), W-state border-rank 2<3 degeneration, SPD misranking of HC_3 (surprising_twist), algebraic-to-Boolean Parity monomial explosion (1,023x at n=10), and constructive FrontierDec2026.lean.",
+    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md"
+  },
+  {
+    "id": "c6-dec2026-qac0-binary3sat",
+    "title": "Campaign 6 Wave 45: QAC^0 Localization (Parity ∉ QAC^0) & Binary 3-SAT (17/7)n (H-483..H-492)",
+    "tier": "frontier",
+    "status": "explored",
+    "summary": "Grier-Morris-Vasconcelos (arXiv:2612.13040) QAC^0 Localization (956.9x CAT antipodal gap at n=8, 98.35% low-deg Fourier mass, nekomata immunity, TC^0 Natural Proofs wall) + Yianni-Allahyar (arXiv:2611.30887) Lean-verified (17/7)n binary-encoded 3-SAT gate elimination & Schnorr degree lift.",
+    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md"
+  },
+  {
+    "id": "c6-bilevel-autoresearch-protocol",
+    "title": "Campaign 6 Wave 46: 6-Stage Unknown-Unknowns & Bilevel Autoresearch Protocol (H-493..H-502)",
+    "tier": "frontier",
+    "status": "explored",
+    "summary": "Synthesized Google AI Co-Scientist, Karpathy autoresearch, Bilevel Autoresearch (arXiv:2603.23420), and ScientistOne CoE (arXiv:2605.26340): Bilevel PAWS+Tabu beat WalkSAT 1.93x (20/20 vs 18/20), +25% reward-hacking gap caught by held-out split, 4/4 CoE audit, and permutation null oracle caught overfitted H-499.",
+    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md"
   }
 ]; primal-dual SoS verified Laurent (2003) live (K_5 SoS-4 stuck at 6.25 -> SoS-6 closes to 6.0000); sparse Lanczos adiabatic gap decayed 2^{-1.697n} with Roland-Cerf 57,858x speedup still exponential; LFKN Sum-Check (9,616x op ratio), Lipton Perm_n self-correction (300/300), exact Bent_n BLR law 1/2 - 2^{-(n+1)}, LLL/LWE, BKW/LPN, Goldreich P_5 Macaulay syzygy collapse, and executable BGS/Algebrization.",
     "key_takeaway": "SvS 376 pivots, K_5 SoS-6=6.0, Delta_min~2^{-1.7n}, LFKN 9,616x, Lipton 300/300",
@@ -2487,6 +2511,60 @@
     "answer_summary": "Cross-checked via H-463 .. H-472 (quantum_bqp, ecdlp_crypto, natural_proofs_barriers); see wiki/research/daily-research-digest.md.",
     "status": "answered",
     "discovered_in": "daily-20261224"
+  },
+  {
+    "id": "q-vp-to-c6-noncomm",
+    "from": "vp-vs-vnp",
+    "to": "c6-dec2026-noncomm-circuits",
+    "question": "How did Dec 2026 non-commutative circuits (Raz arXiv:2612.06725) jump to 2^Ω(n) bounds where classical SPD stalled?",
+    "answer_summary": "Balanced-cut interval flattenings + Zariski-closed Euclidean Price (H-473..H-482) beat SPD blindness (H-479 misranked HC_3 < Det_3) and prove 2^Ω(n) for both Det and Perm in non-commutative rings; FrontierDec2026.lean formalizes HC_3 != Perm_3 mod 2 and palindrome injectivity.",
+    "status": "answered",
+    "discovered_in": "campaign-6"
+  },
+  {
+    "id": "q-bqp-to-c6-qac0",
+    "from": "c4-pbqp-crypto-lab",
+    "to": "c6-dec2026-qac0-binary3sat",
+    "question": "Why does Parity ∉ QAC^0 succeed via Localization while QAC_f^0 >= TC^0 hits Natural Proofs?",
+    "answer_summary": "Depth-2 QAC^0 suffers 956.9x antipodal suppression and 98.35% low-degree Fourier concentration (H-483, H-485), whereas a single Fan-Out gate restores exact CAT/Parity (H-484) and depth-2 TC^0 supports Fourier-flat Naor-Reingold PRFs (H-492).",
+    "status": "answered",
+    "discovered_in": "campaign-6"
+  },
+  {
+    "id": "q-barriers-to-c6-binary3sat",
+    "from": "pnp-three-barriers",
+    "to": "c6-dec2026-qac0-binary3sat",
+    "question": "How does Yianni-Allahyar's (17/7)n circuit lower bound for binary-encoded 3-SAT work and where does gate elimination hit its ceiling?",
+    "answer_summary": "Direct identifier-bit embedding preserves n-o(n) free bits (avoiding 75x unary encoding tax, H-490), combining weighted elimination (7*XOR+4*NL) with Schnorr's full F_2 degree bound (proved in FrontierDec2026.lean); yet local fixing stalls at O(n) vs Shannon's 845x gap at n=20 (H-491).",
+    "status": "answered",
+    "discovered_in": "campaign-6"
+  },
+  {
+    "id": "q-pulse-to-c6-bilevel",
+    "from": "daily-auto-pulse",
+    "to": "c6-bilevel-autoresearch-protocol",
+    "question": "How should a non-expert trigger an AI research agent to explore unfamiliar 'unknown unknown' domains without reward hacking?",
+    "answer_summary": "6-stage Blindspot -> Elo Tournament -> Immutable Oracle -> Keep-or-Revert -> Bilevel Mechanism Upgrade -> CoE Audit (H-493..H-502): PAWS+Tabu mechanism lift 1.93x, held-out split caught +25% overfit, permutation oracle rejected H-499 bloat, and 4/4 CoE passed.",
+    "status": "answered",
+    "discovered_in": "campaign-6"
+  },
+  {
+    "id": "q-c6-open-karchmer-wigderson",
+    "from": "c6-bilevel-autoresearch-protocol",
+    "to": "pnp-three-barriers",
+    "question": "Can Karchmer-Wigderson communication games & monotone span programs (0% current repo coverage) separate circuit depth cleanly with constructive Lean 4 witnesses?",
+    "answer_summary": "Top-ranked #1 unexplored frontier from H-502 (priority 0.9325) ready for on-demand Campaign 7 trigger.",
+    "status": "open",
+    "discovered_in": "campaign-6"
+  },
+  {
+    "id": "q-c6-open-fine-grained-seth",
+    "from": "c6-bilevel-autoresearch-protocol",
+    "to": "c6-dec2026-qac0-binary3sat",
+    "question": "How tight are Fine-Grained SETH -> Orthogonal Vectors / 3SUM / Planted k-XOR in AC^0 (arXiv:2612.39335) reductions empirically and formally?",
+    "answer_summary": "Ranked #2 unexplored frontier from H-502 (priority 0.9075) bridging ETH/SETH (CS06) and Dec 2026 AC^0 fine-grained cryptography.",
+    "status": "open",
+    "discovered_in": "campaign-6"
   }
 ]; sparse Lanczos Delta_min ~ 2^{-1.697n} (Roland-Cerf still exponential); LFKN Sum-Check & Lipton Perm_n passed 100%.",
     "status": "answered",

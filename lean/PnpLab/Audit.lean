@@ -35,6 +35,7 @@ import PnpLab.GeomSymmetry
 import PnpLab.GeomSpheres
 import PnpLab.GeomSpectral
 import PnpLab.GeomSynthesis
+import PnpLab.FrontierDec2026
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -493,3 +494,20 @@ import PnpLab.GeomSynthesis
 #print axioms PnpLab.gsy_double_sum_swap
 #print axioms PnpLab.gsy_bipartite_quotient_collapse_unsat
 #print axioms PnpLab.gsy_php_quotient_collapse_unsat
+#print axioms PnpLab.fd26_hc3_zero_on_identity
+#print axioms PnpLab.fd26_hc3_ne_perm3_mod2_witness
+#print axioms PnpLab.fd26_hc3_cycle_witness_one
+#print axioms PnpLab.fd26_wge_elimination_lift
+#print axioms PnpLab.fd26_wge_strictly_beats_2n
+#print axioms PnpLab.fd26_binary3sat_bits_pos
+#print axioms PnpLab.fd26_nc_word_noncomm_witness
+#print axioms PnpLab.fd26_nc_abelianization_collapses
+#print axioms PnpLab.fd26_nc_palindrome_injective
+#print axioms PnpLab.fd26_nc_interval_count_formula
+#print axioms PnpLab.fd26_hamming_self_zero
+#print axioms PnpLab.fd26_hamming_symm
+#print axioms PnpLab.fd26_cat_maximal_hamming_spread
+#print axioms PnpLab.fd26_parity_flip_head
+#print axioms PnpLab.fd26_keepOrRevert_ge_both
+#print axioms PnpLab.fd26_keepOrRevert_fold_lower_bound
+

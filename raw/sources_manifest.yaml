@@ -570,3 +570,84 @@ sources:
     ingested_on: '2026-12-24'
     status: ingested
     epistemic_tag: preprint_unreviewed
+
+  - id: raz-2026-noncommutative-circuits-exp
+    title: Exponential Lower Bounds for Non-Commutative Circuits (arXiv:2612.06725v2)
+    author: Ran Raz (Princeton University)
+    kind: external_reference
+    url: https://arxiv.org/abs/2612.06725
+    published: '2026-12-10'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: grier-morris-vasconcelos-2026-parity-qac0
+    title: How OpenAI Proved Parity not in QAC^0 and the State of Quantum Circuit Complexity (arXiv:2612.13040)
+    author: Daniel Grier, Jackson Morris, Francisca Vasconcelos
+    kind: external_reference
+    url: https://arxiv.org/abs/2612.13040
+    published: '2026-12-08'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: yianni-allahyar-2026-binary-3sat-17-7n
+    title: A (17/7 - o(1))n Circuit Lower Bound for Binary-Encoded 3-SAT (arXiv:2611.30887)
+    author: Theodoros Yianni, Sahibzada Allahyar
+    kind: external_reference
+    url: https://arxiv.org/abs/2611.30887
+    published: '2026-11-23'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: gottweis-natarajan-2025-ai-coscientist
+    title: Towards an AI co-scientist (arXiv:2502.18864)
+    author: Juraj Gottweis, Vivek Natarajan et al. (Google)
+    kind: external_reference
+    url: https://arxiv.org/abs/2502.18864
+    published: '2025-02-26'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: qu-lu-2026-bilevel-autoresearch
+    title: 'Bilevel Autoresearch: Meta-Autoresearching Itself (arXiv:2603.23420v2)'
+    author: Yaonan Qu, Meng Lu
+    kind: external_reference
+    url: https://arxiv.org/abs/2603.23420
+    published: '2026-06-02'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: tie-et-al-2026-autoresearch-ai-survey
+    title: 'AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery (arXiv:2605.23204)'
+    author: Guiyao Tie, Jianfeng Gao et al.
+    kind: external_reference
+    url: https://arxiv.org/abs/2605.23204
+    published: '2026-05-22'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: meng-et-al-2026-scientistone-coe
+    title: 'ScientistOne: Towards Human-Level Autonomous Research via Chain-of-Evidence (arXiv:2605.26340)'
+    author: Rui Meng, Tomas Pfister et al.
+    kind: external_reference
+    url: https://arxiv.org/abs/2605.26340
+    published: '2026-05-25'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: preprint_unreviewed
+
+  - id: chen-agihouse-2026-autoresearch-brief
+    title: 'The Autoresearch Loop: A Research Brief (Karpathy Loop, Verification Bottleneck, ICML 2026)'
+    author: Jessica Chen (AGI House)
+    kind: external_reference
+    url: https://blog.agihouse.org/posts/autoresearch-research-brief
+    published: '2026-07-16'
+    ingested_on: '2026-12-24'
+    status: ingested
+    epistemic_tag: technical_brief
+
