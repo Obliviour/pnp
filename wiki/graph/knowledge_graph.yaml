@@ -1,5 +1,4 @@
-
-version: 18
+version: 19
 updated: '2026-12-25'
 nodes:
 - id: p-vs-np-root
@@ -958,6 +957,17 @@ nodes:
   code_ref: src/pnp_lab/case_studies/algebraic/wave51_qac0_qacf0_boundary.py
   x: 0.95
   y: 0.86
+- id: daily-20261225
+  label: Daily Pulse 2026-12-25 (H-553 .. H-562)
+  area: p-vs-np
+  kind: experiment
+  depth: deep
+  summary: 'Ingested 8 new source(s) (themes: ecdlp_crypto, quantum_bqp, geometry_topology) and executed 10 fresh verifier-checked experiments (H-553 .. H-562).'
+  key_takeaway: 'Verdicts: {''confirmed'': 9, ''partial'': 1}; top source: A Superquadratic Quantum Speedup in the Random Oracle Model.'
+  wiki_page: wiki/research/daily-research-digest.md
+  code_ref: data/daily_runs/2026-12-25.json
+  x: 0.37
+  y: 0.95
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -2030,3 +2040,31 @@ edges:
   answer_summary: 'Open Campaign 8 frontier from Wave 50 (H-539..H-542): intra-Resolution evolution hit statistical fragility (p=0.25) while hand-crafted Tier-3 escalation gave 500x/0-conflict breakthroughs; next step is automating Tier-3 rule synthesis under Lean VeriPB/LRAT checking.'
   status: open
   discovered_in: campaign-7
+- id: q-pulse-to-daily-20261225
+  from: daily-auto-pulse
+  to: daily-20261225
+  question: What did the 2026-12-25 morning pulse ingest and confirm across its Top 10 live experiments?
+  answer_summary: '8 new source(s) and 10 experiments (H-553 .. H-562, themes: ecdlp_crypto, quantum_bqp, geometry_topology).'
+  status: answered
+  discovered_in: daily-20261225
+- id: q-daily-20261225-to-nov2026-pbqp-crypto-rumors
+  from: daily-20261225
+  to: nov2026-pbqp-crypto-rumors
+  question: How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of nov2026-pbqp-crypto-rumors?
+  answer_summary: Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261225
+- id: q-daily-20261225-to-c4-pbqp-crypto-lab
+  from: daily-20261225
+  to: c4-pbqp-crypto-lab
+  question: How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of c4-pbqp-crypto-lab?
+  answer_summary: Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261225
+- id: q-daily-20261225-to-c5-geom-spectral-quantum-hodge
+  from: daily-20261225
+  to: c5-geom-spectral-quantum-hodge
+  question: How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of c5-geom-spectral-quantum-hodge?
+  answer_summary: Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.
+  status: answered
+  discovered_in: daily-20261225

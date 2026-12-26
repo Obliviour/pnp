@@ -311,11 +311,17 @@ def test_campaign7_ledger_wiki_and_kg_v18_synced() -> None:
 def test_campaign7_dashboard_html_js_syntax_and_normalization() -> None:
     html_path = REPO_ROOT / "dashboard/knowledge_graph.html"
     html = html_path.read_text(encoding="utf-8")
+    kg = yaml.safe_load((REPO_ROOT / "wiki/graph/knowledge_graph.yaml").read_text(encoding="utf-8"))
+    ledger = yaml.safe_load((REPO_ROOT / "wiki/research/hypothesis_ledger.yaml").read_text(encoding="utf-8"))
+    kg_ver = int(kg["version"])
+    total_hyps = len(ledger["hypotheses"])
 
     assert "// BEGIN_INITIAL_NODES" in html and "// END_INITIAL_NODES" in html
     assert "// BEGIN_INITIAL_EDGES" in html and "// END_INITIAL_EDGES" in html
-    assert "Inquiry Knowledge Graph v18" in html
-    assert "565 Exported (1,286 Total) Lean 4.14.0 Theorems · 552 Hypotheses" in html
+    assert kg_ver >= 18
+    assert total_hyps >= 552
+    assert f"Inquiry Knowledge Graph v{kg_ver}" in html
+    assert f"565 Exported (1,286 Total) Lean 4.14.0 Theorems · {total_hyps} Hypotheses" in html
     assert "457 Exported" not in html
     assert "cs04-sharp-3sat-tensors" in html
     assert "\n]; primal-dual SoS" not in html

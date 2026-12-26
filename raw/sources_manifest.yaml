@@ -1,778 +1,764 @@
-# Immutable Raw Sources Manifest (Layer 1 of the LLM Wiki)
-# Agents READ files listed here and NEVER modify them.
-
 sources:
-  - id: handoff-google-doc
-    title: "3-SAT & P vs. NP Exploration — Antigravity Migration Handoff"
-    kind: local_document
-    path: raw/handoff_google_doc.md
-    origin: "https://docs.google.com/document/d/1fGprj-1xxgiyRV3Z5Wepfl-Fy6u3uchrIFvDKz75kac/edit"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: karpathy-llm-wiki
-    title: "LLM Wiki — A pattern for building personal knowledge bases using LLMs"
-    author: "Andrej Karpathy"
-    kind: external_reference
-    url: "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
-    published: "2026-04-04"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: anthropic-eth-2026
-    title: "A 2^o(n) Time Algorithm for 3-SAT (Paper & Lean 4 Formalization)"
-    author: "Claude (Anthropic)"
-    kind: external_reference
-    url: "https://github.com/anthropics/formal-math/blob/main/eth/README.md"
-    published: "2026-10-27"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: openai-eth-2026
-    title: "The Exponential Time Hypothesis is False (Paper & Lean 4 Scope #378)"
-    author: "OpenAI Internal Research Model"
-    kind: external_reference
-    url: "https://github.com/openai/math/blob/main/lean/docs/378.md"
-    published: "2026-10-26"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: aesat-ijcai-2026
-    title: "Bridging LLMs and SAT Solving: Automated Evolution of High-Performance Heuristics (AESAT / AE-Kissat-MAB)"
-    kind: external_reference
-    url: "https://ijcai.org/proceedings/2026/257"
-    published: "2026"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: satlution-arxiv-2025
-    title: "Autonomous Code Evolution Meets NP-Completeness (SATLUTION)"
-    kind: external_reference
-    url: "https://arxiv.org/abs/2509.07367"
-    published: "2025-09-09"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: impagliazzo-paturi-2001
-    title: "On the Complexity of k-SAT"
-    author: "Russell Impagliazzo, Ramamohan Paturi"
-    kind: external_reference
-    venue: "J. Comput. Syst. Sci. 62(2), 367-375"
-    published: "2001"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: cook-1971-karp-1972
-    title: "The Complexity of Theorem-Proving Procedures (Cook 1971) & Reducibility Among Combinatorial Problems (Karp 1972)"
-    kind: external_reference
-    published: "1971-1972"
-    ingested_on: "2026-11-23"
-    status: ingested
-
-  - id: cdcl-parity-2026
-    title: "Extending CDCL to Disjunctions of Parity Equations — CDCL(⊕) / Res(⊕)"
-    kind: external_reference
-    url: "https://arxiv.org/abs/2605.15002"
-    published: "2026-11-21"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: extended-resolution-sat26
-    title: "Factoring Learned Clauses (SAT 2026) & Extended Resolution Clause Learning via Dual Implication Points (LMCS 2026)"
-    kind: external_reference
-    url: "https://cca.informatik.uni-freiburg.de/papers/PollittBattlemanFleuryVizelHeuleBiereBryant-SAT26.pdf"
-    published: "2026"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: drat-proof-guided-encoding-2026
-    title: "Proof-Guided SAT Encoding Selection for Bit-Vector Multiplication (DRAT bottleneck analysis, 64x speedup)"
-    kind: external_reference
-    url: "https://ceur-ws.org/Vol-4289/paper6.pdf"
-    published: "2026-10-09"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: survey-propagation-mezard-2002
-    title: "Analytic and Algorithmic Solution of Random Satisfiability Problems (1-RSB Clustering & Survey Propagation)"
-    author: "Marc Mézard, Giorgio Parisi, Riccardo Zecchina"
-    kind: external_reference
-    venue: "Science 297 (2002)"
-    published: "2002"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: tensor-ftnmp-pre-2024
-    title: "Counting the Number of Solutions in Satisfiability Problems with Tensor-Network Message Passing (FTNMP)"
-    kind: external_reference
-    url: "https://link.aps.org/doi/10.1103/PhysRevE.110.034126"
-    published: "2024-09-24"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: llm-sat-limits-2026
-    title: "Satisfiability Solving with LLMs (arXiv:2605.28602) & SAT-ACT Outcome-Derived CDCL Branching (arXiv:2610.41290)"
-    kind: external_reference
-    url: "https://arxiv.org/abs/2605.28602"
-    published: "2026-11-04"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: reddit-3sat-pnp-pulse-2026
-    title: "Reddit CS & Math Community Synthesis (r/computerscience, r/AskComputerScience, r/algorithms, r/ClaudeAI — Oct-Nov 2026)"
-    kind: external_reference
-    url: "https://www.reddit.com/r/computerscience/comments/1xgbivj/openai_releases_paper_claim_exponential_time/"
-    published: "2026-11-24"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: anthropic-vp-vnp-2026
-    title: "VP ≠ VNP over every field (Claude / Anthropic Paper & 73k-line Lean 4 Proof + r/technology discussion)"
-    author: "Claude (Anthropic)"
-    kind: external_reference
-    url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md"
-    reddit_url: "https://www.reddit.com/r/technology/comments/1y4eulr/anthropic_claims_to_have_proven_vp_vnp_the/"
-    published: "2026-11-23"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: openai-vp-vnp-2026
-    title: "OpenAI Concurrent Claimed Proof of VP ≠ VNP (30-page Manuscript & ~440k-line Lean 4 Proof)"
-    author: "OpenAI Internal Research Model"
-    kind: external_reference
-    url: "https://explainx.ai/blog/openai-vp-vnp-different-lean-proof-november-2026"
-    published: "2026-11-23"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: reddit-alpoge-rh-lean-readability-2026
-    title: "Levent Alpöge breaks his silence on the Riemann hypothesis — AI Lean Proof Readability, Agent Swarms & Scientific Communication (r/ArtificialInteligence)"
-    kind: external_reference
-    url: "https://www.reddit.com/r/ArtificialInteligence/comments/1y40yl0/comment/19t3rhty3kdoh/?force-legacy-sct=1"
-    published: "2026-11-24"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: baker-gill-solovay-1975
-    title: "Relativizations of the P =? NP Question"
-    author: "T. Baker, J. Gill, R. Solovay"
-    kind: external_reference
-    venue: "SIAM J. Comput. 4(4), 431-442"
-    published: "1975"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: razborov-rudich-1997
-    title: "Natural Proofs"
-    author: "A. A. Razborov, S. Rudich"
-    kind: external_reference
-    venue: "J. Comput. Syst. Sci. 55(1), 24-35"
-    published: "1997"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: aaronson-wigderson-2009
-    title: "Algebrization: A New Barrier in Complexity Theory"
-    author: "S. Aaronson, A. Wigderson"
-    kind: external_reference
-    venue: "ACM Trans. Comput. Theory 1(1), Article 2"
-    published: "2009"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: kabanets-impagliazzo-2004
-    title: "Derandomizing Polynomial Identity Tests Means Proving Circuit Lower Bounds"
-    author: "V. Kabanets, R. Impagliazzo"
-    kind: external_reference
-    venue: "Comput. Complexity 13, 1-46"
-    published: "2004"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: grochow-algebraic-natural-proofs-2017
-    title: "Towards an Algebraic Natural Proofs Barrier via Polynomial Identity Testing"
-    author: "J. A. Grochow, M. Kumar, M. Saks, S. Saraf"
-    kind: external_reference
-    url: "https://arxiv.org/abs/1701.01717"
-    published: "2017"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: fortnow-vp-vnp-blog-2026
-    title: "VP ≠ VNP (Computational Complexity Blog Analysis)"
-    author: "Lance Fortnow"
-    kind: external_reference
-    url: "https://blog.computationalcomplexity.org/2026/11/vp-vnp.html"
-    published: "2026-11-24"
-    ingested_on: "2026-11-24"
-    status: ingested
-
-  - id: openai-omega-nine-fourths-2026
-    title: "The matrix multiplication exponent is nine fourths (OpenAI Math Preprint & Lean Scope #107)"
-    author: "OpenAI Internal Research Model"
-    kind: external_reference
-    url: "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
-    lean_url: "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MatrixExponent.lean"
-    published: "2026-11-24"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: openai-asymptotic-spectrum-geometry-2026
-    title: "Euclidean geometry in the asymptotic spectrum of tensors (OpenAI Family 379 Parent Manuscript)"
-    author: "OpenAI Internal Research Model"
-    kind: external_reference
-    url: "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
-    published: "2026-11-24"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: openai-family379-vp-sunflowers-2026
-    title: "OpenAI Family 379 Companion Preprints: Circuit lower bounds for Hamiltonian cycle and the permanent, Paths/trees/grids separate Valiant's hierarchy, and An exponential bound for sunflowers"
-    author: "OpenAI Internal Research Model"
-    kind: external_reference
-    url: "https://github.com/openai/math/blob/main/history.md"
-    published: "2026-11-24"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: pass-zuiddam-omega-upper-2026
-    title: "Independent Human Expositions of the Oct 2, 2026 Upper Bound ω ≤ 9/4 (Rafael Pass arXiv:2610.28627; Doğan–Lysikov–Sakabe–Walter arXiv:2611.09716; Amanov–van den Berg–Zuiddam Lean)"
-    author: "Rafael Pass; Mahmut Levent Doğan et al.; Jeroen Zuiddam et al."
-    kind: external_reference
-    url: "https://arxiv.org/abs/2610.28627"
-    published: "2026-10-20"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: openai-family380-lp-hirsch-2026
-    title: "Strongly polynomial linear programming & Superpolynomial graph diameter of simple polytopes (OpenAI Family 380 & Lean Scope #380)"
-    author: "OpenAI Internal Research Model"
-    kind: external_reference
-    url: "https://github.com/openai/math/blob/main/lean/docs/380.md"
-    published: "2026-11-24"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: razborov-1985-monotone-clique
-    title: "Lower Bounds for the Monotone Complexity of Some Boolean Functions (Sunflower Approximation Method for CLIQUE)"
-    author: "Alexander A. Razborov"
-    kind: external_reference
-    venue: "Soviet Math. Dokl. 31 (1985), 354-357"
-    published: "1985"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: klee-minty-1972
-    title: "How Good is the Simplex Algorithm? (Exponential 2^d - 1 Vertex Path on Perturbed Cubes)"
-    author: "Victor Klee, George J. Minty"
-    kind: external_reference
-    venue: "Inequalities III (1972), 159-175"
-    published: "1972"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: mira-cult-square-packing-18-2026
-    title: "The Smallest Square That Holds 18 Unit Squares — Exact Q(sqrt(7)) Construction & 21-Point Probe-Net Lower Bound (+ r/mathmemes 1y1eoza)"
-    author: "Mira Cult & GPT-6.2 Astra"
-    kind: external_reference
-    url: "https://github.com/Mira-Cult/math/tree/main/notes/geometry/unit-square-packing-18"
-    reddit_url: "https://www.reddit.com/r/mathmemes/comments/1y1eoza/wake_up_new_optimal_18_square_packing_dropped/"
-    published: "2026-11-20"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: cook-1976-extended-resolution
-    title: "A Short Proof of the Pigeon Hole Principle Using Extended Resolution"
-    author: "Stephen A. Cook"
-    kind: external_reference
-    venue: "ACM SIGACT News 8(4), 28-32"
-    published: "1976"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: zwick-paterson-1996-mean-payoff
-    title: "The Complexity of Mean Payoff Games on Graphs (NP ∩ coNP Dual Certificates)"
-    author: "Uri Zwick, Mike Paterson"
-    kind: external_reference
-    venue: "Theoretical Computer Science 158(1-2), 343-359"
-    published: "1996"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: grigoriev-2001-sos-lower-bound
-    title: "Linear Lower Bound on Degrees of Positivstellensatz Calculus Proofs for the Parity / Tseitin Formula (SoS Hierarchy)"
-    author: "Dima Grigoriev"
-    kind: external_reference
-    venue: "Theoretical Computer Science 259(1-2), 613-622"
-    published: "2001"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: ercsey-ravasz-2011-continuous-sat
-    title: "Optimization Hardness as Transient Chaos in an Analog Approach to Constraint Satisfaction (Continuous-Time SAT)"
-    author: "Mária Ercsey-Ravasz, Zoltán Toroczkai"
-    kind: external_reference
-    venue: "Nature Physics 7, 966-970"
-    published: "2011"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: pudlak-1997-clique-coloring
-    title: "Lower Bounds for Resolution and Cutting Plane Proofs and Monotone Computations (Clique–Coloring Exponential Lower Bound)"
-    author: "Pavel Pudlák"
-    kind: external_reference
-    venue: "Journal of Symbolic Logic 62(3), 981-998"
-    published: "1997"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: laderman-1976-3x3
-    title: "A Noncommutative Algorithm for Multiplying 3×3 Matrices Using 23 Multiplications"
-    author: "Julian D. Laderman"
-    kind: external_reference
-    venue: "Bull. Amer. Math. Soc. 82(1), 126-128"
-    published: "1976"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: kauers-moosbauer-2023-flip-graph
-    title: "Flip Graphs for Matrix Multiplication (Algebraic Search over F_2 for Bilinear Tensor Rank)"
-    author: "Manuel Kauers, Jakob Moosbauer"
-    kind: external_reference
-    venue: "ISSAC 2023"
-    published: "2023"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: heule-2018-schur5
-    title: "Schur Number Five (SAT Solving & Cube-and-Conquer on Ramsey/Schur Combinatorics)"
-    author: "Marijn J. H. Heule"
-    kind: external_reference
-    venue: "AAAI 2018"
-    published: "2018"
-    ingested_on: "2026-11-25"
-    status: ingested
-
-  - id: reddit-accelerate-pbqp-crypto-rumours-2026
-    title: "So the cryptography rumours are most likely true? (r/accelerate thread on unverified P = BQP & cryptography rumors)"
-    author: "u/decreement1 & r/accelerate community"
-    kind: external_reference
-    url: "https://www.reddit.com/r/accelerate/comments/1y6f1j9/so_the_cryptography_rumours_are_most_likely_true/"
-    published: "2026-11-26"
-    ingested_on: "2026-11-27"
-    status: ingested
-
-  - id: aaronson-nov2026-crypto-bombshells-blog
-    title: "Shtetl-Optimized: Unverified AI-Lab Cryptography Rumors & Factoring-in-P Caveats"
-    author: "Scott Aaronson"
-    kind: external_reference
-    url: "https://scottaaronson.blog/?p=10379"
-    published: "2026-11-25"
-    ingested_on: "2026-11-27"
-    status: ingested
-
-  - id: scottaaronson-bqp-lives-dec2026
-    title: 'Shtetl-Optimized: BQP lives another day! (Debunking viral Dec 2026 P = BQP claim)'
-    author: Scott Aaronson
-    kind: external_reference
-    url: https://scottaaronson.blog/?p=10454
-    published: '2026-12-05'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: expert_commentary
-
-  - id: reddit-crypto-subexp-ecdlp-dec2026
-    title: A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm (Akshima et al. / r/crypto)
-    author: Akshima, R. Bacho, Y.-H. Huang et al. (discussed on r/crypto)
-    kind: external_reference
-    url: https://raw.githubusercontent.com/bochum-crypto/subexponential-ecdl/main/subexponential-ecdl.pdf
-    published: '2026-12-02'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: hexagon-ecdlp-lhalf-dec2026
-    title: Elliptic Curve Discrete Logarithms in L[1/2] Time / Without Galactic Constants (Hexagon 2612.02490v1)
-    author: Hexagon Preprints
-    kind: external_reference
-    url: https://hexagonmath.org/2612.02490v1
-    published: '2026-12-16'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: reddit-accelerate-1ycpm75-postai-crypto
-    title: Anthropic 541-Page Lean 4 Module-Lattice Quantum Research vs. NSA PP-26-4956 Advisory (r/accelerate 1ycpm75)
-    author: r/accelerate community
-    kind: external_reference
-    url: https://www.reddit.com/r/accelerate/comments/1ycpm75/i_asked_gemini_4_neon_to_reverseengineer_the
-    published: '2026-12-04'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: reddit-accelerate-1yjbz27-galactic-lean
-    title: The Lean math proofs are outrunning the engineers! Galactic 3-SAT & Primality Constants (r/accelerate 1yjbz27)
-    author: r/accelerate community
-    kind: external_reference
-    url: https://www.reddit.com/r/accelerate/comments/1yjbz27/the_lean_math_proofs_are_outrunning_the_engineers
-    published: '2026-12-12'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: reddit-compsci-thin-matmul-dec2026
-    title: Thin Matrix Multiplication in O(N^2) Time [D] (r/compsci)
-    author: u/Public-Feedback-6705 (r/compsci)
-    kind: external_reference
-    url: https://www.reddit.com/r/compsci/new
-    published: '2026-12-17'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: reddit-accelerate-1yk0h12-riemann-encabulator
-    title: 'Update 3: Riemann Hypothesis Proof Engine Discovering Mathematics (Structured Rank & Noncommuting Products, r/accelerate 1yk0h12)'
-    author: r/accelerate community
-    kind: external_reference
-    url: https://www.reddit.com/r/accelerate/comments/1yk0h12/update_3_my_riemann_hypothesis_proof_engine_has
-    published: '2026-12-13'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: arxiv-lower-bounds-for-the-weisfeiler-lema-20261223
-    title: Lower Bounds for the Weisfeiler--Leman Algorithm via Implicit Parity Systems
-    author: Radu Curticapean, Mingjun Liu, Daniel Neuen et al.
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.37711v1
-    published: '2026-12-22'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: reddit-thin-matrix-multiplication-in-o-n-ti-20261223
-    title: Thin Matrix Multiplication in O(N²) Time [D] (r/compsci via RSS)
-    author: r/compsci community
-    kind: external_reference
-    url: https://news.google.com/rss/articles/CBMinAFBVV95cUxOWDJMRXBIVUNLVVdVU29Yd1A5Y0pEWmRmajZfSGFLWTdudjBodGZUa0FSWnFHb213eC12Z2E2eFNDUmNXVGdKMEZxczViek9DUU1rR2lRRkZWTnQzQ0lIN053cFF4by1YR21YY2ZyQzJkMnZadWJPUE1pRFZTR3lWWE5KZmNFTnNGWUtvaV9icGpKSFFiY1hDQ2RYamc?oc=5
-    published: '2026-12-17'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: arxiv-hitting-is-nullstellensatz-in-disgui-20261223
-    title: Hitting is Nullstellensatz in disguise
-    author: Grigorii Braulov, Yuval Filmus, Alexander V. Smal
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.37676v1
-    published: '2026-12-22'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: reddit-microsoft-ceo-shares-update-on-the-c-20261223
-    title: Microsoft CEO shares update on the company's transition to post-quantum cryptography (r/crypto via RSS)
-    author: r/crypto community
-    kind: external_reference
-    url: https://news.google.com/rss/articles/CBMimAFBVV95cUxPRHhUZTgySTlqeEloLTB1M1o3OG5jaVFoUVV0TnhVWFdRRmxPYnlQZHVmNW16Rk5SZ1RJWjZiTVFhMy14QUtucm1aWVo5bElXWWZrVmpqeFMtWnNsR2N4RGxaMDVGZHBvQkRsQm02bC1teldiemFaSVFlN0hpMGdMR1pSYkV3UlpYNG5WM20wNDFoc25iQzU1Tw?oc=5
-    published: '2026-12-21'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: arxiv-exact-subexponential-counting-of-lin-20261223
-    title: Exact subexponential counting of linear extensions
-    author: Karan Tandon
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.36006v1
-    published: '2026-12-21'
-    ingested_on: '2026-12-23'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: arxiv-complexity-of-real-time-quantum-impu-20261224
-    title: Complexity of Real-Time Quantum Impurity Dynamics
-    author: Aaron Trowbridge
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.39674v1
-    published: '2026-12-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: arxiv-high-order-unitary-designs-with-opti-20261224
-    title: High-order unitary designs with optimal gate count and depth
-    author: Zimu Li, Zhengyi Han, Hexuan Li et al.
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.39543v1
-    published: '2026-12-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: reddit-a-subexponential-quantum-algorithm-f-20261224
-    title: A subexponential quantum algorithm for the supersingular endomorphism ring problem (r/crypto via RSS)
-    author: r/crypto community
-    kind: external_reference
-    url: https://news.google.com/rss/articles/CBMilwFBVV95cUxNUWlWdVp3aWNOMXljY19xOVpkVFZGd09nUUw4SlhVbXhPZ1g3bHVNcXdEbVlhMGtpNG5QSEVqVFI5YWVNZVpMRlEyNnduMmpLRTFzekRlVnphdFBlYjFYMmhQMTVqMEpRTkJVT2J2cTlIWEFOQUhVem5HeVp2dEc5MTRoYkphVDBfUE1JUklJWDhQVmYzdm5F?oc=5
-    published: '2026-12-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: arxiv-gradient-descent-is-optimal-for-nonc-20261224
-    title: Gradient Descent is Optimal for Nonconvex Optimization when $d \geq 7$
-    author: Huanjian Zhou, Chengchang Liu, Taiji Suzuki
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.39689v1
-    published: '2026-12-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: arxiv-euclidean-tensor-geometry-bounds-fid-20261224
-    title: Euclidean tensor geometry bounds fidelity of post-selected circuits
-    author: Xiang Rao
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.39574v1
-    published: '2026-12-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: reddit-announcing-verified-garbage-an-exper-20261224
-    title: 'Announcing Verified Garbage: An experimental formally verified cryptography library (r/crypto via RSS)'
-    author: r/crypto community
-    kind: external_reference
-    url: https://news.google.com/rss/articles/CBMimAFBVV95cUxQRTB1Z2lWSU1fWE9ydWZEQndtVGJnS1RIMURDNmFOX3l1MUlia3FRWTJVek1kTzZkeTJoQmgtWHZTTG9RRmd6QTJ1Wk55YWduOWlYZXlmZ0ZQNnRGMzVTU3dqb2lRTGpJbUZEd1JSaTRGMGJYRGtaWDgwekZ5ZnI1WktsaDdkcGstM2Z5aTJ4SGJhZkJNZFV1Sw?oc=5
-    published: '2026-12-11'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: reddit-a-statement-from-cryptography-resear-20261224
-    title: A Statement from Cryptography Researchers (r/crypto via RSS)
-    author: r/crypto community
-    kind: external_reference
-    url: https://news.google.com/rss/articles/CBMilgFBVV95cUxOTnBydzRHSE9pd2ZBbldXM0Noa0ZYS3JLcTJQNmxicm9wT3Vrd0JsY0VOVlB5Z29ZZE5JdVd4STdvd1Y5RGVBTEoxZnFZYURLVUEzNTVaTXJwQWxITWRBUi1JdGpnRmZxZnZCSVlKb0VBZWpCQktHTjlXLVJWWlQxV2VVRUxDQ29OY1dSOEpLcUpCNEdVSkE?oc=5
-    published: '2026-12-11'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: unverified_discussion
-
-  - id: arxiv-average-case-hardness-of-planted-k-x-20261224
-    title: Average-Case Hardness of Planted $k$-XOR and $k$-SUM in AC$^0$ with Applications to Fine-Grained Cryptography
-    author: Haoxing Lin
-    kind: external_reference
-    url: http://arxiv.org/abs/2612.39335v1
-    published: '2026-12-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: raz-2026-noncommutative-circuits-exp
-    title: Exponential Lower Bounds for Non-Commutative Circuits (arXiv:2612.06725v2)
-    author: Ran Raz (Princeton University)
-    kind: external_reference
-    url: https://arxiv.org/abs/2612.06725
-    published: '2026-12-10'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: grier-morris-vasconcelos-2026-parity-qac0
-    title: How OpenAI Proved Parity not in QAC^0 and the State of Quantum Circuit Complexity (arXiv:2612.13040)
-    author: Daniel Grier, Jackson Morris, Francisca Vasconcelos
-    kind: external_reference
-    url: https://arxiv.org/abs/2612.13040
-    published: '2026-12-08'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: yianni-allahyar-2026-binary-3sat-17-7n
-    title: A (17/7 - o(1))n Circuit Lower Bound for Binary-Encoded 3-SAT (arXiv:2611.30887)
-    author: Theodoros Yianni, Sahibzada Allahyar
-    kind: external_reference
-    url: https://arxiv.org/abs/2611.30887
-    published: '2026-11-23'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: gottweis-natarajan-2025-ai-coscientist
-    title: Towards an AI co-scientist (arXiv:2502.18864)
-    author: Juraj Gottweis, Vivek Natarajan et al. (Google)
-    kind: external_reference
-    url: https://arxiv.org/abs/2502.18864
-    published: '2025-02-26'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: qu-lu-2026-bilevel-autoresearch
-    title: 'Bilevel Autoresearch: Meta-Autoresearching Itself (arXiv:2603.23420v2)'
-    author: Yaonan Qu, Meng Lu
-    kind: external_reference
-    url: https://arxiv.org/abs/2603.23420
-    published: '2026-06-02'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: tie-et-al-2026-autoresearch-ai-survey
-    title: 'AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery (arXiv:2605.23204)'
-    author: Guiyao Tie, Jianfeng Gao et al.
-    kind: external_reference
-    url: https://arxiv.org/abs/2605.23204
-    published: '2026-05-22'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: meng-et-al-2026-scientistone-coe
-    title: 'ScientistOne: Towards Human-Level Autonomous Research via Chain-of-Evidence (arXiv:2605.26340)'
-    author: Rui Meng, Tomas Pfister et al.
-    kind: external_reference
-    url: https://arxiv.org/abs/2605.26340
-    published: '2026-05-25'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: preprint_unreviewed
-
-  - id: chen-agihouse-2026-autoresearch-brief
-    title: 'The Autoresearch Loop: A Research Brief (Karpathy Loop, Verification Bottleneck, ICML 2026)'
-    author: Jessica Chen (AGI House)
-    kind: external_reference
-    url: https://blog.agihouse.org/posts/autoresearch-research-brief
-    published: '2026-07-16'
-    ingested_on: '2026-12-24'
-    status: ingested
-    epistemic_tag: technical_brief
-
-  - id: karchmer-wigderson-1990
-    title: "Monotone Circuits for Connectivity Require Super-Logarithmic Depth"
-    author: "Mauricio Karchmer, Avi Wigderson"
-    kind: external_reference
-    venue: "SIAM J. Discrete Math. 3(2), 255-265"
-    published: "1990"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: karchmer-wigderson-1993-msp
-    title: "On Span Programs"
-    author: "Mauricio Karchmer, Avi Wigderson"
-    kind: external_reference
-    venue: "Proc. 8th IEEE Structure in Complexity Theory Conference, 102-111"
-    published: "1993"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: raz-mckenzie-1999-lifting
-    title: "Separation of the Monotone NC Hierarchy"
-    author: "Ran Raz, Pierre McKenzie"
-    kind: external_reference
-    venue: "Combinatorica 19(3), 403-435"
-    published: "1999"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: koutsoupias-1993-spectral-khrapchenko
-    title: "Improvements on Khrapchenko's Theorem"
-    author: "Elias Koutsoupias"
-    kind: external_reference
-    venue: "Theoretical Computer Science 116(2), 399-403"
-    published: "1993"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: williams-2005-seth-ov
-    title: "A New Algorithm for Optimal 2-Constraint Satisfaction and Its Implications"
-    author: "Ryan Williams"
-    kind: external_reference
-    venue: "Theoretical Computer Science 348(2-3), 357-365"
-    published: "2005"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: roditty-vassilevska-williams-2013-diameter
-    title: "Fast Approximation Algorithms for the Diameter and Radius of Sparse Graphs"
-    author: "Liam Roditty, Virginia Vassilevska Williams"
-    kind: external_reference
-    venue: "Proc. 45th ACM STOC (2013), 515-524"
-    published: "2013"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: abboud-backurs-vw-2015-lcs
-    title: "Tight Hardness Results for LCS and Other Sequence Similarity Measures"
-    author: "Amir Abboud, Arturs Backurs, Virginia Vassilevska Williams"
-    kind: external_reference
-    venue: "Proc. 56th IEEE FOCS (2015), 59-78"
-    published: "2015"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: patrascu-2010-3sum-triangle
-    title: "Towards Polynomial Lower Bounds for Dynamic Problems (3SUM -> Conv3SUM -> Zero-Triangle)"
-    author: "Mihai Pătraşcu"
-    kind: external_reference
-    venue: "Proc. 42nd ACM STOC (2010), 603-610"
-    published: "2010"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: vassilevska-williams-2018-subcubic-apsp
-    title: "Subcubic Equivalences Between Path, Matrix, and Triangle Problems"
-    author: "Virginia Vassilevska Williams, R. Ryan Williams"
-    kind: external_reference
-    venue: "J. ACM 65(5), Article 27"
-    published: "2018"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: nisan-1991-noncommutative-abp
-    title: "Lower Bounds for Non-Commutative Computation"
-    author: "Noam Nisan"
-    kind: external_reference
-    venue: "Proc. 23rd ACM STOC (1991), 410-418"
-    published: "1991"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: audemard-simon-2009-glucose-lbd
-    title: "Predicting Learnt Clauses Quality in Modern SAT Solvers (Glucose LBD & EMA Restarts)"
-    author: "Gilles Audemard, Laurent Simon"
-    kind: external_reference
-    venue: "Proc. 21st IJCAI (2009), 399-404"
-    published: "2009"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: hoyer-spalek-2005-quantum-fanout
-    title: "Quantum Fan-Out is Powerful (TC^0 subseteq QAC_f^0)"
-    author: "Peter Høyer, Robert Špalek"
-    kind: external_reference
-    venue: "Theory of Computing 1(5), 81-103"
-    published: "2005"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: naor-reingold-2004-tc0-prf
-    title: "Number-Theoretic Constructions of Efficient Pseudo-Random Functions"
-    author: "Moni Naor, Omer Reingold"
-    kind: external_reference
-    venue: "J. ACM 51(2), 231-262"
-    published: "2004"
-    ingested_on: "2026-12-25"
-    status: ingested
-
-  - id: banerjee-peikert-rosen-2012-lwr
-    title: "Pseudorandom Functions and Lattices (Commutative Ring-LWR in TC^0)"
-    author: "Abhishek Banerjee, Chris Peikert, Alon Rosen"
-    kind: external_reference
-    venue: "EUROCRYPT 2012, LNCS 7237, 719-737"
-    published: "2012"
-    ingested_on: "2026-12-25"
-    status: ingested
+- id: handoff-google-doc
+  title: 3-SAT & P vs. NP Exploration — Antigravity Migration Handoff
+  kind: local_document
+  path: raw/handoff_google_doc.md
+  origin: https://docs.google.com/document/d/1fGprj-1xxgiyRV3Z5Wepfl-Fy6u3uchrIFvDKz75kac/edit
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: karpathy-llm-wiki
+  title: LLM Wiki — A pattern for building personal knowledge bases using LLMs
+  author: Andrej Karpathy
+  kind: external_reference
+  url: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+  published: '2026-04-04'
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: anthropic-eth-2026
+  title: A 2^o(n) Time Algorithm for 3-SAT (Paper & Lean 4 Formalization)
+  author: Claude (Anthropic)
+  kind: external_reference
+  url: https://github.com/anthropics/formal-math/blob/main/eth/README.md
+  published: '2026-10-27'
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: openai-eth-2026
+  title: 'The Exponential Time Hypothesis is False (Paper & Lean 4 Scope #378)'
+  author: OpenAI Internal Research Model
+  kind: external_reference
+  url: https://github.com/openai/math/blob/main/lean/docs/378.md
+  published: '2026-10-26'
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: aesat-ijcai-2026
+  title: 'Bridging LLMs and SAT Solving: Automated Evolution of High-Performance Heuristics (AESAT / AE-Kissat-MAB)'
+  kind: external_reference
+  url: https://ijcai.org/proceedings/2026/257
+  published: '2026'
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: satlution-arxiv-2025
+  title: Autonomous Code Evolution Meets NP-Completeness (SATLUTION)
+  kind: external_reference
+  url: https://arxiv.org/abs/2509.07367
+  published: '2025-09-09'
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: impagliazzo-paturi-2001
+  title: On the Complexity of k-SAT
+  author: Russell Impagliazzo, Ramamohan Paturi
+  kind: external_reference
+  venue: J. Comput. Syst. Sci. 62(2), 367-375
+  published: '2001'
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: cook-1971-karp-1972
+  title: The Complexity of Theorem-Proving Procedures (Cook 1971) & Reducibility Among Combinatorial Problems (Karp 1972)
+  kind: external_reference
+  published: 1971-1972
+  ingested_on: '2026-11-23'
+  status: ingested
+- id: cdcl-parity-2026
+  title: Extending CDCL to Disjunctions of Parity Equations — CDCL(⊕) / Res(⊕)
+  kind: external_reference
+  url: https://arxiv.org/abs/2605.15002
+  published: '2026-11-21'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: extended-resolution-sat26
+  title: Factoring Learned Clauses (SAT 2026) & Extended Resolution Clause Learning via Dual Implication Points (LMCS 2026)
+  kind: external_reference
+  url: https://cca.informatik.uni-freiburg.de/papers/PollittBattlemanFleuryVizelHeuleBiereBryant-SAT26.pdf
+  published: '2026'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: drat-proof-guided-encoding-2026
+  title: Proof-Guided SAT Encoding Selection for Bit-Vector Multiplication (DRAT bottleneck analysis, 64x speedup)
+  kind: external_reference
+  url: https://ceur-ws.org/Vol-4289/paper6.pdf
+  published: '2026-10-09'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: survey-propagation-mezard-2002
+  title: Analytic and Algorithmic Solution of Random Satisfiability Problems (1-RSB Clustering & Survey Propagation)
+  author: Marc Mézard, Giorgio Parisi, Riccardo Zecchina
+  kind: external_reference
+  venue: Science 297 (2002)
+  published: '2002'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: tensor-ftnmp-pre-2024
+  title: Counting the Number of Solutions in Satisfiability Problems with Tensor-Network Message Passing (FTNMP)
+  kind: external_reference
+  url: https://link.aps.org/doi/10.1103/PhysRevE.110.034126
+  published: '2024-09-24'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: llm-sat-limits-2026
+  title: Satisfiability Solving with LLMs (arXiv:2605.28602) & SAT-ACT Outcome-Derived CDCL Branching (arXiv:2610.41290)
+  kind: external_reference
+  url: https://arxiv.org/abs/2605.28602
+  published: '2026-11-04'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: reddit-3sat-pnp-pulse-2026
+  title: Reddit CS & Math Community Synthesis (r/computerscience, r/AskComputerScience, r/algorithms, r/ClaudeAI — Oct-Nov 2026)
+  kind: external_reference
+  url: https://www.reddit.com/r/computerscience/comments/1xgbivj/openai_releases_paper_claim_exponential_time/
+  published: '2026-11-24'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: anthropic-vp-vnp-2026
+  title: VP ≠ VNP over every field (Claude / Anthropic Paper & 73k-line Lean 4 Proof + r/technology discussion)
+  author: Claude (Anthropic)
+  kind: external_reference
+  url: https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md
+  reddit_url: https://www.reddit.com/r/technology/comments/1y4eulr/anthropic_claims_to_have_proven_vp_vnp_the/
+  published: '2026-11-23'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: openai-vp-vnp-2026
+  title: OpenAI Concurrent Claimed Proof of VP ≠ VNP (30-page Manuscript & ~440k-line Lean 4 Proof)
+  author: OpenAI Internal Research Model
+  kind: external_reference
+  url: https://explainx.ai/blog/openai-vp-vnp-different-lean-proof-november-2026
+  published: '2026-11-23'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: reddit-alpoge-rh-lean-readability-2026
+  title: Levent Alpöge breaks his silence on the Riemann hypothesis — AI Lean Proof Readability, Agent Swarms & Scientific Communication (r/ArtificialInteligence)
+  kind: external_reference
+  url: https://www.reddit.com/r/ArtificialInteligence/comments/1y40yl0/comment/19t3rhty3kdoh/?force-legacy-sct=1
+  published: '2026-11-24'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: baker-gill-solovay-1975
+  title: Relativizations of the P =? NP Question
+  author: T. Baker, J. Gill, R. Solovay
+  kind: external_reference
+  venue: SIAM J. Comput. 4(4), 431-442
+  published: '1975'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: razborov-rudich-1997
+  title: Natural Proofs
+  author: A. A. Razborov, S. Rudich
+  kind: external_reference
+  venue: J. Comput. Syst. Sci. 55(1), 24-35
+  published: '1997'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: aaronson-wigderson-2009
+  title: 'Algebrization: A New Barrier in Complexity Theory'
+  author: S. Aaronson, A. Wigderson
+  kind: external_reference
+  venue: ACM Trans. Comput. Theory 1(1), Article 2
+  published: '2009'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: kabanets-impagliazzo-2004
+  title: Derandomizing Polynomial Identity Tests Means Proving Circuit Lower Bounds
+  author: V. Kabanets, R. Impagliazzo
+  kind: external_reference
+  venue: Comput. Complexity 13, 1-46
+  published: '2004'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: grochow-algebraic-natural-proofs-2017
+  title: Towards an Algebraic Natural Proofs Barrier via Polynomial Identity Testing
+  author: J. A. Grochow, M. Kumar, M. Saks, S. Saraf
+  kind: external_reference
+  url: https://arxiv.org/abs/1701.01717
+  published: '2017'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: fortnow-vp-vnp-blog-2026
+  title: VP ≠ VNP (Computational Complexity Blog Analysis)
+  author: Lance Fortnow
+  kind: external_reference
+  url: https://blog.computationalcomplexity.org/2026/11/vp-vnp.html
+  published: '2026-11-24'
+  ingested_on: '2026-11-24'
+  status: ingested
+- id: openai-omega-nine-fourths-2026
+  title: 'The matrix multiplication exponent is nine fourths (OpenAI Math Preprint & Lean Scope #107)'
+  author: OpenAI Internal Research Model
+  kind: external_reference
+  url: https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf
+  lean_url: https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MatrixExponent.lean
+  published: '2026-11-24'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: openai-asymptotic-spectrum-geometry-2026
+  title: Euclidean geometry in the asymptotic spectrum of tensors (OpenAI Family 379 Parent Manuscript)
+  author: OpenAI Internal Research Model
+  kind: external_reference
+  url: https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
+  published: '2026-11-24'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: openai-family379-vp-sunflowers-2026
+  title: 'OpenAI Family 379 Companion Preprints: Circuit lower bounds for Hamiltonian cycle and the permanent, Paths/trees/grids separate Valiant''s hierarchy, and An exponential bound for sunflowers'
+  author: OpenAI Internal Research Model
+  kind: external_reference
+  url: https://github.com/openai/math/blob/main/history.md
+  published: '2026-11-24'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: pass-zuiddam-omega-upper-2026
+  title: Independent Human Expositions of the Oct 2, 2026 Upper Bound ω ≤ 9/4 (Rafael Pass arXiv:2610.28627; Doğan–Lysikov–Sakabe–Walter arXiv:2611.09716; Amanov–van den Berg–Zuiddam Lean)
+  author: Rafael Pass; Mahmut Levent Doğan et al.; Jeroen Zuiddam et al.
+  kind: external_reference
+  url: https://arxiv.org/abs/2610.28627
+  published: '2026-10-20'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: openai-family380-lp-hirsch-2026
+  title: 'Strongly polynomial linear programming & Superpolynomial graph diameter of simple polytopes (OpenAI Family 380 & Lean Scope #380)'
+  author: OpenAI Internal Research Model
+  kind: external_reference
+  url: https://github.com/openai/math/blob/main/lean/docs/380.md
+  published: '2026-11-24'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: razborov-1985-monotone-clique
+  title: Lower Bounds for the Monotone Complexity of Some Boolean Functions (Sunflower Approximation Method for CLIQUE)
+  author: Alexander A. Razborov
+  kind: external_reference
+  venue: Soviet Math. Dokl. 31 (1985), 354-357
+  published: '1985'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: klee-minty-1972
+  title: How Good is the Simplex Algorithm? (Exponential 2^d - 1 Vertex Path on Perturbed Cubes)
+  author: Victor Klee, George J. Minty
+  kind: external_reference
+  venue: Inequalities III (1972), 159-175
+  published: '1972'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: mira-cult-square-packing-18-2026
+  title: The Smallest Square That Holds 18 Unit Squares — Exact Q(sqrt(7)) Construction & 21-Point Probe-Net Lower Bound (+ r/mathmemes 1y1eoza)
+  author: Mira Cult & GPT-6.2 Astra
+  kind: external_reference
+  url: https://github.com/Mira-Cult/math/tree/main/notes/geometry/unit-square-packing-18
+  reddit_url: https://www.reddit.com/r/mathmemes/comments/1y1eoza/wake_up_new_optimal_18_square_packing_dropped/
+  published: '2026-11-20'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: cook-1976-extended-resolution
+  title: A Short Proof of the Pigeon Hole Principle Using Extended Resolution
+  author: Stephen A. Cook
+  kind: external_reference
+  venue: ACM SIGACT News 8(4), 28-32
+  published: '1976'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: zwick-paterson-1996-mean-payoff
+  title: The Complexity of Mean Payoff Games on Graphs (NP ∩ coNP Dual Certificates)
+  author: Uri Zwick, Mike Paterson
+  kind: external_reference
+  venue: Theoretical Computer Science 158(1-2), 343-359
+  published: '1996'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: grigoriev-2001-sos-lower-bound
+  title: Linear Lower Bound on Degrees of Positivstellensatz Calculus Proofs for the Parity / Tseitin Formula (SoS Hierarchy)
+  author: Dima Grigoriev
+  kind: external_reference
+  venue: Theoretical Computer Science 259(1-2), 613-622
+  published: '2001'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: ercsey-ravasz-2011-continuous-sat
+  title: Optimization Hardness as Transient Chaos in an Analog Approach to Constraint Satisfaction (Continuous-Time SAT)
+  author: Mária Ercsey-Ravasz, Zoltán Toroczkai
+  kind: external_reference
+  venue: Nature Physics 7, 966-970
+  published: '2011'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: pudlak-1997-clique-coloring
+  title: Lower Bounds for Resolution and Cutting Plane Proofs and Monotone Computations (Clique–Coloring Exponential Lower Bound)
+  author: Pavel Pudlák
+  kind: external_reference
+  venue: Journal of Symbolic Logic 62(3), 981-998
+  published: '1997'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: laderman-1976-3x3
+  title: A Noncommutative Algorithm for Multiplying 3×3 Matrices Using 23 Multiplications
+  author: Julian D. Laderman
+  kind: external_reference
+  venue: Bull. Amer. Math. Soc. 82(1), 126-128
+  published: '1976'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: kauers-moosbauer-2023-flip-graph
+  title: Flip Graphs for Matrix Multiplication (Algebraic Search over F_2 for Bilinear Tensor Rank)
+  author: Manuel Kauers, Jakob Moosbauer
+  kind: external_reference
+  venue: ISSAC 2023
+  published: '2023'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: heule-2018-schur5
+  title: Schur Number Five (SAT Solving & Cube-and-Conquer on Ramsey/Schur Combinatorics)
+  author: Marijn J. H. Heule
+  kind: external_reference
+  venue: AAAI 2018
+  published: '2018'
+  ingested_on: '2026-11-25'
+  status: ingested
+- id: reddit-accelerate-pbqp-crypto-rumours-2026
+  title: So the cryptography rumours are most likely true? (r/accelerate thread on unverified P = BQP & cryptography rumors)
+  author: u/decreement1 & r/accelerate community
+  kind: external_reference
+  url: https://www.reddit.com/r/accelerate/comments/1y6f1j9/so_the_cryptography_rumours_are_most_likely_true/
+  published: '2026-11-26'
+  ingested_on: '2026-11-27'
+  status: ingested
+- id: aaronson-nov2026-crypto-bombshells-blog
+  title: 'Shtetl-Optimized: Unverified AI-Lab Cryptography Rumors & Factoring-in-P Caveats'
+  author: Scott Aaronson
+  kind: external_reference
+  url: https://scottaaronson.blog/?p=10379
+  published: '2026-11-25'
+  ingested_on: '2026-11-27'
+  status: ingested
+- id: scottaaronson-bqp-lives-dec2026
+  title: 'Shtetl-Optimized: BQP lives another day! (Debunking viral Dec 2026 P = BQP claim)'
+  author: Scott Aaronson
+  kind: external_reference
+  url: https://scottaaronson.blog/?p=10454
+  published: '2026-12-05'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: expert_commentary
+- id: reddit-crypto-subexp-ecdlp-dec2026
+  title: A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm (Akshima et al. / r/crypto)
+  author: Akshima, R. Bacho, Y.-H. Huang et al. (discussed on r/crypto)
+  kind: external_reference
+  url: https://raw.githubusercontent.com/bochum-crypto/subexponential-ecdl/main/subexponential-ecdl.pdf
+  published: '2026-12-02'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: hexagon-ecdlp-lhalf-dec2026
+  title: Elliptic Curve Discrete Logarithms in L[1/2] Time / Without Galactic Constants (Hexagon 2612.02490v1)
+  author: Hexagon Preprints
+  kind: external_reference
+  url: https://hexagonmath.org/2612.02490v1
+  published: '2026-12-16'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: reddit-accelerate-1ycpm75-postai-crypto
+  title: Anthropic 541-Page Lean 4 Module-Lattice Quantum Research vs. NSA PP-26-4956 Advisory (r/accelerate 1ycpm75)
+  author: r/accelerate community
+  kind: external_reference
+  url: https://www.reddit.com/r/accelerate/comments/1ycpm75/i_asked_gemini_4_neon_to_reverseengineer_the
+  published: '2026-12-04'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: reddit-accelerate-1yjbz27-galactic-lean
+  title: The Lean math proofs are outrunning the engineers! Galactic 3-SAT & Primality Constants (r/accelerate 1yjbz27)
+  author: r/accelerate community
+  kind: external_reference
+  url: https://www.reddit.com/r/accelerate/comments/1yjbz27/the_lean_math_proofs_are_outrunning_the_engineers
+  published: '2026-12-12'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: reddit-compsci-thin-matmul-dec2026
+  title: Thin Matrix Multiplication in O(N^2) Time [D] (r/compsci)
+  author: u/Public-Feedback-6705 (r/compsci)
+  kind: external_reference
+  url: https://www.reddit.com/r/compsci/new
+  published: '2026-12-17'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: reddit-accelerate-1yk0h12-riemann-encabulator
+  title: 'Update 3: Riemann Hypothesis Proof Engine Discovering Mathematics (Structured Rank & Noncommuting Products, r/accelerate 1yk0h12)'
+  author: r/accelerate community
+  kind: external_reference
+  url: https://www.reddit.com/r/accelerate/comments/1yk0h12/update_3_my_riemann_hypothesis_proof_engine_has
+  published: '2026-12-13'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: arxiv-lower-bounds-for-the-weisfeiler-lema-20261223
+  title: Lower Bounds for the Weisfeiler--Leman Algorithm via Implicit Parity Systems
+  author: Radu Curticapean, Mingjun Liu, Daniel Neuen et al.
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.37711v1
+  published: '2026-12-22'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: reddit-thin-matrix-multiplication-in-o-n-ti-20261223
+  title: Thin Matrix Multiplication in O(N²) Time [D] (r/compsci via RSS)
+  author: r/compsci community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMinAFBVV95cUxOWDJMRXBIVUNLVVdVU29Yd1A5Y0pEWmRmajZfSGFLWTdudjBodGZUa0FSWnFHb213eC12Z2E2eFNDUmNXVGdKMEZxczViek9DUU1rR2lRRkZWTnQzQ0lIN053cFF4by1YR21YY2ZyQzJkMnZadWJPUE1pRFZTR3lWWE5KZmNFTnNGWUtvaV9icGpKSFFiY1hDQ2RYamc?oc=5
+  published: '2026-12-17'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: arxiv-hitting-is-nullstellensatz-in-disgui-20261223
+  title: Hitting is Nullstellensatz in disguise
+  author: Grigorii Braulov, Yuval Filmus, Alexander V. Smal
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.37676v1
+  published: '2026-12-22'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: reddit-microsoft-ceo-shares-update-on-the-c-20261223
+  title: Microsoft CEO shares update on the company's transition to post-quantum cryptography (r/crypto via RSS)
+  author: r/crypto community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMimAFBVV95cUxPRHhUZTgySTlqeEloLTB1M1o3OG5jaVFoUVV0TnhVWFdRRmxPYnlQZHVmNW16Rk5SZ1RJWjZiTVFhMy14QUtucm1aWVo5bElXWWZrVmpqeFMtWnNsR2N4RGxaMDVGZHBvQkRsQm02bC1teldiemFaSVFlN0hpMGdMR1pSYkV3UlpYNG5WM20wNDFoc25iQzU1Tw?oc=5
+  published: '2026-12-21'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: arxiv-exact-subexponential-counting-of-lin-20261223
+  title: Exact subexponential counting of linear extensions
+  author: Karan Tandon
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.36006v1
+  published: '2026-12-21'
+  ingested_on: '2026-12-23'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-complexity-of-real-time-quantum-impu-20261224
+  title: Complexity of Real-Time Quantum Impurity Dynamics
+  author: Aaron Trowbridge
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.39674v1
+  published: '2026-12-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-high-order-unitary-designs-with-opti-20261224
+  title: High-order unitary designs with optimal gate count and depth
+  author: Zimu Li, Zhengyi Han, Hexuan Li et al.
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.39543v1
+  published: '2026-12-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: reddit-a-subexponential-quantum-algorithm-f-20261224
+  title: A subexponential quantum algorithm for the supersingular endomorphism ring problem (r/crypto via RSS)
+  author: r/crypto community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMilwFBVV95cUxNUWlWdVp3aWNOMXljY19xOVpkVFZGd09nUUw4SlhVbXhPZ1g3bHVNcXdEbVlhMGtpNG5QSEVqVFI5YWVNZVpMRlEyNnduMmpLRTFzekRlVnphdFBlYjFYMmhQMTVqMEpRTkJVT2J2cTlIWEFOQUhVem5HeVp2dEc5MTRoYkphVDBfUE1JUklJWDhQVmYzdm5F?oc=5
+  published: '2026-12-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: arxiv-gradient-descent-is-optimal-for-nonc-20261224
+  title: Gradient Descent is Optimal for Nonconvex Optimization when $d \geq 7$
+  author: Huanjian Zhou, Chengchang Liu, Taiji Suzuki
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.39689v1
+  published: '2026-12-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-euclidean-tensor-geometry-bounds-fid-20261224
+  title: Euclidean tensor geometry bounds fidelity of post-selected circuits
+  author: Xiang Rao
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.39574v1
+  published: '2026-12-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: reddit-announcing-verified-garbage-an-exper-20261224
+  title: 'Announcing Verified Garbage: An experimental formally verified cryptography library (r/crypto via RSS)'
+  author: r/crypto community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMimAFBVV95cUxQRTB1Z2lWSU1fWE9ydWZEQndtVGJnS1RIMURDNmFOX3l1MUlia3FRWTJVek1kTzZkeTJoQmgtWHZTTG9RRmd6QTJ1Wk55YWduOWlYZXlmZ0ZQNnRGMzVTU3dqb2lRTGpJbUZEd1JSaTRGMGJYRGtaWDgwekZ5ZnI1WktsaDdkcGstM2Z5aTJ4SGJhZkJNZFV1Sw?oc=5
+  published: '2026-12-11'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: reddit-a-statement-from-cryptography-resear-20261224
+  title: A Statement from Cryptography Researchers (r/crypto via RSS)
+  author: r/crypto community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMilgFBVV95cUxOTnBydzRHSE9pd2ZBbldXM0Noa0ZYS3JLcTJQNmxicm9wT3Vrd0JsY0VOVlB5Z29ZZE5JdVd4STdvd1Y5RGVBTEoxZnFZYURLVUEzNTVaTXJwQWxITWRBUi1JdGpnRmZxZnZCSVlKb0VBZWpCQktHTjlXLVJWWlQxV2VVRUxDQ29OY1dSOEpLcUpCNEdVSkE?oc=5
+  published: '2026-12-11'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: arxiv-average-case-hardness-of-planted-k-x-20261224
+  title: Average-Case Hardness of Planted $k$-XOR and $k$-SUM in AC$^0$ with Applications to Fine-Grained Cryptography
+  author: Haoxing Lin
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.39335v1
+  published: '2026-12-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: raz-2026-noncommutative-circuits-exp
+  title: Exponential Lower Bounds for Non-Commutative Circuits (arXiv:2612.06725v2)
+  author: Ran Raz (Princeton University)
+  kind: external_reference
+  url: https://arxiv.org/abs/2612.06725
+  published: '2026-12-10'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: grier-morris-vasconcelos-2026-parity-qac0
+  title: How OpenAI Proved Parity not in QAC^0 and the State of Quantum Circuit Complexity (arXiv:2612.13040)
+  author: Daniel Grier, Jackson Morris, Francisca Vasconcelos
+  kind: external_reference
+  url: https://arxiv.org/abs/2612.13040
+  published: '2026-12-08'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: yianni-allahyar-2026-binary-3sat-17-7n
+  title: A (17/7 - o(1))n Circuit Lower Bound for Binary-Encoded 3-SAT (arXiv:2611.30887)
+  author: Theodoros Yianni, Sahibzada Allahyar
+  kind: external_reference
+  url: https://arxiv.org/abs/2611.30887
+  published: '2026-11-23'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: gottweis-natarajan-2025-ai-coscientist
+  title: Towards an AI co-scientist (arXiv:2502.18864)
+  author: Juraj Gottweis, Vivek Natarajan et al. (Google)
+  kind: external_reference
+  url: https://arxiv.org/abs/2502.18864
+  published: '2025-02-26'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: qu-lu-2026-bilevel-autoresearch
+  title: 'Bilevel Autoresearch: Meta-Autoresearching Itself (arXiv:2603.23420v2)'
+  author: Yaonan Qu, Meng Lu
+  kind: external_reference
+  url: https://arxiv.org/abs/2603.23420
+  published: '2026-06-02'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: tie-et-al-2026-autoresearch-ai-survey
+  title: 'AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery (arXiv:2605.23204)'
+  author: Guiyao Tie, Jianfeng Gao et al.
+  kind: external_reference
+  url: https://arxiv.org/abs/2605.23204
+  published: '2026-05-22'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: meng-et-al-2026-scientistone-coe
+  title: 'ScientistOne: Towards Human-Level Autonomous Research via Chain-of-Evidence (arXiv:2605.26340)'
+  author: Rui Meng, Tomas Pfister et al.
+  kind: external_reference
+  url: https://arxiv.org/abs/2605.26340
+  published: '2026-05-25'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: chen-agihouse-2026-autoresearch-brief
+  title: 'The Autoresearch Loop: A Research Brief (Karpathy Loop, Verification Bottleneck, ICML 2026)'
+  author: Jessica Chen (AGI House)
+  kind: external_reference
+  url: https://blog.agihouse.org/posts/autoresearch-research-brief
+  published: '2026-07-16'
+  ingested_on: '2026-12-24'
+  status: ingested
+  epistemic_tag: technical_brief
+- id: karchmer-wigderson-1990
+  title: Monotone Circuits for Connectivity Require Super-Logarithmic Depth
+  author: Mauricio Karchmer, Avi Wigderson
+  kind: external_reference
+  venue: SIAM J. Discrete Math. 3(2), 255-265
+  published: '1990'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: karchmer-wigderson-1993-msp
+  title: On Span Programs
+  author: Mauricio Karchmer, Avi Wigderson
+  kind: external_reference
+  venue: Proc. 8th IEEE Structure in Complexity Theory Conference, 102-111
+  published: '1993'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: raz-mckenzie-1999-lifting
+  title: Separation of the Monotone NC Hierarchy
+  author: Ran Raz, Pierre McKenzie
+  kind: external_reference
+  venue: Combinatorica 19(3), 403-435
+  published: '1999'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: koutsoupias-1993-spectral-khrapchenko
+  title: Improvements on Khrapchenko's Theorem
+  author: Elias Koutsoupias
+  kind: external_reference
+  venue: Theoretical Computer Science 116(2), 399-403
+  published: '1993'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: williams-2005-seth-ov
+  title: A New Algorithm for Optimal 2-Constraint Satisfaction and Its Implications
+  author: Ryan Williams
+  kind: external_reference
+  venue: Theoretical Computer Science 348(2-3), 357-365
+  published: '2005'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: roditty-vassilevska-williams-2013-diameter
+  title: Fast Approximation Algorithms for the Diameter and Radius of Sparse Graphs
+  author: Liam Roditty, Virginia Vassilevska Williams
+  kind: external_reference
+  venue: Proc. 45th ACM STOC (2013), 515-524
+  published: '2013'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: abboud-backurs-vw-2015-lcs
+  title: Tight Hardness Results for LCS and Other Sequence Similarity Measures
+  author: Amir Abboud, Arturs Backurs, Virginia Vassilevska Williams
+  kind: external_reference
+  venue: Proc. 56th IEEE FOCS (2015), 59-78
+  published: '2015'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: patrascu-2010-3sum-triangle
+  title: Towards Polynomial Lower Bounds for Dynamic Problems (3SUM -> Conv3SUM -> Zero-Triangle)
+  author: Mihai Pătraşcu
+  kind: external_reference
+  venue: Proc. 42nd ACM STOC (2010), 603-610
+  published: '2010'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: vassilevska-williams-2018-subcubic-apsp
+  title: Subcubic Equivalences Between Path, Matrix, and Triangle Problems
+  author: Virginia Vassilevska Williams, R. Ryan Williams
+  kind: external_reference
+  venue: J. ACM 65(5), Article 27
+  published: '2018'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: nisan-1991-noncommutative-abp
+  title: Lower Bounds for Non-Commutative Computation
+  author: Noam Nisan
+  kind: external_reference
+  venue: Proc. 23rd ACM STOC (1991), 410-418
+  published: '1991'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: audemard-simon-2009-glucose-lbd
+  title: Predicting Learnt Clauses Quality in Modern SAT Solvers (Glucose LBD & EMA Restarts)
+  author: Gilles Audemard, Laurent Simon
+  kind: external_reference
+  venue: Proc. 21st IJCAI (2009), 399-404
+  published: '2009'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: hoyer-spalek-2005-quantum-fanout
+  title: Quantum Fan-Out is Powerful (TC^0 subseteq QAC_f^0)
+  author: Peter Høyer, Robert Špalek
+  kind: external_reference
+  venue: Theory of Computing 1(5), 81-103
+  published: '2005'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: naor-reingold-2004-tc0-prf
+  title: Number-Theoretic Constructions of Efficient Pseudo-Random Functions
+  author: Moni Naor, Omer Reingold
+  kind: external_reference
+  venue: J. ACM 51(2), 231-262
+  published: '2004'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: banerjee-peikert-rosen-2012-lwr
+  title: Pseudorandom Functions and Lattices (Commutative Ring-LWR in TC^0)
+  author: Abhishek Banerjee, Chris Peikert, Alon Rosen
+  kind: external_reference
+  venue: EUROCRYPT 2012, LNCS 7237, 719-737
+  published: '2012'
+  ingested_on: '2026-12-25'
+  status: ingested
+- id: arxiv-a-superquadratic-quantum-speedup-in-20261225
+  title: A Superquadratic Quantum Speedup in the Random Oracle Model
+  author: Andrew M. Childs, Amin Shiraz Gilani
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.41299v1
+  published: '2026-12-24'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-don-t-trust-certify-neuro-symbolic-t-20261225
+  title: 'Don''t Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography'
+  author: Lei Zhang
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.40263v1
+  published: '2026-12-24'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-from-one-bit-selection-to-total-sear-20261225
+  title: From One-Bit Selection to Total Search with Few Solutions
+  author: Valery, Grishin, Aryeh Lev Zabokritskiy
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.40947v1
+  published: '2026-12-24'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-complexity-of-clearance-constrained-20261225
+  title: Complexity of Clearance-Constrained Geometric Matching
+  author: Damir Hasić, Adis Alihodžić, Damir Hasanspahić
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.40661v1
+  published: '2026-12-24'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-settling-the-complexity-of-computing-20261225
+  title: Settling the Complexity of Computing Approximate Nash Equilibria in Anonymous Games
+  author: Yu Cheng
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.41106v1
+  published: '2026-12-24'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-edge-disjoint-stable-matchings-in-th-20261225
+  title: 'Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy'
+  author: Dhanyamol Antony, Amber Rajesh Borse
+  kind: external_reference
+  url: http://arxiv.org/abs/2612.40845v1
+  published: '2026-12-24'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: reddit-open-source-pqc-migration-kit-20261225
+  title: Open Source PQC Migration Kit (r/crypto via RSS)
+  author: r/crypto community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMihgFBVV95cUxNMGppMUlxdTAyejhEZDJ6SkxCUUU3UG1ubHJ4YnhWN1BIanlPWXZWZ3U1Q2pkNzFYZU54dGp5NFhILWpFOEd1M0JKQ24yanlNeElOUEZtSTgwQTFGamlZMFc5NmZIVUhmcjBrdFNNRnNzOTh6ajJnNHBqdFhVbUVaTkYxZXJhUQ?oc=5
+  published: '2026-12-13'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: unverified_discussion
+- id: reddit-meet-in-the-middle-meets-guess-and-d-20261225
+  title: 'Meet-in-the-Middle Meets Guess-and-Determine Rebound: Applications to AES (r/crypto via RSS)'
+  author: r/crypto community
+  kind: external_reference
+  url: https://news.google.com/rss/articles/CBMingFBVV95cUxPZVhIUExxZkJBVS0tblZQUEtRU2hzNW9fSzFlOFZwR3BQTVZ2Ri1YTUpYRDlLLUlySElxV1RWZmVVaWtjdHpETjRGdU5EWVlhdEdQZUhYQUVuSGhaNk9WLWZkeTBzVGRxMlBTc0ZycHBUWk1POXk1bWRrd3pobjRCQlRycXNXZjVzRGNRcG1mdW5objJ1YUlmTm45aG9jdw?oc=5
+  published: '2026-12-20'
+  ingested_on: '2026-12-25'
+  status: ingested
+  epistemic_tag: unverified_discussion

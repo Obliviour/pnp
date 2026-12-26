@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v18 (84 Nodes · 153 Questions · 27 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v19 (85 Nodes · 157 Questions · 27 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v18</span>
+          <span>Inquiry Knowledge Graph v19</span>
           <span>•</span>
-          <span>84 Nodes · 153 Questions · 27 Revisited ↺</span>
+          <span>85 Nodes · 157 Questions · 27 Revisited ↺</span>
           <span>•</span>
-          <span>833 Tests · 565 Exported (1,286 Total) Lean 4.14.0 Theorems · 552 Hypotheses</span>
+          <span>833 Tests · 565 Exported (1,286 Total) Lean 4.14.0 Theorems · 562 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (84 nodes)</option>
+          <option value="all">All Areas (85 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -64,7 +64,7 @@
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (153)</option>
+          <option value="all">All Questions (157)</option>
           <option value="revisited">↺ Revisited Nodes Only (27)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
@@ -87,7 +87,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">84 nodes · 153 question edges</span>
+          <span id="graph-stats" class="font-mono">85 nodes · 157 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -1311,6 +1311,19 @@
     "code_ref": "src/pnp_lab/case_studies/algebraic/wave51_qac0_qacf0_boundary.py",
     "x": 0.95,
     "y": 0.86
+  },
+  {
+    "id": "daily-20261225",
+    "label": "Daily Pulse 2026-12-25 (H-553 .. H-562)",
+    "area": "p-vs-np",
+    "kind": "experiment",
+    "depth": "deep",
+    "summary": "Ingested 8 new source(s) (themes: ecdlp_crypto, quantum_bqp, geometry_topology) and executed 10 fresh verifier-checked experiments (H-553 .. H-562).",
+    "key_takeaway": "Verdicts: {'confirmed': 9, 'partial': 1}; top source: A Superquadratic Quantum Speedup in the Random Oracle Model.",
+    "wiki_page": "wiki/research/daily-research-digest.md",
+    "code_ref": "data/daily_runs/2026-12-25.json",
+    "x": 0.37,
+    "y": 0.95
   }
 ];
     // END_INITIAL_NODES
@@ -2693,6 +2706,42 @@
     "answer_summary": "Open Campaign 8 frontier from Wave 50 (H-539..H-542): intra-Resolution evolution hit statistical fragility (p=0.25) while hand-crafted Tier-3 escalation gave 500x/0-conflict breakthroughs; next step is automating Tier-3 rule synthesis under Lean VeriPB/LRAT checking.",
     "status": "open",
     "discovered_in": "campaign-7"
+  },
+  {
+    "id": "q-pulse-to-daily-20261225",
+    "from": "daily-auto-pulse",
+    "to": "daily-20261225",
+    "question": "What did the 2026-12-25 morning pulse ingest and confirm across its Top 10 live experiments?",
+    "answer_summary": "8 new source(s) and 10 experiments (H-553 .. H-562, themes: ecdlp_crypto, quantum_bqp, geometry_topology).",
+    "status": "answered",
+    "discovered_in": "daily-20261225"
+  },
+  {
+    "id": "q-daily-20261225-to-nov2026-pbqp-crypto-rumors",
+    "from": "daily-20261225",
+    "to": "nov2026-pbqp-crypto-rumors",
+    "question": "How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of nov2026-pbqp-crypto-rumors?",
+    "answer_summary": "Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.",
+    "status": "answered",
+    "discovered_in": "daily-20261225"
+  },
+  {
+    "id": "q-daily-20261225-to-c4-pbqp-crypto-lab",
+    "from": "daily-20261225",
+    "to": "c4-pbqp-crypto-lab",
+    "question": "How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of c4-pbqp-crypto-lab?",
+    "answer_summary": "Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.",
+    "status": "answered",
+    "discovered_in": "daily-20261225"
+  },
+  {
+    "id": "q-daily-20261225-to-c5-geom-spectral-quantum-hodge",
+    "from": "daily-20261225",
+    "to": "c5-geom-spectral-quantum-hodge",
+    "question": "How do the 2026-12-25 Reddit/arXiv signals and fresh experiments update our view of c5-geom-spectral-quantum-hodge?",
+    "answer_summary": "Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.",
+    "status": "answered",
+    "discovered_in": "daily-20261225"
   }
 ];
     // END_INITIAL_EDGES
