@@ -1,0 +1,631 @@
+{
+  "wave": 48,
+  "frontier_id": "F2-fine-grained-seth-ov",
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-513",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Planted k-XOR (k=3,4) Density & Noise Phase Transition (m vs n^{k/2}): GF(2) Fragility vs Kikuchi Spectral Threshold",
+      "domain": "complexity",
+      "hypothesis": "On planted k-XOR (k=3,4), noiseless GF(2) elimination achieves 100% verified recovery even at linear density m=1.5n but collapses immediately under Bernoulli noise eta>=0.05; conversely, the Kikuchi spectral distinguisher remains near null (z<2.5) at m=1.5n and crosses sharply into reliable separation (z>=3.0) once m >= n^{k/2} even at eta=0.15.",
+      "oracle": "Exact GF(2) RREF (solve_xor_gauss + verify_xor_solution) and symmetric Kikuchi/folded 2+2 matrix top-eigenvalue z-score against matched-hypergraph uniform-RHS null (8 draws/seed).",
+      "status": "partial",
+      "outcome_summary": "Noiseless GF(2) achieved 100.0% verified recovery (36 total verify_xor_solution passes) across all densities, collapsing to max 25.0% under eta>=0.15. Meanwhile at eta=0.15, Kikuchi spectral z-score stayed low (max 0.14) at m=1.5n and jumped to min 5.76 for m = 2*n^(k/2).",
+      "metrics": {
+        "gf2_verified_solutions": 36,
+        "min_noiseless_gf2_rate": 1.0,
+        "max_noisy_gf2_rate": 0.25,
+        "max_low_density_eta15_z": 0.135,
+        "min_superthreshold_eta15_z": 5.763,
+        "grid": {
+          "k3_n14": {
+            "1.5n": {
+              "eta_0.00": {
+                "m": 21,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 1.72
+              },
+              "eta_0.05": {
+                "m": 21,
+                "gf2_recovery_rate": 0.25,
+                "mean_kikuchi_z": 1.656
+              },
+              "eta_0.15": {
+                "m": 21,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 0.135
+              },
+              "eta_0.25": {
+                "m": 21,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": -0.171
+              }
+            },
+            "0.5nk2": {
+              "eta_0.00": {
+                "m": 26,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 2.699
+              },
+              "eta_0.05": {
+                "m": 26,
+                "gf2_recovery_rate": 0.25,
+                "mean_kikuchi_z": 1.066
+              },
+              "eta_0.15": {
+                "m": 26,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 1.196
+              },
+              "eta_0.25": {
+                "m": 26,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 0.079
+              }
+            },
+            "1.0nk2": {
+              "eta_0.00": {
+                "m": 52,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 6.297
+              },
+              "eta_0.05": {
+                "m": 52,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 3.951
+              },
+              "eta_0.15": {
+                "m": 52,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 1.822
+              },
+              "eta_0.25": {
+                "m": 52,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 0.949
+              }
+            },
+            "2.0nk2": {
+              "eta_0.00": {
+                "m": 104,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 17.967
+              },
+              "eta_0.05": {
+                "m": 104,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 14.907
+              },
+              "eta_0.15": {
+                "m": 104,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 5.763
+              },
+              "eta_0.25": {
+                "m": 104,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 2.899
+              }
+            }
+          },
+          "k4_n12": {
+            "1.5n": {
+              "eta_0.00": {
+                "m": 18,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 1.397
+              },
+              "eta_0.05": {
+                "m": 18,
+                "gf2_recovery_rate": 0.25,
+                "mean_kikuchi_z": 1.338
+              },
+              "eta_0.15": {
+                "m": 18,
+                "gf2_recovery_rate": 0.25,
+                "mean_kikuchi_z": 0.079
+              },
+              "eta_0.25": {
+                "m": 18,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": -0.28
+              }
+            },
+            "0.5nk2": {
+              "eta_0.00": {
+                "m": 72,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 10.297
+              },
+              "eta_0.05": {
+                "m": 72,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 10.826
+              },
+              "eta_0.15": {
+                "m": 72,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 6.226
+              },
+              "eta_0.25": {
+                "m": 72,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 2.572
+              }
+            },
+            "1.0nk2": {
+              "eta_0.00": {
+                "m": 144,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 20.207
+              },
+              "eta_0.05": {
+                "m": 144,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 18.266
+              },
+              "eta_0.15": {
+                "m": 144,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 10.817
+              },
+              "eta_0.25": {
+                "m": 144,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 1.95
+              }
+            },
+            "2.0nk2": {
+              "eta_0.00": {
+                "m": 288,
+                "gf2_recovery_rate": 1.0,
+                "mean_kikuchi_z": 35.903
+              },
+              "eta_0.05": {
+                "m": 288,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 38.983
+              },
+              "eta_0.15": {
+                "m": 288,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 19.472
+              },
+              "eta_0.25": {
+                "m": 288,
+                "gf2_recovery_rate": 0.0,
+                "mean_kikuchi_z": 11.822
+              }
+            }
+          }
+        }
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp",
+        "xor-gf2",
+        "phase-transition",
+        "daily-20261224"
+      ],
+      "elapsed_ms": 752.78
+    },
+    {
+      "id": "H-514",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Bounded-Depth AC^0 / Low-Degree Fourier Distinguisher Blindness vs GF(2) on Noiseless Planted 4-XOR (arXiv:2612.39335)",
+      "domain": "barriers",
+      "hypothesis": "On noiseless planted 4-XOR (n=12, m=18) with exact dual distance d^perp(H) >= 5, all degree-<=3 Fourier biases vanish identically (0.0) and an exhaustive greedy width-3 DNF (depth-2 AC^0) stays near chance (<=56%) while GF(2) achieves >=98%; once d^perp(H) == 3 via planted 3-clause even covers, both degree-3 Fourier (1.0) and width-3 DNF wake up (>=85%).",
+      "oracle": "Exact ker(H^T) dual-distance enumeration, exact analytical degree-<=3 Fourier bias, greedy width-3 DNF (600 train / 800 held-out, zero train/test row overlap), and solve_xor_gauss + verify_xor_solution.",
+      "status": "confirmed",
+      "outcome_summary": "High-dual-distance 4-XOR (d^perp=5): degree-<=3 Fourier bias=0.0, width-3 DNF held-out acc=51.5% vs GF(2) acc=99.6%. Planted-even-cover 4-XOR (d^perp=3, deg-3 covers=3): degree-3 Fourier bias=1.0 and width-3 DNF jumped to 93.1% (strictly zero train/test row and secret overlap in both regimes).",
+      "metrics": {
+        "n_train": 600,
+        "n_test": 800,
+        "train_test_row_overlap": 0,
+        "train_test_secret_overlap": 0,
+        "high_dual_distance": 5,
+        "high_deg3_fourier_bias": 0.0,
+        "high_dual_weight_hist": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "high_regime": {
+          "dnf_heldout_acc": 0.515,
+          "dnf_terms": 3,
+          "gf2_heldout_acc": 0.9962,
+          "gf2_verified": 403,
+          "train_test_row_overlap": 0,
+          "train_test_secret_overlap": 0
+        },
+        "low_dual_distance": 3,
+        "low_rank": 11,
+        "low_deg3_fourier_bias": 1.0,
+        "low_dual_weight_hist": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 1
+        },
+        "low_regime": {
+          "dnf_heldout_acc": 0.9313,
+          "dnf_terms": 12,
+          "gf2_heldout_acc": 0.9975,
+          "gf2_verified": 402,
+          "train_test_row_overlap": 0,
+          "train_test_secret_overlap": 0
+        }
+      },
+      "revisited_nodes": [
+        "fpt-natural-proofs-lab",
+        "xor-gf2",
+        "pnp-three-barriers",
+        "daily-20261224"
+      ],
+      "elapsed_ms": 1888.19
+    },
+    {
+      "id": "H-515",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Goldreich-Style Local k-XOR vs P_5 vs Planted k-SUM (mod q) Stretch Bias Audit (arXiv:2612.39335)",
+      "domain": "barriers",
+      "hypothesis": "Across superlinear stretch m = ceil(n^s) (n=16, s in {1.0, 1.25, 1.5, 1.75}), nonlinear Goldreich P_5 eliminates pairwise output correlation down to the random null floor 3.5/sqrt(N_samp), whereas linear 3-XOR accumulates GF(2) rank defect and planted 3-SUM (mod 251) suppresses pairwise circular-Fourier correlation relative to mod 2.",
+      "oracle": "Exact empirical pairwise Walsh/circular-Fourier correlation over N_samp=2048 random seeds plus exact GF(2) nullspace dimension across stretch exponents s in {1.0, 1.25, 1.5, 1.75}.",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising finite-n twist: Goldreich P_5 did NOT stay below the random null floor (0.0773) at stretch s=1.75 (m=128, n=16): birthday overlaps among 5-tuples produced max pairwise correlation 0.5107, while linear 3-XOR reached 0.0830 (with null_dim=112) and 3-SUM mod 251 stayed near random noise.",
+      "metrics": {
+        "n": 16,
+        "n_samples": 2048,
+        "null_threshold_3p5_sigma": 0.0773,
+        "p5_max_pair_corr_overall": 0.5107,
+        "xor3_max_pair_corr_s175": 0.083,
+        "p5_leaks_at_high_stretch": true,
+        "stretches": {
+          "s_1.00": {
+            "m": 16,
+            "xor3_single_bias": 0.0449,
+            "xor3_max_pair_corr": 0.0537,
+            "xor3_null_dim": 1,
+            "xor4_single_bias": 0.0586,
+            "xor4_max_pair_corr": 0.0527,
+            "xor4_null_dim": 1,
+            "p5_single_bias": 0.0508,
+            "p5_max_pair_corr": 0.0527,
+            "ksum3_circular_pair_corr": {
+              "q2": 0.0693,
+              "q16": 0.0551,
+              "q251": 0.0509
+            }
+          },
+          "s_1.25": {
+            "m": 32,
+            "xor3_single_bias": 0.0439,
+            "xor3_max_pair_corr": 0.0645,
+            "xor3_null_dim": 16,
+            "xor4_single_bias": 0.0547,
+            "xor4_max_pair_corr": 0.0645,
+            "xor4_null_dim": 17,
+            "p5_single_bias": 0.0508,
+            "p5_max_pair_corr": 0.0811,
+            "ksum3_circular_pair_corr": {
+              "q2": 0.0605,
+              "q16": 0.0643,
+              "q251": 0.0583
+            }
+          },
+          "s_1.50": {
+            "m": 64,
+            "xor3_single_bias": 0.0479,
+            "xor3_max_pair_corr": 0.083,
+            "xor3_null_dim": 48,
+            "xor4_single_bias": 0.0635,
+            "xor4_max_pair_corr": 0.0752,
+            "xor4_null_dim": 49,
+            "p5_single_bias": 0.0518,
+            "p5_max_pair_corr": 0.2783,
+            "ksum3_circular_pair_corr": {
+              "q2": 0.0703,
+              "q16": 0.0557,
+              "q251": 0.068
+            }
+          },
+          "s_1.75": {
+            "m": 128,
+            "xor3_single_bias": 0.0449,
+            "xor3_max_pair_corr": 0.083,
+            "xor3_null_dim": 112,
+            "xor4_single_bias": 0.0732,
+            "xor4_max_pair_corr": 0.0771,
+            "xor4_null_dim": 113,
+            "p5_single_bias": 0.0615,
+            "p5_max_pair_corr": 0.5107,
+            "ksum3_circular_pair_corr": {
+              "q2": 0.0957,
+              "q16": 0.0721,
+              "q251": 0.0657
+            }
+          }
+        }
+      },
+      "revisited_nodes": [
+        "ppad-sos6-quantum-crypto-ip",
+        "pnp-three-barriers",
+        "xor-gf2",
+        "daily-20261224"
+      ],
+      "elapsed_ms": 215.24
+    },
+    {
+      "id": "H-516",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Generalized r-Way Williams Split-and-List (c-SAT <-> r-OV, r in {2,3,4}, c in {3,4,5}) Exact Bidirectional Parity",
+      "domain": "complexity",
+      "hypothesis": "Generalized r-way Williams split-and-list achieves 36/36 (100%) decision and exact #SAT == #r-OV count parity across c in {3,4,5} and r in {2,3,4} with verify_solution passing on every reconstructed witness, and the compact polynomial-size reverse reduction r-OV -> CNF achieves 24/24 (100%) witness-verified parity.",
+      "oracle": "Cross-check against solve_cdcl, exhaustive brute_force_count_sat, mandatory verify_solution on every SAT witness, and exact bitwise-AND orthogonality check on every decoded r-OV tuple.",
+      "status": "confirmed",
+      "outcome_summary": "Forward c-SAT -> r-OV: 36/36 decision parity, 36/36 exact #SAT == #r-OV count parity, 23/23 SAT witnesses verified. Reverse r-OV -> CNF: 24/24 parity, 15/15 verify_solution & 15/15 orthogonality passes.",
+      "metrics": {
+        "forward_total": 36,
+        "forward_decision_matches": 36,
+        "forward_count_matches": 36,
+        "forward_sat_verified": 23,
+        "forward_sat_instances": 23,
+        "reverse_total": 24,
+        "reverse_matches": 24,
+        "reverse_sat_verified": 15,
+        "reverse_orth_verified": 15,
+        "reverse_yes_instances": 15
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp",
+        "sat3-switches",
+        "eth-lean-2026"
+      ],
+      "elapsed_ms": 183.43
+    },
+    {
+      "id": "H-517",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "SETH Split-and-List Trade-Off: Table RAM Shrinkage vs Deduplication Collapse & Work Invariance Across (r, c)",
+      "domain": "complexity",
+      "hypothesis": "Falsifiable intuition: increasing Williams split arity r from 2 to 4 on verified UNSAT c-SAT (n=12, c in {3,4,5}) reduces BOTH table RAM footprint by >=3x AND total deduplicated bitwise-AND work by >=2x across all clause widths.",
+      "oracle": "Exact table entry counts, mask deduplication ratios, and exact bitwise-AND operation counts certifying UNSAT across 6 verified UNSAT instances per clause width c in {3,4,5}.",
+      "status": "refuted",
+      "outcome_summary": "Table RAM dropped by exact 4.00x (128 -> 32 entries at n=12), BUT the work-reduction claim failed (min deduplicated work ratio r2/r4 = 0.877x): total product space prod|A_ell|=2^n is invariant, prefix-AND overhead grows with r, and r=4 mask deduplication remains saturated at 1.000 (zero mask deduplication) across c in {3,4,5} (c3:1.000, c4:1.000, c5:1.000).",
+      "metrics": {
+        "n_vars": 12,
+        "unsat_instances_per_c": 6,
+        "min_ram_reduction_r2_to_r4": 4.0,
+        "min_dedup_work_ratio_r2_to_r4": 0.8767,
+        "r4_dedup_ratios_by_c": {
+          "c3": 1.0,
+          "c4": 1.0,
+          "c5": 1.0
+        },
+        "by_clause_width": {
+          "c3": {
+            "r2": {
+              "table_entries_raw": 128.0,
+              "table_entries_dedup": 128.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4096.0,
+              "mean_dedup_and_ops": 4096.0
+            },
+            "r3": {
+              "table_entries_raw": 48.0,
+              "table_entries_dedup": 48.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4352.0,
+              "mean_dedup_and_ops": 4352.0
+            },
+            "r4": {
+              "table_entries_raw": 32.0,
+              "table_entries_dedup": 32.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4672.0,
+              "mean_dedup_and_ops": 4672.0
+            }
+          },
+          "c4": {
+            "r2": {
+              "table_entries_raw": 128.0,
+              "table_entries_dedup": 128.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4096.0,
+              "mean_dedup_and_ops": 4096.0
+            },
+            "r3": {
+              "table_entries_raw": 48.0,
+              "table_entries_dedup": 48.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4352.0,
+              "mean_dedup_and_ops": 4352.0
+            },
+            "r4": {
+              "table_entries_raw": 32.0,
+              "table_entries_dedup": 32.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4672.0,
+              "mean_dedup_and_ops": 4672.0
+            }
+          },
+          "c5": {
+            "r2": {
+              "table_entries_raw": 128.0,
+              "table_entries_dedup": 128.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4096.0,
+              "mean_dedup_and_ops": 4096.0
+            },
+            "r3": {
+              "table_entries_raw": 48.0,
+              "table_entries_dedup": 48.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4352.0,
+              "mean_dedup_and_ops": 4352.0
+            },
+            "r4": {
+              "table_entries_raw": 32.0,
+              "table_entries_dedup": 32.0,
+              "dedup_ratio": 1.0,
+              "mean_raw_and_ops": 4672.0,
+              "mean_dedup_and_ops": 4672.0
+            }
+          }
+        }
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp",
+        "phase-transition",
+        "eth-lean-2026"
+      ],
+      "elapsed_ms": 402.02
+    },
+    {
+      "id": "H-518",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Witness-Verified Roditty-Vassilevska Williams OV -> Diameter (2 vs 3), 3-SAT Chain, & 2-BFS Trap",
+      "domain": "complexity",
+      "hypothesis": "Roditty-VW OV -> Graph Diameter achieves 30/30 exact diam==3 <-> OV parity and 16/16 end-to-end 3-SAT -> OV -> Diameter parity with verify_solution passing on every decoded antipodal pair, while 2-BFS misses diameter 3 on >=85% of unbiased single-OV trap graphs from hub x and >=70% from a uniform random start (theoretical 1-1/25 = 96% for hub x, ~75% for uniform random start).",
+      "oracle": "Exact all-pairs BFS diameter, exact OV oracle, solve_cdcl + verify_solution end-to-end, and 2-BFS heuristic audit on 20 unbiased single-orthogonal-pair Roditty-VW graphs.",
+      "status": "confirmed",
+      "outcome_summary": "OV -> Diameter: 30/30 exact parity (15/15 antipodal witnesses orthogonal). End-to-end 3-SAT -> OV -> Diameter: 16/16 parity (13/13 SAT witnesses passed verify_solution). On 20 unbiased single-OV trap graphs, hub 2-BFS missed diameter 3 on 20/20 (100.0%), random-start 2-BFS missed 17/20 (85.0%).",
+      "metrics": {
+        "ov_total": 30,
+        "ov_matches": 30,
+        "ov_witnesses_verified": 15,
+        "ov_yes_instances": 15,
+        "sat_chain_total": 16,
+        "sat_chain_matches": 16,
+        "sat_chain_verified": 13,
+        "sat_chain_yes": 13,
+        "two_bfs_hub_miss_rate": 1.0,
+        "two_bfs_random_miss_rate": 0.85,
+        "mean_vertex_ratio_v_over_2n": 1.394,
+        "mean_edge_ratio_e_over_nd": 1.82
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp",
+        "sat3-switches"
+      ],
+      "elapsed_ms": 197.88
+    },
+    {
+      "id": "H-519",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Witness-Verified Abboud-Backurs-Vassilevska Williams (2015) OV -> LCS Reduction & Round-Trip Alignment Certification",
+      "domain": "complexity",
+      "hypothesis": "ABW15 OV -> LCS over a constant 6-symbol alphabet with crossing-conflict OR-cap achieves 24/24 exact LCS >= T <-> OV parity, 100% agreement between exact bit-parallel Hyyro LCS and DP, and 100% round-trip common-subsequence and orthogonal-pair witness extraction.",
+      "oracle": "Exact Hyyro bit-parallel LCS cross-checked against O(|S_A||S_B|) DP traceback, linear-time subsequence oracle is_subsequence, and orthogonal-pair bitwise-AND check.",
+      "status": "confirmed",
+      "outcome_summary": "OV -> LCS achieved 24/24 exact parity (YES=21), 4/4 bit-parallel vs DP exact matches, and 4/4 full round-trip alignment-to-OV witness certifications; constant-alphabet padding incurred mean blowup 68.2x.",
+      "metrics": {
+        "total_instances": 24,
+        "parity_matches": 24,
+        "yes_instances": 21,
+        "bp_vs_dp_checks": 4,
+        "bp_vs_dp_matches": 4,
+        "roundtrip_subseq_verified": 4,
+        "roundtrip_ov_verified": 4,
+        "mean_string_blowup_sa_over_nd": 68.2,
+        "max_string_blowup_sa_over_nd": 79.3
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp"
+      ],
+      "elapsed_ms": 812.68
+    },
+    {
+      "id": "H-520",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Witness-Verified Patrascu (2010) 3SUM -> Conv3SUM -> Zero-Triangle Reduction Chain",
+      "domain": "complexity",
+      "hypothesis": "Patrascu's 2-stage chain achieves 20/20 exact Conv3SUM <-> Zero-Triangle parity with 100% witness decoding, 100% almost-additive hash invariant satisfaction, 0% false positives, and 100% end-to-end 3SUM witness recovery over large universe U=10^6 with multi-hash boosting.",
+      "oracle": "Direct O(n^2) Conv3SUM oracle, exact tripartite Zero-Triangle witness decoder, explicit (h(a+b)-h(a)-h(b)) mod R in {0,1} check, and exact membership + a+b==c 3SUM verifier.",
+      "status": "confirmed",
+      "outcome_summary": "Conv3SUM <-> Zero-Triangle: 20/20 exact parity (10/10 witnesses decoded). End-to-end 3SUM (U=10^6, R=12, L=5, T=6): 10/10 YES recovered, 0 false positives, 10/10 almost-additive hash invariants verified.",
+      "metrics": {
+        "conv3sum_total": 20,
+        "conv3sum_matches": 20,
+        "conv3sum_witnesses_verified": 10,
+        "tsum_total": 20,
+        "tsum_yes_gt": 10,
+        "tsum_yes_recovered": 10,
+        "tsum_false_positives": 0,
+        "hash_invariants_passed": 10,
+        "hash_invariants_checked": 10
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp"
+      ],
+      "elapsed_ms": 1181.08
+    },
+    {
+      "id": "H-521",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Complete Subcubic APSP Equivalence Triangle: Min-Plus <-> Negative-Triangle <-> Graph Metricity & Radius",
+      "domain": "algebraic",
+      "hypothesis": "The complete Williams-Williams subcubic equivalence cycle achieves 15/15 entry-wise exact Min-Plus recovery using ONLY a black-box Negative-Triangle witness oracle, 20/20 exact bidirectional Negative-Triangle <-> Metricity parity with 100% witness decoding, and 15/15 valid APSP exact Radius vs 2-approximation bounds.",
+      "oracle": "Oracle-only binary-search/peeling Min-Plus cross-checked against exact tropical product, 3n x 3n symmetric Metricity reduction (S=4M+2, P=2M+1), and exact Floyd-Warshall Radius.",
+      "status": "confirmed",
+      "outcome_summary": "Reverse Min-Plus -> NegTri oracle: 15/15 exact matrix matches (mean 1.85 oracle calls / n^2). NegTri <-> Metricity: 20/20 forward & 20/20 reverse parity (10/10 violations decoded to exact negative triangles). APSP Radius: 15/15 2-approx bounds satisfied (13 strict heuristic gaps).",
+      "metrics": {
+        "minplus_reverse_total": 15,
+        "minplus_reverse_exact_matches": 15,
+        "minplus_mean_oracle_calls_per_n2": 1.849,
+        "metricity_total": 20,
+        "metricity_fwd_matches": 20,
+        "metricity_rev_matches": 20,
+        "metricity_witnesses_verified": 10,
+        "radius_total": 15,
+        "radius_2approx_valid": 15,
+        "radius_strict_gap_cases": 13
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp",
+        "omega-nine-fourths"
+      ],
+      "elapsed_ms": 79.21
+    },
+    {
+      "id": "H-522",
+      "wave": 48,
+      "date": "2026-12-25",
+      "title": "Finite-n Fine-Grained Reduction Overhead Atlas & Patrascu Bucket-Overflow Recall Wall (Falsifiable Audit)",
+      "domain": "complexity",
+      "hypothesis": "Falsifiable claim: a single Patrascu almost-linear hash with tight bucket cap L=3 at mean load lambda=4.0 (N=60, R=15) achieves >=90% recall on 30 planted 3SUM instances without hash repetition, AND all four fine-grained reductions incur <10x finite-n size/call overhead.",
+      "oracle": "Exact planted-unique-triple recall audit (T=1, L=3 vs T=6, L=4 across 30 instances) plus exact finite-n instance-size/call overhead atlas across OV->Diam, OV->LCS, Conv3SUM->ZeroTri, MinPlus->NegTri.",
+      "status": "refuted",
+      "outcome_summary": "Both halves of the naive claim were cleanly refuted: single-hash L=3 recall collapsed to 26.7% (8/30) due to Poisson load=4 bucket overflow (vs 90.0% with T=6, L=4 boosting), AND finite-n reduction overheads spanned 1.35x (OV->Diam |V|/2N) up to 77.0x (OV->LCS |S_A|/Nd) and 133 calls (Min-Plus->NegTri).",
+      "metrics": {
+        "n_trials": 30,
+        "mean_bucket_load": 4.0,
+        "single_hash_L3_recall": 0.2667,
+        "boosted_T6_L4_recall": 0.9,
+        "overhead_atlas": {
+          "ov_to_diameter_vertex_ratio": 1.35,
+          "ov_to_diameter_edge_ratio": 2.271,
+          "ov_to_lcs_string_blowup_sa_over_nd": 77.0,
+          "conv3sum_to_zerotriangle_graph_multiplier": 9.0,
+          "minplus_to_negtri_oracle_calls_n8": 133
+        }
+      },
+      "revisited_nodes": [
+        "finegrained-seth-ov-apsp",
+        "eth-lean-2026",
+        "c6-bilevel-autoresearch-protocol"
+      ],
+      "elapsed_ms": 925.23
+    }
+  ]
+}

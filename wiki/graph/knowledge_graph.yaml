@@ -1,5 +1,6 @@
-version: 17
-updated: '2026-12-24'
+
+version: 18
+updated: '2026-12-25'
 nodes:
 - id: p-vs-np-root
   label: P vs. NP (Main Area)
@@ -189,10 +190,10 @@ nodes:
   area: cs01-3sat
   kind: solver
   depth: deep
-  revisited_on: '2026-11-25'
-  revisit_notes: 'REVISITED (BROKEN ON PURPOSE!): After crushing random 3-SAT n=100 in 43.5 ms, we attacked cdcl.py with Pigeonhole Principle PHP_n: conflicts exploded 9 -> 32 -> 156 -> 723 -> 6,135 (20,396x slowdown to 7.7s at PHP_7 on just 56 vars!), empirically proving CDCL''s Resolution lower-bound ceiling! | Campaign 2 (Waves 12/17/22/27): Compiled C99 c_cdcl/c_cdcl_xor + Lookahead CnC certified R(3,5)=14, R(4,4)=18, S(4)=44->45, W(2;3,9)=77, W(3;3,3,3)=27, and 60/60 SAT Portfolio.'
+  revisited_on: '2026-12-25'
+  revisit_notes: 'REVISITED (BROKEN ON PURPOSE!): After crushing random 3-SAT n=100 in 43.5 ms, we attacked cdcl.py with Pigeonhole Principle PHP_n: conflicts exploded 9 -> 32 -> 156 -> 723 -> 6,135 (20,396x slowdown to 7.7s at PHP_7 on just 56 vars!), empirically proving CDCL''s Resolution lower-bound ceiling! | Campaign 2 (Waves 12/17/22/27): Compiled C99 c_cdcl/c_cdcl_xor + Lookahead CnC certified R(3,5)=14, R(4,4)=18, S(4)=44->45, W(2;3,9)=77, W(3;3,3,3)=27, and 60/60 SAT Portfolio. | Campaign 7 Wave 50 (H-533..H-542): Built pluggable MechanismCDCLSolver (300/300 parity across 50 seeds x 6 profiles), showing Tier-1/2 intra-Resolution tuning & bilevel evolution yield modest, statistically fragile gains (perm p_id=0.2488, p_ood=1.0000) still walled by Resolution, whereas Tier-3 proof-system escalation shatters walls (XOR/GF(2) 0 conflicts on Tseitin, exact-PHP symbreak 500x on PHP_6, vivification -262 lits), backed by 20 constructive theorems in BilevelCdcl.lean.'
   summary: 'Milestone 2 implemented: Conflict-Driven Clause Learning with 2-watched literals, 1-UIP clause learning, backjumping, VSIDS, phase saving, and Luby restarts.'
-  key_takeaway: Fast on random 3-SAT (43.5 ms at n=100) yet provably exponential on PHP_n (7.7s at PHP_7) & Tseitin parity graphs.
+  key_takeaway: Fast on random 3-SAT yet exponential on PHP_n/Tseitin; Campaign 7 confirmed intra-Resolution bilevel gains are fragile (p=0.25) while Tier-3 XOR/symbreak escalation shatters walls (500x PHP_6, 0-conflict Tseitin).
   wiki_page: wiki/research/community-and-frontier-3sat-study.md
   code_ref: src/pnp_lab/case_studies/sat3/solvers/cdcl.py
   x: 0.38
@@ -586,22 +587,26 @@ nodes:
   kind: mechanism
   depth: deep
   summary: 'Inner geography of P (`wave08`): Williams k-SAT->OV (30/30), 3SUM vs bounded-universe FFT, Min-Plus Tropical APSP vs Seidel ring-matmul A^2, sparse vs dense A^3 triangles, and Ukkonen Edit Distance.'
-  key_takeaway: Verified 100% parity across all 5 fine-grained reductions; showed why tropical (min,+) non-cancellativity blocks Strassen while FFT/Ukkonen escape quadratic barriers only on small U/d!
+  key_takeaway: 100% parity across SETH->r-OV, OV->Diam/LCS, 3SUM->ZeroTriangle, APSP triangle & planted k-XOR AC^0 blindness (15 Lean thms); refuted r-OV work drop & single-hash L=3 recall.
   wiki_page: wiki/research/hundred-hypothesis-campaign-2026.md
   code_ref: src/pnp_lab/case_studies/algebraic/wave08_finegrained_and_tensors.py
   x: 0.68
   y: 0.25
+  revisited_on: '2026-12-25'
+  revisit_notes: 'Campaign 7 Wave 48 (H-513..H-522): Extended H-093..H-097 to bidirectional r-OV <-> c-SAT (36/36 + 24/24 parity; refuted r: 2->4 deduplicated work shrinkage), witness-verified OV->Diameter (100% hub-x 2-BFS failure) & OV->LCS (24/24 parity, 68.2x padding blowup), Patrascu 3SUM->Conv3SUM->ZeroTriangle (refuted single-hash L=3 recall at 26.7%), full APSP equivalence triangle, planted k-XOR Kikuchi vs AC^0/DNF blindness (arXiv:2612.39335), and 15 constructive theorems in FineGrainedSeth.lean.'
 - id: fpt-natural-proofs-lab
   label: FPT Kernelization & Natural Proofs Fourier Lab
   area: p-vs-np
   kind: barrier
   depth: deep
   summary: Parameterized complexity (Buss Vertex-Cover kernelization 4.17x shrinkage + treewidth tensor-rank 409.6x RAM split) & empirical Razborov–Rudich Walsh–Hadamard FWT lab (`wave09`).
-  key_takeaway: Low-degree Fourier energy W_{<=2} separates AC^0 DNFs (0.723) from random (0.141) & XOR (0.0), yet 3-round Feistel PRFs collapse onto random (0.159) — visualizing Natural Proofs live!
+  key_takeaway: Low-degree Fourier & Pauli-weight separate AC^0/QAC^0 from random yet collapse (adv<=0.04) against Feistel, Naor-Reingold & Ring-LWR TC^0-PRFs — visualizing Natural Proofs across classical & quantum circuits.
   wiki_page: wiki/research/hundred-hypothesis-campaign-2026.md
   code_ref: src/pnp_lab/case_studies/sat3/wave09_fpt_barriers_and_champions.py
   x: 0.34
   y: 0.04
+  revisited_on: '2026-12-25'
+  revisit_notes: 'Campaign 7 Wave 51 (H-543..H-552): Extended the Razborov-Rudich lab into shallow quantum circuits: Fourier-tail (W^{>2}, adv=0.967) and Pauli-weight (I_Pauli, adv=1.00) cleanly separate QAC^0 from random yet collapse (adv <= 0.04) against TC^0-PRFs (Naor-Reingold & commutative F_{251^3} Ring-LWR), while bipartite entanglement S_A fails even against depth-1 QAC^0 (H-551 refuted); formalized 16 constructive theorems in QacLocalization.lean.'
 - id: lean-101-campaign-kernel
   label: Lean 4 CampaignTheorems (101 Exported Thms)
   area: cs06-eth-lean-frontier
@@ -639,20 +644,24 @@ nodes:
   kind: mechanism
   depth: deep
   summary: Exhaustive S_4-BFS + C-CDCL normal-chain UNSAT certified L_{B_2}=L_{U_2}=L_mon across all 168/168 monotone n=4 functions, with sharp separation at n=5 (L_{B_2}(MAJ_5)=9 < 10=L_{U_2}=L_mon) while U_2 < MON requires n>=7; dual-prime verification established exact Rank-Nullity bridge SPD_{1,=1}(f) = n^4 - dim(Stab(f)) (gaps 0->12->24 for n=2..4), explicit Grenet 7x7 Perm_3, and Mignon-Ressayre 5 <= dc(Perm_3) <= 7.
-  key_takeaway: 168/168 n=4 B_2=MON, MAJ_5=9<10, SPD=n^4-dim(Stab), Grenet 7x7 Perm_3
+  key_takeaway: 168/168 B_2=MON, SPD=n^4-dim(Stab), Euclidean Price rescues HC_3 (6.0 vs 2.83) yet collapses on S_9-symmetric e_4_9 where SPD wins (22 Lean thms).
   wiki_page: wiki/research/campaign2-200-hypotheses-2026.md
   x: 0.78
   y: 0.14
+  revisited_on: '2026-12-25'
+  revisit_notes: 'Campaign 7 Wave 49 (H-523..H-532): Proved Raz Euclidean Price rescues H-479 SPD misranking on HC_3 (nuc/op 6.0 vs 2.83, 2.12x), separates Palindrome (rank-1 central cut) from Copy despite identical Nisan Hankel rank, persists under exact border degenerations (W_3, Bini, Schonhage) while additive price blows up as Theta(1/eps)/Theta(1/eps^2), yet honestly fails on S_9-symmetric e_4_9 (nuc/op 32/7 < 5.09, H-529 refuted) where SPD wins; formalized 22 constructive theorems in RazEuclideanPrice.lean.'
 - id: comm-sensitivity-fourier-msp
   label: Comm, Sensitivity, MOD_3 & MSP
   area: p-vs-np
   kind: barrier
   depth: deep
   summary: 'Verified Huang''s A_n^2 = n I (n=1..8 & universal Lean forall n), Kushilevitz K_6 block log-rank gap (2.349x), exact LP deg_{1/3}(OR_n) ~ 0.6585 sqrt(n), MOD_3 Period-3/4 Binomial Resonance (219/256 at n=8) & non-symmetric K_11^x_11 dominance at n=12 (+6.15 pp), Boura-Canteaut 9-cube break of 4-round Feistel, and finite-field oval separation in Monotone Span Programs (MAJ_5: no size-5 over GF(2)/GF(3) vs 5 over GF(5)).'
-  key_takeaway: Huang forall n, K_6 2.349x, MOD_3 219/256, Feistel-4 9-cube break, MSP oval
+  key_takeaway: Huang forall n, K_6 2.349x, MOD_3 219/256, Feistel-4 break, KW^+(MAJ_5)=5 & two-way F_2/F_3 MSP separation (19 Lean thms).
   wiki_page: wiki/research/campaign2-200-hypotheses-2026.md
   x: 0.48
   y: 0.04
+  revisited_on: '2026-12-25'
+  revisit_notes: 'Campaign 7 Wave 47 (H-503..H-512): Closed KW^+(MAJ_5)=5 (ruling out depth 4), proved two-way F_2 vs F_3 MSP field incomparability (MAJ_3 3 vs 5; ODD-FACTOR(K_4) 6 vs 8; dual-MSP size-6 CLIQUE(4,3)), certified R^+_F2(ODD-FACTOR(K_{3,3}))=9 == mSP, refuted universal 1-bit gadget lifting (XOR_2 O(1) collapse) and 1.5x K_full tightness on asymmetric graphs, and formalized 19 constructive theorems in KarchmerWigderson.lean.'
 - id: ppad-sos6-quantum-crypto-ip
   label: PPAD, SoS-6, Quantum & Crypto/IP
   area: cs05-np-hard-beyond-np
@@ -862,23 +871,93 @@ nodes:
   x: 0.275
   y: 0.95
 - id: c6-dec2026-noncomm-circuits
-  title: 'Campaign 6 Wave 44: Non-Commutative 2^Ω(n) Bounds, HC_n vs Char-2 & Border Rank (H-473..H-482)'
-  tier: frontier
-  status: explored
+  label: 'C6 W44: Non-Commutative 2^Ω(n) & Border Rank (H-473..482)'
+  area: p-vs-np
+  kind: mechanism
+  depth: deep
   summary: Ran Raz (arXiv:2612.06725) non-commutative 2^Ω(n) Det/Perm lower bounds, HC_3 escaping char-2 collapse (256/512 vs Perm_3), W-state border-rank 2<3 degeneration, SPD misranking of HC_3 (surprising_twist), algebraic-to-Boolean Parity monomial explosion (1,023x at n=10), and constructive FrontierDec2026.lean.
+  key_takeaway: Raz arXiv:2612.06725 2^Ω(n) NC Det/Perm bounds, HC_3 escapes char-2 collapse (256/512 vs Perm_3), W_3 border rank 2<3, SPD misranked HC_3 < Det_3 (H-479), FrontierDec2026.lean.
   wiki_page: wiki/research/campaign6-agentic-frontier-dec2026.md
+  code_ref: scripts/run_campaign6_frontier.py
+  x: 0.71
+  y: 0.44
 - id: c6-dec2026-qac0-binary3sat
-  title: 'Campaign 6 Wave 45: QAC^0 Localization (Parity ∉ QAC^0) & Binary 3-SAT (17/7)n (H-483..H-492)'
-  tier: frontier
-  status: explored
+  label: 'C6 W45: QAC^0 Localization & Binary 3-SAT (17/7)n (H-483..492)'
+  area: p-vs-np
+  kind: barrier
+  depth: deep
   summary: Grier-Morris-Vasconcelos (arXiv:2612.13040) QAC^0 Localization (956.9x CAT antipodal gap at n=8, 98.35% low-deg Fourier mass, nekomata immunity, TC^0 Natural Proofs wall) + Yianni-Allahyar (arXiv:2611.30887) Lean-verified (17/7)n binary-encoded 3-SAT gate elimination & Schnorr degree lift.
+  key_takeaway: Parity not in QAC^0 (956.9x CAT antipodal gap, 98.35% deg<=2 Fourier mass, TC^0 Natural Proofs wall) + Yianni-Allahyar (17/7)n binary 3-SAT gate elimination.
   wiki_page: wiki/research/campaign6-agentic-frontier-dec2026.md
+  code_ref: lean/PnpLab/FrontierDec2026.lean
+  x: 0.74
+  y: 0.68
 - id: c6-bilevel-autoresearch-protocol
-  title: 'Campaign 6 Wave 46: 6-Stage Unknown-Unknowns & Bilevel Autoresearch Protocol (H-493..H-502)'
-  tier: frontier
-  status: explored
+  label: 'C6 W46: 6-Stage Unknown-Unknowns & Bilevel Protocol (H-493..502)'
+  area: cs01-3sat
+  kind: mechanism
+  depth: deep
   summary: 'Synthesized Google AI Co-Scientist, Karpathy autoresearch, Bilevel Autoresearch (arXiv:2603.23420), and ScientistOne CoE (arXiv:2605.26340): Bilevel PAWS+Tabu beat WalkSAT 1.93x (20/20 vs 18/20), +25% reward-hacking gap caught by held-out split, 4/4 CoE audit, and permutation null oracle caught overfitted H-499.'
+  key_takeaway: '6-stage Blindspot->Elo->Oracle->Bilevel->CoE protocol: PAWS+Tabu 1.93x lift, +25% overfit caught, 4/4 CoE audit, H-499 feature bloat rejected by permutation null.'
   wiki_page: wiki/research/campaign6-agentic-frontier-dec2026.md
+  code_ref: scripts/run_campaign6_frontier.py
+  x: 0.38
+  y: 0.95
+- id: c7-karchmer-wigderson-msp
+  label: 'C7 W47: Karchmer-Wigderson Games, MSPs & Lifting (H-503..512)'
+  area: p-vs-np
+  kind: formal_proof
+  depth: deep
+  summary: Constructive KW/KW^+ protocol <-> De Morgan formula bijection (9/9 round-trips), exact KW^+(MAJ_5)=5 closing H-150, two-way F_2 vs F_3 MSP field separation (MAJ_3 3 vs 5; ODD-FACTOR(K_4) 6 vs 8; dual-MSP size-6 CLIQUE(4,3)), Razborov rank optimality & non-monotone collapse, honest refutations of XOR_2 lifting, non-monotone n<=5 depth savings, and K_full asymmetric tightness, plus 19 constructive theorems in KarchmerWigderson.lean.
+  key_takeaway: Exact KW^+(MAJ_5)=5, two-way F_2/F_3 MSP separation, ASYM_CHAIN_5 size-depth tradeoff, XOR_2 lifting collapse, and 19 constructive Lean 4 theorems.
+  wiki_page: wiki/research/campaign7-five-frontiers-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave47_karchmer_wigderson.py
+  x: 0.44
+  y: 0.35
+- id: c7-fine-grained-seth-planted-kx
+  label: 'C7 W48: Fine-Grained SETH, OV/3SUM/APSP & Planted k-XOR (H-513..522)'
+  area: cs06-eth-lean-frontier
+  kind: mechanism
+  depth: deep
+  summary: Planted k-XOR Kikuchi vs AC^0/DNF blindness & Goldreich P_5 birthday-overlap stretch twist (arXiv:2612.39335), bidirectional c-SAT <-> r-OV (36/36 + 24/24 parity; refuted r:2->4 work drop), witness-verified OV->Diameter (100% hub 2-BFS failure) & OV->LCS (68.2x padding blowup), Patrascu 3SUM->Conv3SUM->ZeroTriangle (refuted single-hash L=3 26.7% recall), full APSP equivalence triangle, and 15 constructive theorems in FineGrainedSeth.lean.
+  key_takeaway: 100% witness parity across SETH/OV/Diameter/LCS/3SUM/APSP & planted k-XOR AC^0 blindness (15 Lean thms); exposed r-OV work invariance & 77x LCS / 26.7% single-hash walls.
+  wiki_page: wiki/research/campaign7-five-frontiers-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave48_finegrained_seth_kx.py
+  x: 0.8
+  y: 0.05
+- id: c7-raz-euclidean-price-deep
+  label: 'C7 W49: Raz Euclidean Price, Symmetrization & Border Rank (H-523..532)'
+  area: cs04-sharp-3sat
+  kind: formal_proof
+  depth: deep
+  summary: Multi-cut Raz Euclidean Price & Ky Fan sublevels (0/200 violations), Palindrome rank-1 central cut vs Copy rigidity despite identical Nisan Hankel rank, commutative symmetrization collapse, HC_3 rescue over depth-4 (nuc/op 6.0 vs 2.83) contrasted with honest refutation on S_9-symmetric e_4_9 (32/7 < 5.09), exact Laurent border persistence vs Theta(1/eps) & Theta(1/eps^2) blowup (W_3, Bini, Schonhage), and 22 constructive theorems in RazEuclideanPrice.lean.
+  key_takeaway: Euclidean Price rescues HC_3 (2.12x) & lifts to border closure yet collapses on S_9-symmetric e_4_9 and stays blind to exact-vs-border gaps (22 Lean thms).
+  wiki_page: wiki/research/campaign7-five-frontiers-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave49_raz_euclidean_price.py
+  x: 0.77
+  y: 0.56
+- id: c7-bilevel-cdcl-mechanism-evol
+  label: 'C7 W50: Bilevel CDCL Mechanism Evolution & Escalation (H-533..542)'
+  area: cs01-3sat
+  kind: solver
+  depth: deep
+  summary: Pluggable MechanismCDCLSolver (300/300 parity across 50 seeds x 6 profiles), single-axis ablation (none beats LBD-glue at small n), equal-budget inner vs outer bilevel evolution, Elo tournament (rho=0.657), 6-family OOD audit, refuted small-split gap shrinkage (H-538), 200-shuffle permutation null (p_id=0.2488, p_ood=1.000), Tier-3 proof-system escalation (0-conflict Tseitin XOR, 500x PHP_6 symbreak, vivification -262 lits), and 20 constructive theorems in BilevelCdcl.lean.
+  key_takeaway: '3-tier SAT hierarchy: Tier-1/2 intra-Resolution tuning & bilevel evolution yield fragile gains (p=0.25), whereas Tier-3 proof-system escalation shatters walls (500x PHP_6, 0-conflict Tseitin; 20 Lean thms).'
+  wiki_page: wiki/research/campaign7-five-frontiers-2026.md
+  code_ref: src/pnp_lab/case_studies/sat3/wave50_bilevel_cdcl_evolution.py
+  x: 0.5
+  y: 0.59
+- id: c7-qac0-qacf0-natural-proofs
+  label: 'C7 W51: QAC^0 -> k-QAC^0 -> TC^0/QAC_f^0 Natural Proofs (H-543..552)'
+  area: p-vs-np
+  kind: barrier
+  depth: deep
+  summary: Multi-depth (d=1..4) x multi-ancilla (a=0..3) random QAC^0 localization vs structured 2^{-ceil(n/2^d)} block products, Heisenberg Pauli-weight & Choi audit, wide-CZ 8,150x Parity_8 twist, exact k-QAC^0 fan-out cliff k=Theta(n^{1/d}) (refuting linear k=Omega(n)), Hoyer-Spalek 2-layer uncomputation, Razborov-Rudich audit across QAC^0 < TC^0 <= QAC_f^0 (0/3 predicates survive Naor-Reingold & Ring-LWR PRFs; bipartite S_A refuted), and 16 constructive theorems in QacLocalization.lean.
+  key_takeaway: Exact fan-out threshold k=Theta(n^{1/d}) maps QAC^0 -> QAC_f^0; Fourier/Pauli predicates separate QAC^0 (adv>=0.97) yet 0/3 survive TC^0-PRFs (16 Lean thms).
+  wiki_page: wiki/research/campaign7-five-frontiers-2026.md
+  code_ref: src/pnp_lab/case_studies/algebraic/wave51_qac0_qacf0_boundary.py
+  x: 0.95
+  y: 0.86
 edges:
 - id: q-root-to-3sat
   from: p-vs-np-root
@@ -1850,13 +1929,104 @@ edges:
   from: c6-bilevel-autoresearch-protocol
   to: pnp-three-barriers
   question: Can Karchmer-Wigderson communication games & monotone span programs (0% current repo coverage) separate circuit depth cleanly with constructive Lean 4 witnesses?
-  answer_summary: 'Top-ranked #1 unexplored frontier from H-502 (priority 0.9325) ready for on-demand Campaign 7 trigger.'
-  status: open
+  answer_summary: 'Answered in Campaign 7 Wave 47 (H-503..H-512, H-502 priority 0.94): certified KW^+(MAJ_5)=5, two-way F_2 vs F_3 MSP field separation, ASYM_CHAIN_5 size-depth tradeoff, XOR_2 lifting collapse, and 19 constructive theorems in lean/PnpLab/KarchmerWigderson.lean (0 Classical.choice).'
+  status: answered
   discovered_in: campaign-6
 - id: q-c6-open-fine-grained-seth
   from: c6-bilevel-autoresearch-protocol
   to: c6-dec2026-qac0-binary3sat
   question: How tight are Fine-Grained SETH -> Orthogonal Vectors / 3SUM / Planted k-XOR in AC^0 (arXiv:2612.39335) reductions empirically and formally?
-  answer_summary: 'Ranked #2 unexplored frontier from H-502 (priority 0.9075) bridging ETH/SETH (CS06) and Dec 2026 AC^0 fine-grained cryptography.'
-  status: open
+  answer_summary: 'Answered in Campaign 7 Wave 48 (H-513..H-522, H-502 priority 0.9075): verified planted k-XOR Kikuchi vs AC^0/DNF blindness (arXiv:2612.39335), bidirectional c-SAT <-> r-OV (refuted r:2->4 work drop), witness-verified OV->Diameter/LCS, 3SUM->ZeroTriangle (refuted single-hash L=3 recall), APSP triangle, and 15 constructive theorems in lean/PnpLab/FineGrainedSeth.lean (0 Classical.choice).'
+  status: answered
   discovered_in: campaign-6
+- id: q-c6-to-c7-kw
+  from: c6-bilevel-autoresearch-protocol
+  to: c7-karchmer-wigderson-msp
+  question: Can constructive Karchmer-Wigderson protocols, finite-field MSPs, and Raz-McKenzie lifting separate monotone circuit depth with Lean 4 witnesses?
+  answer_summary: 'YES (Wave 47, H-503..H-512): 9/9 KW<->formula round-trips, exact KW^+(MAJ_5)=5, two-way F_2/F_3 MSP separation, KRW depth additivity, and 19 constructive Lean 4 theorems (KarchmerWigderson.lean); honestly refuted XOR_2 lifting, non-monotone n<=5 depth savings, and K_full asymmetric tightness.'
+  status: answered
+  discovered_in: campaign-7
+- id: q-c7-kw-to-comm-msp
+  from: c7-karchmer-wigderson-msp
+  to: comm-sensitivity-fourier-msp
+  question: How do exact KW^+(MAJ_5)=5, two-way F_2 vs F_3 MSP separations, and XOR_2 lifting collapse refine our communication-complexity map?
+  answer_summary: Closed H-150's open KW^+(MAJ_5)=5 gap, proved dual-MSP size-6 F_2-MSP for CLIQUE(4,3), certified R^+_F2(ODD-FACTOR(K_{3,3}))=9==mSP, and separated high-discrepancy IND_m/IP_2 lifting from O(1) XOR_2 collapse.
+  status: answered
+  discovered_in: campaign-7
+- id: q-c6-to-c7-finegrained
+  from: c6-bilevel-autoresearch-protocol
+  to: c7-fine-grained-seth-planted-kx
+  question: How tightly do SETH->k-OV, OV->Diameter/LCS, 3SUM->ZeroTriangle, APSP equivalences, and Planted k-XOR in AC^0 hold under finite-n witnesses?
+  answer_summary: Wave 48 (H-513..H-522) verified 100% witness parity across bidirectional c-SAT<->r-OV, OV->Diameter/LCS, 3SUM->ZeroTriangle, APSP triangle, and planted k-XOR Kikuchi vs AC^0/DNF blindness, backed by 15 constructive Lean 4 theorems (FineGrainedSeth.lean).
+  status: answered
+  discovered_in: campaign-7
+- id: q-c7-finegrained-to-seth-ov
+  from: c7-fine-grained-seth-planted-kx
+  to: finegrained-seth-ov-apsp
+  question: Which fine-grained reductions survive finite-n verification vs hit concrete overhead or recall walls?
+  answer_summary: 'All algebraic/combinatorial parities hold 100%, yet concrete finite-n walls bite sharply: r:2->4 OV split shrinks RAM 4x without shrinking work (H-517 refuted), OV->LCS pays 68.2x-77.0x padding blowup, Goldreich P_5 hits 0.5107 birthday overlap, and single-hash L=3 3SUM collapses to 26.7% recall (H-522 refuted).'
+  status: answered
+  discovered_in: campaign-7
+- id: q-c6-noncomm-to-c7-euc-price
+  from: c6-dec2026-noncomm-circuits
+  to: c7-raz-euclidean-price-deep
+  question: Does Raz's Euclidean Price extend past non-commutative tensors to commutative symmetrization, depth-4 circuits, and border degenerations?
+  answer_summary: 'Partially and sharply delineated (Wave 49, H-523..H-532): Euclidean Price rescues HC_3 over depth-4 (2.12x) and persists smoothly under exact Laurent border degenerations (W_3, Bini, Schonhage), yet collapses under repeated-alphabet symmetrization (3x-5x) and on S_9-symmetric e_4_9, formalized in 22 Lean 4 theorems (RazEuclideanPrice.lean).'
+  status: answered
+  discovered_in: campaign-7
+- id: q-c7-euc-price-to-spd
+  from: c7-raz-euclidean-price-deep
+  to: circuits-gct-spd-threshold
+  question: Where does Euclidean Price rescue classical SPD blindness (HC_3) vs fail where SPD succeeds (S_9-symmetric e_4_9)?
+  answer_summary: On HC_3, SPD(1,1) misranks 56<71 while Euclidean Price nuc/op wins cleanly 6.0 vs 2.83 (H-528); conversely on S_9-symmetric e_4_9, a rank-1 invariant spectral spike (sigma1/sigma2=3.5x) crushes nuc/op to 32/7 < 5.09 (H-529 refuted) where SPD(2,1) wins 192 vs 106.
+  status: answered
+  discovered_in: campaign-7
+- id: q-c6-bilevel-to-c7-cdcl-evol
+  from: c6-bilevel-autoresearch-protocol
+  to: c7-bilevel-cdcl-mechanism-evol
+  question: Can bilevel outer-loop evolution over pluggable CDCL mechanisms outperform inner tuning OOD and break Resolution walls?
+  answer_summary: Wave 50 (H-533..H-542) confirmed 300/300 parity on MechanismCDCLSolver and 4/4 non-wall OOD wins, yet 200-shuffle permutation testing proved intra-Resolution gains are statistically fragile (p_id=0.2488, p_ood=1.000) and still Resolution-walled; only Tier-3 proof-system escalation breaks the wall (20 Lean 4 theorems in BilevelCdcl.lean).
+  status: answered
+  discovered_in: campaign-7
+- id: q-c7-cdcl-evol-to-cdcl
+  from: c7-bilevel-cdcl-mechanism-evol
+  to: cdcl-frontier
+  question: Why do intra-Resolution heuristic gains stay statistically fragile while proof-system escalation (XOR/GF(2), exact-PHP symbreak, vivification) shatters Resolution walls?
+  answer_summary: Restart/deletion/branching changes remain inside the Resolution proof system (where PHP_n and Tseitin require 2^{Omega(n)} proofs), whereas injecting XOR/GF(2) yields 0 CDCL conflicts on Tseitin (v=16..28), exact-PHP S_n symbreak gives 500x on PHP_6 (1 vs 500), and vivification strips 262 literals with 0/50 parity errors.
+  status: answered
+  discovered_in: campaign-7
+- id: q-c6-qac0-to-c7-qacf0-rr
+  from: c6-dec2026-qac0-binary3sat
+  to: c7-qac0-qacf0-natural-proofs
+  question: Where is the exact fan-out threshold k=Theta(n^{1/d}) from QAC^0 to QAC_f^0 and where does Razborov-Rudich Natural Proofs bite?
+  answer_summary: Wave 51 (H-543..H-552) refuted linear k=Omega(n) (H-548), establishing exact fan-out threshold k >= ceil((n+1)^{1/d})-1 = Theta(n^{1/d}), mapped wide-CZ 8,150x Parity_8 twist, and showed 0/3 tested predicates survive TC^0 <= QAC_f^0 PRFs (16 constructive Lean 4 theorems in QacLocalization.lean).
+  status: answered
+  discovered_in: campaign-7
+- id: q-c7-qacf0-to-barriers
+  from: c7-qac0-qacf0-natural-proofs
+  to: fpt-natural-proofs-lab
+  question: Which quantum/Fourier predicates separate QAC^0 from random yet collapse against TC^0-computable Naor-Reingold and commutative Ring-LWR PRFs?
+  answer_summary: P1 Fourier-tail W^{>2} (adv 0.967) and P2 Pauli influence I_Pauli (adv 1.00) cleanly separate depth-2 QAC^0 yet collapse to adv <= 0.04 on both Naor-Reingold and commutative F_{251^3} BPR Ring-LWR PRFs, while P3 bipartite entanglement S_A fails even against depth-1 QAC^0 (H-551 refuted).
+  status: answered
+  discovered_in: campaign-7
+- id: q-c7-open-krw-composition-depth
+  from: c7-karchmer-wigderson-msp
+  to: pnp-three-barriers
+  question: Can non-monotone KRW composition lower bounds (beyond monotone D^+(f o g) = D^+(f) + D^+(g)) separate NC^1 from P without hitting Razborov's non-monotone rank barrier?
+  answer_summary: 'Open Campaign 8 frontier from Wave 47 (H-504, H-509, H-511, H-512): also pin exact minimum F_2/F_3 MSP size of MAJ_5 in [6..10] and test non-monotone KW depth separation at n >= 6.'
+  status: open
+  discovered_in: campaign-7
+- id: q-c7-open-non-natural-qacf0-tc0
+  from: c7-qac0-qacf0-natural-proofs
+  to: pnp-three-barriers
+  question: Can a non-natural (or non-large / Williams-style algorithmic) property separate QAC_f^0 or TC^0 from NP despite Naor-Reingold and Ring-LWR PRFs?
+  answer_summary: 'Open Campaign 8 frontier from Wave 51 (H-549..H-552): all 3 natural spectral/entanglement predicates failed at TC^0 <= QAC_f^0 (0/3 surviving PRFs); next step is probing non-large / circuit-SAT algorithmic lower bounds.'
+  status: open
+  discovered_in: campaign-7
+- id: q-c7-open-proof-system-escalation
+  from: c7-bilevel-cdcl-mechanism-evol
+  to: extended-resolution-cook
+  question: Can bilevel autoresearch autonomously synthesize new Extended Resolution / algebraic proof-system rules (beyond fixed XOR/symbreak modules) with machine-checkable Lean 4 VeriPB/LRAT certificates?
+  answer_summary: 'Open Campaign 8 frontier from Wave 50 (H-539..H-542): intra-Resolution evolution hit statistical fragility (p=0.25) while hand-crafted Tier-3 escalation gave 500x/0-conflict breakthroughs; next step is automating Tier-3 rule synthesis under Lean VeriPB/LRAT checking.'
+  status: open
+  discovered_in: campaign-7

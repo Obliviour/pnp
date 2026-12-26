@@ -1,0 +1,1273 @@
+{
+  "wave": 47,
+  "frontier_id": "F1-karchmer-wigderson",
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-503",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Constructive KW+/KW Protocol <-> De Morgan Formula Round-Trip Bijection & Exact KW+(MAJ_5)=5",
+      "domain": "complexity",
+      "hypothesis": "Constructive bidirectional compilation (formula -> KWProtocol -> formula' -> KWProtocol') preserves depth, leaf count, truth table, and per-pair transcripts identically across 9 monotone and non-monotone functions, and Pareto-pruned bottom-up synthesis + 2-step MITM certifies exact KW^+(MAJ_5) = 5 (closing H-150's open depth gap).",
+      "oracle": "Exhaustive truth-table evaluation, all-pairs KW protocol verification, transcript equality, and exact Pareto bottom-up depth certification with zero false negatives.",
+      "status": "confirmed",
+      "outcome_summary": "9/9 functions pass 100% bidirectional round-trip verification (depth, leaves, truth table, transcripts identical). Exact Pareto DP + 2-step MITM certifies KW^+(MAJ_5) = 5 (no depth-4 monotone protocol exists), closing H-150's open gap.",
+      "metrics": {
+        "functions_verified": 9,
+        "all_roundtrips_exact": true,
+        "maj5_exact_kw_plus_depth": 5,
+        "per_function": {
+          "MAJ_3": {
+            "n": 3,
+            "monotone": true,
+            "exact_kw_depth": 3,
+            "formula_leaves": 6,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "MAJ_5": {
+            "n": 5,
+            "monotone": true,
+            "exact_kw_depth": 5,
+            "formula_leaves": 26,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "ST-CONN(K_4)": {
+            "n": 6,
+            "monotone": true,
+            "exact_kw_depth": 4,
+            "formula_leaves": 16,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "CLIQUE(4,3)": {
+            "n": 6,
+            "monotone": true,
+            "exact_kw_depth": 4,
+            "formula_leaves": 12,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "ODD-FACTOR(K_4)": {
+            "n": 6,
+            "monotone": true,
+            "exact_kw_depth": 4,
+            "formula_leaves": 12,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "ASYM_CHAIN_5": {
+            "n": 5,
+            "monotone": true,
+            "exact_kw_depth": 3,
+            "formula_leaves": 7,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "MAJ3_OR_AND2": {
+            "n": 5,
+            "monotone": true,
+            "exact_kw_depth": 3,
+            "formula_leaves": 7,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "PARITY_4": {
+            "n": 4,
+            "monotone": false,
+            "exact_kw_depth": 4,
+            "formula_leaves": 16,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          },
+          "PARITY_8": {
+            "n": 8,
+            "monotone": false,
+            "exact_kw_depth": 6,
+            "formula_leaves": 64,
+            "roundtrip_ok": true,
+            "depth_preserved": true,
+            "leaves_preserved": true,
+            "transcripts_match": true
+          }
+        }
+      },
+      "revisited_nodes": [
+        "comm-sensitivity-fourier-msp",
+        "sunflower-monotone-circuits"
+      ],
+      "elapsed_ms": 1989.39
+    },
+    {
+      "id": "H-504",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Falsifiable Non-Monotone KW Depth Savings & Size-vs-Depth Tradeoff Stress-Test (n <= 5)",
+      "domain": "complexity",
+      "hypothesis": "Falsifiable claim: allowing NOT gates strictly reduces exact De Morgan / KW depth (D_KW < D_KW^+) on at least one of 8 canonical monotone functions (n <= 5), and depth-optimal monotone formulas simultaneously attain minimum leaf size L^+.",
+      "oracle": "Exact Pareto-pruned bottom-up synthesis for both KW^+(f) and non-monotone KW(f) (on full f^{-1}(1) x f^{-1}(0)), plus exact (size, depth)-Pareto DP exact_monotone_size_depth_pareto and exact_monotone_formula_size.",
+      "status": "refuted",
+      "outcome_summary": "Refuted on both counts: D_KW == D_KW^+ across all 8/8 monotone functions for n <= 5 (including exact D_KW(MAJ_5) = D_KW^+(MAJ_5) = 5), and ASYM_CHAIN_5 exhibits a strict certified size-depth tradeoff: minimum leaf size L^+ = 5 requires depth >= 4, whereas depth-optimal depth 3 requires exact minimum 6 leaves.",
+      "metrics": {
+        "monotone_functions_tested": 8,
+        "any_nonmonotone_depth_saving": false,
+        "asym_chain_5_size_depth_tradeoff": true,
+        "per_function": {
+          "OR_2": {
+            "n": 2,
+            "d_kw_plus": 1,
+            "d_kw_general": 1,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": 2,
+            "exact_min_depth_at_L_plus": 1,
+            "exact_min_leaves_at_D_plus": 2,
+            "depth_opt_witness_leaves": 2
+          },
+          "AND_2": {
+            "n": 2,
+            "d_kw_plus": 1,
+            "d_kw_general": 1,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": 2,
+            "exact_min_depth_at_L_plus": 1,
+            "exact_min_leaves_at_D_plus": 2,
+            "depth_opt_witness_leaves": 2
+          },
+          "MAJ_3": {
+            "n": 3,
+            "d_kw_plus": 3,
+            "d_kw_general": 3,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": 5,
+            "exact_min_depth_at_L_plus": 3,
+            "exact_min_leaves_at_D_plus": 5,
+            "depth_opt_witness_leaves": 6
+          },
+          "T_2_4": {
+            "n": 4,
+            "d_kw_plus": 3,
+            "d_kw_general": 3,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": 8,
+            "exact_min_depth_at_L_plus": 3,
+            "exact_min_leaves_at_D_plus": 8,
+            "depth_opt_witness_leaves": 8
+          },
+          "MAJ_5": {
+            "n": 5,
+            "d_kw_plus": 5,
+            "d_kw_general": 5,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": -1,
+            "exact_min_depth_at_L_plus": -1,
+            "exact_min_leaves_at_D_plus": -1,
+            "depth_opt_witness_leaves": 26
+          },
+          "T_2_5": {
+            "n": 5,
+            "d_kw_plus": 4,
+            "d_kw_general": 4,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": -1,
+            "exact_min_depth_at_L_plus": -1,
+            "exact_min_leaves_at_D_plus": -1,
+            "depth_opt_witness_leaves": 14
+          },
+          "ASYM_CHAIN_5": {
+            "n": 5,
+            "d_kw_plus": 3,
+            "d_kw_general": 3,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": 5,
+            "exact_min_depth_at_L_plus": 4,
+            "exact_min_leaves_at_D_plus": 6,
+            "depth_opt_witness_leaves": 7
+          },
+          "MAJ3_OR_AND2": {
+            "n": 5,
+            "d_kw_plus": 3,
+            "d_kw_general": 3,
+            "depth_saving": 0,
+            "exact_min_leaves_L_plus": 7,
+            "exact_min_depth_at_L_plus": 3,
+            "exact_min_leaves_at_D_plus": 7,
+            "depth_opt_witness_leaves": 7
+          }
+        },
+        "graph_exact_L_plus": {
+          "ST-CONN(K_4)": 9,
+          "CLIQUE(4,3)": 10,
+          "ODD-FACTOR(K_4)": 10
+        }
+      },
+      "revisited_nodes": [
+        "monotone-not-escape",
+        "comm-sensitivity-fourier-msp"
+      ],
+      "elapsed_ms": 885.44
+    },
+    {
+      "id": "H-505",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Two-Way F_2 vs F_3 Monotone Span Program Field Separation (MAJ_3 vs ODD-FACTOR(K_4) vs ST-CONN)",
+      "domain": "algebraic",
+      "hypothesis": "Falsifiable claim: one prime field (F_2 or F_3) weakly dominates the other in Monotone Span Program size across canonical small monotone Boolean functions.",
+      "oracle": "100% exhaustive modular Gaussian elimination verification across all 2^n inputs plus algebraic & exhaustive impossibility certificates for MAJ_3 (size 3/4 over F_2) and ODD-FACTOR(K_4) (size 6/7 over char != 2).",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising two-way incomparability: ST-CONN(K_4, K_5) ties (6=6, 10=10), MAJ_3 strictly favors F_3 (mSP_F3=3 < mSP_F2=5 = L^+, size 4 impossible over F_2), whereas ODD-FACTOR(K_4) strictly favors F_2 (mSP_F2=6 < mSP_F3=8 < L^+=10, sizes 6 & 7 impossible in char != 2).",
+      "metrics": {
+        "all_msps_verified": true,
+        "two_way_field_separation": true,
+        "MAJ_3": {
+          "msp_f2_size": 5,
+          "msp_f3_size": 3,
+          "f2_verified_8_of_8": true,
+          "f3_verified_8_of_8": true,
+          "f2_no_size4_certified": true
+        },
+        "ODD-FACTOR(K_4)": {
+          "msp_f2_size": 6,
+          "msp_f3_size": 8,
+          "f2_verified_64_of_64": true,
+          "f3_verified_64_of_64": true,
+          "exact_L_plus": 10,
+          "char_ne_2_obstruction": {
+            "size6_f3_solutions": 0,
+            "size7_s12_surviving_before_edge5": 1,
+            "single_edge_duplication_blocked_primes": {
+              "3": true,
+              "5": true,
+              "7": true
+            },
+            "obstruction_identity": "(1 + c0) + (1 - c0) = 2 != 0 in char != 2"
+          }
+        },
+        "ST-CONN(K_4)": {
+          "msp_f2_size": 6,
+          "msp_f3_size": 6,
+          "exact_L_plus": 9,
+          "verified_64_of_64": true
+        },
+        "ST-CONN(K_5)": {
+          "msp_f2_size": 10,
+          "msp_f3_size": 10,
+          "verified_1024_of_1024": true
+        }
+      },
+      "revisited_nodes": [
+        "comm-sensitivity-fourier-msp",
+        "sunflower-monotone-circuits"
+      ],
+      "elapsed_ms": 30.7
+    },
+    {
+      "id": "H-506",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Constructive MSP Duality (dual_msp) Yielding Size-6 F_2-MSP for CLIQUE(4,3) & Graph Scaling",
+      "domain": "algebraic",
+      "hypothesis": "Falsifiable claim: CLIQUE(4,3) requires Monotone Span Program size >= 8 over both F_2 and F_3, matching its large monotone formula size L^+ = 10.",
+      "oracle": "Constructive kernel-dual dual_msp(ODD-FACTOR(K_4)) + opposite-edge involution i -> 5-i, 100% exhaustive truth-table verification on 64/512/1024 inputs, and Koutsoupias spectral formula-size lower bounds.",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising twist: under opposite-edge involution, CLIQUE(4,3) is the exact monotone dual of ODD-FACTOR(K_4), so dual_msp synthesizes a verified size-6 F_2-MSP (beating F_3 size 8 and exact L^+ = 10). Scaling to 9-10 edges: ODD-FACTOR(K_{3,3}) (mSP_F2=9 vs L>=12), ODD-FACTOR(Prism) (mSP_F2=9 vs L>=12), and ST-CONN(K_5) (mSP=10 vs L>=12) all strictly beat every De Morgan formula (and CLIQUE(5,3) has Kout=11.581, L>=12).",
+      "metrics": {
+        "all_verified": true,
+        "CLIQUE(4,3)": {
+          "msp_f2_size": 6,
+          "msp_f3_size": 8,
+          "exact_L_plus": 10,
+          "f2_verified_64_of_64": true,
+          "f3_verified_64_of_64": true
+        },
+        "ODD-FACTOR(K_{3,3})": {
+          "msp_f2_size": 9,
+          "ones_count": 256,
+          "verified_512_of_512": true,
+          "koutsoupias_lb": 11.3723,
+          "formula_size_lb_ceil": 12
+        },
+        "ODD-FACTOR(Prism)": {
+          "msp_f2_size": 9,
+          "ones_count": 241,
+          "verified_512_of_512": true,
+          "koutsoupias_lb": 11.3957,
+          "formula_size_lb_ceil": 12
+        },
+        "ST-CONN(K_5)": {
+          "msp_size": 10,
+          "koutsoupias_lb": 11.7219,
+          "formula_size_lb_ceil": 12
+        },
+        "CLIQUE(5,3)": {
+          "koutsoupias_lb": 11.5812,
+          "formula_size_lb_ceil": 12
+        }
+      },
+      "revisited_nodes": [
+        "sunflower-monotone-circuits",
+        "comm-sensitivity-fourier-msp",
+        "monotone-not-escape"
+      ],
+      "elapsed_ms": 80.94
+    },
+    {
+      "id": "H-507",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Razborov Rank-Certified Exact MSP Optimality & Monotone Hierarchy (R^+ <= mSP <= L^+ <= 2^{D^+})",
+      "domain": "algebraic",
+      "hypothesis": "Razborov's monotone rank measure R_F^+ satisfies R_F^+ <= mSP_F <= L^+ <= 2^{D^+} with zero violations across 6 canonical functions, and tightly certifies global MSP optimality on ODD-FACTOR(K_{3,3}) (R^+ = 9.0 == mSP_F2) and MAJ_3 (R^+_F3 = 3.0 == mSP_F3).",
+      "oracle": "Exact F_2 and F_3 Gaussian-elimination Razborov rank evaluations over structured (Q_ab, U_unique, C_mod_p) and seeded random matrices, plus verified MAJ_5 companion lifts.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed with 0 hierarchy violations: Razborov rank tightly certifies exact global MSP optimality R^+_F2(ODD-FACTOR(K_{3,3})) = 9.00 == mSP_F2 = 9 (witness: Q_ab) and R^+_F3(MAJ_3) = 3.00 == mSP_F3 = 3; MAJ_5 companion lifts (F_4 -> F_2 size 10, F_9 -> F_3 size 10, F_5 size 5) all verified 32/32.",
+      "metrics": {
+        "hierarchy_violations": 0,
+        "k33_exact_optimality_certified": true,
+        "maj3_f3_exact_optimality_certified": true,
+        "maj5_msps_verified": {
+          "f2_size10": true,
+          "f3_size10": true,
+          "f5_size5": true
+        },
+        "per_function": {
+          "MAJ_3": {
+            "raz_plus_f2": 1.5,
+            "raz_plus_f2_witness": "D2_diff",
+            "raz_plus_f3": 3.0,
+            "raz_plus_f3_witness": "C_mod_p",
+            "msp_f2": 5,
+            "msp_f3": 3,
+            "L_plus": 5,
+            "D_plus": 3
+          },
+          "MAJ_5": {
+            "raz_plus_f2": 2.0,
+            "raz_plus_f2_witness": "D2_diff",
+            "raz_plus_f3": 3.0,
+            "raz_plus_f3_witness": "D2_diff",
+            "msp_f2": 10,
+            "msp_f3": 10,
+            "L_plus": 14,
+            "D_plus": 5
+          },
+          "ST-CONN(K_4)": {
+            "raz_plus_f2": 2.0,
+            "raz_plus_f2_witness": "rand_1",
+            "raz_plus_f3": 2.0,
+            "raz_plus_f3_witness": "rand_0",
+            "msp_f2": 6,
+            "msp_f3": 6,
+            "L_plus": 9,
+            "D_plus": 4
+          },
+          "CLIQUE(4,3)": {
+            "raz_plus_f2": 2.0,
+            "raz_plus_f2_witness": "U_unique",
+            "raz_plus_f3": 2.1111,
+            "raz_plus_f3_witness": "Q_full",
+            "msp_f2": 6,
+            "msp_f3": 8,
+            "L_plus": 10,
+            "D_plus": 4
+          },
+          "ODD-FACTOR(K_4)": {
+            "raz_plus_f2": 2.0,
+            "raz_plus_f2_witness": "U_unique",
+            "raz_plus_f3": 2.1111,
+            "raz_plus_f3_witness": "Q_full",
+            "msp_f2": 6,
+            "msp_f3": 8,
+            "L_plus": 10,
+            "D_plus": 4
+          },
+          "ODD-FACTOR(K_{3,3})": {
+            "raz_plus_f2": 9.0,
+            "raz_plus_f2_witness": "Q_ab",
+            "raz_plus_f3": 9.0,
+            "raz_plus_f3_witness": "Q_ab",
+            "msp_f2": 9,
+            "msp_f3": null,
+            "L_plus": null,
+            "D_plus": null
+          }
+        }
+      },
+      "revisited_nodes": [
+        "comm-sensitivity-fourier-msp",
+        "sunflower-monotone-circuits"
+      ],
+      "elapsed_ms": 102.24
+    },
+    {
+      "id": "H-508",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Raz-McKenzie Gadget Lifting (f o g^n): IND_m/IP_2 Lifting vs XOR_2 Collapse & Adaptive Overhead",
+      "domain": "complexity",
+      "hypothesis": "Falsifiable claim: every balanced 1-bit communication gadget g with D_1(g) = 1 lifts deterministic decision-tree depth D^{dt}(f) linearly to D_1(f o g^n) >= D^{dt}(f) * D_1(g) across all outer Boolean functions f.",
+      "oracle": "Exact memoized subcube decision-tree depth exact_dt_depth, exact 2-party communication complexity exact_d1_fast, and exact dual-prime + SVD real rank across 7 outer functions x 5 gadgets.",
+      "status": "refuted",
+      "outcome_summary": "Refuted cleanly: XOR_2 suffers catastrophic O(1) collapse on PARITY_n (D_1=1, rk=2 for n=2,3,4 despite D^dt=2,3,4), whereas high-discrepancy gadgets IND_2, IND_4, IP_2 lift cleanly (e.g., PARITY_4 o IND_2: D_1=4, rk=16; PARITY_3 o IP_2: rk=63, ceil_log2=6). Adaptive MUX_3 (D^dt=2 < n=3) exposes exact (D^dt-1)=1 interactive reply overhead (IND_2: D_1=3; IP_2: ceil_log2=5).",
+      "metrics": {
+        "gadget_D1": {
+          "XOR_2": 1,
+          "AND_2": 1,
+          "IND_2": 1,
+          "IP_2": 2,
+          "IND_4": 2
+        },
+        "xor2_collapse_functions": [
+          "XOR_2_fn",
+          "PARITY_3",
+          "PARITY_4"
+        ],
+        "parity_xor2_o1_collapse": true,
+        "mux3_adaptive_reply_overhead_verified": true,
+        "table": {
+          "OR_2": {
+            "n": 2,
+            "D_dt": 2,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  4,
+                  4
+                ],
+                "rank_R": 4,
+                "ceil_log2_rank": 2,
+                "D1_exact": 2,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "AND_2": {
+                "shape": [
+                  4,
+                  4
+                ],
+                "rank_R": 3,
+                "ceil_log2_rank": 2,
+                "D1_exact": 2,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "IND_2": {
+                "shape": [
+                  4,
+                  16
+                ],
+                "rank_R": 4,
+                "ceil_log2_rank": 2,
+                "D1_exact": 2,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "IP_2": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "rank_R": 15,
+                "ceil_log2_rank": 4,
+                "D1_exact": 4,
+                "naive_product_Ddt_x_D1g": 4
+              },
+              "IND_4": {
+                "shape": [
+                  16,
+                  256
+                ],
+                "rank_R": 16,
+                "ceil_log2_rank": 4,
+                "D1_exact": 4,
+                "naive_product_Ddt_x_D1g": 4
+              }
+            }
+          },
+          "XOR_2_fn": {
+            "n": 2,
+            "D_dt": 2,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  4,
+                  4
+                ],
+                "rank_R": 2,
+                "ceil_log2_rank": 1,
+                "D1_exact": 1,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "AND_2": {
+                "shape": [
+                  4,
+                  4
+                ],
+                "rank_R": 3,
+                "ceil_log2_rank": 2,
+                "D1_exact": 2,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "IND_2": {
+                "shape": [
+                  4,
+                  16
+                ],
+                "rank_R": 4,
+                "ceil_log2_rank": 2,
+                "D1_exact": 2,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "IP_2": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "rank_R": 15,
+                "ceil_log2_rank": 4,
+                "D1_exact": 4,
+                "naive_product_Ddt_x_D1g": 4
+              },
+              "IND_4": {
+                "shape": [
+                  16,
+                  256
+                ],
+                "rank_R": 16,
+                "ceil_log2_rank": 4,
+                "D1_exact": 4,
+                "naive_product_Ddt_x_D1g": 4
+              }
+            }
+          },
+          "OR_3": {
+            "n": 3,
+            "D_dt": 3,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 8,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "AND_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 7,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "IND_2": {
+                "shape": [
+                  8,
+                  64
+                ],
+                "rank_R": 8,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "IP_2": {
+                "shape": [
+                  64,
+                  64
+                ],
+                "rank_R": 63,
+                "ceil_log2_rank": 6,
+                "D1_exact": null,
+                "naive_product_Ddt_x_D1g": 6
+              }
+            }
+          },
+          "MAJ_3": {
+            "n": 3,
+            "D_dt": 3,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 5,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "AND_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 4,
+                "ceil_log2_rank": 2,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "IND_2": {
+                "shape": [
+                  8,
+                  64
+                ],
+                "rank_R": 8,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "IP_2": {
+                "shape": [
+                  64,
+                  64
+                ],
+                "rank_R": 54,
+                "ceil_log2_rank": 6,
+                "D1_exact": null,
+                "naive_product_Ddt_x_D1g": 6
+              }
+            }
+          },
+          "PARITY_3": {
+            "n": 3,
+            "D_dt": 3,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 2,
+                "ceil_log2_rank": 1,
+                "D1_exact": 1,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "AND_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 7,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "IND_2": {
+                "shape": [
+                  8,
+                  64
+                ],
+                "rank_R": 8,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 3
+              },
+              "IP_2": {
+                "shape": [
+                  64,
+                  64
+                ],
+                "rank_R": 63,
+                "ceil_log2_rank": 6,
+                "D1_exact": null,
+                "naive_product_Ddt_x_D1g": 6
+              }
+            }
+          },
+          "MUX_3": {
+            "n": 3,
+            "D_dt": 2,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 5,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "AND_2": {
+                "shape": [
+                  8,
+                  8
+                ],
+                "rank_R": 3,
+                "ceil_log2_rank": 2,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "IND_2": {
+                "shape": [
+                  8,
+                  64
+                ],
+                "rank_R": 6,
+                "ceil_log2_rank": 3,
+                "D1_exact": 3,
+                "naive_product_Ddt_x_D1g": 2
+              },
+              "IP_2": {
+                "shape": [
+                  64,
+                  64
+                ],
+                "rank_R": 21,
+                "ceil_log2_rank": 5,
+                "D1_exact": null,
+                "naive_product_Ddt_x_D1g": 4
+              }
+            }
+          },
+          "PARITY_4": {
+            "n": 4,
+            "D_dt": 4,
+            "gadgets": {
+              "XOR_2": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "rank_R": 2,
+                "ceil_log2_rank": 1,
+                "D1_exact": 1,
+                "naive_product_Ddt_x_D1g": 4
+              },
+              "AND_2": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "rank_R": 15,
+                "ceil_log2_rank": 4,
+                "D1_exact": 4,
+                "naive_product_Ddt_x_D1g": 4
+              },
+              "IND_2": {
+                "shape": [
+                  16,
+                  256
+                ],
+                "rank_R": 16,
+                "ceil_log2_rank": 4,
+                "D1_exact": 4,
+                "naive_product_Ddt_x_D1g": 4
+              },
+              "IP_2": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "rank_R": 255,
+                "ceil_log2_rank": 8,
+                "D1_exact": null,
+                "naive_product_Ddt_x_D1g": 8
+              }
+            }
+          }
+        }
+      },
+      "revisited_nodes": [
+        "comm-sensitivity-fourier-msp",
+        "pnp-three-barriers"
+      ],
+      "elapsed_ms": 278.71
+    },
+    {
+      "id": "H-509",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "KRW Monotone Composition Depth Additivity D^+(f o g^n) = D^+(f)+D^+(g) & Spectral Multiplicativity",
+      "domain": "complexity",
+      "hypothesis": "Across all 6 monotone compositions of {OR_2, AND_2, MAJ_3}, exact monotone KW depth satisfies Karchmer-Raz-Wigderson additivity D^+(f o g^n) = D^+(f) + D^+(g) and Koutsoupias's spectral bound satisfies exact multiplicativity Kout(f o g^n) = Kout(f)*Kout(g).",
+      "oracle": "Exact Pareto-pruned bottom-up KW^+ synthesis on composed truth tables (n=4 and n=6) plus exact SVD spectral norm of the composed Hamming-1 bipartite adjacency matrix.",
+      "status": "confirmed",
+      "outcome_summary": "6/6 compositions satisfy BOTH exact KRW monotone depth additivity (2=1+1 on n=4; 4=3+1 on n=6) AND exact Koutsoupias spectral multiplicativity (4.0=2*2, 8.0=4*2, ratio 1.000000).",
+      "metrics": {
+        "compositions_tested": 6,
+        "all_depth_additive": true,
+        "all_kout_multiplicative": true,
+        "compositions": {
+          "AND_2 o OR_2^2": {
+            "n_composed": 4,
+            "D_plus_f": 1,
+            "D_plus_g": 1,
+            "D_plus_composed": 2,
+            "depth_additive": true,
+            "Kout_f": 2.0,
+            "Kout_g": 2.0,
+            "Kout_composed": 4.0,
+            "Kout_ratio": 1.0,
+            "kout_multiplicative": true
+          },
+          "OR_2 o AND_2^2": {
+            "n_composed": 4,
+            "D_plus_f": 1,
+            "D_plus_g": 1,
+            "D_plus_composed": 2,
+            "depth_additive": true,
+            "Kout_f": 2.0,
+            "Kout_g": 2.0,
+            "Kout_composed": 4.0,
+            "Kout_ratio": 1.0,
+            "kout_multiplicative": true
+          },
+          "MAJ_3 o OR_2^3": {
+            "n_composed": 6,
+            "D_plus_f": 3,
+            "D_plus_g": 1,
+            "D_plus_composed": 4,
+            "depth_additive": true,
+            "Kout_f": 4.0,
+            "Kout_g": 2.0,
+            "Kout_composed": 8.0,
+            "Kout_ratio": 1.0,
+            "kout_multiplicative": true
+          },
+          "MAJ_3 o AND_2^3": {
+            "n_composed": 6,
+            "D_plus_f": 3,
+            "D_plus_g": 1,
+            "D_plus_composed": 4,
+            "depth_additive": true,
+            "Kout_f": 4.0,
+            "Kout_g": 2.0,
+            "Kout_composed": 8.0,
+            "Kout_ratio": 1.0,
+            "kout_multiplicative": true
+          },
+          "OR_2 o MAJ_3^2": {
+            "n_composed": 6,
+            "D_plus_f": 1,
+            "D_plus_g": 3,
+            "D_plus_composed": 4,
+            "depth_additive": true,
+            "Kout_f": 2.0,
+            "Kout_g": 4.0,
+            "Kout_composed": 8.0,
+            "Kout_ratio": 1.0,
+            "kout_multiplicative": true
+          },
+          "AND_2 o MAJ_3^2": {
+            "n_composed": 6,
+            "D_plus_f": 1,
+            "D_plus_g": 3,
+            "D_plus_composed": 4,
+            "depth_additive": true,
+            "Kout_f": 2.0,
+            "Kout_g": 4.0,
+            "Kout_composed": 8.0,
+            "Kout_ratio": 1.0,
+            "kout_multiplicative": true
+          }
+        }
+      },
+      "revisited_nodes": [
+        "comm-sensitivity-fourier-msp",
+        "sunflower-monotone-circuits"
+      ],
+      "elapsed_ms": 73.53
+    },
+    {
+      "id": "H-510",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Generalized Khrapchenko (Koutsoupias ||Q||_2^2 & ADV^+) vs Classical Khrapchenko on Asymmetric Functions",
+      "domain": "complexity",
+      "hypothesis": "Falsifiable claim: classical unweighted Khrapchenko K(A, B) stays within 1.5x of Koutsoupias's spectral generalization ||Q||_2^2 across canonical symmetric and asymmetric monotone functions.",
+      "oracle": "Exact unweighted Khrapchenko (full & minterm/maxterm), exact SVD spectral norm ||Q||_2^2, and Hadamard-masked weighted adversary ADV^+ across 11 monotone functions.",
+      "status": "refuted",
+      "outcome_summary": "Refuted sharply on 11/11 functions: while minterm/maxterm K_minmax matches Kout on symmetric slices (MAJ_3: 4.00 vs 4.00; MAJ_5: 9.00 vs 9.00), full-table classical Khrapchenko K_full falls >1.5x short on all 11/11 functions and collapses sharply on asymmetric functions: ASYM_CHAIN_5 (1.91 vs exact Kout=5.00=L^+, 2.62x), THR2_4_OR_x4 (3.27x), ST-CONN(K_4) (2.83x), and peak ST-CONN(K_5) (4.63x: 2.53 vs 11.72).",
+      "metrics": {
+        "functions_tested": 11,
+        "functions_exceeding_1_5x": [
+          "MAJ_3",
+          "T_2_4",
+          "MAJ_5",
+          "T_2_5",
+          "ASYM_CHAIN_5",
+          "MAJ3_OR_AND2",
+          "THR2_4_OR_x4",
+          "ST-CONN(K_4)",
+          "CLIQUE(4,3)",
+          "ODD-FACTOR(K_4)",
+          "ST-CONN(K_5)"
+        ],
+        "max_ratio": 4.6319,
+        "max_ratio_function": "ST-CONN(K_5)",
+        "per_function": {
+          "MAJ_3": {
+            "n": 3,
+            "khrapchenko_full": 2.25,
+            "khrapchenko_minmax": 4.0,
+            "koutsoupias_spectral": 4.0,
+            "kout_over_kh_full_ratio": 1.7778,
+            "adv_plus_unique": 4.0,
+            "adv_plus_inv_diff": 2.7778
+          },
+          "T_2_4": {
+            "n": 4,
+            "khrapchenko_full": 2.6182,
+            "khrapchenko_minmax": 6.0,
+            "koutsoupias_spectral": 6.0,
+            "kout_over_kh_full_ratio": 2.2917,
+            "adv_plus_unique": 6.0,
+            "adv_plus_inv_diff": 3.375
+          },
+          "MAJ_5": {
+            "n": 5,
+            "khrapchenko_full": 3.5156,
+            "khrapchenko_minmax": 9.0,
+            "koutsoupias_spectral": 9.0,
+            "kout_over_kh_full_ratio": 2.56,
+            "adv_plus_unique": 9.0,
+            "adv_plus_inv_diff": 3.61
+          },
+          "T_2_5": {
+            "n": 5,
+            "khrapchenko_full": 2.5641,
+            "khrapchenko_minmax": 8.0,
+            "koutsoupias_spectral": 8.0,
+            "kout_over_kh_full_ratio": 3.12,
+            "adv_plus_unique": 8.0,
+            "adv_plus_inv_diff": 3.92
+          },
+          "ASYM_CHAIN_5": {
+            "n": 5,
+            "khrapchenko_full": 1.9091,
+            "khrapchenko_minmax": 0.4444,
+            "koutsoupias_spectral": 5.0,
+            "kout_over_kh_full_ratio": 2.619,
+            "adv_plus_unique": 3.0,
+            "adv_plus_inv_diff": 3.0
+          },
+          "MAJ3_OR_AND2": {
+            "n": 5,
+            "khrapchenko_full": 2.8167,
+            "khrapchenko_minmax": 0.0,
+            "koutsoupias_spectral": 6.0,
+            "kout_over_kh_full_ratio": 2.1302,
+            "adv_plus_unique": 4.6667,
+            "adv_plus_inv_diff": 4.1111
+          },
+          "THR2_4_OR_x4": {
+            "n": 5,
+            "khrapchenko_full": 2.1407,
+            "khrapchenko_minmax": 5.1429,
+            "koutsoupias_spectral": 7.0,
+            "kout_over_kh_full_ratio": 3.2699,
+            "adv_plus_unique": 2.5,
+            "adv_plus_inv_diff": 4.375
+          },
+          "ST-CONN(K_4)": {
+            "n": 6,
+            "khrapchenko_full": 2.2969,
+            "khrapchenko_minmax": 0.2,
+            "koutsoupias_spectral": 6.4893,
+            "kout_over_kh_full_ratio": 2.8253,
+            "adv_plus_unique": 4.1599,
+            "adv_plus_inv_diff": 4.4066
+          },
+          "CLIQUE(4,3)": {
+            "n": 6,
+            "khrapchenko_full": 3.0923,
+            "khrapchenko_minmax": 0.0,
+            "koutsoupias_spectral": 7.0,
+            "kout_over_kh_full_ratio": 2.2637,
+            "adv_plus_unique": 7.0,
+            "adv_plus_inv_diff": 6.1176
+          },
+          "ODD-FACTOR(K_4)": {
+            "n": 6,
+            "khrapchenko_full": 3.0923,
+            "khrapchenko_minmax": 0.0,
+            "koutsoupias_spectral": 7.0,
+            "kout_over_kh_full_ratio": 2.2637,
+            "adv_plus_unique": 7.0,
+            "adv_plus_inv_diff": 6.1176
+          },
+          "ST-CONN(K_5)": {
+            "n": 10,
+            "khrapchenko_full": 2.5307,
+            "khrapchenko_minmax": 0.0,
+            "koutsoupias_spectral": 11.7219,
+            "kout_over_kh_full_ratio": 4.6319,
+            "adv_plus_unique": 9.1446,
+            "adv_plus_inv_diff": 8.6671
+          }
+        }
+      },
+      "revisited_nodes": [
+        "comm-sensitivity-fourier-msp",
+        "pnp-three-barriers"
+      ],
+      "elapsed_ms": 18.36
+    },
+    {
+      "id": "H-511",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Razborov Non-Monotone Rank Barrier (R <= O(n)) & Linear Non-Monotone SP_{F2}(PARITY_n) = 2n",
+      "domain": "barriers",
+      "hypothesis": "Razborov's 1990 linear barrier holds sharply: while Kout(PARITY_n) = n^2 tightly matches De Morgan formula size, non-monotone Razborov rank collapses to O(1) on tested matrices, monotone R^+ collapses strictly under non-monotone KW coordinate masks, and PARITY_n admits an explicit linear-size 2n non-monotone F_2-Span Program.",
+      "oracle": "Exact Koutsoupias SVD vs F_2/F_3 Razborov rank (both non-monotone KW coordinate masks D_i=(x_i!=y_i) and literal masks D_{i,b}), plus 100% exhaustive verification of SP_{F2}(PARITY_n) across all 2^n inputs for n=2,4,6,8.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Kout(PARITY_n) = n^2 (9, 16, 25, 36) while non-monotone Razborov KW rank collapses to <= 1.50 (literal rank <= 3.00 <= n). Relaxing monotone D_i^+ to non-monotone KW D_i collapses R^+ -> R strictly on 4/4 monotone benchmarks (MAJ_3: 3.00 -> 1.50; CLIQUE(4,3): 2.00 -> 1.00). Explicit non-monotone SP_{F2}(PARITY_n) = 2n verified 100% for n=2,4,6,8 (sizes 4,8,12,16 vs L = 4,16,36,64).",
+      "metrics": {
+        "kout_parity_exact_n_sq": true,
+        "max_raz_nonmon_kw_parity": 1.5,
+        "max_raz_nonmon_lit_parity": 3.0,
+        "all_monotone_to_nonmon_collapsed": true,
+        "all_parity_sp_verified": true,
+        "parity_barrier": {
+          "PARITY_3": {
+            "n": 3,
+            "koutsoupias_lb": 9.0,
+            "exact_L_n_sq": 9,
+            "raz_nonmon_kw_Q": 1.0,
+            "raz_nonmon_kw_best": 1.5,
+            "raz_nonmon_lit_best": 3.0
+          },
+          "PARITY_4": {
+            "n": 4,
+            "koutsoupias_lb": 16.0,
+            "exact_L_n_sq": 16,
+            "raz_nonmon_kw_Q": 0.5,
+            "raz_nonmon_kw_best": 1.1429,
+            "raz_nonmon_lit_best": 2.0
+          },
+          "PARITY_5": {
+            "n": 5,
+            "koutsoupias_lb": 25.0,
+            "exact_L_n_sq": 25,
+            "raz_nonmon_kw_Q": 1.0,
+            "raz_nonmon_kw_best": 1.1429,
+            "raz_nonmon_lit_best": 2.0
+          },
+          "PARITY_6": {
+            "n": 6,
+            "koutsoupias_lb": 36.0,
+            "exact_L_n_sq": 36,
+            "raz_nonmon_kw_Q": 0.5,
+            "raz_nonmon_kw_best": 1.0323,
+            "raz_nonmon_lit_best": 2.0
+          }
+        },
+        "monotone_to_nonmon_collapse": {
+          "MAJ_3": {
+            "field_p": 3,
+            "witness_matrix": "C_mod_p",
+            "raz_monotone_R_plus": 3.0,
+            "raz_nonmonotone_R_kw": 1.5,
+            "raz_nonmonotone_R_lit": 3.0,
+            "collapse_ratio": 2.0
+          },
+          "MAJ_5": {
+            "field_p": 3,
+            "witness_matrix": "D2_diff",
+            "raz_monotone_R_plus": 3.0,
+            "raz_nonmonotone_R_kw": 1.5,
+            "raz_nonmonotone_R_lit": 3.0,
+            "collapse_ratio": 2.0
+          },
+          "ST-CONN(K_4)": {
+            "field_p": 2,
+            "witness_matrix": "U_unique",
+            "raz_monotone_R_plus": 1.5,
+            "raz_nonmonotone_R_kw": 0.75,
+            "raz_nonmonotone_R_lit": 1.5,
+            "collapse_ratio": 2.0
+          },
+          "CLIQUE(4,3)": {
+            "field_p": 2,
+            "witness_matrix": "U_unique",
+            "raz_monotone_R_plus": 2.0,
+            "raz_nonmonotone_R_kw": 1.0,
+            "raz_nonmonotone_R_lit": 2.0,
+            "collapse_ratio": 2.0
+          }
+        },
+        "parity_nonmonotone_sp_f2": {
+          "PARITY_2": {
+            "n": 2,
+            "sp_f2_size": 4,
+            "exact_de_morgan_L": 4,
+            "quadratic_gap_ratio": 1.0,
+            "verified_all_2n": true,
+            "mismatches": 0
+          },
+          "PARITY_4": {
+            "n": 4,
+            "sp_f2_size": 8,
+            "exact_de_morgan_L": 16,
+            "quadratic_gap_ratio": 2.0,
+            "verified_all_2n": true,
+            "mismatches": 0
+          },
+          "PARITY_6": {
+            "n": 6,
+            "sp_f2_size": 12,
+            "exact_de_morgan_L": 36,
+            "quadratic_gap_ratio": 3.0,
+            "verified_all_2n": true,
+            "mismatches": 0
+          },
+          "PARITY_8": {
+            "n": 8,
+            "sp_f2_size": 16,
+            "exact_de_morgan_L": 64,
+            "quadratic_gap_ratio": 4.0,
+            "verified_all_2n": true,
+            "mismatches": 0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "pnp-three-barriers",
+        "monotone-not-escape",
+        "comm-sensitivity-fourier-msp"
+      ],
+      "elapsed_ms": 125.83
+    },
+    {
+      "id": "H-512",
+      "wave": 47,
+      "date": "2026-12-25",
+      "title": "Unified F1-karchmer-wigderson Separation Atlas & Cross-Inequality Consistency Audit",
+      "domain": "complexity",
+      "hypothesis": "All measured complexity quantities across Wave 47 (H-503..H-511) satisfy the complete algebraic and communication hierarchy K <= Kout <= L^+ <= 2^{D^+} and R_F^+ <= mSP_F <= L^+ with zero violations.",
+      "oracle": "Cross-experiment inequality verifier across 8 canonical monotone functions uniting KW^+ depth, formula leaf size, Koutsoupias spectral bounds, Razborov rank, and F_2/F_3 MSPs.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed with 0/8 inequality violations across the unified F1 separation atlas. Wave 47 verdict breakdown: 5 confirmed, 2 surprising_twist, 3 refuted, 0 partial. Sharp Campaign 8 open frontier: exact minimum F_2/F_3 MSP size of MAJ_5 in [6..10] and non-monotone KW depth separation at n >= 6.",
+      "metrics": {
+        "atlas_functions_audited": 8,
+        "inequality_violations": 0,
+        "violation_details": [],
+        "wave47_verdict_counts": {
+          "confirmed": 5,
+          "surprising_twist": 2,
+          "partial": 0,
+          "refuted": 3
+        },
+        "separation_atlas": {
+          "MAJ_3": {
+            "K_full": 2.25,
+            "Kout": 4.0,
+            "R_plus_F2": 1.5,
+            "R_plus_F3": 3.0,
+            "mSP_F2": 5,
+            "mSP_F3": 3,
+            "L_plus": 5,
+            "D_plus": 3,
+            "two_pow_D_plus": 8
+          },
+          "MAJ_5": {
+            "K_full": 3.5156,
+            "Kout": 9.0,
+            "R_plus_F2": 2.0,
+            "R_plus_F3": 3.0,
+            "mSP_F2": 10,
+            "mSP_F3": 10,
+            "L_plus": 14,
+            "D_plus": 5,
+            "two_pow_D_plus": 32
+          },
+          "ASYM_CHAIN_5": {
+            "K_full": 1.9091,
+            "Kout": 5.0,
+            "R_plus_F2": null,
+            "R_plus_F3": null,
+            "mSP_F2": null,
+            "mSP_F3": null,
+            "L_plus": 5,
+            "D_plus": 3,
+            "two_pow_D_plus": 8
+          },
+          "MAJ3_OR_AND2": {
+            "K_full": 2.8167,
+            "Kout": 6.0,
+            "R_plus_F2": null,
+            "R_plus_F3": null,
+            "mSP_F2": null,
+            "mSP_F3": null,
+            "L_plus": 7,
+            "D_plus": 3,
+            "two_pow_D_plus": 8
+          },
+          "ST-CONN(K_4)": {
+            "K_full": 2.2969,
+            "Kout": 6.4893,
+            "R_plus_F2": 2.0,
+            "R_plus_F3": 2.0,
+            "mSP_F2": 6,
+            "mSP_F3": 6,
+            "L_plus": 9,
+            "D_plus": 4,
+            "two_pow_D_plus": 16
+          },
+          "CLIQUE(4,3)": {
+            "K_full": 3.0923,
+            "Kout": 7.0,
+            "R_plus_F2": 2.0,
+            "R_plus_F3": 2.1111,
+            "mSP_F2": 6,
+            "mSP_F3": 8,
+            "L_plus": 10,
+            "D_plus": 4,
+            "two_pow_D_plus": 16
+          },
+          "ODD-FACTOR(K_4)": {
+            "K_full": 3.0923,
+            "Kout": 7.0,
+            "R_plus_F2": 2.0,
+            "R_plus_F3": 2.1111,
+            "mSP_F2": 6,
+            "mSP_F3": 8,
+            "L_plus": 10,
+            "D_plus": 4,
+            "two_pow_D_plus": 16
+          },
+          "ODD-FACTOR(K_{3,3})": {
+            "K_full": null,
+            "Kout": null,
+            "R_plus_F2": 9.0,
+            "R_plus_F3": 9.0,
+            "mSP_F2": 9,
+            "mSP_F3": null,
+            "L_plus": null,
+            "D_plus": null,
+            "two_pow_D_plus": null
+          }
+        },
+        "campaign8_open_frontier": "Exact minimum F_2/F_3 MSP size of MAJ_5 (known in [6, 10]) and first explicit monotone function exhibiting strict non-monotone depth separation D_KW(f) < D_KW^+(f)."
+      },
+      "revisited_nodes": [
+        "pnp-three-barriers",
+        "comm-sensitivity-fourier-msp",
+        "sunflower-monotone-circuits",
+        "monotone-not-escape"
+      ],
+      "elapsed_ms": 0.04
+    }
+  ]
+}

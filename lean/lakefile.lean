@@ -39,5 +39,10 @@ lean_lib «PnpLab» where
     `PnpLab.GeomSpectral,
     `PnpLab.GeomSynthesis,
     `PnpLab.FrontierDec2026,
+    `PnpLab.KarchmerWigderson,
+    `PnpLab.FineGrainedSeth,
+    `PnpLab.RazEuclideanPrice,
+    `PnpLab.BilevelCdcl,
+    `PnpLab.QacLocalization,
     `PnpLab.Audit
   ]

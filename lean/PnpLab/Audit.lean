@@ -36,6 +36,11 @@ import PnpLab.GeomSpheres
 import PnpLab.GeomSpectral
 import PnpLab.GeomSynthesis
 import PnpLab.FrontierDec2026
+import PnpLab.KarchmerWigderson
+import PnpLab.FineGrainedSeth
+import PnpLab.RazEuclideanPrice
+import PnpLab.BilevelCdcl
+import PnpLab.QacLocalization
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -510,4 +515,95 @@ import PnpLab.FrontierDec2026
 #print axioms PnpLab.fd26_parity_flip_head
 #print axioms PnpLab.fd26_keepOrRevert_ge_both
 #print axioms PnpLab.fd26_keepOrRevert_fold_lower_bound
-
+#print axioms PnpLab.c7kw_mon_eval_monotone
+#print axioms PnpLab.c7kw_mon_leaves_le_pow_depth
+#print axioms PnpLab.c7kw_proto_leaves_le_pow_depth
+#print axioms PnpLab.c7kw_proto_implies_monotone
+#print axioms PnpLab.c7kw_formula_to_proto_sound
+#print axioms PnpLab.c7kw_formula_to_proto_depth
+#print axioms PnpLab.c7kw_formula_to_proto_leaves
+#print axioms PnpLab.c7kw_proto_to_formula_sound
+#print axioms PnpLab.c7kw_proto_to_formula_depth
+#print axioms PnpLab.c7kw_proto_to_formula_leaves
+#print axioms PnpLab.c7kw_kw_depth_iff_formula_depth
+#print axioms PnpLab.c7kw_kw_leaves_iff_formula_leaves
+#print axioms PnpLab.c7kw_gen_kw_depth_iff_formula_depth
+#print axioms PnpLab.c7kw_maj3_kw_depth_le_three
+#print axioms PnpLab.c7kw_maj3_kw_depth_ge_three
+#print axioms PnpLab.c7kw_khrapchenko_general
+#print axioms PnpLab.c7kw_msp_monotone
+#print axioms PnpLab.c7kw_msp_farkas_dual_sound
+#print axioms PnpLab.c7kw_maj3_f2_no_size4_msp
+#print axioms PnpLab.c7fg_williams_2ov_verify_iff
+#print axioms PnpLab.c7fg_williams_2ov_sat_iff
+#print axioms PnpLab.c7fg_k_split_verify_iff
+#print axioms PnpLab.c7fg_k_split_sat_iff
+#print axioms PnpLab.c7fg_ov_diam_pair_iff
+#print axioms PnpLab.c7fg_ov_diam_2_vs_3_iff
+#print axioms PnpLab.c7fg_ov_lcs_threshold_iff
+#print axioms PnpLab.c7fg_conv3sum_iff_zero_triangle
+#print axioms PnpLab.c7fg_minplus_le_and_witness
+#print axioms PnpLab.c7fg_neg_triangle_iff_cube_diag
+#print axioms PnpLab.c7fg_metricity_iff_idempotent
+#print axioms PnpLab.c7fg_xor_eval_linear
+#print axioms PnpLab.c7fg_planted_xor_unsat_eq_noise_weight
+#print axioms PnpLab.c7fg_xor_gaussian_comb_sat
+#print axioms PnpLab.c7fg_ksum_add_and_shift_law
+#print axioms PnpLab.c7ep_intervals_closed_form
+#print axioms PnpLab.c7ep_splits_ending_closed_form
+#print axioms PnpLab.c7ep_prod_splits_closed_form
+#print axioms PnpLab.c7ep_prod_splits_ge_two_intervals
+#print axioms PnpLab.c7ep_lagrange_cauchy_identity
+#print axioms PnpLab.c7ep_cauchy_schwarz_eq_len
+#print axioms PnpLab.c7ep_nuclear_frob_rank_floor
+#print axioms PnpLab.c7ep_outer_frob_sq_eq
+#print axioms PnpLab.c7ep_sum_rank1_trace_frob_bound
+#print axioms PnpLab.c7ep_nuclear_le_rank_mul_op
+#print axioms PnpLab.c7ep_frob_sq_le_op_mul_nuclear
+#print axioms PnpLab.c7ep_rev_rev
+#print axioms PnpLab.c7ep_mirror_pal_self_rev
+#print axioms PnpLab.c7ep_mirror_pal_injective
+#print axioms PnpLab.c7ep_split_join_id
+#print axioms PnpLab.c7ep_join_injective_of_len
+#print axioms PnpLab.c7ep_max_cut_ge_mem
+#print axioms PnpLab.c7ep_max_cut_le_of_all
+#print axioms PnpLab.c7ep_symmetrization_palindrome_collision
+#print axioms PnpLab.c7ep_commutator_symmetrization_rank_drop
+#print axioms PnpLab.c7ep_symmetrization_frob_deficit
+#print axioms PnpLab.c7ep_symmetrization_frob_le
+#print axioms PnpLab.c7bl_learned_db_preserves_verify
+#print axioms PnpLab.c7bl_clause_deletion_preserves_verify
+#print axioms PnpLab.c7bl_clause_deletion_equisatisfiable
+#print axioms PnpLab.c7bl_filter_deletion_equisatisfiable
+#print axioms PnpLab.c7bl_restart_preserves_equisatisfiability
+#print axioms PnpLab.c7bl_restart_idempotent_and_monotone
+#print axioms PnpLab.c7bl_unit_clause_forces_lit
+#print axioms PnpLab.c7bl_unit_simplify_preserves_verify
+#print axioms PnpLab.c7bl_unit_propagation_equisatisfiable
+#print axioms PnpLab.c7bl_subsumption_elimination_sound
+#print axioms PnpLab.c7bl_tautology_elimination_sound
+#print axioms PnpLab.c7bl_vivification_strengthen_sound
+#print axioms PnpLab.c7bl_resolution_resolvent_sound
+#print axioms PnpLab.c7bl_uip_chain_entailed
+#print axioms PnpLab.c7bl_symmetry_preserves_satisfiable
+#print axioms PnpLab.c7bl_xor_list_append_and_double_zero
+#print axioms PnpLab.c7bl_xor_gaussian_pivot_sound
+#print axioms PnpLab.c7bl_bilevel_keep_or_revert_monotone
+#print axioms PnpLab.c7bl_selection_optimism_gap_and_regret
+#print axioms PnpLab.c7bl_elo_tournament_dominance_and_conservation
+#print axioms PnpLab.c7qac_parity_iff_weight_odd
+#print axioms PnpLab.c7qac_tc0_depth2_parity_exact
+#print axioms PnpLab.c7qac_majority_monotone
+#print axioms PnpLab.c7qac_majority_odd_self_dual
+#print axioms PnpLab.c7qac_fanout_involution
+#print axioms PnpLab.c7qac_fanout_cat_creation
+#print axioms PnpLab.c7qac_fanout_phase_parity_duality
+#print axioms PnpLab.c7qac_fanout_hadamard_control_sum
+#print axioms PnpLab.c7qac_bounded_fanout_cat_obstruction
+#print axioms PnpLab.c7qac_hamming_triangle
+#print axioms PnpLab.c7qac_antipodal_balls_disjoint
+#print axioms PnpLab.c7qac_lightcone_size_le_pow
+#print axioms PnpLab.c7qac_lightcone_parity_impossibility
+#print axioms PnpLab.c7qac_lightcone_antipodal_blindness
+#print axioms PnpLab.c7qac_rr_natural_proofs_barrier
+#print axioms PnpLab.c7qac_rr_barrier_class_monotonicity

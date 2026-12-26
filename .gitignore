@@ -17,3 +17,5 @@ lean/lake-packages/
 .DS_Store
 .vscode/
 .idea/
+.agents/
+

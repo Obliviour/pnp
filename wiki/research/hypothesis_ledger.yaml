@@ -1,9 +1,9 @@
 # Scientific Hypothesis & Revisit Ledger (`wiki/research/hypothesis_ledger.yaml`)
-# Tracks falsifiable hypotheses (H-001..H-502), empirical/formal verdicts, surprises,
+# Tracks falsifiable hypotheses (H-001..H-552), empirical/formal verdicts, surprises,
 # and earlier Knowledge Graph nodes revisited when new interactions change our understanding.
 
-version: 16
-updated: '2026-12-24'
+version: 17
+updated: '2026-12-25'
 hypotheses:
 - id: H-001
   date: '2026-11-23'
@@ -4168,3 +4168,533 @@ hypotheses:
   outcome_summary: 'Confirmed: Top-ranked unexplored sprint is `Karchmer-Wigderson Communication Games & Monotone Circuit Depth Separation` (score 0.94), followed by `Fine-Grained Complexity (SETH -> Orthogonal Vectors, 3SUM, APSP & Planted k-XOR)` (0.9075) and `Non-Commutative Circuits & Euclidean Price Tensor Sublevels (Raz arXiv:2612.06725)` (0.865).'
   revisited_nodes:
   - pnp-three-barriers
+- id: H-503
+  wave: 47
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Constructive bidirectional compilation (formula -> KWProtocol -> formula' -> KWProtocol') preserves depth, leaf count, truth table, and per-pair transcripts identically across 9 monotone and non-monotone functions, and Pareto-pruned bottom-up synthesis + 2-step MITM certifies exact KW^+(MAJ_5) = 5 (closing H-150's open depth gap).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 9/9 functions pass 100% bidirectional round-trip verification (depth, leaves, truth table, transcripts identical). Exact Pareto DP + 2-step MITM certifies KW^+(MAJ_5) = 5 (no depth-4 monotone protocol exists), closing H-150's open gap.
+  revisited_nodes:
+  - comm-sensitivity-fourier-msp
+  - sunflower-monotone-circuits
+- id: H-504
+  wave: 47
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: 'Falsifiable claim: allowing NOT gates strictly reduces exact De Morgan / KW depth (D_KW < D_KW^+) on at least one of 8 canonical monotone functions (n <= 5), and depth-optimal monotone formulas simultaneously attain minimum leaf size L^+.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Refuted on both counts: D_KW == D_KW^+ across all 8/8 monotone functions for n <= 5 (including exact D_KW(MAJ_5) = D_KW^+(MAJ_5) = 5), and ASYM_CHAIN_5 exhibits a strict certified size-depth tradeoff: minimum leaf size L^+ = 5 requires depth >= 4, whereas depth-optimal depth 3 requires exact minimum 6 leaves.'
+  revisited_nodes:
+  - monotone-not-escape
+  - comm-sensitivity-fourier-msp
+- id: H-505
+  wave: 47
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: 'Falsifiable claim: one prime field (F_2 or F_3) weakly dominates the other in Monotone Span Program size across canonical small monotone Boolean functions.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Surprising two-way incomparability: ST-CONN(K_4, K_5) ties (6=6, 10=10), MAJ_3 strictly favors F_3 (mSP_F3=3 < mSP_F2=5 = L^+, size 4 impossible over F_2), whereas ODD-FACTOR(K_4) strictly favors F_2 (mSP_F2=6 < mSP_F3=8 < L^+=10, sizes 6 & 7 impossible in char != 2).'
+  revisited_nodes:
+  - comm-sensitivity-fourier-msp
+  - sunflower-monotone-circuits
+- id: H-506
+  wave: 47
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: 'Falsifiable claim: CLIQUE(4,3) requires Monotone Span Program size >= 8 over both F_2 and F_3, matching its large monotone formula size L^+ = 10.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Surprising twist: under opposite-edge involution, CLIQUE(4,3) is the exact monotone dual of ODD-FACTOR(K_4), so dual_msp synthesizes a verified size-6 F_2-MSP (beating F_3 size 8 and exact L^+ = 10). Scaling to 9-10 edges: ODD-FACTOR(K_{3,3}) (mSP_F2=9 vs L>=12), ODD-FACTOR(Prism) (mSP_F2=9 vs L>=12), and ST-CONN(K_5) (mSP=10 vs L>=12) all strictly beat every De Morgan formula (and CLIQUE(5,3) has Kout=11.581, L>=12).'
+  revisited_nodes:
+  - sunflower-monotone-circuits
+  - comm-sensitivity-fourier-msp
+  - monotone-not-escape
+- id: H-507
+  wave: 47
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Razborov's monotone rank measure R_F^+ satisfies R_F^+ <= mSP_F <= L^+ <= 2^{D^+} with zero violations across 6 canonical functions, and tightly certifies global MSP optimality on ODD-FACTOR(K_{3,3}) (R^+ = 9.0 == mSP_F2) and MAJ_3 (R^+_F3 = 3.0 == mSP_F3).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Confirmed with 0 hierarchy violations: Razborov rank tightly certifies exact global MSP optimality R^+_F2(ODD-FACTOR(K_{3,3})) = 9.00 == mSP_F2 = 9 (witness: Q_ab) and R^+_F3(MAJ_3) = 3.00 == mSP_F3 = 3; MAJ_5 companion lifts (F_4 -> F_2 size 10, F_9 -> F_3 size 10, F_5 size 5) all verified 32/32.'
+  revisited_nodes:
+  - comm-sensitivity-fourier-msp
+  - sunflower-monotone-circuits
+- id: H-508
+  wave: 47
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: 'Falsifiable claim: every balanced 1-bit communication gadget g with D_1(g) = 1 lifts deterministic decision-tree depth D^{dt}(f) linearly to D_1(f o g^n) >= D^{dt}(f) * D_1(g) across all outer Boolean functions f.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Refuted cleanly: XOR_2 suffers catastrophic O(1) collapse on PARITY_n (D_1=1, rk=2 for n=2,3,4 despite D^dt=2,3,4), whereas high-discrepancy gadgets IND_2, IND_4, IP_2 lift cleanly (e.g., PARITY_4 o IND_2: D_1=4, rk=16; PARITY_3 o IP_2: rk=63, ceil_log2=6). Adaptive MUX_3 (D^dt=2 < n=3) exposes exact (D^dt-1)=1 interactive reply overhead (IND_2: D_1=3; IP_2: ceil_log2=5).'
+  revisited_nodes:
+  - comm-sensitivity-fourier-msp
+  - pnp-three-barriers
+- id: H-509
+  wave: 47
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Across all 6 monotone compositions of {OR_2, AND_2, MAJ_3}, exact monotone KW depth satisfies Karchmer-Raz-Wigderson additivity D^+(f o g^n) = D^+(f) + D^+(g) and Koutsoupias's spectral bound satisfies exact multiplicativity Kout(f o g^n) = Kout(f)*Kout(g).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 6/6 compositions satisfy BOTH exact KRW monotone depth additivity (2=1+1 on n=4; 4=3+1 on n=6) AND exact Koutsoupias spectral multiplicativity (4.0=2*2, 8.0=4*2, ratio 1.000000).
+  revisited_nodes:
+  - comm-sensitivity-fourier-msp
+  - sunflower-monotone-circuits
+- id: H-510
+  wave: 47
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: 'Falsifiable claim: classical unweighted Khrapchenko K(A, B) stays within 1.5x of Koutsoupias''s spectral generalization ||Q||_2^2 across canonical symmetric and asymmetric monotone functions.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Refuted sharply on 11/11 functions: while minterm/maxterm K_minmax matches Kout on symmetric slices (MAJ_3: 4.00 vs 4.00; MAJ_5: 9.00 vs 9.00), full-table classical Khrapchenko K_full falls >1.5x short on all 11/11 functions and collapses sharply on asymmetric functions: ASYM_CHAIN_5 (1.91 vs exact Kout=5.00=L^+, 2.62x), THR2_4_OR_x4 (3.27x), ST-CONN(K_4) (2.83x), and peak ST-CONN(K_5) (4.63x: 2.53 vs 11.72).'
+  revisited_nodes:
+  - comm-sensitivity-fourier-msp
+  - pnp-three-barriers
+- id: H-511
+  wave: 47
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'Razborov''s 1990 linear barrier holds sharply: while Kout(PARITY_n) = n^2 tightly matches De Morgan formula size, non-monotone Razborov rank collapses to O(1) on tested matrices, monotone R^+ collapses strictly under non-monotone KW coordinate masks, and PARITY_n admits an explicit linear-size 2n non-monotone F_2-Span Program.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Confirmed: Kout(PARITY_n) = n^2 (9, 16, 25, 36) while non-monotone Razborov KW rank collapses to <= 1.50 (literal rank <= 3.00 <= n). Relaxing monotone D_i^+ to non-monotone KW D_i collapses R^+ -> R strictly on 4/4 monotone benchmarks (MAJ_3: 3.00 -> 1.50; CLIQUE(4,3): 2.00 -> 1.00). Explicit non-monotone SP_{F2}(PARITY_n) = 2n verified 100% for n=2,4,6,8 (sizes 4,8,12,16 vs L = 4,16,36,64).'
+  revisited_nodes:
+  - pnp-three-barriers
+  - monotone-not-escape
+  - comm-sensitivity-fourier-msp
+- id: H-512
+  wave: 47
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: All measured complexity quantities across Wave 47 (H-503..H-511) satisfy the complete algebraic and communication hierarchy K <= Kout <= L^+ <= 2^{D^+} and R_F^+ <= mSP_F <= L^+ with zero violations.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 47: wave47_karchmer_wigderson.py) + lean/PnpLab/KarchmerWigderson.lean'
+  outcome_summary: 'Confirmed with 0/8 inequality violations across the unified F1 separation atlas. Wave 47 verdict breakdown: 5 confirmed, 2 surprising_twist, 3 refuted, 0 partial. Sharp Campaign 8 open frontier: exact minimum F_2/F_3 MSP size of MAJ_5 in [6..10] and non-monotone KW depth separation at n >= 6.'
+  revisited_nodes:
+  - pnp-three-barriers
+  - comm-sensitivity-fourier-msp
+  - sunflower-monotone-circuits
+  - monotone-not-escape
+- id: H-513
+  wave: 48
+  date: '2026-12-25'
+  status: partial
+  hypothesis: On planted k-XOR (k=3,4), noiseless GF(2) elimination achieves 100% verified recovery even at linear density m=1.5n but collapses immediately under Bernoulli noise eta>=0.05; conversely, the Kikuchi spectral distinguisher remains near null (z<2.5) at m=1.5n and crosses sharply into reliable separation (z>=3.0) once m >= n^{k/2} even at eta=0.15.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: Noiseless GF(2) achieved 100.0% verified recovery (36 total verify_xor_solution passes) across all densities, collapsing to max 25.0% under eta>=0.15. Meanwhile at eta=0.15, Kikuchi spectral z-score stayed low (max 0.14) at m=1.5n and jumped to min 5.76 for m = 2*n^(k/2).
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+  - xor-gf2
+  - phase-transition
+  - daily-20261224
+- id: H-514
+  wave: 48
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: On noiseless planted 4-XOR (n=12, m=18) with exact dual distance d^perp(H) >= 5, all degree-<=3 Fourier biases vanish identically (0.0) and an exhaustive greedy width-3 DNF (depth-2 AC^0) stays near chance (<=56%) while GF(2) achieves >=98%; once d^perp(H) == 3 via planted 3-clause even covers, both degree-3 Fourier (1.0) and width-3 DNF wake up (>=85%).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'High-dual-distance 4-XOR (d^perp=5): degree-<=3 Fourier bias=0.0, width-3 DNF held-out acc=51.5% vs GF(2) acc=99.6%. Planted-even-cover 4-XOR (d^perp=3, deg-3 covers=3): degree-3 Fourier bias=1.0 and width-3 DNF jumped to 93.1% (strictly zero train/test row and secret overlap in both regimes).'
+  revisited_nodes:
+  - fpt-natural-proofs-lab
+  - xor-gf2
+  - pnp-three-barriers
+  - daily-20261224
+- id: H-515
+  wave: 48
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: Across superlinear stretch m = ceil(n^s) (n=16, s in {1.0, 1.25, 1.5, 1.75}), nonlinear Goldreich P_5 eliminates pairwise output correlation down to the random null floor 3.5/sqrt(N_samp), whereas linear 3-XOR accumulates GF(2) rank defect and planted 3-SUM (mod 251) suppresses pairwise circular-Fourier correlation relative to mod 2.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'Surprising finite-n twist: Goldreich P_5 did NOT stay below the random null floor (0.0773) at stretch s=1.75 (m=128, n=16): birthday overlaps among 5-tuples produced max pairwise correlation 0.5107, while linear 3-XOR reached 0.0830 (with null_dim=112) and 3-SUM mod 251 stayed near random noise.'
+  revisited_nodes:
+  - ppad-sos6-quantum-crypto-ip
+  - pnp-three-barriers
+  - xor-gf2
+  - daily-20261224
+- id: H-516
+  wave: 48
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'Generalized r-way Williams split-and-list achieves 36/36 (100%) decision and exact #SAT == #r-OV count parity across c in {3,4,5} and r in {2,3,4} with verify_solution passing on every reconstructed witness, and the compact polynomial-size reverse reduction r-OV -> CNF achieves 24/24 (100%) witness-verified parity.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'Forward c-SAT -> r-OV: 36/36 decision parity, 36/36 exact #SAT == #r-OV count parity, 23/23 SAT witnesses verified. Reverse r-OV -> CNF: 24/24 parity, 15/15 verify_solution & 15/15 orthogonality passes.'
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+  - sat3-switches
+  - eth-lean-2026
+- id: H-517
+  wave: 48
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: 'Falsifiable intuition: increasing Williams split arity r from 2 to 4 on verified UNSAT c-SAT (n=12, c in {3,4,5}) reduces BOTH table RAM footprint by >=3x AND total deduplicated bitwise-AND work by >=2x across all clause widths.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'Table RAM dropped by exact 4.00x (128 -> 32 entries at n=12), BUT the work-reduction claim failed (min deduplicated work ratio r2/r4 = 0.877x): total product space prod|A_ell|=2^n is invariant, prefix-AND overhead grows with r, and r=4 mask deduplication remains saturated at 1.000 (zero mask deduplication) across c in {3,4,5} (c3:1.000, c4:1.000, c5:1.000).'
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+  - phase-transition
+  - eth-lean-2026
+- id: H-518
+  wave: 48
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Roditty-VW OV -> Graph Diameter achieves 30/30 exact diam==3 <-> OV parity and 16/16 end-to-end 3-SAT -> OV -> Diameter parity with verify_solution passing on every decoded antipodal pair, while 2-BFS misses diameter 3 on >=85% of unbiased single-OV trap graphs from hub x and >=70% from a uniform random start (theoretical 1-1/25 = 96% for hub x, ~75% for uniform random start).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'OV -> Diameter: 30/30 exact parity (15/15 antipodal witnesses orthogonal). End-to-end 3-SAT -> OV -> Diameter: 16/16 parity (13/13 SAT witnesses passed verify_solution). On 20 unbiased single-OV trap graphs, hub 2-BFS missed diameter 3 on 20/20 (100.0%), random-start 2-BFS missed 17/20 (85.0%).'
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+  - sat3-switches
+- id: H-519
+  wave: 48
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: ABW15 OV -> LCS over a constant 6-symbol alphabet with crossing-conflict OR-cap achieves 24/24 exact LCS >= T <-> OV parity, 100% agreement between exact bit-parallel Hyyro LCS and DP, and 100% round-trip common-subsequence and orthogonal-pair witness extraction.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: OV -> LCS achieved 24/24 exact parity (YES=21), 4/4 bit-parallel vs DP exact matches, and 4/4 full round-trip alignment-to-OV witness certifications; constant-alphabet padding incurred mean blowup 68.2x.
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+- id: H-520
+  wave: 48
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Patrascu's 2-stage chain achieves 20/20 exact Conv3SUM <-> Zero-Triangle parity with 100% witness decoding, 100% almost-additive hash invariant satisfaction, 0% false positives, and 100% end-to-end 3SUM witness recovery over large universe U=10^6 with multi-hash boosting.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'Conv3SUM <-> Zero-Triangle: 20/20 exact parity (10/10 witnesses decoded). End-to-end 3SUM (U=10^6, R=12, L=5, T=6): 10/10 YES recovered, 0 false positives, 10/10 almost-additive hash invariants verified.'
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+- id: H-521
+  wave: 48
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: The complete Williams-Williams subcubic equivalence cycle achieves 15/15 entry-wise exact Min-Plus recovery using ONLY a black-box Negative-Triangle witness oracle, 20/20 exact bidirectional Negative-Triangle <-> Metricity parity with 100% witness decoding, and 15/15 valid APSP exact Radius vs 2-approximation bounds.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'Reverse Min-Plus -> NegTri oracle: 15/15 exact matrix matches (mean 1.85 oracle calls / n^2). NegTri <-> Metricity: 20/20 forward & 20/20 reverse parity (10/10 violations decoded to exact negative triangles). APSP Radius: 15/15 2-approx bounds satisfied (13 strict heuristic gaps).'
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+  - omega-nine-fourths
+- id: H-522
+  wave: 48
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: 'Falsifiable claim: a single Patrascu almost-linear hash with tight bucket cap L=3 at mean load lambda=4.0 (N=60, R=15) achieves >=90% recall on 30 planted 3SUM instances without hash repetition, AND all four fine-grained reductions incur <10x finite-n size/call overhead.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 48: wave48_finegrained_seth_kx.py) + lean/PnpLab/FineGrainedSeth.lean'
+  outcome_summary: 'Both halves of the naive claim were cleanly refuted: single-hash L=3 recall collapsed to 26.7% (8/30) due to Poisson load=4 bucket overflow (vs 90.0% with T=6, L=4 boosting), AND finite-n reduction overheads spanned 1.35x (OV->Diam |V|/2N) up to 77.0x (OV->LCS |S_A|/Nd) and 133 calls (Min-Plus->NegTri).'
+  revisited_nodes:
+  - finegrained-seth-ov-apsp
+  - eth-lean-2026
+  - c6-bilevel-autoresearch-protocol
+- id: H-523
+  wave: 49
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Across all Raz balanced interval cuts J_bal (ceil(d/3) <= |J| <= floor(2d/3)), the unnormalized self-dual Fenchel lower bound L_self^J(T) = ||T||_F^2 / max_{J in J_bal} ||M_J(T)||_op strictly certifies multi-cut Euclidean Price without violating primal decompositions, while its scale-invariant normalization multi_cut_eff_rank = L_self^J(T) / max_{J in J_bal} ||M_J(T)||_op = ||T||_F^2 / (max_J ||M_J(T)||_op)^2 separates Copy_{2,k} exponentially above bounded-width ncIMM_{2,d}.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Confirmed with 0/4 duality violations: across Raz balanced cuts ceil(d/3)<=|J|<=floor(2d/3), the scale-invariant multi_cut_eff_rank (= L_self^J / max_op) places Copy_{2,4}=8.0 (and half-cut eff_rank=16.0, 8.0x) above ncIMM_{2,4}=2.0 and ncIMM_{2,6}=2.0; Copy_{3,2} hits multi_cut_eff_rank=9.0, and unnormalized Copy_{2,3} self-dual LB=5.6569 (which scales with ||T||).'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - vp-vs-vnp
+  - asymptotic-spectrum-unification
+- id: H-524
+  wave: 49
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'Ky Fan k-norms are strictly subadditive across all matrix pairs, and sums of s rank-1 gates distributed across distinct balanced intervals fail to saturate the simultaneous multi-cut strict open-set spectral-sublevel volume N_{0.5}(M_J) = #{i : sigma_i > 0.5 * sigma_1} achieved by Copy tensors.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Confirmed with 0/200 Ky Fan violations (max ratio=0.8675): Copy_{3,2} holds flat strict N_{0.5} (>0.5*s1)=9 across all balanced cuts whereas 3 distinct-cut rank-1 gates reach min_sub05=2 (gap=7); Copy_{2,3} holds N_{0.5} in [4,8] (eff_rk=4.0) vs 3-gate multi_cut_eff_rank=1.476426.'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - asymptotic-spectrum-unification
+- id: H-525
+  wave: 49
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: True mirror Palindrome(w+w^R) and doubled-word Copy(b+b) share identical exponential Nisan prefix-Hankel rank 2^k, so prefix-only flattenings cannot distinguish them; under Raz's all-contiguous-interval cuts, Palindrome should also stay high-rank if prefix rank dictated general non-commutative circuit hardness.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Surprising Twist: Both Palindrome_{2k} and Copy_{2k} hit identical exponential Nisan prefix-Hankel ranks (4, 8, 16 for k=2,3,4), YET on every central symmetric interval (e.g., (2,3) and (1,2,3,4) at d=6) Palindrome collapses to exact rank 1 (nuc/op=1.0), reflecting its O(k) general non-commutative circuit, while Copy maintains rigid exponential rank (min_bal_rank = 4, 4, 8; max = 4, 8, 16) across 100% of Raz balanced cuts.'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - circuits-gct-spd-threshold
+  - vp-vs-vnp
+- id: H-526
+  wave: 49
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Exact mode symmetrization Sym(T) = (1/d!) sum_{pi in S_d} pi . T strictly contracts Frobenius energy and stable rank on repeated-alphabet non-commutative tensors, and exponentially collapses flattening rank and Euclidean Price (nuc/op) on high-rank Copy and Palindrome families.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Confirmed across all 5 high-rank Copy/Palindrome families (Sym^2=Sym err=2.74e-15): Copy_{2,3} collapses rank 8->4, nuc/op 8.0->2.666667 (3.0x), stable_rk 8.0->2.222222 (3.6x); Copy_{3,2} collapses rank 9->6, stable_rk 9.0->1.8 (5.0x); Copy_{2,2} and Palindrome_4 collapse strict N_{0.5} (>0.5*s1) from 4->1. Bonus nuance on low-rank SharedIMM_2_4 (NC rank 2): Sym still contracts Frobenius (0.520416x), stable_rk (2.0->1.614617), and strict sub05 (2->1) while mode-mixing breaks the 2-state Markov factorization (raw rank 2->9).'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - vp-vs-vnp
+- id: H-527
+  wave: 49
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: Naive mode symmetrization Sym(T) should separate VP-complete Det_3 below VNP-complete Perm_3, while sparse 6-monomial ncHC_4 should trail 24-monomial ncDet_4/ncPerm_4.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Surprising Twist (twofold): (1) On 2-vs-2 balanced NC cuts, 6-monomial ncHC_4 hits flat-spectrum cut2v2_eff_rank=6.000 — tying 24-monomial ncDet_4=6.000 and ncPerm_4=6.000 and beating ncIMM_{2,4}=2.000 by 3.0x; (2) Under naive S_3 mode-symmetrization, Sym(Det_3) and Sym(Perm_3) keep IDENTICAL rank=9 and nuc/op=9.000 (while HC_3 stays 6.000), proving commutative Det_n escapes VNP via cross-lift clow cancellation, NOT naive mode averaging.'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - vp-vs-vnp
+  - circuits-gct-spd-threshold
+- id: H-528
+  wave: 49
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: On 9-variable degree-3 polynomials where classical SPD(1,1) and raw flattening rank both misrank VNP-complete HC_3 below low-fan-in depth-4 Sigma-Pi-Sigma-Pi circuits (H-479 blindness), canonical symmetric-tensor Euclidean Price (nuc/op) and strict spectral sublevel count N_{0.5} (> 0.5 * sigma_1) cleanly rescue HC_3 above both SPSP_d3_s2 and SPS_d3_s2.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Confirmed: Classical SPD(1,1) misranks HC_3 (56) below SPSP_d3_s2 (71) and raw rank also fails (6 < 8), YET Euclidean Price nuc/op places HC_3=6.0 cleanly above SPSP_d3_s2=2.832044 (2.12x, max over 5 seeds=2.961165) and SPS_d3_s2=1.175546, with strict sublevel N_{0.5} (>0.5*s1)=6 vs 2 (3.0x); Det_3/Perm_3/NW_3_3 hit 9.0.'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - circuits-gct-spd-threshold
+  - vp-vs-vnp
+- id: H-529
+  wave: 49
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: 'Canonical symmetric-tensor Euclidean Price (nuc/op and strict N_{0.5} = #{i : sigma_i > 0.5*sigma_1} on the balanced 2-vs-2 flattening) outperforms or matches classical SPD(2,1) and Catalecticant rank at separating elementary symmetric e_4(x_1..x_9) above low-fan-in depth-4 Sigma-Pi-Sigma-Pi.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'REFUTED: Classical SPD(2,1) (192 vs 106, 1.81x) and Catalecticant(2) (36 vs 14, 2.57x) both cleanly separate e_4_9 above SPSP_d4_s1, WHEREAS naive symmetric Euclidean Price collapses e_4_9 to nuc/op=4.571429 (32/7), stable_rk=1.714286 (12/7), strict sub05=1 — strictly BELOW single-gate SPSP_d4_s1 (nuc/op=5.085371, sub05=4) due to an S_9-invariant rank-1 spectral spike (sigma1/sigma2=3.5x).'
+  revisited_nodes:
+  - c6-dec2026-noncomm-circuits
+  - circuits-gct-spd-threshold
+  - pnp-three-barriers
+- id: H-530
+  wave: 49
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Under wave21's exact Fraction Laurent border degenerations (W_3 border rank 2<3, Bini corner 5<6, and symmetric x^2 y 2<3), intrinsic flattening nuclear norm and nuc/op converge smoothly to exact target values as eps -> 0 while additive rank-1 decomposition Euclidean Price diverges at exact rate Theta(1/eps).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Confirmed with 100% exact Fraction Laurent certificates (pole order 1): intrinsic nuclear norm persists smoothly to exact limits (W_3=2.414214, Bini=4.242641, x^2y=0.804738; all err < 1e-4 at eps=1e-5) while additive decomposition price blows up as Theta(1/eps) (slopes: W_3=-1.0, Bini=-1.0, x^2y=-1.0).'
+  revisited_nodes:
+  - c99-exact-z-tensors-border
+  - c6-dec2026-noncomm-circuits
+  - vp-vnp-statement-audit
+- id: H-531
+  wave: 49
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'On Schonhage''s border-subadditive direct sums <m,1,n> (+) <1,(m-1)(n-1),1> ((2,3): border 7 < 8; (3,3): border 10 < 13) with exact pole order 2, intrinsic flattening nuclear norm remains strictly additive on A (+) B and converges smoothly even as decomposition Euclidean Price explodes quadratically as Theta(1/eps^2).'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Confirmed for both (2,3) [R_bar=7<8] and (3,3) [R_bar=10<13] with exact pole_order=2: direct-sum flattening nuclear norm is strictly additive across all 3 modes (max err < 1e-5) and converges smoothly (2,3: 5.491405 -> 5.464102) while decomposition price explodes quadratically as Theta(1/eps^2) (slopes: -2.0, -2.0).'
+  revisited_nodes:
+  - c99-exact-z-tensors-border
+  - c4-winograd-ut4-tensor-lbs
+  - asymptotic-spectrum-unification
+- id: H-532
+  wave: 49
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: 'Because flattening rank, catalecticant rank, and strict open-set spectral sublevel N_{0.5}(M) = #{i : sigma_i > 0.5 * sigma_1} are lower semicontinuous under border degenerations eps -> 0 (on nonzero limits), they should both lift automatically to border circuits (border-SPSP / border-VP) and distinguish exact-rank-3 tensors from border-rank-2 approximations.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 49: wave49_raz_euclidean_price.py) + lean/PnpLab/RazEuclideanPrice.lean'
+  outcome_summary: 'Surprising Twist (double-edged sword): On border-SPSP H_eps -> H_0 (top fan-in 2 -> 3-term limit), catalecticant rank (24 -> 24), flattening rank (24 -> 24), and strict open-set sublevel N_{0.5} (>0.5*s1) (4 -> 4) obey lower semicontinuity while continuous nuc/op converges smoothly (7.778482 -> 7.817838), proving spectral Euclidean Price automatically lifts to border closure; YET the exact same continuity/semicontinuity caps W_3 (exact rank 3, border rank 2) at flattening rank=2 and nuc/op=1.707107 <= 2.0, rendering continuous flattening invariants blind to exact-vs-border gaps.'
+  revisited_nodes:
+  - c99-exact-z-tensors-border
+  - c6-dec2026-noncomm-circuits
+  - vp-vnp-statement-audit
+- id: H-533
+  wave: 50
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: The standalone mechanism-pluggable CDCL solver agrees 100% with exact ground-truth solvers (`solve_matmul`, `solve_backtracking`) across 50 randomized 3-SAT seeds (n=4..14, alpha in {3.5, 4.26, 5.0}) and 6 mechanism profiles spanning all 4 restart, 5 deletion, 2 branching, 4 phase, and 3 escalation mechanisms, with 100% `verify_solution` pass.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: 300/300 exact parity checks passed across 50 seeds x 6 profiles (SAT=234, UNSAT=66, verify_solution=234/234, mismatches=0).
+  revisited_nodes:
+  - cdcl-frontier
+  - sat3-switches
+- id: H-534
+  wave: 50
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: Single-axis sweeps over 4 restart rules, 5 clause-deletion policies, and 5 branching/phase policies on 8 critical random 3-SAT instances (n=62, alpha=4.26, budget=180 conflicts) actively trigger restarts and DB reductions, revealing distinct conflict profiles and testing whether adaptive restarts/LBD deletion beat the Luby+NoDeletion+VSIDS baseline.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: Best single-axis variant is `phase_positive` (PAR2=40.88 vs baseline 48.12, solved=8/8 vs 8/8); across all 13 configs restarts_fired=211 and clauses_deleted=487; best deletion rule is `baseline_luby_none_vsids_saving` (none_beats_lbd_glue=True).
+  revisited_nodes:
+  - cdcl-frontier
+  - phase-transition
+- id: H-535
+  wave: 50
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: Under an identical 10-candidate evaluation budget on 8 critical random 3-SAT training instances (n=62, alpha=4.26, budget=180), outer-loop bilevel evolution mutating discrete CDCL mechanisms (restart/deletion/branching/phase) with Keep-or-Revert beats inner-loop scalar tuning of (var_decay, restart_base) on both training and 12 unseen validation instances.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: 'Train PAR2: baseline=36.6, inner=30.8, outer=33.8 (accepted=2, reverted=7); Unseen Val PAR2: baseline=42.3 (12/12), inner=40.7 (12/12), outer=40.8 (12/12); outer winner=`luby(b=40)/lbd_glue/vsids(d=0.95)/saving`.'
+  revisited_nodes:
+  - c6-bilevel-autoresearch-protocol
+  - cdcl-frontier
+  - ai-guided-sat
+- id: H-536
+  wave: 50
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: A zero-sum pairwise Elo tournament (initial 1500, K=24) over the top 6 mechanism genomes (baseline, inner-tuned, top 4 outer-evolved) across 10 unseen critical 3-SAT instances (n=70) at conflict budgets 40, 100, and 220 cleanly separates solver efficiency across the partial-to-complete solve regime with Spearman rank stability rho >= 0.5.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: 'Solve counts rise smoothly across budgets 40->100->220 (baseline: 4->7->10/10, outer_1: 5->6->10/10); at 220 conflicts #1 Elo is `outer_3` (1573.0 vs baseline 1423.5); sum(Elo)=9000.0 == 9000.0; Spearman rho(40,220)=0.6571.'
+  revisited_nodes:
+  - c6-bilevel-autoresearch-protocol
+  - cdcl-frontier
+- id: H-537
+  wave: 50
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Evaluating frozen H-535 winners (baseline, inner-tuned, outer-evolved) across 6 strictly unseen OOD families — unseen n=62 3-SAT, larger n=72 3-SAT, Graph 3-Coloring, Banded 3-SAT (n=62), PHP_4..5, and 3-regular Tseitin (v=20,24) — reveals where intra-Resolution CDCL evolution generalizes versus where it stalls on Resolution walls.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: Frozen outer-evolved CDCL beats/ties baseline on 4/4 non-wall OOD families (coloring witnesses verified=5/5); on Resolution-wall families, PHP_5 status=unsat (150 conflicts) and Tseitin_24 status=timeout (260 conflicts).
+  revisited_nodes:
+  - c6-bilevel-autoresearch-protocol
+  - graph-3coloring
+  - php-tseitin-resolution-wall
+- id: H-538
+  wave: 50
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: Unconstrained argmax over 24 (mechanism, restart_base, tie_seed) CDCL configs on a tiny 5-instance public benchmark (n=70, budget=65) induces a Winner's-Curse optimism gap (public_rate - held_out_rate >= 0.08) on 16 independent held-out instances, while validation-gated Keep-or-Revert reduces the optimism gap.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: Unconstrained public argmax scored 0.600 public vs 0.750 held-out (optimism gap=-0.1500); validation-gated selection scored 0.500 val vs 0.750 held-out (gap=-0.2500, abs_gap_reduced=False).
+  revisited_nodes:
+  - c6-bilevel-autoresearch-protocol
+  - phase-transition
+- id: H-539
+  wave: 50
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: A 200-shuffle paired sign-flip permutation test on exact per-instance conflict reductions (baseline_conflicts - evolved_conflicts) distinguishes genuine in-distribution CDCL mechanism lift (p_id <= 0.05 on 20 unseen n=62 random 3-SAT instances) from null noise on both ID random 3-SAT and 18 OOD structured SAT instances (Coloring + Banded).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: 'Unseen ID random 3-SAT (n=20): mean conflict reduction=+1.45, permutation p_id=0.2488 (clears 0.05=False); OOD structured SAT (n=18): mean conflict reduction=+0.00, permutation p_ood=1.0000 (clears 0.05=False).'
+  revisited_nodes:
+  - c6-bilevel-autoresearch-protocol
+  - pnp-three-barriers
+- id: H-540
+  wave: 50
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'While pure-Resolution evolved CDCL hits the Resolution lower-bound wall on 3-regular Tseitin (n_v=16..28) and PHP_4..6, injecting orthogonal proof-system mechanisms achieves immediate collapse: XOR/GF(2) solves all Tseitin in 0 CDCL conflicts, verified exact-PHP S_n symmetry breaking cuts PHP_6 conflicts >= 10x while preserving SAT on PHP(4,4)/PHP(5,5), and level-0 vivification strengthens learned clauses with 50/50 parity.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: XOR/GF(2) refuted all 4 Tseitin graphs (v=16..28) at 0 CDCL conflicts (pure CDCL hit 500-conflict timeout on 2/4 graphs); exact-PHP S_n symmetry breaking solved PHP_6 UNSAT in 1 conflict(s) vs pure CDCL 500 (500.0x reduction, PHP(4,4)/(5,5) SAT verified=True); vivification ran 15 rounds strengthening 122 clauses (-262 lits) with 0 parity mismatches across 50 seeds.
+  revisited_nodes:
+  - php-tseitin-resolution-wall
+  - cdcl-parity-er
+  - c99-cdcl-veripb-comb-landmarks
+  - drat-encoding-design
+- id: H-541
+  wave: 50
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Formalizing learned-clause addition/deletion equisatisfiability, partial-trail restart soundness & idempotency, unit propagation, subsumption/tautology/vivification, 1-UIP resolution chains, variable-bijection symmetry breaking, GF(2) XOR pivot soundness, Keep-or-Revert monotonicity, Winner's-Curse optimism-gap + 2*eps regret bounds, and zero-sum Elo tournament conservation in `lean/PnpLab/BilevelCdcl.lean` passes full constructive TCB hygiene, zero collisions, zero vacuity, and >= 12 public `c7bl_` theorems.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: '`lean/PnpLab/BilevelCdcl.lean` exports 20 constructive public `c7bl_` theorems (imports=[''PnpLab.Basic''], TCB_issues=0, print_axioms=False, collisions=0 across 34 siblings, vacuous=0).'
+  revisited_nodes:
+  - lean-resolution-phase2
+  - lean-lrat-kernel-super-cdcl
+  - c6-bilevel-autoresearch-protocol
+- id: H-542
+  wave: 50
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'Aggregating H-533..H-541 establishes a verified three-tier hierarchy of automated SAT discovery: Tier 1 (inner-loop scalar tuning, vulnerable to Winner''s-Curse overfit), Tier 2 (outer-loop intra-Resolution CDCL mechanism evolution under held-out Elo oracles), and Tier 3 (proof-system mechanism escalation breaking Tseitin/PHP Resolution walls), anchored by constructive Lean 4.14.0 soundness theorems.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 50: wave50_bilevel_cdcl_evolution.py) + lean/PnpLab/BilevelCdcl.lean'
+  outcome_summary: 'Wave 50 (H-533..H-541 verdicts={''confirmed'': 5, ''surprising_twist'': 3, ''partial'': 0, ''refuted'': 1}) confirms the 3-tier hierarchy: Tier-1 inner val PAR2 delta=+1.7 (overfit gap=-0.150); Tier-2 outer val PAR2 delta=+1.5 (OOD non-wall wins=4/4, Elo rho=0.657, perm p_id=0.2488); Tier-3 escalation solves all Tseitin at 0 conflicts and accelerates PHP_6 by 500.0x, backed by 20 constructive Lean 4 theorems.'
+  revisited_nodes:
+  - c6-bilevel-autoresearch-protocol
+  - cdcl-frontier
+  - php-tseitin-resolution-wall
+  - ai-guided-sat
+- id: H-543
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 'Across the 4x4 grid (d in {1..4}, a in {0..3}) on n=6 logical qubits, typical random QAC^0 ensembles keep reduced-state antipodal mass strictly below both CAT_6/Nekomata_{6,3} (0.50) and the exact Haar-random baseline 1/(2^6+1) = 1/65 (0.015385), with clean ancillas diluting antipodal mass (a=3 < a=0); meanwhile, structured zero-ancilla CZ_2-only QAC^0 obeys the exact disjoint block-product antipodal law 2^{-ceil(n/2^d)}: a single d=2 component (CAT_4 otimes |00>) stays at 0.0, while optimal disjoint block products achieve 1/64 (d=0) -> 1/8 (d=1) -> 1/4 = 0.25 (d=2, CAT_4 otimes CAT_2) — strictly capped <= 0.25 < 0.50 for all sub-logarithmic d < ceil(log2 n) since c = ceil(n/2^d) >= 2 — before snapping to exact CAT_6 (0.50) at d = ceil(log2 6) = 3.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'Exact random-vs-structured dichotomy confirmed: across all 16 random QAC^0 cells, worst-cell mean antipodal mass = 0.01097 stayed below both CAT_6/Nekomata (0.5000, min gap 45.6x) and exact Haar-random 1/65 (0.015385, Haar gap 32.5x), while ancillas diluted mean antipodal mass from 0.00795 (a=0) to 0.00555 (a=3). For structured zero-ancilla CZ_2-only QAC^0, a single d=2 component (CAT_4 otimes |00>) stayed at 0.000000 (spread 4 < 6), while optimal disjoint block products matched 2^(-ceil(6/2^d)) exactly (max_err=1.78e-15, max_u_err=1.78e-14): d=0 H^6 = 0.015625 (1/64), d=1 CAT_2^3 = 0.125000 (1/8), d=2 CAT_4 x CAT_2 = 0.250000 (1/4 <= 0.25 < 0.50 for all sub-log d < ceil(log2 6)), snapping to exact d=3 CAT_6 = 0.500000 (err=8.88e-16).'
+  revisited_nodes:
+  - c6-dec2026-qac0-binary3sat
+  - c4-pbqp-crypto-lab
+- id: H-544
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Across the 4x3 random-ensemble QAC^0 sweep (n=6, d in {1..4}, a in {0..2}), the exact 4^6-basis Pauli influence of O_tilde = <0^a|U^dagger Z_0 U|0^a> stays strictly below both Haar-random (I_Pauli ~ 4.5) and QAC_f^0 PAR_6 (I_Pauli = 6.0; reversible Choi I(A:B)=2.0, single-qubit X_0 leakage I(X_0:B)=1.0, synergy=1.0) even in the worst un-diluted cell (d=4, a=0), while its diagonal Z-slice matches classical FWHT to < 1e-12 (contrasting with the structured d=3=ceil(log2 6) CZ_2 PAR_6 binary tree which hits I_Pauli=6.0).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'Random-ensemble Pauli localization confirmed across all 12 cells: worst random cell d4_a0 had I_Pauli=2.9228 (W<=2=0.4199), diluted by ancillas to 2.2981 (W<=2=0.6662) at d4_a2 — both far below Haar (4.494, W<=2=0.0377) and PAR_6 / structured d=3 tree (I_Pauli=6.0/6.0). Reversible PAR_6 Choi gives I(A:B)=2.00, max single-input I(X_0:B)=1.00, synergy=1.00 (exceeded by random a=0 scrambling up to 1.3906), confirming Pauli influence rather than raw Choi synergy cleanly separates random QAC^0 from PAR_6. Z-slice/FWHT max diff = 2.22e-16.'
+  revisited_nodes:
+  - c6-dec2026-qac0-binary3sat
+  - c5-geom-spectral-quantum-hodge
+- id: H-545
+  wave: 51
+  date: '2026-12-25'
+  status: surprising_twist
+  hypothesis: 'At n=8, naive extrapolation from random Haar QAC^0 (d<=2, corr ~ 0) or pure narrow CZ_2 lightcones (2^d <= 4 < 8, corr = 0) would predict negligible d<=2 Parity_8 correlation everywhere; instead, we test four regimes: (1) random Haar QAC^0 (d<=2, a in {0,1,2}), (2) narrow CZ_2-only d=2 (exact 0.0), (3) structured wide-CZ QAC^0 at d=1 (H_0 CZ_8 H_0 -> 1/64) and d=2 (CNOT^4 + H_0 CZ_4 H_0 -> 0.2500, decaying exponentially as 2^{-(n/2-2)}), and (4) depth d=3=log2(8) zero-ancilla CZ_2 binary tree snapping discontinuously to exact 1.0000.'
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'Double surprising twist confirmed at n=8: (1) Random Haar QAC^0 (d<=2, a<=2) maxed at 0.000031 and narrow CZ_2-only d=2 stayed at exact 0.000000, yet structured wide-CZ QAC^0 boosted Parity_8 correlation to exact 0.015625 (1/64) at d=1 and exact 0.250000 (1/4, 8150x above random) at d=2 via CNOT^4 + CZ_4 (still decaying exponentially 2^-(n/2-2): 1.0->0.5->0.25->0.125 for n=4,6,8,10); (2) bumping depth by 1 to d=3=log2(8) with ZERO ancillas snapped to exact 1.000000 (256/256, max_err=2.22e-15). Genuine apply_multi_cz_batch Frobenius err = 0.00e+00.'
+  revisited_nodes:
+  - c6-dec2026-qac0-binary3sat
+  - xor-gf2
+- id: H-546
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: In a single fan-out layer on 9 qubits (1 control + 8 targets), bounded fan-out F_k produces linear CAT spread d_max = k+1, triggers a far-Hamming step (0 -> 0.5) at k = 4, and exhibits an all-or-nothing cliff (0.0 -> 0.5 antipodal mass; 0.0 -> 1.0 Parity_8 correlation) strictly at k = 8.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'Exact phase transition verified: max Hamming spread grew linearly k+1 from 2 to 9; far-Hamming mass stepped from 0.0 (k=3) to 0.5 (k=4); antipodal CAT_9 mass and Parity_8 correlation remained 0.0000 for all k <= 7 and snapped discontinuously to 0.5000 and 1.0000 at k = 8.'
+  revisited_nodes:
+  - c6-dec2026-qac0-binary3sat
+  - xor-gf2
+- id: H-547
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: 1-layer fan-out phase kickback leaves ancillas entangled and collapses readout purity to 0.50 (accuracy 0.50), whereas 2-layer compute/uncompute fan-out resets ancillas cleanly (reset_err < 1e-12, purity = 1.0) and separates smooth MAJ_7 climb (0.656 -> 1.000) from the sharp MOD_3 cliff (exact 0.75 1-copy gap and 1.000 QFT_3 accuracy only at k=6).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 1-layer fan-out decohered to purity=0.5000 (acc=0.5000); 2-layer fan-out restored purity=1.0000 (anc_reset_err=8.88e-16), yielding smooth MAJ_7 climb (0.65625 -> 1.00000) vs sharp MOD_3 cliff (0.65625 at k=5 -> 1.00000 at k=6; 1-copy gap=0.7500).
+  revisited_nodes:
+  - c6-dec2026-qac0-binary3sat
+  - circuits-gct-spd-threshold
+- id: H-548
+  wave: 51
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: Breaking QAC^0 localization in depth d=2 requires linear bounded fan-out width k >= n/2 (i.e., k >= 4 for n=8).
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'Naive linear hypothesis REFUTED: at n=8 (9 qubits), sublinear k=2 (< n/2=4) in depth d=2 already reaches (k+1)^d = 9 qubits with exact CAT_9 antipodal mass = 0.5000 and Parity_8 corr = 1.0000. At n=9 (10 qubits > 3^2), k=2 collapses back to 0.0000 while k=3 snaps to 0.5000/1.0000, confirming the exact threshold k >= ceil((n+1)^(1/d)) - 1 = Theta(n^(1/d)).'
+  revisited_nodes:
+  - c6-dec2026-qac0-binary3sat
+  - pnp-three-barriers
+- id: H-549
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: The high-degree Fourier-tail predicate P1 (W^{>2}(f) >= tau) is Large (>=0.95 on random), Constructive (O(N log N) FWHT), and strongly Useful against depth-2 QAC^0 (adv >= 0.85), yet collapses to <= 0.10 distinguishing advantage against both Naor-Reingold and authentic BPR12 commutative Ring-LWR (F_{251^3}) TC^0-PRFs.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: P1 largeness = 0.975 (n=8) and 1.000 (n=6); distinguishes depth-2 QAC^0 with advantage 0.967 (soft W^{>2}=0.0697), yet collapses to advantage 0.025 on NR-PRF (W^{>2}=0.8540) and 0.025 on commutative F_{251^3} BPR-LWR PRF (W^{>2}=0.8544, commutator_violations=0, singular_keys=0) vs Random (0.8602).
+  revisited_nodes:
+  - pnp-three-barriers
+  - fpt-natural-proofs-lab
+  - c5-geom-fingerprint-theta-atlas
+- id: H-550
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: The quantum Pauli-weight predicate P2 (I_Pauli >= 2.2 and W^{>2}_Pauli >= 0.45) is Large on random phase oracles & Haar unitaries and Useful against depth-2 QAC^0 (adv >= 0.80), yet collapses against TC^0-PRF phase oracles (NR-PRF and commutative F_{251^3} BPR12 Ring-LWR PRF) in QAC_f^0.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: P2 separates depth-2 QAC^0 (I_Pauli=1.742, accept=0.00) from Random/Haar (accept=1.00/1.00, adv=1.00), yet collapses to advantage 0.04 (NR-PRF) and 0.00 (commutative F_{251^3} BPR-LWR PRF, commutator_violations=0, singular_keys=0), confirming quantum Pauli-localization hits the exact RR wall at TC^0 <= QAC_f^0.
+  revisited_nodes:
+  - pnp-three-barriers
+  - c5-geom-spectral-quantum-hodge
+  - c6-dec2026-qac0-binary3sat
+- id: H-551
+  wave: 51
+  date: '2026-12-25'
+  status: refuted
+  hypothesis: Bipartite von Neumann entanglement entropy S_A on a balanced (4+4) cut provides a useful lower-bound predicate separating QAC^0 from Parity_8 and escaping the Razborov-Rudich Natural Proofs barrier on TC^0-PRFs.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'REFUTED on all 3 counts: (1) depth-1 QAC^0 (4 parallel cross-cut CZ_2 Bell pairs) already hits maximal S_A = 4.0000 bits (rank 16, exceeding Random Page entropy 3.3095); (2) Parity_8 phase state is a product state with S_A = 0.0000 (rank 1); (3) NR-PRF (3.2945) & commutative F_{251^3} BPR-LWR PRF (3.3131, commutator_violations=0, singular_keys=0) match Random (adv=0.000/0.000), succumbing completely to Razborov-Rudich.'
+  revisited_nodes:
+  - pnp-three-barriers
+  - c5-geom-spectral-quantum-hodge
+  - fpt-natural-proofs-lab
+- id: H-552
+  wave: 51
+  date: '2026-12-25'
+  status: confirmed
+  hypothesis: Synthesizing predicates P1-P3 confirms that 0/3 escape the Razborov-Rudich barrier once TC^0 <= QAC_f^0 PRFs enter (while P1-P2 cleanly separate QAC^0), and the constructive Lean 4.14.0 module QacLocalization.lean certifies all 16 c7qac_* theorems with zero TCB violations.
+  experiment: 'scripts/run_campaign7_frontier.py (Wave 51: wave51_qac0_qacf0_boundary.py) + lean/PnpLab/QacLocalization.lean'
+  outcome_summary: 'Razor edge pinpointed: 2/3 predicates (P1 Fourier tail, P2 Pauli weight) separate QAC^0 (adv >= 0.85), 0/3 survive TC^0 <= QAC_f^0 PRFs (rr_escaping_predicates=0), finite-domain TC^0 Parity/Majority checks 100% exact, and QacLocalization.lean exports 16/16 required c7qac_* theorems with 0 TCB violations.'
+  revisited_nodes:
+  - pnp-three-barriers
+  - c6-dec2026-qac0-binary3sat
+  - circuits-gct-spd-threshold

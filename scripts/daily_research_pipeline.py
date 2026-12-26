@@ -555,38 +555,118 @@ def update_digest_page(
             INDEX_PATH.write_text(index_text.rstrip() + "\n" + entry_line + "\n", encoding="utf-8")
 
 
-def sync_kg_html(kg: Dict[str, Any], total_hypotheses: int) -> None:
+def _replace_js_const_block(
+    html: str,
+    const_name: str,
+    json_payload: str,
+    begin_marker: str,
+    end_marker: str,
+) -> str:
+    safe_payload = (
+        json_payload.replace("</", "<\\/")
+        .replace("<!--", "\\u003c!--")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+    b_pat = re.compile(rf"^([ \t]*){re.escape(begin_marker)}[ \t]*$", re.MULTILINE)
+    e_pat = re.compile(rf"^[ \t]*{re.escape(end_marker)}[ \t]*$", re.MULTILINE)
+    b_match = b_pat.search(html)
+    if b_match is not None:
+        e_match = e_pat.search(html, b_match.end())
+        if e_match is not None:
+            indent = b_match.group(1)
+            replacement = (
+                f"{indent}{begin_marker}\n"
+                f"{indent}const {const_name} = {safe_payload};\n"
+                f"{indent}{end_marker}"
+            )
+            return html[: b_match.start()] + replacement + html[e_match.end() :]
+    pattern = rf"^([ \t]*)const {re.escape(const_name)} = \[[\s\S]*?^[ \t]*\];"
+    return re.sub(
+        pattern,
+        lambda m: (
+            f"{m.group(1)}{begin_marker}\n"
+            f"{m.group(1)}const {const_name} = {safe_payload};\n"
+            f"{m.group(1)}{end_marker}"
+        ),
+        html,
+        count=1,
+        flags=re.MULTILINE,
+    )
+
+
+def sync_kg_html(
+    kg: Dict[str, Any],
+    total_hypotheses: int,
+    *,
+    test_count_label: Optional[str] = None,
+    exported_lean: Optional[int] = None,
+    total_lean: Optional[int] = None,
+) -> None:
     """Sync `dashboard/knowledge_graph.html` directly from `knowledge_graph.yaml`."""
     if not KG_HTML_PATH.exists():
         return
     html = KG_HTML_PATH.read_text(encoding="utf-8")
     n_nodes = len(kg["nodes"])
     n_edges = len(kg["edges"])
-    n_rev = sum(1 for n in kg["nodes"] if n.get("revisited_on"))
+    n_rev = sum(1 for n in kg["nodes"] if n.get("revisited_on") or n.get("revisit_notes"))
     nodes_js = json.dumps(kg["nodes"], ensure_ascii=False, indent=2)
     edges_js = json.dumps(kg["edges"], ensure_ascii=False, indent=2)
 
-    html = re.sub(r"const INITIAL_NODES = \[[\s\S]*?\n\];", f"const INITIAL_NODES = {nodes_js};", html, count=1)
-    html = re.sub(r"const INITIAL_EDGES = \[[\s\S]*?\n\];", f"const INITIAL_EDGES = {edges_js};", html, count=1)
-    html = re.sub(r"Inquiry Knowledge Graph v\d+", f"Inquiry Knowledge Graph v{kg['version']}", html)
-    html = re.sub(
+    markup, sep, script_tail = html.partition("<script>")
+    if not sep:
+        markup, script_tail = html, ""
+
+    markup = re.sub(r"Inquiry Knowledge Graph v\d+", f"Inquiry Knowledge Graph v{kg['version']}", markup)
+    markup = re.sub(
         r"\(\d+ Nodes · \d+ Questions · \d+ Revisited\)",
         f"({n_nodes} Nodes · {n_edges} Questions · {n_rev} Revisited)",
-        html,
+        markup,
     )
-    html = re.sub(
+    markup = re.sub(
         r"\d+ Nodes · \d+ Questions · \d+ Revisited ↺",
         f"{n_nodes} Nodes · {n_edges} Questions · {n_rev} Revisited ↺",
-        html,
+        markup,
     )
-    html = re.sub(r"All Areas \(\d+ nodes\)", f"All Areas ({n_nodes} nodes)", html)
-    html = re.sub(r"\d+ nodes · \d+ question edges", f"{n_nodes} nodes · {n_edges} question edges", html)
-    html = re.sub(r"↺ Show Revisited \(\d+\)", f"↺ Show Revisited ({n_rev})", html)
-    html = re.sub(
-        r"\d+\+? Tests · \d+ Exported \([\d,]+ Total\) Lean 4\.14\.0 Theorems · \d+ Hypotheses",
-        f"780+ Tests · 457 Exported (1,041 Total) Lean 4.14.0 Theorems · {total_hypotheses} Hypotheses",
-        html,
-    )
+    markup = re.sub(r"All Areas \(\d+ nodes\)", f"All Areas ({n_nodes} nodes)", markup)
+    markup = re.sub(r"All Questions \(\d+\)", f"All Questions ({n_edges})", markup)
+    markup = re.sub(r"↺ Revisited Nodes Only \(\d+\)", f"↺ Revisited Nodes Only ({n_rev})", markup)
+    markup = re.sub(r"\d+ nodes · \d+ question edges", f"{n_nodes} nodes · {n_edges} question edges", markup)
+    markup = re.sub(r"↺ Show Revisited \(\d+\)", f"↺ Show Revisited ({n_rev})", markup)
+    if exported_lean is not None:
+        markup = re.sub(r"CS-06: Lean 4 \(\d+ Thms\)", f"CS-06: Lean 4 ({exported_lean} Thms)", markup)
+        markup = re.sub(r"Lean 4 Kernel \(\d+ Thms\)", f"Lean 4 Kernel ({exported_lean} Thms)", markup)
+        markup = re.sub(r"\b\d+ Exported\b", f"{exported_lean} Exported", markup)
+    if test_count_label is not None and exported_lean is not None and total_lean is not None:
+        markup = re.sub(
+            r"\d+\+? Tests · \d+ Exported \([\d,]+ Total\) Lean 4\.14\.0 Theorems · \d+ Hypotheses",
+            lambda _: (
+                f"{test_count_label} Tests · {exported_lean} Exported "
+                f"({total_lean:,} Total) Lean 4.14.0 Theorems · {total_hypotheses} Hypotheses"
+            ),
+            markup,
+        )
+    else:
+        if test_count_label is not None:
+            markup = re.sub(r"\b\d+\+? Tests\b", f"{test_count_label} Tests", markup)
+        if total_lean is not None:
+            markup = re.sub(r"\([\d,]+ Total\) Lean 4\.14\.0 Theorems", f"({total_lean:,} Total) Lean 4.14.0 Theorems", markup)
+        markup = re.sub(
+            r"(\d+\+? Tests · \d+ Exported \([\d,]+ Total\) Lean 4\.14\.0 Theorems · )\d+( Hypotheses)",
+            lambda m: f"{m.group(1)}{total_hypotheses}{m.group(2)}",
+            markup,
+        )
+
+    if sep:
+        script_tail = _replace_js_const_block(
+            script_tail, "INITIAL_NODES", nodes_js, "// BEGIN_INITIAL_NODES", "// END_INITIAL_NODES"
+        )
+        script_tail = _replace_js_const_block(
+            script_tail, "INITIAL_EDGES", edges_js, "// BEGIN_INITIAL_EDGES", "// END_INITIAL_EDGES"
+        )
+        html = markup + sep + script_tail
+    else:
+        html = markup
     KG_HTML_PATH.write_text(html, encoding="utf-8")
 
 

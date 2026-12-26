@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v17 (79 Nodes · 140 Questions · 23 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v18 (84 Nodes · 153 Questions · 27 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,20 +19,20 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v17</span>
+          <span>Inquiry Knowledge Graph v18</span>
           <span>•</span>
-          <span>79 Nodes · 140 Questions · 23 Revisited ↺</span>
+          <span>84 Nodes · 153 Questions · 27 Revisited ↺</span>
           <span>•</span>
-          <span>780+ Tests · 457 Exported (1,041 Total) Lean 4.14.0 Theorems · 502 Hypotheses</span>
+          <span>833 Tests · 565 Exported (1,286 Total) Lean 4.14.0 Theorems · 552 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-          Nodes marked <strong>↺</strong> were <strong>revisited</strong> after our 3-agent parallel sprint uncovered new interactions (CDCL broken on PHP₇, Hybrid CDCL(⊕) 39× on Tseitin, Godsil–Gutman collapse, Lean 4 char-2 proof, 3 Classical Barriers).
+          Nodes marked <strong>↺</strong> were <strong>revisited</strong> across Campaigns 1–7 when new empirical or Lean 4 formal interactions sharpened our picture (KW/MSP depth, Fine-Grained SETH/k-XOR, Raz Euclidean Price vs. SPD, Bilevel CDCL vs. proof-system escalation, QAC⁰→QAC_f⁰ Natural Proofs).
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button onclick="showRevisited()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--warning)] text-black hover:opacity-90">
-          ↺ Show Revisited (23)
+          ↺ Show Revisited (27)
         </button>
         <button onclick="showOpenFrontiers()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--background)] text-[var(--error)] hover:opacity-90">
           Open Frontiers
@@ -51,26 +51,27 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (79 nodes)</option>
+          <option value="all">All Areas (84 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
           <option value="cs03-graph-coloring">CS-03: Coloring Reduction &amp; DRAT</option>
-          <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors &amp; FTNMP</option>
+          <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors, Euclidean Price &amp; FTNMP</option>
+          <option value="cs04-sharp-3sat-tensors">CS-04 (Tensors): Exact-Z, Zorn &amp; Winograd</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (101 Thms) &amp; Audits</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (565 Thms) &amp; Audits</option>
         </select>
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (84)</option>
-          <option value="revisited">↺ Revisited Nodes Only (19)</option>
+          <option value="all">All Questions (153)</option>
+          <option value="revisited">↺ Revisited Nodes Only (27)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
           <option value="open">Open Frontiers Only</option>
         </select>
 
-        <input id="search-input" type="text" placeholder="Search (ω=9/4, Strassen, Spectrum, PHP, Lean, VP)..."
+        <input id="search-input" type="text" placeholder="Search (KW, SETH, Euclidean, CDCL, QAC, Lean, VP)..."
           oninput="renderAll()"
           class="ml-1 w-64 bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]" />
       </div>
@@ -86,7 +87,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">79 nodes · 140 question edges</span>
+          <span id="graph-stats" class="font-mono">84 nodes · 153 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -100,12 +101,17 @@
         <div class="pt-3 border-t border-[var(--border)] space-y-1.5">
           <div class="text-xs font-semibold text-[var(--muted-foreground)]">Quick Jump (Revisited ↺ &amp; New Discoveries):</div>
           <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="focusNode('c7-karchmer-wigderson-msp')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C7 W47: KW &amp; MSP</button>
+            <button onclick="focusNode('c7-fine-grained-seth-planted-kx')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C7 W48: SETH/k-XOR</button>
+            <button onclick="focusNode('c7-raz-euclidean-price-deep')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C7 W49: Euclidean Price</button>
+            <button onclick="focusNode('c7-bilevel-cdcl-mechanism-evol')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C7 W50: Bilevel CDCL</button>
+            <button onclick="focusNode('c7-qac0-qacf0-natural-proofs')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C7 W51: QAC⁰/QAC_f⁰</button>
             <button onclick="focusNode('cdcl-frontier')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ CDCL (Broken on PHP₇)</button>
             <button onclick="focusNode('vp-vs-vnp')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ VP ≠ VNP</button>
             <button onclick="focusNode('xor-gf2')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ 3-XOR GF(2)</button>
             <button onclick="focusNode('pnp-three-barriers')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">3 Barriers</button>
             <button onclick="focusNode('walksat-godsil-randomness')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">WalkSAT &amp; GG-MC</button>
-            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 (101 Thms)</button>
+            <button onclick="focusNode('lean-algebraic-reduction-cert')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Lean 4 Reductions</button>
             <button onclick="focusNode('omega-nine-fourths')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">ω = 9/4 &amp; Strassen</button>
             <button onclick="focusNode('asymptotic-spectrum-unification')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">Family 379 Spectrum</button>
             <button onclick="focusNode('linear-matmul')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ All-Lines Matmul</button>
@@ -115,8 +121,8 @@
             <button onclick="focusNode('tensor-rank-3x3-flipgraph')" class="px-2 py-1 rounded border border-[var(--error)] bg-[var(--background)] text-[var(--error)]">Path #3: &lt;3,3,3&gt; Flip-Graph</button>
             <button onclick="focusNode('c99-integer-tensor-lifting')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C99→ℤ nnz=150</button>
             <button onclick="focusNode('insearch-cdcl-xor-torus')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">In-Search CDCL(⊕)</button>
-            <button onclick="focusNode('fpt-natural-proofs-lab')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">Natural Proofs Lab</button>
-            <button onclick="focusNode('lean-101-campaign-kernel')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Lean 4 (101 Thms)</button>
+            <button onclick="focusNode('fpt-natural-proofs-lab')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ Natural Proofs Lab</button>
+            <button onclick="focusNode('lean-101-campaign-kernel')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Lean 4 Kernel (565 Thms)</button>
           </div>
         </div>
       </aside>
@@ -180,6 +186,7 @@
 
   <script>
     const W = 1120, H = 760;
+    // BEGIN_INITIAL_NODES
     const INITIAL_NODES = [
   {
     "id": "p-vs-np-root",
@@ -402,10 +409,10 @@
     "area": "cs01-3sat",
     "kind": "solver",
     "depth": "deep",
-    "revisited_on": "2026-11-25",
-    "revisit_notes": "REVISITED (BROKEN ON PURPOSE!): After crushing random 3-SAT n=100 in 43.5 ms, we attacked cdcl.py with Pigeonhole Principle PHP_n: conflicts exploded 9 -> 32 -> 156 -> 723 -> 6,135 (20,396x slowdown to 7.7s at PHP_7 on just 56 vars!), empirically proving CDCL's Resolution lower-bound ceiling! | Campaign 2 (Waves 12/17/22/27): Compiled C99 c_cdcl/c_cdcl_xor + Lookahead CnC certified R(3,5)=14, R(4,4)=18, S(4)=44->45, W(2;3,9)=77, W(3;3,3,3)=27, and 60/60 SAT Portfolio.",
+    "revisited_on": "2026-12-25",
+    "revisit_notes": "REVISITED (BROKEN ON PURPOSE!): After crushing random 3-SAT n=100 in 43.5 ms, we attacked cdcl.py with Pigeonhole Principle PHP_n: conflicts exploded 9 -> 32 -> 156 -> 723 -> 6,135 (20,396x slowdown to 7.7s at PHP_7 on just 56 vars!), empirically proving CDCL's Resolution lower-bound ceiling! | Campaign 2 (Waves 12/17/22/27): Compiled C99 c_cdcl/c_cdcl_xor + Lookahead CnC certified R(3,5)=14, R(4,4)=18, S(4)=44->45, W(2;3,9)=77, W(3;3,3,3)=27, and 60/60 SAT Portfolio. | Campaign 7 Wave 50 (H-533..H-542): Built pluggable MechanismCDCLSolver (300/300 parity across 50 seeds x 6 profiles), showing Tier-1/2 intra-Resolution tuning & bilevel evolution yield modest, statistically fragile gains (perm p_id=0.2488, p_ood=1.0000) still walled by Resolution, whereas Tier-3 proof-system escalation shatters walls (XOR/GF(2) 0 conflicts on Tseitin, exact-PHP symbreak 500x on PHP_6, vivification -262 lits), backed by 20 constructive theorems in BilevelCdcl.lean.",
     "summary": "Milestone 2 implemented: Conflict-Driven Clause Learning with 2-watched literals, 1-UIP clause learning, backjumping, VSIDS, phase saving, and Luby restarts.",
-    "key_takeaway": "Fast on random 3-SAT (43.5 ms at n=100) yet provably exponential on PHP_n (7.7s at PHP_7) & Tseitin parity graphs.",
+    "key_takeaway": "Fast on random 3-SAT yet exponential on PHP_n/Tseitin; Campaign 7 confirmed intra-Resolution bilevel gains are fragile (p=0.25) while Tier-3 XOR/symbreak escalation shatters walls (500x PHP_6, 0-conflict Tseitin).",
     "wiki_page": "wiki/research/community-and-frontier-3sat-study.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/solvers/cdcl.py",
     "x": 0.38,
@@ -867,11 +874,13 @@
     "kind": "mechanism",
     "depth": "deep",
     "summary": "Inner geography of P (`wave08`): Williams k-SAT->OV (30/30), 3SUM vs bounded-universe FFT, Min-Plus Tropical APSP vs Seidel ring-matmul A^2, sparse vs dense A^3 triangles, and Ukkonen Edit Distance.",
-    "key_takeaway": "Verified 100% parity across all 5 fine-grained reductions; showed why tropical (min,+) non-cancellativity blocks Strassen while FFT/Ukkonen escape quadratic barriers only on small U/d!",
+    "key_takeaway": "100% parity across SETH->r-OV, OV->Diam/LCS, 3SUM->ZeroTriangle, APSP triangle & planted k-XOR AC^0 blindness (15 Lean thms); refuted r-OV work drop & single-hash L=3 recall.",
     "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
     "code_ref": "src/pnp_lab/case_studies/algebraic/wave08_finegrained_and_tensors.py",
     "x": 0.68,
-    "y": 0.25
+    "y": 0.25,
+    "revisited_on": "2026-12-25",
+    "revisit_notes": "Campaign 7 Wave 48 (H-513..H-522): Extended H-093..H-097 to bidirectional r-OV <-> c-SAT (36/36 + 24/24 parity; refuted r: 2->4 deduplicated work shrinkage), witness-verified OV->Diameter (100% hub-x 2-BFS failure) & OV->LCS (24/24 parity, 68.2x padding blowup), Patrascu 3SUM->Conv3SUM->ZeroTriangle (refuted single-hash L=3 recall at 26.7%), full APSP equivalence triangle, planted k-XOR Kikuchi vs AC^0/DNF blindness (arXiv:2612.39335), and 15 constructive theorems in FineGrainedSeth.lean."
   },
   {
     "id": "fpt-natural-proofs-lab",
@@ -880,11 +889,13 @@
     "kind": "barrier",
     "depth": "deep",
     "summary": "Parameterized complexity (Buss Vertex-Cover kernelization 4.17x shrinkage + treewidth tensor-rank 409.6x RAM split) & empirical Razborov–Rudich Walsh–Hadamard FWT lab (`wave09`).",
-    "key_takeaway": "Low-degree Fourier energy W_{<=2} separates AC^0 DNFs (0.723) from random (0.141) & XOR (0.0), yet 3-round Feistel PRFs collapse onto random (0.159) — visualizing Natural Proofs live!",
+    "key_takeaway": "Low-degree Fourier & Pauli-weight separate AC^0/QAC^0 from random yet collapse (adv<=0.04) against Feistel, Naor-Reingold & Ring-LWR TC^0-PRFs — visualizing Natural Proofs across classical & quantum circuits.",
     "wiki_page": "wiki/research/hundred-hypothesis-campaign-2026.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/wave09_fpt_barriers_and_champions.py",
     "x": 0.34,
-    "y": 0.04
+    "y": 0.04,
+    "revisited_on": "2026-12-25",
+    "revisit_notes": "Campaign 7 Wave 51 (H-543..H-552): Extended the Razborov-Rudich lab into shallow quantum circuits: Fourier-tail (W^{>2}, adv=0.967) and Pauli-weight (I_Pauli, adv=1.00) cleanly separate QAC^0 from random yet collapse (adv <= 0.04) against TC^0-PRFs (Naor-Reingold & commutative F_{251^3} Ring-LWR), while bipartite entanglement S_A fails even against depth-1 QAC^0 (H-551 refuted); formalized 16 constructive theorems in QacLocalization.lean."
   },
   {
     "id": "lean-101-campaign-kernel",
@@ -930,10 +941,12 @@
     "kind": "mechanism",
     "depth": "deep",
     "summary": "Exhaustive S_4-BFS + C-CDCL normal-chain UNSAT certified L_{B_2}=L_{U_2}=L_mon across all 168/168 monotone n=4 functions, with sharp separation at n=5 (L_{B_2}(MAJ_5)=9 < 10=L_{U_2}=L_mon) while U_2 < MON requires n>=7; dual-prime verification established exact Rank-Nullity bridge SPD_{1,=1}(f) = n^4 - dim(Stab(f)) (gaps 0->12->24 for n=2..4), explicit Grenet 7x7 Perm_3, and Mignon-Ressayre 5 <= dc(Perm_3) <= 7.",
-    "key_takeaway": "168/168 n=4 B_2=MON, MAJ_5=9<10, SPD=n^4-dim(Stab), Grenet 7x7 Perm_3",
+    "key_takeaway": "168/168 B_2=MON, SPD=n^4-dim(Stab), Euclidean Price rescues HC_3 (6.0 vs 2.83) yet collapses on S_9-symmetric e_4_9 where SPD wins (22 Lean thms).",
     "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
     "x": 0.78,
-    "y": 0.14
+    "y": 0.14,
+    "revisited_on": "2026-12-25",
+    "revisit_notes": "Campaign 7 Wave 49 (H-523..H-532): Proved Raz Euclidean Price rescues H-479 SPD misranking on HC_3 (nuc/op 6.0 vs 2.83, 2.12x), separates Palindrome (rank-1 central cut) from Copy despite identical Nisan Hankel rank, persists under exact border degenerations (W_3, Bini, Schonhage) while additive price blows up as Theta(1/eps)/Theta(1/eps^2), yet honestly fails on S_9-symmetric e_4_9 (nuc/op 32/7 < 5.09, H-529 refuted) where SPD wins; formalized 22 constructive theorems in RazEuclideanPrice.lean."
   },
   {
     "id": "comm-sensitivity-fourier-msp",
@@ -942,10 +955,12 @@
     "kind": "barrier",
     "depth": "deep",
     "summary": "Verified Huang's A_n^2 = n I (n=1..8 & universal Lean forall n), Kushilevitz K_6 block log-rank gap (2.349x), exact LP deg_{1/3}(OR_n) ~ 0.6585 sqrt(n), MOD_3 Period-3/4 Binomial Resonance (219/256 at n=8) & non-symmetric K_11^x_11 dominance at n=12 (+6.15 pp), Boura-Canteaut 9-cube break of 4-round Feistel, and finite-field oval separation in Monotone Span Programs (MAJ_5: no size-5 over GF(2)/GF(3) vs 5 over GF(5)).",
-    "key_takeaway": "Huang forall n, K_6 2.349x, MOD_3 219/256, Feistel-4 9-cube break, MSP oval",
+    "key_takeaway": "Huang forall n, K_6 2.349x, MOD_3 219/256, Feistel-4 break, KW^+(MAJ_5)=5 & two-way F_2/F_3 MSP separation (19 Lean thms).",
     "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
     "x": 0.48,
-    "y": 0.04
+    "y": 0.04,
+    "revisited_on": "2026-12-25",
+    "revisit_notes": "Campaign 7 Wave 47 (H-503..H-512): Closed KW^+(MAJ_5)=5 (ruling out depth 4), proved two-way F_2 vs F_3 MSP field incomparability (MAJ_3 3 vs 5; ODD-FACTOR(K_4) 6 vs 8; dual-MSP size-6 CLIQUE(4,3)), certified R^+_F2(ODD-FACTOR(K_{3,3}))=9 == mSP, refuted universal 1-bit gadget lifting (XOR_2 O(1) collapse) and 1.5x K_full tightness on asymmetric graphs, and formalized 19 constructive theorems in KarchmerWigderson.lean."
   },
   {
     "id": "ppad-sos6-quantum-crypto-ip",
@@ -1195,116 +1210,112 @@
   },
   {
     "id": "c6-dec2026-noncomm-circuits",
-    "title": "Campaign 6 Wave 44: Non-Commutative 2^Ω(n) Bounds, HC_n vs Char-2 & Border Rank (H-473..H-482)",
-    "tier": "frontier",
-    "status": "explored",
-    "summary": "Ran Raz (arXiv:2612.06725) non-commutative 2^Ω(n) Det/Perm lower bounds, HC_3 escaping char-2 collapse (256/512 vs Perm_3), W-state border-rank 2<3 degeneration, SPD misranking of HC_3 (surprising_twist), algebraic-to-Boolean Parity monomial explosion (1,023x at n=10), and constructive FrontierDec2026.lean.",
-    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md"
-  },
-  {
-    "id": "c6-dec2026-qac0-binary3sat",
-    "title": "Campaign 6 Wave 45: QAC^0 Localization (Parity ∉ QAC^0) & Binary 3-SAT (17/7)n (H-483..H-492)",
-    "tier": "frontier",
-    "status": "explored",
-    "summary": "Grier-Morris-Vasconcelos (arXiv:2612.13040) QAC^0 Localization (956.9x CAT antipodal gap at n=8, 98.35% low-deg Fourier mass, nekomata immunity, TC^0 Natural Proofs wall) + Yianni-Allahyar (arXiv:2611.30887) Lean-verified (17/7)n binary-encoded 3-SAT gate elimination & Schnorr degree lift.",
-    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md"
-  },
-  {
-    "id": "c6-bilevel-autoresearch-protocol",
-    "title": "Campaign 6 Wave 46: 6-Stage Unknown-Unknowns & Bilevel Autoresearch Protocol (H-493..H-502)",
-    "tier": "frontier",
-    "status": "explored",
-    "summary": "Synthesized Google AI Co-Scientist, Karpathy autoresearch, Bilevel Autoresearch (arXiv:2603.23420), and ScientistOne CoE (arXiv:2605.26340): Bilevel PAWS+Tabu beat WalkSAT 1.93x (20/20 vs 18/20), +25% reward-hacking gap caught by held-out split, 4/4 CoE audit, and permutation null oracle caught overfitted H-499.",
-    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md"
-  }
-]; primal-dual SoS verified Laurent (2003) live (K_5 SoS-4 stuck at 6.25 -> SoS-6 closes to 6.0000); sparse Lanczos adiabatic gap decayed 2^{-1.697n} with Roland-Cerf 57,858x speedup still exponential; LFKN Sum-Check (9,616x op ratio), Lipton Perm_n self-correction (300/300), exact Bent_n BLR law 1/2 - 2^{-(n+1)}, LLL/LWE, BKW/LPN, Goldreich P_5 Macaulay syzygy collapse, and executable BGS/Algebrization.",
-    "key_takeaway": "SvS 376 pivots, K_5 SoS-6=6.0, Delta_min~2^{-1.7n}, LFKN 9,616x, Lipton 300/300",
-    "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
-    "x": 0.2,
-    "y": 0.1
-  },
-  {
-    "id": "lean-180-constructive-kernel",
-    "label": "262-Theorem Lean 4.14.0 Kernel",
-    "area": "cs06-eth-lean-frontier",
-    "kind": "formal_proof",
-    "depth": "deep",
-    "summary": "Four Campaign 2 formal sprints (Campaign2Part1..4.lean) scaled lean/PnpLab/ to 16 modules, 11,064 lines, and 262 exported constructive theorems (478 total incl. 298 private) with 0 sorry, 0 custom axioms, 0 native_decide, 0 Classical.choice, and frozen Basic.lean SHA-256 — certifying unit-Z Quat_8, nnz=147 <3,3,3>, Grenet 7x7, UT4/UT5, Laurent Bini/Schonhage-17, MAJ_5 9-gate B_2, general Huang/Sperner/Handshaking/7-8/BVA/BCE/DRAT/VeriPB/Sum-Check/BGS, and 10+ live kernel UNSAT proofs.",
-    "key_takeaway": "262 exported (478 total) Lean 4.14.0 theorems, 16 modules, 0 Classical.choice",
-    "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
-    "x": 0.78,
-    "y": 0.92,
-    "revisited_on": "2026-11-26",
-    "revisit_notes": "Campaign 3 (+82 theorems -> 262 exported / 636 total, 20 modules, 0 Classical.choice): DepthOption1 (tensor LBs), LRATCert (PHP_4/PHP_5/W(2;4,4)=35), DepthOption2 (Markov/Berkowitz), DepthOption4 (K_7 SoS-6 gap)."
-  },
-  {
-    "id": "zorn-octonions-lean-tensor-lbs",
-    "label": "Zorn Octonions 22 & Lean Tensor LBs",
-    "area": "cs04-sharp-3sat-tensors",
-    "kind": "formal_proof",
-    "depth": "deep",
-    "summary": "C99 2-plus tunnel flip-graph smashed <3,3,3> sparsity to nnz=141 (deg=24), escaped Laderman mod 2 (2-plus 5/400 vs 1-plus 0/400), hit <2,4,5> optimal 33, and compressed Zorn split-Octonions to unit-Z rank 22 (shattering Octonions 64->22 across F_2..F_7, C via Peirce isomorphisms!). DepthOption1.lean (+33 theorems, 0 Classical.choice) formally proved ACTUAL tensor-rank LOWER BOUNDS: skew3_int_rank_ge_9, bini_int_rank_ge_6, ut3_int_rank_ge_10.",
-    "key_takeaway": "Zorn O=22 (F_2..F_7, C), <3,3,3> nnz=141, Lean lower bounds Skew3>=9, Bini>=6, UT3>=10",
-    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
-    "x": 0.96,
-    "y": 0.76
-  },
-  {
-    "id": "lean-lrat-kernel-super-cdcl",
-    "label": "Pure-Kernel Lean LRAT & Super-CDCL",
-    "area": "cs06-eth-lean-frontier",
-    "kind": "formal_proof",
-    "depth": "deep",
-    "summary": "Fused C99 c_cdcl_super.c (2-WL CDCL + native Vivification + Watched-XOR up to n=1,002 + trimmed LRAT+del) certified W(2;4,6)=73 (141k-add LRAT, 95.31% peak-RAM reduction), W(2;3,10)=97 (1.11s CnC), R(3,6)=18 K_17 (2.46ms), and S(5) up to n=156. LRATCert.lean (binary radix trie + balanced ProofTree, 0 native_decide, 0 Classical.choice) live kernel-certified PHP_3, PHP_4, W(2;4,4)=35 (376 cls), and PHP_5 (155 adds + 80 dels)!",
-    "key_takeaway": "Lean LRAT kernel certs PHP_4, PHP_5, W(2;4,4)=35; W(2;4,6)=73 & W(2;3,10)=97; n=1,002 XOR",
-    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
-    "x": 0.1,
-    "y": 0.86
-  },
-  {
-    "id": "dedekind5-markov-berkowitz-circuits",
-    "label": "D(5) Gap, Markov 3-NOT & Berkowitz",
+    "label": "C6 W44: Non-Commutative 2^Ω(n) & Border Rank (H-473..482)",
     "area": "p-vs-np",
     "kind": "mechanism",
     "depth": "deep",
-    "summary": "Exhaustive DP over all 7,579 D(5) monotone functions proved MAJ_5 is the unique hardest n=5 formula (13 vs 10 DAG) with a 0-function gap at 12; closed L_mon(3-CLIQUE(K_4))=9, ST-CONN(K_4)=8, 4-bit sorter=10, MC=3 across 7 thresholds, multi-output U_2 < MON at n=5 (21 vs 26), Markov 3-NOT 7-bit inverter, and Berkowitz k-slice compiler (+23 Lean theorems in DepthOption2.lean).",
-    "key_takeaway": "D(5) unique MAJ_5 (0 funcs at 12), 3-CLIQUE(K_4)=9, Markov 3-NOT 7-bit in Lean 4",
-    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
-    "x": 0.62,
-    "y": 0.06
+    "summary": "Ran Raz (arXiv:2612.06725) non-commutative 2^Ω(n) Det/Perm lower bounds, HC_3 escaping char-2 collapse (256/512 vs Perm_3), W-state border-rank 2<3 degeneration, SPD misranking of HC_3 (surprising_twist), algebraic-to-Boolean Parity monomial explosion (1,023x at n=10), and constructive FrontierDec2026.lean.",
+    "key_takeaway": "Raz arXiv:2612.06725 2^Ω(n) NC Det/Perm bounds, HC_3 escapes char-2 collapse (256/512 vs Perm_3), W_3 border rank 2<3, SPD misranked HC_3 < Det_3 (H-479), FrontierDec2026.lean.",
+    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md",
+    "code_ref": "scripts/run_campaign6_frontier.py",
+    "x": 0.71,
+    "y": 0.44
   },
   {
-    "id": "gct-syzygies-sos10-bkz-nonstoq",
-    "label": "GCT Syzygies, SoS-8/10, BKZ & YY-Q",
-    "area": "cs05-np-hard-beyond-np",
+    "id": "c6-dec2026-qac0-binary3sat",
+    "label": "C6 W45: QAC^0 Localization & Binary 3-SAT (17/7)n (H-483..492)",
+    "area": "p-vs-np",
     "kind": "barrier",
     "depth": "deep",
-    "summary": "Dual-prime SPD_{1,=2} gap exploded 15.33x to 368 (Perm_4 has 0 primitive quadratic syzygies vs 464 for Det_4); symmetry-reduced SoS verified Laurent live on K_7 (SoS-6=12.25 -> SoS-8=12) and K_9 (SoS-8=20.25 -> SoS-10=20); d=4 Macaulay XL cracked linear Goldreich P_5 at n=20; non-stoquastic YY catalysis amplified 2-valley gap 35.76x at n=8; 192/192 unimodular BKZ-8; DepthOption4.lean (+16 theorems) formalized K_7 SoS-6 gap 49/4 > 12 & 3x3 BKZ.",
-    "key_takeaway": "SPD_{1,=2} gap=368, K_7 SoS-8 & K_9 SoS-10, YY gap 35.76x, K_7 SoS-6 gap in Lean 4",
-    "wiki_page": "wiki/research/campaign3-vertical-depth-2026.md",
-    "x": 0.32,
-    "y": 0.14
-  }
-]; primal-dual SoS verified Laurent (2003) live (K_5 SoS-4 stuck at 6.25 -> SoS-6 closes to 6.0000); sparse Lanczos adiabatic gap decayed 2^{-1.697n} with Roland-Cerf 57,858x speedup still exponential; LFKN Sum-Check (9,616x op ratio), Lipton Perm_n self-correction (300/300), exact Bent_n BLR law 1/2 - 2^{-(n+1)}, LLL/LWE, BKW/LPN, Goldreich P_5 Macaulay syzygy collapse, and executable BGS/Algebrization.",
-    "key_takeaway": "SvS 376 pivots, K_5 SoS-6=6.0, Delta_min~2^{-1.7n}, LFKN 9,616x, Lipton 300/300",
-    "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
-    "x": 0.2,
-    "y": 0.1
+    "summary": "Grier-Morris-Vasconcelos (arXiv:2612.13040) QAC^0 Localization (956.9x CAT antipodal gap at n=8, 98.35% low-deg Fourier mass, nekomata immunity, TC^0 Natural Proofs wall) + Yianni-Allahyar (arXiv:2611.30887) Lean-verified (17/7)n binary-encoded 3-SAT gate elimination & Schnorr degree lift.",
+    "key_takeaway": "Parity not in QAC^0 (956.9x CAT antipodal gap, 98.35% deg<=2 Fourier mass, TC^0 Natural Proofs wall) + Yianni-Allahyar (17/7)n binary 3-SAT gate elimination.",
+    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md",
+    "code_ref": "lean/PnpLab/FrontierDec2026.lean",
+    "x": 0.74,
+    "y": 0.68
   },
   {
-    "id": "lean-180-constructive-kernel",
-    "label": "180-Theorem Lean 4.14.0 Kernel",
-    "area": "cs06-eth-lean-frontier",
+    "id": "c6-bilevel-autoresearch-protocol",
+    "label": "C6 W46: 6-Stage Unknown-Unknowns & Bilevel Protocol (H-493..502)",
+    "area": "cs01-3sat",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Synthesized Google AI Co-Scientist, Karpathy autoresearch, Bilevel Autoresearch (arXiv:2603.23420), and ScientistOne CoE (arXiv:2605.26340): Bilevel PAWS+Tabu beat WalkSAT 1.93x (20/20 vs 18/20), +25% reward-hacking gap caught by held-out split, 4/4 CoE audit, and permutation null oracle caught overfitted H-499.",
+    "key_takeaway": "6-stage Blindspot->Elo->Oracle->Bilevel->CoE protocol: PAWS+Tabu 1.93x lift, +25% overfit caught, 4/4 CoE audit, H-499 feature bloat rejected by permutation null.",
+    "wiki_page": "wiki/research/campaign6-agentic-frontier-dec2026.md",
+    "code_ref": "scripts/run_campaign6_frontier.py",
+    "x": 0.38,
+    "y": 0.95
+  },
+  {
+    "id": "c7-karchmer-wigderson-msp",
+    "label": "C7 W47: Karchmer-Wigderson Games, MSPs & Lifting (H-503..512)",
+    "area": "p-vs-np",
     "kind": "formal_proof",
     "depth": "deep",
-    "summary": "Four Campaign 2 formal sprints (Campaign2Part1..4.lean) scaled lean/PnpLab/ to 16 modules, 11,064 lines, and 262 exported constructive theorems (478 total incl. 298 private) with 0 sorry, 0 custom axioms, 0 native_decide, 0 Classical.choice, and frozen Basic.lean SHA-256 — certifying unit-Z Quat_8, nnz=147 <3,3,3>, Grenet 7x7, UT4/UT5, Laurent Bini/Schonhage-17, MAJ_5 9-gate B_2, general Huang/Sperner/Handshaking/7-8/BVA/BCE/DRAT/VeriPB/Sum-Check/BGS, and 10+ live kernel UNSAT proofs.",
-    "key_takeaway": "262 exported (478 total) Lean 4.14.0 theorems, 16 modules, 0 Classical.choice",
-    "wiki_page": "wiki/research/campaign2-200-hypotheses-2026.md",
-    "x": 0.78,
-    "y": 0.92
+    "summary": "Constructive KW/KW^+ protocol <-> De Morgan formula bijection (9/9 round-trips), exact KW^+(MAJ_5)=5 closing H-150, two-way F_2 vs F_3 MSP field separation (MAJ_3 3 vs 5; ODD-FACTOR(K_4) 6 vs 8; dual-MSP size-6 CLIQUE(4,3)), Razborov rank optimality & non-monotone collapse, honest refutations of XOR_2 lifting, non-monotone n<=5 depth savings, and K_full asymmetric tightness, plus 19 constructive theorems in KarchmerWigderson.lean.",
+    "key_takeaway": "Exact KW^+(MAJ_5)=5, two-way F_2/F_3 MSP separation, ASYM_CHAIN_5 size-depth tradeoff, XOR_2 lifting collapse, and 19 constructive Lean 4 theorems.",
+    "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave47_karchmer_wigderson.py",
+    "x": 0.44,
+    "y": 0.35
+  },
+  {
+    "id": "c7-fine-grained-seth-planted-kx",
+    "label": "C7 W48: Fine-Grained SETH, OV/3SUM/APSP & Planted k-XOR (H-513..522)",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Planted k-XOR Kikuchi vs AC^0/DNF blindness & Goldreich P_5 birthday-overlap stretch twist (arXiv:2612.39335), bidirectional c-SAT <-> r-OV (36/36 + 24/24 parity; refuted r:2->4 work drop), witness-verified OV->Diameter (100% hub 2-BFS failure) & OV->LCS (68.2x padding blowup), Patrascu 3SUM->Conv3SUM->ZeroTriangle (refuted single-hash L=3 26.7% recall), full APSP equivalence triangle, and 15 constructive theorems in FineGrainedSeth.lean.",
+    "key_takeaway": "100% witness parity across SETH/OV/Diameter/LCS/3SUM/APSP & planted k-XOR AC^0 blindness (15 Lean thms); exposed r-OV work invariance & 77x LCS / 26.7% single-hash walls.",
+    "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave48_finegrained_seth_kx.py",
+    "x": 0.8,
+    "y": 0.05
+  },
+  {
+    "id": "c7-raz-euclidean-price-deep",
+    "label": "C7 W49: Raz Euclidean Price, Symmetrization & Border Rank (H-523..532)",
+    "area": "cs04-sharp-3sat",
+    "kind": "formal_proof",
+    "depth": "deep",
+    "summary": "Multi-cut Raz Euclidean Price & Ky Fan sublevels (0/200 violations), Palindrome rank-1 central cut vs Copy rigidity despite identical Nisan Hankel rank, commutative symmetrization collapse, HC_3 rescue over depth-4 (nuc/op 6.0 vs 2.83) contrasted with honest refutation on S_9-symmetric e_4_9 (32/7 < 5.09), exact Laurent border persistence vs Theta(1/eps) & Theta(1/eps^2) blowup (W_3, Bini, Schonhage), and 22 constructive theorems in RazEuclideanPrice.lean.",
+    "key_takeaway": "Euclidean Price rescues HC_3 (2.12x) & lifts to border closure yet collapses on S_9-symmetric e_4_9 and stays blind to exact-vs-border gaps (22 Lean thms).",
+    "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave49_raz_euclidean_price.py",
+    "x": 0.77,
+    "y": 0.56
+  },
+  {
+    "id": "c7-bilevel-cdcl-mechanism-evol",
+    "label": "C7 W50: Bilevel CDCL Mechanism Evolution & Escalation (H-533..542)",
+    "area": "cs01-3sat",
+    "kind": "solver",
+    "depth": "deep",
+    "summary": "Pluggable MechanismCDCLSolver (300/300 parity across 50 seeds x 6 profiles), single-axis ablation (none beats LBD-glue at small n), equal-budget inner vs outer bilevel evolution, Elo tournament (rho=0.657), 6-family OOD audit, refuted small-split gap shrinkage (H-538), 200-shuffle permutation null (p_id=0.2488, p_ood=1.000), Tier-3 proof-system escalation (0-conflict Tseitin XOR, 500x PHP_6 symbreak, vivification -262 lits), and 20 constructive theorems in BilevelCdcl.lean.",
+    "key_takeaway": "3-tier SAT hierarchy: Tier-1/2 intra-Resolution tuning & bilevel evolution yield fragile gains (p=0.25), whereas Tier-3 proof-system escalation shatters walls (500x PHP_6, 0-conflict Tseitin; 20 Lean thms).",
+    "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/sat3/wave50_bilevel_cdcl_evolution.py",
+    "x": 0.5,
+    "y": 0.59
+  },
+  {
+    "id": "c7-qac0-qacf0-natural-proofs",
+    "label": "C7 W51: QAC^0 -> k-QAC^0 -> TC^0/QAC_f^0 Natural Proofs (H-543..552)",
+    "area": "p-vs-np",
+    "kind": "barrier",
+    "depth": "deep",
+    "summary": "Multi-depth (d=1..4) x multi-ancilla (a=0..3) random QAC^0 localization vs structured 2^{-ceil(n/2^d)} block products, Heisenberg Pauli-weight & Choi audit, wide-CZ 8,150x Parity_8 twist, exact k-QAC^0 fan-out cliff k=Theta(n^{1/d}) (refuting linear k=Omega(n)), Hoyer-Spalek 2-layer uncomputation, Razborov-Rudich audit across QAC^0 < TC^0 <= QAC_f^0 (0/3 predicates survive Naor-Reingold & Ring-LWR PRFs; bipartite S_A refuted), and 16 constructive theorems in QacLocalization.lean.",
+    "key_takeaway": "Exact fan-out threshold k=Theta(n^{1/d}) maps QAC^0 -> QAC_f^0; Fourier/Pauli predicates separate QAC^0 (adv>=0.97) yet 0/3 survive TC^0-PRFs (16 Lean thms).",
+    "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
+    "code_ref": "src/pnp_lab/case_studies/algebraic/wave51_qac0_qacf0_boundary.py",
+    "x": 0.95,
+    "y": 0.86
   }
 ];
+    // END_INITIAL_NODES
 
+    // BEGIN_INITIAL_EDGES
     const INITIAL_EDGES = [
   {
     "id": "q-root-to-3sat",
@@ -2553,8 +2564,8 @@
     "from": "c6-bilevel-autoresearch-protocol",
     "to": "pnp-three-barriers",
     "question": "Can Karchmer-Wigderson communication games & monotone span programs (0% current repo coverage) separate circuit depth cleanly with constructive Lean 4 witnesses?",
-    "answer_summary": "Top-ranked #1 unexplored frontier from H-502 (priority 0.9325) ready for on-demand Campaign 7 trigger.",
-    "status": "open",
+    "answer_summary": "Answered in Campaign 7 Wave 47 (H-503..H-512, H-502 priority 0.94): certified KW^+(MAJ_5)=5, two-way F_2 vs F_3 MSP field separation, ASYM_CHAIN_5 size-depth tradeoff, XOR_2 lifting collapse, and 19 constructive theorems in lean/PnpLab/KarchmerWigderson.lean (0 Classical.choice).",
+    "status": "answered",
     "discovered_in": "campaign-6"
   },
   {
@@ -2562,168 +2573,192 @@
     "from": "c6-bilevel-autoresearch-protocol",
     "to": "c6-dec2026-qac0-binary3sat",
     "question": "How tight are Fine-Grained SETH -> Orthogonal Vectors / 3SUM / Planted k-XOR in AC^0 (arXiv:2612.39335) reductions empirically and formally?",
-    "answer_summary": "Ranked #2 unexplored frontier from H-502 (priority 0.9075) bridging ETH/SETH (CS06) and Dec 2026 AC^0 fine-grained cryptography.",
-    "status": "open",
+    "answer_summary": "Answered in Campaign 7 Wave 48 (H-513..H-522, H-502 priority 0.9075): verified planted k-XOR Kikuchi vs AC^0/DNF blindness (arXiv:2612.39335), bidirectional c-SAT <-> r-OV (refuted r:2->4 work drop), witness-verified OV->Diameter/LCS, 3SUM->ZeroTriangle (refuted single-hash L=3 recall), APSP triangle, and 15 constructive theorems in lean/PnpLab/FineGrainedSeth.lean (0 Classical.choice).",
+    "status": "answered",
     "discovered_in": "campaign-6"
-  }
-]; sparse Lanczos Delta_min ~ 2^{-1.697n} (Roland-Cerf still exponential); LFKN Sum-Check & Lipton Perm_n passed 100%.",
-    "status": "answered",
-    "discovered_in": "campaign2-waves-14-19-24"
   },
   {
-    "id": "q-c2-barriers-to-derand-bgs",
-    "from": "pnp-three-barriers",
-    "to": "ppad-sos6-quantum-crypto-ip",
-    "question": "Can we execute Baker-Gill-Solovay relativization, Aaronson-Wigderson algebrization, and 1,024x Max-3SAT derandomization live?",
-    "answer_summary": "YES! BGS diagonalization defeated 12/12 concrete O(n^2) oracle machines; multilinear Sum-Check broke it in 1 query; dual-Hamming [1|H_4]^T derandomized exact 7/8 Max-3SAT from 32,768 down to 32 strings (1,024x).",
+    "id": "q-c6-to-c7-kw",
+    "from": "c6-bilevel-autoresearch-protocol",
+    "to": "c7-karchmer-wigderson-msp",
+    "question": "Can constructive Karchmer-Wigderson protocols, finite-field MSPs, and Raz-McKenzie lifting separate monotone circuit depth with Lean 4 witnesses?",
+    "answer_summary": "YES (Wave 47, H-503..H-512): 9/9 KW<->formula round-trips, exact KW^+(MAJ_5)=5, two-way F_2/F_3 MSP separation, KRW depth additivity, and 19 constructive Lean 4 theorems (KarchmerWigderson.lean); honestly refuted XOR_2 lifting, non-monotone n<=5 depth savings, and K_full asymmetric tightness.",
     "status": "answered",
-    "discovered_in": "campaign2-wave-28"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c2-comm-to-lean180",
-    "from": "comm-sensitivity-fourier-msp",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can universal communication/sensitivity/combinatorial theorems be formalized constructively without Classical.choice?",
-    "answer_summary": "YES! Proved huangEntry_sq_eq_n_id (forall n), fooling_set_cover_lower_bound, mod3_e2_agree_n8_eq_219, mod3_n6_nonsym_beats_sym, and bv_walsh_orthogonality (forall n) with 0 Classical.choice.",
+    "id": "q-c7-kw-to-comm-msp",
+    "from": "c7-karchmer-wigderson-msp",
+    "to": "comm-sensitivity-fourier-msp",
+    "question": "How do exact KW^+(MAJ_5)=5, two-way F_2 vs F_3 MSP separations, and XOR_2 lifting collapse refine our communication-complexity map?",
+    "answer_summary": "Closed H-150's open KW^+(MAJ_5)=5 gap, proved dual-MSP size-6 F_2-MSP for CLIQUE(4,3), certified R^+_F2(ODD-FACTOR(K_{3,3}))=9==mSP, and separated high-discrepancy IND_m/IP_2 lifting from O(1) XOR_2 collapse.",
     "status": "answered",
-    "discovered_in": "campaign2-lean-sprints-15-20"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c2-ppad-to-lean180",
-    "from": "ppad-sos6-quantum-crypto-ip",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can Sperner/Handshaking PPAD parity, LLL unimodularity, BLR/Bent_4, Sum-Check completeness, and BGS pigeonhole be certified in Lean 4?",
-    "answer_summary": "YES! Proved sperner1d_parity, handshaking_sum_even, odd_degree_count_even, lll_ops_preserve_unimodular, bent4_blr_reject_eq_120, sumcheck_round_complete, bgs_unqueried_witness_exists, and exists_cut_ge_half_edges.",
+    "id": "q-c6-to-c7-finegrained",
+    "from": "c6-bilevel-autoresearch-protocol",
+    "to": "c7-fine-grained-seth-planted-kx",
+    "question": "How tightly do SETH->k-OV, OV->Diameter/LCS, 3SUM->ZeroTriangle, APSP equivalences, and Planted k-XOR in AC^0 hold under finite-n witnesses?",
+    "answer_summary": "Wave 48 (H-513..H-522) verified 100% witness parity across bidirectional c-SAT<->r-OV, OV->Diameter/LCS, 3SUM->ZeroTriangle, APSP triangle, and planted k-XOR Kikuchi vs AC^0/DNF blindness, backed by 15 constructive Lean 4 theorems (FineGrainedSeth.lean).",
     "status": "answered",
-    "discovered_in": "campaign2-lean-sprints-15-20-25-30"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c2-circuits-to-lean180",
-    "from": "circuits-gct-spd-threshold",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can Grenet's 7x7 Perm_3 determinant, division-free Berkowitz det3, Fischer/Glynn identities, and MAJ_5's 9-gate B_2 circuit be formally proved?",
-    "answer_summary": "YES! Proved grenet7_perm3_correct, berkowitz_det3_divfree, cayley_hamilton_2x2, fischer_waring3_exact, glynn_perm3_exact, perm3_waring16_exact, and maj5_b2_9gate_correct ([] zero axioms).",
+    "id": "q-c7-finegrained-to-seth-ov",
+    "from": "c7-fine-grained-seth-planted-kx",
+    "to": "finegrained-seth-ov-apsp",
+    "question": "Which fine-grained reductions survive finite-n verification vs hit concrete overhead or recall walls?",
+    "answer_summary": "All algebraic/combinatorial parities hold 100%, yet concrete finite-n walls bite sharply: r:2->4 OV split shrinks RAM 4x without shrinking work (H-517 refuted), OV->LCS pays 68.2x-77.0x padding blowup, Goldreich P_5 hits 0.5107 birthday overlap, and single-hash L=3 3SUM collapses to 26.7% recall (H-522 refuted).",
     "status": "answered",
-    "discovered_in": "campaign2-lean-sprints-20-25-30"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-exactz-to-zorn-lbs",
-    "from": "c99-exact-z-tensors-border",
-    "to": "zorn-octonions-lean-tensor-lbs",
-    "question": "Can 2-plus C99 tunneling shatter nnz=147, split Octonions below 32, and prove actual tensor-rank LOWER BOUNDS in Lean 4?",
-    "answer_summary": "YES! Smashed <3,3,3> to nnz=141, compressed Zorn split-Octonions to unit-Z rank 22 (64->22 across F_2..F_7, C), hit <2,4,5>=33, and proved skew3>=9, bini>=6, ut3>=10 constructively in Lean 4.",
+    "id": "q-c6-noncomm-to-c7-euc-price",
+    "from": "c6-dec2026-noncomm-circuits",
+    "to": "c7-raz-euclidean-price-deep",
+    "question": "Does Raz's Euclidean Price extend past non-commutative tensors to commutative symmetrization, depth-4 circuits, and border degenerations?",
+    "answer_summary": "Partially and sharply delineated (Wave 49, H-523..H-532): Euclidean Price rescues HC_3 over depth-4 (2.12x) and persists smoothly under exact Laurent border degenerations (W_3, Bini, Schonhage), yet collapses under repeated-alphabet symmetrization (3x-5x) and on S_9-symmetric e_4_9, formalized in 22 Lean 4 theorems (RazEuclideanPrice.lean).",
     "status": "answered",
-    "discovered_in": "campaign3-wave-31"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-zorn-lbs-to-lean",
-    "from": "zorn-octonions-lean-tensor-lbs",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can constructive fraction-free integer elimination certify bilinear lower bounds without Classical.choice?",
-    "answer_summary": "YES! DepthOption1.lean added 33 exported constructive theorems (0 Classical.choice) proving general flattening/substitution LBs plus nnz=141 & Zorn-22 correctness.",
+    "id": "q-c7-euc-price-to-spd",
+    "from": "c7-raz-euclidean-price-deep",
+    "to": "circuits-gct-spd-threshold",
+    "question": "Where does Euclidean Price rescue classical SPD blindness (HC_3) vs fail where SPD succeeds (S_9-symmetric e_4_9)?",
+    "answer_summary": "On HC_3, SPD(1,1) misranks 56<71 while Euclidean Price nuc/op wins cleanly 6.0 vs 2.83 (H-528); conversely on S_9-symmetric e_4_9, a rank-1 invariant spectral spike (sigma1/sigma2=3.5x) crushes nuc/op to 32/7 < 5.09 (H-529 refuted) where SPD(2,1) wins 192 vs 106.",
     "status": "answered",
-    "discovered_in": "campaign3-wave-31"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-landmarks-to-lean-lrat",
-    "from": "c99-cdcl-veripb-comb-landmarks",
-    "to": "lean-lrat-kernel-super-cdcl",
-    "question": "Can a pure-kernel Lean 4 LRAT checker with O(1)/trie indexing + deletions certify PHP_4, PHP_5, and W(2;4,4)=35 live?",
-    "answer_summary": "YES! LRATCert.lean (binary radix trie + balanced ProofTree, 0 native_decide) kernel-certified PHP_3, PHP_4, W(2;4,4)=35 (376 cls), and PHP_5 (155 adds + 80 dels), while c_cdcl_super certified W(2;4,6)=73 & W(2;3,10)=97.",
+    "id": "q-c6-bilevel-to-c7-cdcl-evol",
+    "from": "c6-bilevel-autoresearch-protocol",
+    "to": "c7-bilevel-cdcl-mechanism-evol",
+    "question": "Can bilevel outer-loop evolution over pluggable CDCL mechanisms outperform inner tuning OOD and break Resolution walls?",
+    "answer_summary": "Wave 50 (H-533..H-542) confirmed 300/300 parity on MechanismCDCLSolver and 4/4 non-wall OOD wins, yet 200-shuffle permutation testing proved intra-Resolution gains are statistically fragile (p_id=0.2488, p_ood=1.000) and still Resolution-walled; only Tier-3 proof-system escalation breaks the wall (20 Lean 4 theorems in BilevelCdcl.lean).",
     "status": "answered",
-    "discovered_in": "campaign3-wave-32"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-lrat-to-lean",
-    "from": "lean-lrat-kernel-super-cdcl",
-    "to": "lean-180-constructive-kernel",
-    "question": "How much faster is pure-kernel Lean 4 checkNatLRATTree than checkRevTrace?",
-    "answer_summary": "6.89x-14.57x fewer steps and >10x faster: PHP_3 verifies in 1.515s where checkRevTrace timed out (>12s), scaling all the way to 376-clause W(2;4,4)=35 and PHP_5!",
+    "id": "q-c7-cdcl-evol-to-cdcl",
+    "from": "c7-bilevel-cdcl-mechanism-evol",
+    "to": "cdcl-frontier",
+    "question": "Why do intra-Resolution heuristic gains stay statistically fragile while proof-system escalation (XOR/GF(2), exact-PHP symbreak, vivification) shatters Resolution walls?",
+    "answer_summary": "Restart/deletion/branching changes remain inside the Resolution proof system (where PHP_n and Tseitin require 2^{Omega(n)} proofs), whereas injecting XOR/GF(2) yields 0 CDCL conflicts on Tseitin (v=16..28), exact-PHP S_n symbreak gives 500x on PHP_6 (1 vs 500), and vivification strips 262 literals with 0/50 parity errors.",
     "status": "answered",
-    "discovered_in": "campaign3-wave-32"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-b2-to-d5-markov",
-    "from": "circuits-gct-spd-threshold",
-    "to": "dedekind5-markov-berkowitz-circuits",
-    "question": "What exact monotone vs U_2/B_2 circuit thresholds govern D(5), 3-CLIQUE(K_4), Markov inverters, and Berkowitz slices?",
-    "answer_summary": "MAJ_5 is the unique hardest D(5) formula (13 vs 10 DAG, 0-func gap at 12); 3-CLIQUE(K_4)=9 exact; multi-output U_2 < MON begins at n=5 (21 vs 26); Markov 3-NOT 7-bit & Berkowitz slice proved in DepthOption2.lean.",
+    "id": "q-c6-qac0-to-c7-qacf0-rr",
+    "from": "c6-dec2026-qac0-binary3sat",
+    "to": "c7-qac0-qacf0-natural-proofs",
+    "question": "Where is the exact fan-out threshold k=Theta(n^{1/d}) from QAC^0 to QAC_f^0 and where does Razborov-Rudich Natural Proofs bite?",
+    "answer_summary": "Wave 51 (H-543..H-552) refuted linear k=Omega(n) (H-548), establishing exact fan-out threshold k >= ceil((n+1)^{1/d})-1 = Theta(n^{1/d}), mapped wide-CZ 8,150x Parity_8 twist, and showed 0/3 tested predicates survive TC^0 <= QAC_f^0 PRFs (16 constructive Lean 4 theorems in QacLocalization.lean).",
     "status": "answered",
-    "discovered_in": "campaign3-wave-33"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-d5-to-lean",
-    "from": "dedekind5-markov-berkowitz-circuits",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can Markov's 7-bit 3-NOT inverter and universal Berkowitz slice pseudo-negation be proved with zero Classical.choice?",
-    "answer_summary": "YES! DepthOption2.lean added 23 exported theorems (11+ pure [] zero-axiom) certifying markov_7bit_inverter_3not, general forall n k berkowitz_slice_pseudonegation, and maj5_mc3_anf_correct.",
+    "id": "q-c7-qacf0-to-barriers",
+    "from": "c7-qac0-qacf0-natural-proofs",
+    "to": "fpt-natural-proofs-lab",
+    "question": "Which quantum/Fourier predicates separate QAC^0 from random yet collapse against TC^0-computable Naor-Reingold and commutative Ring-LWR PRFs?",
+    "answer_summary": "P1 Fourier-tail W^{>2} (adv 0.967) and P2 Pauli influence I_Pauli (adv 1.00) cleanly separate depth-2 QAC^0 yet collapse to adv <= 0.04 on both Naor-Reingold and commutative F_{251^3} BPR Ring-LWR PRFs, while P3 bipartite entanglement S_A fails even against depth-1 QAC^0 (H-551 refuted).",
     "status": "answered",
-    "discovered_in": "campaign3-wave-33"
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-ppad-to-gct-sos10",
-    "from": "ppad-sos6-quantum-crypto-ip",
-    "to": "gct-syzygies-sos10-bkz-nonstoq",
-    "question": "How do degree-2 GCT syzygies, K_7/K_9 SoS-8/10, BKZ-8, d=4 XL, and non-stoquastic YY quantum mixers push Option 4 walls?",
-    "answer_summary": "SPD_{1,=2} gap jumped 15.33x to 368; Laurent verified live on K_7 (SoS-8) & K_9 (SoS-10); d=4 XL cracked linear P_5 at n=20; YY catalysis widened 2-valley gap 35.76x at n=8.",
-    "status": "answered",
-    "discovered_in": "campaign3-wave-34"
+    "id": "q-c7-open-krw-composition-depth",
+    "from": "c7-karchmer-wigderson-msp",
+    "to": "pnp-three-barriers",
+    "question": "Can non-monotone KRW composition lower bounds (beyond monotone D^+(f o g) = D^+(f) + D^+(g)) separate NC^1 from P without hitting Razborov's non-monotone rank barrier?",
+    "answer_summary": "Open Campaign 8 frontier from Wave 47 (H-504, H-509, H-511, H-512): also pin exact minimum F_2/F_3 MSP size of MAJ_5 in [6..10] and test non-monotone KW depth separation at n >= 6.",
+    "status": "open",
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c3-sos10-to-lean",
-    "from": "gct-syzygies-sos10-bkz-nonstoq",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can Laurent's K_7 SoS-6 integrality gap (49/4 > 12), APSP/NegTri equivalence, and 3x3 BKZ unimodularity be proved in Lean 4?",
-    "answer_summary": "YES! DepthOption4.lean added 16 exported constructive theorems (0 Classical.choice) including k7_sos6_strict_gap_rat, apsp_neg_triangle_iff, and bkz_unimodular_det_inv_3x3.",
-    "status": "answered",
-    "discovered_in": "campaign3-wave-34"
-  }
-]; sparse Lanczos Delta_min ~ 2^{-1.697n} (Roland-Cerf still exponential); LFKN Sum-Check & Lipton Perm_n passed 100%.",
-    "status": "answered",
-    "discovered_in": "campaign2-waves-14-19-24"
+    "id": "q-c7-open-non-natural-qacf0-tc0",
+    "from": "c7-qac0-qacf0-natural-proofs",
+    "to": "pnp-three-barriers",
+    "question": "Can a non-natural (or non-large / Williams-style algorithmic) property separate QAC_f^0 or TC^0 from NP despite Naor-Reingold and Ring-LWR PRFs?",
+    "answer_summary": "Open Campaign 8 frontier from Wave 51 (H-549..H-552): all 3 natural spectral/entanglement predicates failed at TC^0 <= QAC_f^0 (0/3 surviving PRFs); next step is probing non-large / circuit-SAT algorithmic lower bounds.",
+    "status": "open",
+    "discovered_in": "campaign-7"
   },
   {
-    "id": "q-c2-barriers-to-derand-bgs",
-    "from": "pnp-three-barriers",
-    "to": "ppad-sos6-quantum-crypto-ip",
-    "question": "Can we execute Baker-Gill-Solovay relativization, Aaronson-Wigderson algebrization, and 1,024x Max-3SAT derandomization live?",
-    "answer_summary": "YES! BGS diagonalization defeated 12/12 concrete O(n^2) oracle machines; multilinear Sum-Check broke it in 1 query; dual-Hamming [1|H_4]^T derandomized exact 7/8 Max-3SAT from 32,768 down to 32 strings (1,024x).",
-    "status": "answered",
-    "discovered_in": "campaign2-wave-28"
-  },
-  {
-    "id": "q-c2-comm-to-lean180",
-    "from": "comm-sensitivity-fourier-msp",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can universal communication/sensitivity/combinatorial theorems be formalized constructively without Classical.choice?",
-    "answer_summary": "YES! Proved huangEntry_sq_eq_n_id (forall n), fooling_set_cover_lower_bound, mod3_e2_agree_n8_eq_219, mod3_n6_nonsym_beats_sym, and bv_walsh_orthogonality (forall n) with 0 Classical.choice.",
-    "status": "answered",
-    "discovered_in": "campaign2-lean-sprints-15-20"
-  },
-  {
-    "id": "q-c2-ppad-to-lean180",
-    "from": "ppad-sos6-quantum-crypto-ip",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can Sperner/Handshaking PPAD parity, LLL unimodularity, BLR/Bent_4, Sum-Check completeness, and BGS pigeonhole be certified in Lean 4?",
-    "answer_summary": "YES! Proved sperner1d_parity, handshaking_sum_even, odd_degree_count_even, lll_ops_preserve_unimodular, bent4_blr_reject_eq_120, sumcheck_round_complete, bgs_unqueried_witness_exists, and exists_cut_ge_half_edges.",
-    "status": "answered",
-    "discovered_in": "campaign2-lean-sprints-15-20-25-30"
-  },
-  {
-    "id": "q-c2-circuits-to-lean180",
-    "from": "circuits-gct-spd-threshold",
-    "to": "lean-180-constructive-kernel",
-    "question": "Can Grenet's 7x7 Perm_3 determinant, division-free Berkowitz det3, Fischer/Glynn identities, and MAJ_5's 9-gate B_2 circuit be formally proved?",
-    "answer_summary": "YES! Proved grenet7_perm3_correct, berkowitz_det3_divfree, cayley_hamilton_2x2, fischer_waring3_exact, glynn_perm3_exact, perm3_waring16_exact, and maj5_b2_9gate_correct ([] zero axioms).",
-    "status": "answered",
-    "discovered_in": "campaign2-lean-sprints-20-25-30"
+    "id": "q-c7-open-proof-system-escalation",
+    "from": "c7-bilevel-cdcl-mechanism-evol",
+    "to": "extended-resolution-cook",
+    "question": "Can bilevel autoresearch autonomously synthesize new Extended Resolution / algebraic proof-system rules (beyond fixed XOR/symbreak modules) with machine-checkable Lean 4 VeriPB/LRAT certificates?",
+    "answer_summary": "Open Campaign 8 frontier from Wave 50 (H-539..H-542): intra-Resolution evolution hit statistical fragility (p=0.25) while hand-crafted Tier-3 escalation gave 500x/0-conflict breakthroughs; next step is automating Tier-3 rule synthesis under Lean VeriPB/LRAT checking.",
+    "status": "open",
+    "discovered_in": "campaign-7"
   }
 ];
+    // END_INITIAL_EDGES
 
-    let nodes = INITIAL_NODES.map(n => ({ ...n }));
-    let edges = INITIAL_EDGES.map(e => ({ ...e }));
+    function escHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escJsAttr(str) {
+      return escHtml(
+        JSON.stringify(String(str ?? ""))
+          .replace(/\u2028/g, "\\u2028")
+          .replace(/\u2029/g, "\\u2029")
+      );
+    }
+
+    function toPixelCoord(v, dim, fallbackFrac) {
+      if (typeof v === "number" && Number.isFinite(v)) {
+        return v <= 1 ? Math.round(v * dim) : Math.round(v);
+      }
+      return Math.round(fallbackFrac * dim);
+    }
+
+    function normalizeNode(n, idx) {
+      const fx = 0.1 + ((idx * 7) % 81) / 100;
+      const fy = 0.1 + ((idx * 13) % 81) / 100;
+      const revRaw = n.revisited || n.revisit_notes || (n.revisited_on ? `Revisited on ${n.revisited_on}` : null);
+      return {
+        ...n,
+        id: String(n.id || `node-${idx}`),
+        label: String(n.label || n.title || n.id || `node-${idx}`),
+        area: String(n.area || "p-vs-np"),
+        kind: String(n.kind || n.tier || "concept"),
+        depth: String(n.depth || n.tier || "medium"),
+        summary: String(n.summary || ""),
+        revisited: revRaw ? String(revRaw) : null,
+        revisited_on: n.revisited_on || null,
+        takeaway: String(n.takeaway || n.key_takeaway || n.summary || ""),
+        wiki: String(n.wiki || n.wiki_page || ""),
+        code: n.code || n.code_ref || null,
+        x: toPixelCoord(n.x, W, fx),
+        y: toPixelCoord(n.y, H, fy),
+      };
+    }
+
+    function normalizeEdge(e, idx) {
+      return {
+        ...e,
+        id: String(e.id || `edge-${idx}`),
+        from: String(e.from || ""),
+        to: String(e.to || ""),
+        question: String(e.question || ""),
+        answer: String(e.answer || e.answer_summary || ""),
+        status: String(e.status || "open"),
+      };
+    }
+
+    let nodes = INITIAL_NODES.map(normalizeNode);
+    let edges = INITIAL_EDGES.map(normalizeEdge);
     let selectedType = "node";
-    let selectedId = "pudlak-clique-coloring"; // Default to a dramatically REVISITED node!
+    let selectedId = "c7-karchmer-wigderson-msp";
     let draggingNode = null;
     let dragOffset = { x: 0, y: 0 };
 
@@ -2739,6 +2774,7 @@
         case "cs02-tractable-twins": return cssVar("--success", "#10b981");
         case "cs03-graph-coloring": return cssVar("--chart-3", "#8b5cf6");
         case "cs04-sharp-3sat": return cssVar("--chart-2", "#f59e0b");
+        case "cs04-sharp-3sat-tensors": return cssVar("--chart-2", "#f59e0b");
         case "cs05-np-hard-beyond-np": return cssVar("--error", "#ef4444");
         case "cs06-eth-lean-frontier": return cssVar("--warning", "#eab308");
         default: return cssVar("--primary", "#3b82f6");
@@ -2775,9 +2811,13 @@
       document.getElementById("filter-area").value = "all";
       document.getElementById("filter-status").value = "all";
       document.getElementById("search-input").value = "";
-      nodes.forEach(n => {
-        const orig = INITIAL_NODES.find(o => o.id === n.id);
-        if (orig) { n.x = orig.x; n.y = orig.y; }
+      nodes.forEach((n, idx) => {
+        const origIdx = INITIAL_NODES.findIndex(o => o.id === n.id);
+        if (origIdx !== -1) {
+          const norm = normalizeNode(INITIAL_NODES[origIdx], origIdx);
+          n.x = norm.x;
+          n.y = norm.y;
+        }
       });
       renderAll();
     }
@@ -2790,7 +2830,7 @@
     function populateFromSelect() {
       const sel = document.getElementById("new-from");
       sel.innerHTML = nodes.map(n =>
-        `<option value="${n.id}" ${selectedType === "node" && selectedId === n.id ? "selected" : ""}>${n.label}</option>`
+        `<option value="${escHtml(n.id)}" ${selectedType === "node" && selectedId === n.id ? "selected" : ""}>${escHtml(n.label)}</option>`
       ).join("");
     }
 
@@ -2804,30 +2844,41 @@
       if (!q.endsWith("?")) q += "?";
 
       const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "custom-node";
-      const nid = nodes.some(n => n.id === slug) ? slug + "-" + (nodes.length + 1) : slug;
+      let nid = slug;
+      let nSuffix = nodes.length + 1;
+      while (nodes.some(n => n.id === nid)) {
+        nid = `${slug}-${nSuffix++}`;
+      }
       const fromNode = getNode(fromId) || nodes[0];
       const newNode = {
         id: nid, label, area: fromNode.area,
         kind: status === "open" ? "open_frontier" : "concept",
-        depth: status === "open" ? "frontier" : "medium", revisited: null,
+        depth: status === "open" ? "frontier" : "medium", revisited: null, revisited_on: null,
         summary: answer, takeaway: "Added interactively during graph exploration.",
         wiki: fromNode.wiki, code: null,
         x: Math.min(1020, Math.max(90, fromNode.x + 115)),
         y: Math.min(710, Math.max(50, fromNode.y + 75))
       };
-      const eid = "q-" + fromId.slice(0, 10) + "-to-" + nid.slice(0, 12);
+      const baseEid = "q-" + fromId.slice(0, 10) + "-to-" + nid.slice(0, 12);
+      let eid = baseEid;
+      let eSuffix = 2;
+      while (edges.some(e => e.id === eid)) {
+        eid = `${baseEid}-${eSuffix++}`;
+      }
+      const todayIso = new Date().toISOString().slice(0, 10);
       nodes.push(newNode);
       edges.push({ id: eid, from: fromId, to: nid, status, question: q, answer });
 
+      const yq = s => JSON.stringify(String(s ?? ""));
       document.getElementById("yaml-output").textContent = `# Append to nodes: in wiki/graph/knowledge_graph.yaml
   - id: ${nid}
-    label: "${label.replace(/"/g, '\\"')}"
+    label: ${yq(label)}
     area: ${newNode.area}
     kind: ${newNode.kind}
     depth: ${newNode.depth}
-    summary: "${answer.replace(/"/g, '\\"')}"
+    summary: ${yq(answer)}
     key_takeaway: "Added during inquiry exploration."
-    wiki_page: "${newNode.wiki}"
+    wiki_page: ${yq(newNode.wiki)}
     x: ${(newNode.x / W).toFixed(2)}
     y: ${(newNode.y / H).toFixed(2)}
 
@@ -2835,10 +2886,10 @@
   - id: ${eid}
     from: ${fromId}
     to: ${nid}
-    question: "${q.replace(/"/g, '\\"')}"
-    answer_summary: "${answer.replace(/"/g, '\\"')}"
+    question: ${yq(q)}
+    answer_summary: ${yq(answer)}
     status: ${status}
-    discovered_in: session-2026-11-24`;
+    discovered_in: session-${todayIso}`;
 
       selectedType = "node"; selectedId = nid;
       populateFromSelect(); renderAll();
@@ -2860,13 +2911,20 @@
       const matchingNodeSet = new Set();
 
       if (statusFilter === "revisited") {
+        const revisitedRoots = new Set();
         nodes.forEach(n => {
-          if (n.revisited && (areaFilter === "all" || n.area === areaFilter)) {
+          const areaOk = areaFilter === "all" || n.area === areaFilter;
+          const qOk = !query || n.label.toLowerCase().includes(query) || n.summary.toLowerCase().includes(query)
+            || n.takeaway.toLowerCase().includes(query)
+            || (n.revisited && n.revisited.toLowerCase().includes(query));
+          if (n.revisited && areaOk && qOk) {
+            revisitedRoots.add(n.id);
             matchingNodeSet.add(n.id);
           }
         });
         edges.forEach(e => {
-          if (matchingNodeSet.has(e.from) || matchingNodeSet.has(e.to)) {
+          if (!getNode(e.from) || !getNode(e.to)) return;
+          if (revisitedRoots.has(e.from) || revisitedRoots.has(e.to)) {
             matchingEdgeSet.add(e.id);
             matchingNodeSet.add(e.from);
             matchingNodeSet.add(e.to);
@@ -2875,11 +2933,13 @@
       } else {
         edges.forEach(e => {
           const src = getNode(e.from), dst = getNode(e.to);
+          if (!src || !dst) return;
           const areaOk = areaFilter === "all" || src.area === areaFilter || dst.area === areaFilter;
           const statusOk = statusFilter === "all" || e.status === statusFilter;
           const qOk = !query || e.question.toLowerCase().includes(query) || e.answer.toLowerCase().includes(query)
             || src.label.toLowerCase().includes(query) || dst.label.toLowerCase().includes(query)
-            || (src.revisited && src.revisited.toLowerCase().includes(query));
+            || (src.revisited && src.revisited.toLowerCase().includes(query))
+            || (dst.revisited && dst.revisited.toLowerCase().includes(query));
           if (areaOk && statusOk && qOk) {
             matchingEdgeSet.add(e.id);
             matchingNodeSet.add(e.from);
@@ -2955,12 +3015,13 @@
         const opacity = isSel ? 1.0 : (isAdj ? 0.94 : 0.20);
         const strokeW = isSel ? 3.0 : (isAdj ? 2.0 : 1.15);
         const col = statusColor(e.status);
+        const markerStatus = (e.status === "answered" || e.status === "partial" || e.status === "open") ? e.status : "open";
         const dash = e.status === "open" ? 'stroke-dasharray="5,4"' : (e.status === "partial" ? 'stroke-dasharray="8,3"' : "");
 
         edgesHtml += `
-          <g class="edge-hit" onclick="focusEdge('${e.id}')" opacity="${opacity}">
+          <g class="edge-hit" onclick="focusEdge(${escJsAttr(e.id)})" opacity="${opacity}">
             <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}" fill="none" stroke="transparent" stroke-width="14" />
-            <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}" fill="none" stroke="${col}" stroke-width="${strokeW}" ${dash} marker-end="url(#arrow-${e.status})" />
+            <path d="M ${startX} ${startY} Q ${mx} ${my} ${endX} ${endY}" fill="none" stroke="${col}" stroke-width="${strokeW}" ${dash} marker-end="url(#arrow-${markerStatus})" />
             ${isAdj || isSel ? `
               <circle cx="${qx}" cy="${qy}" r="${isSel ? 9 : 7.5}" fill="${isSel ? col : card}" stroke="${col}" stroke-width="1.5" />
               <text x="${qx}" y="${qy + 3}" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold" fill="${isSel ? '#ffffff' : col}">?</text>
@@ -2982,14 +3043,14 @@
 
         nodesHtml += `
           <g class="node-group" transform="translate(${n.x}, ${n.y})" opacity="${opacity}"
-             onmousedown="startDrag(event, '${n.id}')" onclick="focusNode('${n.id}')">
+             onmousedown="startDrag(event, ${escJsAttr(n.id)})" onclick="focusNode(${escJsAttr(n.id)})">
             <rect x="${-pillW / 2}" y="${-pillH / 2}" width="${pillW}" height="${pillH}" rx="8"
               fill="${isSel ? col : card}" stroke="${n.revisited && !isSel ? warn : (isSel ? fg : col)}"
               stroke-width="${isSel ? 2.4 : (n.revisited ? 2.1 : 1.4)}"
               ${n.kind === "open_frontier" ? 'stroke-dasharray="4,3"' : ""} />
             <circle cx="${-pillW / 2 + 8.5}" cy="0" r="3" fill="${isSel ? '#ffffff' : (n.revisited ? warn : col)}" />
             <text x="5" y="3.5" text-anchor="middle" font-size="9.6" font-weight="${isSel || n.revisited ? '700' : '600'}"
-              fill="${isSel ? '#ffffff' : fg}">${disp}</text>
+              fill="${isSel ? '#ffffff' : fg}">${escHtml(disp)}</text>
           </g>
         `;
       });
@@ -3004,29 +3065,30 @@
         const e = getEdge(selectedId);
         if (!e) return;
         const src = getNode(e.from), dst = getNode(e.to);
+        if (!src || !dst) return;
         const col = statusColor(e.status);
         box.innerHTML = `
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-              <span class="text-xs font-mono uppercase font-bold" style="color:${col}">Question Connection · ${e.status}</span>
-              <span class="text-xs font-mono text-[var(--muted-foreground)]">${e.id}</span>
+              <span class="text-xs font-mono uppercase font-bold" style="color:${col}">Question Connection · ${escHtml(e.status)}</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${escHtml(e.id)}</span>
             </div>
             <div class="p-3 rounded-lg bg-[var(--background)] border" style="border-color:${col}">
               <div class="text-xs font-mono uppercase text-[var(--muted-foreground)] mb-1">The Driving Question</div>
-              <div class="text-sm font-bold leading-snug">“${e.question}”</div>
+              <div class="text-sm font-bold leading-snug">“${escHtml(e.question)}”</div>
             </div>
             <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
               <div class="text-xs font-mono uppercase text-[var(--muted-foreground)] mb-1">What We Discovered</div>
-              <div class="text-xs leading-relaxed">${e.answer}</div>
+              <div class="text-xs leading-relaxed">${escHtml(e.answer)}</div>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
-              <button onclick="focusNode('${src.id}')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-left hover:border-[var(--primary)]">
+              <button onclick="focusNode(${escJsAttr(src.id)})" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-left hover:border-[var(--primary)]">
                 <div class="text-[var(--muted-foreground)] font-mono">← Came From</div>
-                <div class="font-semibold mt-0.5">${src.label}</div>
+                <div class="font-semibold mt-0.5">${escHtml(src.label)}</div>
               </button>
-              <button onclick="focusNode('${dst.id}')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-left hover:border-[var(--primary)]">
+              <button onclick="focusNode(${escJsAttr(dst.id)})" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-left hover:border-[var(--primary)]">
                 <div class="text-[var(--muted-foreground)] font-mono">Led To →</div>
-                <div class="font-semibold mt-0.5">${dst.label}</div>
+                <div class="font-semibold mt-0.5">${escHtml(dst.label)}</div>
               </button>
             </div>
           </div>
@@ -3034,7 +3096,7 @@
         return;
       }
 
-      const n = getNode(selectedId);
+      const n = getNode(selectedId) || nodes[0];
       if (!n) return;
       const incoming = edges.filter(e => e.to === n.id);
       const outgoing = edges.filter(e => e.from === n.id);
@@ -3044,23 +3106,23 @@
         <div class="space-y-3">
           <div class="pb-2.5 border-b border-[var(--border)]">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-bold uppercase" style="color:${col}">${n.area} · ${n.kind}</span>
-              <span class="text-xs font-mono px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)]">depth: ${n.depth}</span>
+              <span class="text-xs font-mono font-bold uppercase" style="color:${col}">${escHtml(n.area)} · ${escHtml(n.kind)}</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)]">depth: ${escHtml(n.depth)}</span>
             </div>
-            <h2 class="text-base font-bold mt-1">${n.revisited ? "↺ " : ""}${n.label}</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${n.summary}</p>
+            <h2 class="text-base font-bold mt-1">${n.revisited ? "↺ " : ""}${escHtml(n.label)}</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">${escHtml(n.summary)}</p>
             ${n.revisited ? `
               <div class="mt-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--warning)] text-xs leading-relaxed">
-                <div class="font-mono font-bold text-[var(--warning)] uppercase mb-0.5">↺ Revisited Node Insight (2026-11-24)</div>
-                <div>${n.revisited}</div>
+                <div class="font-mono font-bold text-[var(--warning)] uppercase mb-0.5">↺ Revisited Node Insight${n.revisited_on ? ` (${escHtml(n.revisited_on)})` : ""}</div>
+                <div>${escHtml(n.revisited)}</div>
               </div>
             ` : ""}
             <div class="mt-2 p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
-              <strong class="text-[var(--foreground)]">Key takeaway:</strong> ${n.takeaway}
+              <strong class="text-[var(--foreground)]">Key takeaway:</strong> ${escHtml(n.takeaway)}
             </div>
             <div class="mt-2 flex flex-wrap gap-2 text-xs font-mono text-[var(--muted-foreground)]">
-              <span>Wiki: ${n.wiki}</span>
-              ${n.code ? `<span>• Code: ${n.code}</span>` : ""}
+              <span>Wiki: ${escHtml(n.wiki)}</span>
+              ${n.code ? `<span>• Code: ${escHtml(n.code)}</span>` : ""}
             </div>
           </div>
 
@@ -3071,13 +3133,14 @@
             ${incoming.length === 0 ? `<div class="text-xs text-[var(--muted-foreground)] italic">Root research question — starting anchor of our inquiry graph.</div>` :
               incoming.map(e => {
                 const src = getNode(e.from);
+                if (!src) return "";
                 return `
-                  <button onclick="focusEdge('${e.id}')" class="w-full text-left p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] space-y-0.5">
+                  <button onclick="focusEdge(${escJsAttr(e.id)})" class="w-full text-left p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] space-y-0.5">
                     <div class="flex items-center justify-between text-xs font-mono">
-                      <span class="text-[var(--muted-foreground)]">From: ${src.label}</span>
-                      <span style="color:${statusColor(e.status)}">${e.status}</span>
+                      <span class="text-[var(--muted-foreground)]">From: ${escHtml(src.label)}</span>
+                      <span style="color:${statusColor(e.status)}">${escHtml(e.status)}</span>
                     </div>
-                    <div class="text-xs font-semibold">“${e.question}”</div>
+                    <div class="text-xs font-semibold">“${escHtml(e.question)}”</div>
                   </button>
                 `;
               }).join("")
@@ -3091,14 +3154,15 @@
             ${outgoing.length === 0 ? `<div class="text-xs text-[var(--muted-foreground)] italic">Leaf frontier — click "+ Add Question" to branch further.</div>` :
               outgoing.map(e => {
                 const dst = getNode(e.to);
+                if (!dst) return "";
                 const c = statusColor(e.status);
                 return `
                   <div class="p-2 rounded-lg border bg-[var(--background)] space-y-0.5" style="border-color:${e.status === 'open' ? c : 'var(--border)'}">
                     <div class="flex items-center justify-between text-xs font-mono">
-                      <button onclick="focusNode('${dst.id}')" class="font-semibold hover:underline" style="color:${areaColor(dst.area)}">→ ${dst.label}</button>
-                      <span class="uppercase" style="color:${c}">${e.status}</span>
+                      <button onclick="focusNode(${escJsAttr(dst.id)})" class="font-semibold hover:underline" style="color:${areaColor(dst.area)}">→ ${escHtml(dst.label)}</button>
+                      <span class="uppercase" style="color:${c}">${escHtml(e.status)}</span>
                     </div>
-                    <button onclick="focusEdge('${e.id}')" class="text-left text-xs font-medium hover:underline block">“${e.question}”</button>
+                    <button onclick="focusEdge(${escJsAttr(e.id)})" class="text-left text-xs font-medium hover:underline block">“${escHtml(e.question)}”</button>
                   </div>
                 `;
               }).join("")

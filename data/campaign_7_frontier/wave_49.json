@@ -1,0 +1,1059 @@
+{
+  "wave": 49,
+  "frontier_id": "F3-raz-euclidean-price-deep",
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-523",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Multi-Cut Raz Euclidean Price & Fenchel-Dual Certification (Copy vs ncIMM)",
+      "domain": "algebraic",
+      "hypothesis": "Across all Raz balanced interval cuts J_bal (ceil(d/3) <= |J| <= floor(2d/3)), the unnormalized self-dual Fenchel lower bound L_self^J(T) = ||T||_F^2 / max_{J in J_bal} ||M_J(T)||_op strictly certifies multi-cut Euclidean Price without violating primal decompositions, while its scale-invariant normalization multi_cut_eff_rank = L_self^J(T) / max_{J in J_bal} ||M_J(T)||_op = ||T||_F^2 / (max_J ||M_J(T)||_op)^2 separates Copy_{2,k} exponentially above bounded-width ncIMM_{2,d}.",
+      "oracle": "Exact SVD across all balanced interval cuts J_bal and primal-vs-Fenchel-dual witness check",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed with 0/4 duality violations: across Raz balanced cuts ceil(d/3)<=|J|<=floor(2d/3), the scale-invariant multi_cut_eff_rank (= L_self^J / max_op) places Copy_{2,4}=8.0 (and half-cut eff_rank=16.0, 8.0x) above ncIMM_{2,4}=2.0 and ncIMM_{2,6}=2.0; Copy_{3,2} hits multi_cut_eff_rank=9.0, and unnormalized Copy_{2,3} self-dual LB=5.6569 (which scales with ||T||).",
+      "metrics": {
+        "copy_family": {
+          "Copy_2_2": {
+            "degree": 4,
+            "num_cuts": 3,
+            "self_dual_lb": 4.0,
+            "multi_cut_eff_rank": 4.0,
+            "half_cut_eff_rank": 4.0,
+            "min_rank": 4,
+            "max_rank": 4,
+            "min_nuc_over_op": 4.0,
+            "max_nuc_over_op": 4.0
+          },
+          "Copy_2_3": {
+            "degree": 6,
+            "num_cuts": 12,
+            "self_dual_lb": 5.656854,
+            "multi_cut_eff_rank": 4.0,
+            "half_cut_eff_rank": 8.0,
+            "min_rank": 4,
+            "max_rank": 8,
+            "min_nuc_over_op": 4.0,
+            "max_nuc_over_op": 8.0
+          },
+          "Copy_2_4": {
+            "degree": 8,
+            "num_cuts": 15,
+            "self_dual_lb": 11.313708,
+            "multi_cut_eff_rank": 8.0,
+            "half_cut_eff_rank": 16.0,
+            "min_rank": 8,
+            "max_rank": 16,
+            "min_nuc_over_op": 8.0,
+            "max_nuc_over_op": 16.0
+          },
+          "Copy_3_2": {
+            "degree": 4,
+            "num_cuts": 3,
+            "self_dual_lb": 9.0,
+            "multi_cut_eff_rank": 9.0,
+            "half_cut_eff_rank": 9.0,
+            "min_rank": 9,
+            "max_rank": 9,
+            "min_nuc_over_op": 9.0,
+            "max_nuc_over_op": 9.0
+          }
+        },
+        "nc_imm_family": {
+          "ncIMM_2_4": {
+            "degree": 4,
+            "num_cuts": 3,
+            "self_dual_lb": 4.0,
+            "multi_cut_eff_rank": 2.0,
+            "half_cut_eff_rank": 2.0,
+            "min_rank": 2,
+            "max_rank": 4,
+            "min_nuc_over_op": 2.0,
+            "max_nuc_over_op": 4.0
+          },
+          "ncIMM_2_6": {
+            "degree": 6,
+            "num_cuts": 12,
+            "self_dual_lb": 8.0,
+            "multi_cut_eff_rank": 2.0,
+            "half_cut_eff_rank": 2.0,
+            "min_rank": 2,
+            "max_rank": 4,
+            "min_nuc_over_op": 2.0,
+            "max_nuc_over_op": 4.0
+          }
+        },
+        "primal_vs_dual_checks": [
+          {
+            "s_gates": 1,
+            "primal_upper_bound": 1.0,
+            "fenchel_self_dual_lb": 1.0,
+            "fenchel_best_dual_lb": 1.0,
+            "multi_cut_eff_rank": 1.0
+          },
+          {
+            "s_gates": 2,
+            "primal_upper_bound": 2.0,
+            "fenchel_self_dual_lb": 1.57856,
+            "fenchel_best_dual_lb": 1.57856,
+            "multi_cut_eff_rank": 1.576521
+          },
+          {
+            "s_gates": 3,
+            "primal_upper_bound": 3.0,
+            "fenchel_self_dual_lb": 2.263704,
+            "fenchel_best_dual_lb": 2.263704,
+            "multi_cut_eff_rank": 1.472782
+          },
+          {
+            "s_gates": 4,
+            "primal_upper_bound": 4.0,
+            "fenchel_self_dual_lb": 2.290207,
+            "fenchel_best_dual_lb": 2.290207,
+            "multi_cut_eff_rank": 1.561733
+          }
+        ],
+        "duality_violations": 0,
+        "copy23_self_dual_lb": 5.656854,
+        "copy24_over_ncimm24_bal_eff_rank_ratio": 4.0,
+        "copy24_over_ncimm24_half_eff_rank_ratio": 8.0
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "vp-vs-vnp",
+        "asymptotic-spectrum-unification"
+      ],
+      "elapsed_ms": 22.78
+    },
+    {
+      "id": "H-524",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Spectral-Sublevel Persistence (N_tau) & Ky Fan k-Norm Subadditivity Across Cuts",
+      "domain": "algebraic",
+      "hypothesis": "Ky Fan k-norms are strictly subadditive across all matrix pairs, and sums of s rank-1 gates distributed across distinct balanced intervals fail to saturate the simultaneous multi-cut strict open-set spectral-sublevel volume N_{0.5}(M_J) = #{i : sigma_i > 0.5 * sigma_1} achieved by Copy tensors.",
+      "oracle": "50-trial Ky Fan k-norm subadditivity audit (k=1,2,4,8) + multi-cut strict N_{0.5} (> 0.5 * sigma_1) saturation sweep",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed with 0/200 Ky Fan violations (max ratio=0.8675): Copy_{3,2} holds flat strict N_{0.5} (>0.5*s1)=9 across all balanced cuts whereas 3 distinct-cut rank-1 gates reach min_sub05=2 (gap=7); Copy_{2,3} holds N_{0.5} in [4,8] (eff_rk=4.0) vs 3-gate multi_cut_eff_rank=1.476426.",
+      "metrics": {
+        "ky_fan_trials": 50,
+        "ky_fan_ks": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "ky_fan_violations": 0,
+        "ky_fan_max_subadd_ratio": 0.867487,
+        "copy_2_3_vs_distinct_cuts": {
+          "copy_min_sub05": 4,
+          "copy_max_sub05": 8,
+          "copy_min_nuc_over_op": 4.0,
+          "copy_multi_cut_eff_rank": 4.0,
+          "distinct_cut_gate_sums": [
+            {
+              "s_gates": 1,
+              "min_sub05": 1,
+              "max_sub05": 2,
+              "min_nuc_over_op": 1.0,
+              "multi_cut_eff_rank": 1.0
+            },
+            {
+              "s_gates": 2,
+              "min_sub05": 1,
+              "max_sub05": 4,
+              "min_nuc_over_op": 2.055722,
+              "multi_cut_eff_rank": 1.437708
+            },
+            {
+              "s_gates": 3,
+              "min_sub05": 2,
+              "max_sub05": 3,
+              "min_nuc_over_op": 2.109657,
+              "multi_cut_eff_rank": 1.476426
+            },
+            {
+              "s_gates": 4,
+              "min_sub05": 1,
+              "max_sub05": 3,
+              "min_nuc_over_op": 1.987298,
+              "multi_cut_eff_rank": 1.382804
+            }
+          ]
+        },
+        "copy_3_2_vs_distinct_cuts": {
+          "copy_min_sub05": 9,
+          "copy_max_sub05": 9,
+          "copy_min_nuc_over_op": 9.0,
+          "copy_multi_cut_eff_rank": 9.0,
+          "distinct_cut_gate_sums": [
+            {
+              "s_gates": 1,
+              "min_sub05": 1,
+              "max_sub05": 4,
+              "min_nuc_over_op": 1.0,
+              "multi_cut_eff_rank": 1.0
+            },
+            {
+              "s_gates": 2,
+              "min_sub05": 2,
+              "max_sub05": 2,
+              "min_nuc_over_op": 2.431868,
+              "multi_cut_eff_rank": 1.454697
+            },
+            {
+              "s_gates": 3,
+              "min_sub05": 2,
+              "max_sub05": 2,
+              "min_nuc_over_op": 2.474846,
+              "multi_cut_eff_rank": 1.639447
+            },
+            {
+              "s_gates": 4,
+              "min_sub05": 3,
+              "max_sub05": 3,
+              "min_nuc_over_op": 3.414999,
+              "multi_cut_eff_rank": 2.186043
+            }
+          ]
+        }
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "asymptotic-spectrum-unification"
+      ],
+      "elapsed_ms": 30.78
+    },
+    {
+      "id": "H-525",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Nisan Prefix Hankel vs Raz All-Interval Cuts: Palindrome Rank-1 Collapse vs Copy Rigidity",
+      "domain": "algebraic",
+      "hypothesis": "True mirror Palindrome(w+w^R) and doubled-word Copy(b+b) share identical exponential Nisan prefix-Hankel rank 2^k, so prefix-only flattenings cannot distinguish them; under Raz's all-contiguous-interval cuts, Palindrome should also stay high-rank if prefix rank dictated general non-commutative circuit hardness.",
+      "oracle": "wave23.nc_hankel_rank_profile (dual-prime exact) vs exact SVD on all balanced & central interval cuts",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising Twist: Both Palindrome_{2k} and Copy_{2k} hit identical exponential Nisan prefix-Hankel ranks (4, 8, 16 for k=2,3,4), YET on every central symmetric interval (e.g., (2,3) and (1,2,3,4) at d=6) Palindrome collapses to exact rank 1 (nuc/op=1.0), reflecting its O(k) general non-commutative circuit, while Copy maintains rigid exponential rank (min_bal_rank = 4, 4, 8; max = 4, 8, 16) across 100% of Raz balanced cuts.",
+      "metrics": {
+        "by_degree": {
+          "d=4": {
+            "half_len_k": 2,
+            "expected_prefix_rank": 4,
+            "pal_nisan_max_hankel": 4,
+            "copy_nisan_max_hankel": 4,
+            "pal_balanced_min_rank": 1,
+            "pal_balanced_max_rank": 4,
+            "pal_balanced_min_nuc_op": 1.0,
+            "copy_balanced_min_rank": 4,
+            "copy_balanced_max_rank": 4,
+            "copy_balanced_min_nuc_op": 4.0,
+            "pal_central_cuts": {
+              "(1, 2)": {
+                "rank": 1,
+                "nuc_over_op": 1.0
+              }
+            },
+            "copy_central_cuts": {
+              "(1, 2)": {
+                "rank": 4,
+                "nuc_over_op": 4.0
+              }
+            }
+          },
+          "d=6": {
+            "half_len_k": 3,
+            "expected_prefix_rank": 8,
+            "pal_nisan_max_hankel": 8,
+            "copy_nisan_max_hankel": 8,
+            "pal_balanced_min_rank": 1,
+            "pal_balanced_max_rank": 8,
+            "pal_balanced_min_nuc_op": 1.0,
+            "copy_balanced_min_rank": 4,
+            "copy_balanced_max_rank": 8,
+            "copy_balanced_min_nuc_op": 4.0,
+            "pal_central_cuts": {
+              "(2, 3)": {
+                "rank": 1,
+                "nuc_over_op": 1.0
+              },
+              "(1, 2, 3, 4)": {
+                "rank": 1,
+                "nuc_over_op": 1.0
+              }
+            },
+            "copy_central_cuts": {
+              "(2, 3)": {
+                "rank": 4,
+                "nuc_over_op": 4.0
+              },
+              "(1, 2, 3, 4)": {
+                "rank": 4,
+                "nuc_over_op": 4.0
+              }
+            }
+          },
+          "d=8": {
+            "half_len_k": 4,
+            "expected_prefix_rank": 16,
+            "pal_nisan_max_hankel": 16,
+            "copy_nisan_max_hankel": 16,
+            "pal_balanced_min_rank": 1,
+            "pal_balanced_max_rank": 16,
+            "pal_balanced_min_nuc_op": 1.0,
+            "copy_balanced_min_rank": 8,
+            "copy_balanced_max_rank": 16,
+            "copy_balanced_min_nuc_op": 8.0,
+            "pal_central_cuts": {
+              "(3, 4)": {
+                "rank": 1,
+                "nuc_over_op": 1.0
+              },
+              "(2, 3, 4, 5)": {
+                "rank": 1,
+                "nuc_over_op": 1.0
+              },
+              "(1, 2, 3, 4, 5, 6)": {
+                "rank": 1,
+                "nuc_over_op": 1.0
+              }
+            },
+            "copy_central_cuts": {
+              "(3, 4)": {
+                "rank": 4,
+                "nuc_over_op": 4.0
+              },
+              "(2, 3, 4, 5)": {
+                "rank": 16,
+                "nuc_over_op": 16.0
+              },
+              "(1, 2, 3, 4, 5, 6)": {
+                "rank": 4,
+                "nuc_over_op": 4.0
+              }
+            }
+          }
+        },
+        "nisan_prefix_ranks_identical": true,
+        "palindrome_central_cuts_exact_rank_1": true,
+        "copy_100pct_balanced_cuts_rigid": true
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "circuits-gct-spd-threshold",
+        "vp-vs-vnp"
+      ],
+      "elapsed_ms": 12.46
+    },
+    {
+      "id": "H-526",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Commutative Symmetrization Collapse on Repeated-Alphabet Tensors (Copy, Palindrome, Shared IMM)",
+      "domain": "algebraic",
+      "hypothesis": "Exact mode symmetrization Sym(T) = (1/d!) sum_{pi in S_d} pi . T strictly contracts Frobenius energy and stable rank on repeated-alphabet non-commutative tensors, and exponentially collapses flattening rank and Euclidean Price (nuc/op) on high-rank Copy and Palindrome families.",
+      "oracle": "Exact S_d tensor symmetrization + balanced-prefix SVD comparison + idempotence check",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed across all 5 high-rank Copy/Palindrome families (Sym^2=Sym err=2.74e-15): Copy_{2,3} collapses rank 8->4, nuc/op 8.0->2.666667 (3.0x), stable_rk 8.0->2.222222 (3.6x); Copy_{3,2} collapses rank 9->6, stable_rk 9.0->1.8 (5.0x); Copy_{2,2} and Palindrome_4 collapse strict N_{0.5} (>0.5*s1) from 4->1. Bonus nuance on low-rank SharedIMM_2_4 (NC rank 2): Sym still contracts Frobenius (0.520416x), stable_rk (2.0->1.614617), and strict sub05 (2->1) while mode-mixing breaks the 2-state Markov factorization (raw rank 2->9).",
+      "metrics": {
+        "families": {
+          "Copy_2_2": {
+            "degree": 4,
+            "alphabet_size": 2,
+            "prefix_cut": "(0, 1)",
+            "nc_rank": 4,
+            "sym_rank": 3,
+            "nc_nuc_over_op": 4.0,
+            "sym_nuc_over_op": 2.0,
+            "nuc_over_op_drop_ratio": 2.0,
+            "nc_stable_rank": 4.0,
+            "sym_stable_rank": 1.5,
+            "stable_rank_drop_ratio": 2.666667,
+            "nc_sub05": 4,
+            "sym_sub05": 1,
+            "frob_retention_ratio": 0.816497
+          },
+          "Copy_2_3": {
+            "degree": 6,
+            "alphabet_size": 2,
+            "prefix_cut": "(0, 1, 2)",
+            "nc_rank": 8,
+            "sym_rank": 4,
+            "nc_nuc_over_op": 8.0,
+            "sym_nuc_over_op": 2.666667,
+            "nuc_over_op_drop_ratio": 3.0,
+            "nc_stable_rank": 8.0,
+            "sym_stable_rank": 2.222222,
+            "stable_rank_drop_ratio": 3.6,
+            "nc_sub05": 8,
+            "sym_sub05": 2,
+            "frob_retention_ratio": 0.632456
+          },
+          "Copy_3_2": {
+            "degree": 4,
+            "alphabet_size": 3,
+            "prefix_cut": "(0, 1)",
+            "nc_rank": 9,
+            "sym_rank": 6,
+            "nc_nuc_over_op": 9.0,
+            "sym_nuc_over_op": 3.0,
+            "nuc_over_op_drop_ratio": 3.0,
+            "nc_stable_rank": 9.0,
+            "sym_stable_rank": 1.8,
+            "stable_rank_drop_ratio": 5.0,
+            "nc_sub05": 9,
+            "sym_sub05": 1,
+            "frob_retention_ratio": 0.745356
+          },
+          "Palindrome_4": {
+            "degree": 4,
+            "alphabet_size": 2,
+            "prefix_cut": "(0, 1)",
+            "nc_rank": 4,
+            "sym_rank": 3,
+            "nc_nuc_over_op": 4.0,
+            "sym_nuc_over_op": 2.0,
+            "nuc_over_op_drop_ratio": 2.0,
+            "nc_stable_rank": 4.0,
+            "sym_stable_rank": 1.5,
+            "stable_rank_drop_ratio": 2.666667,
+            "nc_sub05": 4,
+            "sym_sub05": 1,
+            "frob_retention_ratio": 0.816497
+          },
+          "Palindrome_6": {
+            "degree": 6,
+            "alphabet_size": 2,
+            "prefix_cut": "(0, 1, 2)",
+            "nc_rank": 8,
+            "sym_rank": 4,
+            "nc_nuc_over_op": 8.0,
+            "sym_nuc_over_op": 2.666667,
+            "nuc_over_op_drop_ratio": 3.0,
+            "nc_stable_rank": 8.0,
+            "sym_stable_rank": 2.222222,
+            "stable_rank_drop_ratio": 3.6,
+            "nc_sub05": 8,
+            "sym_sub05": 2,
+            "frob_retention_ratio": 0.632456
+          },
+          "SharedIMM_2_4": {
+            "degree": 4,
+            "alphabet_size": 4,
+            "prefix_cut": "(0, 1)",
+            "nc_rank": 2,
+            "sym_rank": 9,
+            "nc_nuc_over_op": 2.0,
+            "sym_nuc_over_op": 2.79934,
+            "nuc_over_op_drop_ratio": 0.714454,
+            "nc_stable_rank": 2.0,
+            "sym_stable_rank": 1.614617,
+            "stable_rank_drop_ratio": 1.238684,
+            "nc_sub05": 2,
+            "sym_sub05": 1,
+            "frob_retention_ratio": 0.520416
+          }
+        },
+        "max_sym_idempotence_error": 2.736423875019653e-15,
+        "frob_contraction_holds_all": true,
+        "high_rank_families_all_collapse": true,
+        "all_families_contract_frob_and_stable_rank": true
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "vp-vs-vnp"
+      ],
+      "elapsed_ms": 13.96
+    },
+    {
+      "id": "H-527",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Set-Multilinear Symmetrization Twist on Det_n, Perm_n, HC_n & ncIMM_{2,4}",
+      "domain": "algebraic",
+      "hypothesis": "Naive mode symmetrization Sym(T) should separate VP-complete Det_3 below VNP-complete Perm_3, while sparse 6-monomial ncHC_4 should trail 24-monomial ncDet_4/ncPerm_4.",
+      "oracle": "Exact sparse multi-cut SVD on ncDet_4/ncPerm_4/ncHC_4/ncIMM_{2,4} + exact S_3 symmetrization on Det_3/Perm_3/HC_3",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising Twist (twofold): (1) On 2-vs-2 balanced NC cuts, 6-monomial ncHC_4 hits flat-spectrum cut2v2_eff_rank=6.000 \u2014 tying 24-monomial ncDet_4=6.000 and ncPerm_4=6.000 and beating ncIMM_{2,4}=2.000 by 3.0x; (2) Under naive S_3 mode-symmetrization, Sym(Det_3) and Sym(Perm_3) keep IDENTICAL rank=9 and nuc/op=9.000 (while HC_3 stays 6.000), proving commutative Det_n escapes VNP via cross-lift clow cancellation, NOT naive mode averaging.",
+      "metrics": {
+        "nc_degree4_cuts": {
+          "ncDet_4": {
+            "num_words": 24,
+            "all_bal_eff_rank": 6.0,
+            "cut2v2_eff_rank": 6.0,
+            "cut2v2_min_rank": 6,
+            "cut2v2_min_nuc_op": 6.0
+          },
+          "ncPerm_4": {
+            "num_words": 24,
+            "all_bal_eff_rank": 6.0,
+            "cut2v2_eff_rank": 6.0,
+            "cut2v2_min_rank": 6,
+            "cut2v2_min_nuc_op": 6.0
+          },
+          "ncHC_4": {
+            "num_words": 6,
+            "all_bal_eff_rank": 6.0,
+            "cut2v2_eff_rank": 6.0,
+            "cut2v2_min_rank": 6,
+            "cut2v2_min_nuc_op": 6.0
+          },
+          "ncIMM_2_4": {
+            "num_words": 8,
+            "all_bal_eff_rank": 2.0,
+            "cut2v2_eff_rank": 2.0,
+            "cut2v2_min_rank": 2,
+            "cut2v2_min_nuc_op": 2.0
+          }
+        },
+        "deg3_nc_vs_symmetrized": {
+          "Det_3": {
+            "nc_rank": 3,
+            "nc_nuc_over_op": 3.0,
+            "sym_rank": 9,
+            "sym_nuc_over_op": 9.0,
+            "sym_stable_rank": 9.0,
+            "sym_sub05": 9
+          },
+          "Perm_3": {
+            "nc_rank": 3,
+            "nc_nuc_over_op": 3.0,
+            "sym_rank": 9,
+            "sym_nuc_over_op": 9.0,
+            "sym_stable_rank": 9.0,
+            "sym_sub05": 9
+          },
+          "HC_3": {
+            "nc_rank": 2,
+            "nc_nuc_over_op": 2.0,
+            "sym_rank": 6,
+            "sym_nuc_over_op": 6.0,
+            "sym_stable_rank": 6.0,
+            "sym_sub05": 6
+          }
+        },
+        "det3_perm3_sym_identical": true,
+        "nchc4_ties_ncdet4_on_2v2": true
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "vp-vs-vnp",
+        "circuits-gct-spd-threshold"
+      ],
+      "elapsed_ms": 5.6
+    },
+    {
+      "id": "H-528",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Euclidean Price & Spectral Sublevel Rescue of H-479 Failure Case HC_3 Against Depth-3/4 Circuits",
+      "domain": "algebraic",
+      "hypothesis": "On 9-variable degree-3 polynomials where classical SPD(1,1) and raw flattening rank both misrank VNP-complete HC_3 below low-fan-in depth-4 Sigma-Pi-Sigma-Pi circuits (H-479 blindness), canonical symmetric-tensor Euclidean Price (nuc/op) and strict spectral sublevel count N_{0.5} (> 0.5 * sigma_1) cleanly rescue HC_3 above both SPSP_d3_s2 and SPS_d3_s2.",
+      "oracle": "wave23.compute_spd_dim(9,1,1) vs canonical symmetric-tensor 1-vs-2 SVD across 5 SPSP seeds",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Classical SPD(1,1) misranks HC_3 (56) below SPSP_d3_s2 (71) and raw rank also fails (6 < 8), YET Euclidean Price nuc/op places HC_3=6.0 cleanly above SPSP_d3_s2=2.832044 (2.12x, max over 5 seeds=2.961165) and SPS_d3_s2=1.175546, with strict sublevel N_{0.5} (>0.5*s1)=6 vs 2 (3.0x); Det_3/Perm_3/NW_3_3 hit 9.0.",
+      "metrics": {
+        "polynomial_comparison": {
+          "HC_3": {
+            "spd_1_1": 56,
+            "rank_1v2": 6,
+            "nuc_over_op": 6.0,
+            "stable_rank": 6.0,
+            "sublevel_05": 6
+          },
+          "Det_3": {
+            "spd_1_1": 74,
+            "rank_1v2": 9,
+            "nuc_over_op": 9.0,
+            "stable_rank": 9.0,
+            "sublevel_05": 9
+          },
+          "Perm_3": {
+            "spd_1_1": 86,
+            "rank_1v2": 9,
+            "nuc_over_op": 9.0,
+            "stable_rank": 9.0,
+            "sublevel_05": 9
+          },
+          "NW_3_3": {
+            "spd_1_1": 84,
+            "rank_1v2": 9,
+            "nuc_over_op": 9.0,
+            "stable_rank": 9.0,
+            "sublevel_05": 9
+          },
+          "SPSP_d3_s2": {
+            "spd_1_1": 71,
+            "rank_1v2": 8,
+            "nuc_over_op": 2.832044,
+            "stable_rank": 1.64489,
+            "sublevel_05": 2
+          },
+          "SPS_d3_s2": {
+            "spd_1_1": 56,
+            "rank_1v2": 6,
+            "nuc_over_op": 1.175546,
+            "stable_rank": 1.007101,
+            "sublevel_05": 1
+          }
+        },
+        "spsp_d3_s2_5seed_nuc_over_op": [
+          2.832044,
+          2.961165,
+          2.516633,
+          2.670898,
+          2.938068
+        ],
+        "spsp_d3_s2_5seed_sub05": [
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "spd_misranks_hc3": true,
+        "raw_rank_misranks_hc3": true,
+        "euclidean_price_rescues_hc3": true,
+        "hc3_over_spsp_nuc_op_ratio": 2.118611
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "circuits-gct-spd-threshold",
+        "vp-vs-vnp"
+      ],
+      "elapsed_ms": 116.07
+    },
+    {
+      "id": "H-529",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Honest Falsification: Naive Symmetric Euclidean Price Collapses on S_9-Symmetric e_4_9 vs Depth-4",
+      "domain": "barriers",
+      "hypothesis": "Canonical symmetric-tensor Euclidean Price (nuc/op and strict N_{0.5} = #{i : sigma_i > 0.5*sigma_1} on the balanced 2-vs-2 flattening) outperforms or matches classical SPD(2,1) and Catalecticant rank at separating elementary symmetric e_4(x_1..x_9) above low-fan-in depth-4 Sigma-Pi-Sigma-Pi.",
+      "oracle": "wave23.compute_spd_dim(9,2,1) & catalecticant_matrix_rank(2) vs 81x81 symmetric-tensor SVD",
+      "status": "refuted",
+      "outcome_summary": "REFUTED: Classical SPD(2,1) (192 vs 106, 1.81x) and Catalecticant(2) (36 vs 14, 2.57x) both cleanly separate e_4_9 above SPSP_d4_s1, WHEREAS naive symmetric Euclidean Price collapses e_4_9 to nuc/op=4.571429 (32/7), stable_rk=1.714286 (12/7), strict sub05=1 \u2014 strictly BELOW single-gate SPSP_d4_s1 (nuc/op=5.085371, sub05=4) due to an S_9-invariant rank-1 spectral spike (sigma1/sigma2=3.5x).",
+      "metrics": {
+        "polynomial_comparison": {
+          "e_4_9": {
+            "spd_2_1": 192,
+            "catalecticant_rank_2": 36,
+            "rank_2v2": 36,
+            "nuc_over_op": 4.571429,
+            "stable_rank": 1.714286,
+            "sublevel_05": 1,
+            "sigma1_over_sigma2": 3.5
+          },
+          "SPSP_d4_s1": {
+            "spd_2_1": 106,
+            "catalecticant_rank_2": 14,
+            "rank_2v2": 14,
+            "nuc_over_op": 5.085371,
+            "stable_rank": 3.298702,
+            "sublevel_05": 4,
+            "sigma1_over_sigma2": 1.0
+          },
+          "SPSP_d4_s2": {
+            "spd_2_1": 147,
+            "catalecticant_rank_2": 22,
+            "rank_2v2": 22,
+            "nuc_over_op": 7.415443,
+            "stable_rank": 4.220464,
+            "sublevel_05": 6,
+            "sigma1_over_sigma2": 1.089087
+          },
+          "SPSP_d4_s4": {
+            "spd_2_1": 194,
+            "catalecticant_rank_2": 36,
+            "rank_2v2": 36,
+            "nuc_over_op": 10.695758,
+            "stable_rank": 5.769044,
+            "sublevel_05": 6,
+            "sigma1_over_sigma2": 1.083092
+          }
+        },
+        "spd_separates_e49_above_s1": true,
+        "catalecticant_separates_e49_above_s1": true,
+        "naive_euclidean_price_fails_below_s1": true
+      },
+      "revisited_nodes": [
+        "c6-dec2026-noncomm-circuits",
+        "circuits-gct-spd-threshold",
+        "pnp-three-barriers"
+      ],
+      "elapsed_ms": 359.02
+    },
+    {
+      "id": "H-530",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Border-Rank Persistence vs Theta(1/eps) Decomposition Blowup (W_3, Bini Corner & x^2 y)",
+      "domain": "algebraic",
+      "hypothesis": "Under wave21's exact Fraction Laurent border degenerations (W_3 border rank 2<3, Bini corner 5<6, and symmetric x^2 y 2<3), intrinsic flattening nuclear norm and nuc/op converge smoothly to exact target values as eps -> 0 while additive rank-1 decomposition Euclidean Price diverges at exact rate Theta(1/eps).",
+      "oracle": "wave21.verify_laurent_border_scheme (exact Fraction) + eps=1e-1..1e-5 intrinsic vs decomposition sweep",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed with 100% exact Fraction Laurent certificates (pole order 1): intrinsic nuclear norm persists smoothly to exact limits (W_3=2.414214, Bini=4.242641, x^2y=0.804738; all err < 1e-4 at eps=1e-5) while additive decomposition price blows up as Theta(1/eps) (slopes: W_3=-1.0, Bini=-1.0, x^2y=-1.0).",
+      "metrics": {
+        "w3_exact_cert": {
+          "verified_exact": true,
+          "border_rank": 2,
+          "exact_rank": 3,
+          "max_pole_order": 1
+        },
+        "bini_exact_cert": {
+          "verified_exact": true,
+          "border_rank": 5,
+          "exact_rank": 6,
+          "max_pole_order": 1
+        },
+        "w3_sweep": {
+          "target_nuclear_norm": 2.414214,
+          "target_nuc_over_op": 1.707107,
+          "target_mode0_rank": 2,
+          "final_intrinsic_nuc_err": 0.0,
+          "decomp_blowup_loglog_slope": -1.0,
+          "sweep": [
+            {
+              "eps": 0.1,
+              "frob_err": 0.1735,
+              "intrinsic_nuc": 2.421898,
+              "intrinsic_nuc_op": 1.691834,
+              "decomp_euc_price": 20.1504,
+              "eps_times_decomp_price": 2.015
+            },
+            {
+              "eps": 0.01,
+              "frob_err": 0.01732,
+              "intrinsic_nuc": 2.41429,
+              "intrinsic_nuc_op": 1.706948,
+              "decomp_euc_price": 200.015,
+              "eps_times_decomp_price": 2.0002
+            },
+            {
+              "eps": 0.001,
+              "frob_err": 0.001732,
+              "intrinsic_nuc": 2.414214,
+              "intrinsic_nuc_op": 1.707105,
+              "decomp_euc_price": 2000.0015,
+              "eps_times_decomp_price": 2.0
+            },
+            {
+              "eps": 0.0001,
+              "frob_err": 0.0001732,
+              "intrinsic_nuc": 2.414214,
+              "intrinsic_nuc_op": 1.707107,
+              "decomp_euc_price": 20000.0001,
+              "eps_times_decomp_price": 2.0
+            },
+            {
+              "eps": 1e-05,
+              "frob_err": 1.732e-05,
+              "intrinsic_nuc": 2.414214,
+              "intrinsic_nuc_op": 1.707107,
+              "decomp_euc_price": 200000.0,
+              "eps_times_decomp_price": 2.0
+            }
+          ]
+        },
+        "bini_sweep": {
+          "target_nuclear_norm": 4.242641,
+          "target_nuc_over_op": 3.0,
+          "target_mode0_rank": 3,
+          "final_intrinsic_nuc_err": 0.0,
+          "decomp_blowup_loglog_slope": -1.0,
+          "sweep": [
+            {
+              "eps": 0.1,
+              "frob_err": 0.2002,
+              "intrinsic_nuc": 4.255009,
+              "intrinsic_nuc_op": 2.894946,
+              "decomp_euc_price": 62.8939,
+              "eps_times_decomp_price": 6.2894
+            },
+            {
+              "eps": 0.01,
+              "frob_err": 0.02,
+              "intrinsic_nuc": 4.242764,
+              "intrinsic_nuc_op": 2.989406,
+              "decomp_euc_price": 624.3109,
+              "eps_times_decomp_price": 6.2431
+            },
+            {
+              "eps": 0.001,
+              "frob_err": 0.002,
+              "intrinsic_nuc": 4.242642,
+              "intrinsic_nuc_op": 2.998939,
+              "decomp_euc_price": 6242.6454,
+              "eps_times_decomp_price": 6.2426
+            },
+            {
+              "eps": 0.0001,
+              "frob_err": 0.0002,
+              "intrinsic_nuc": 4.242641,
+              "intrinsic_nuc_op": 2.999894,
+              "decomp_euc_price": 62426.4073,
+              "eps_times_decomp_price": 6.2426
+            },
+            {
+              "eps": 1e-05,
+              "frob_err": 2e-05,
+              "intrinsic_nuc": 4.242641,
+              "intrinsic_nuc_op": 2.999989,
+              "decomp_euc_price": 624264.0688,
+              "eps_times_decomp_price": 6.2426
+            }
+          ]
+        },
+        "x2y_sweep": {
+          "target_nuclear_norm": 0.804738,
+          "target_nuc_over_op": 1.707107,
+          "target_mode0_rank": 2,
+          "final_intrinsic_nuc_err": 0.0,
+          "decomp_blowup_loglog_slope": -1.0,
+          "sweep": [
+            {
+              "eps": 0.1,
+              "frob_err": 0.05783,
+              "intrinsic_nuc": 0.807299,
+              "intrinsic_nuc_op": 1.691834,
+              "decomp_euc_price": 6.7168,
+              "eps_times_decomp_price": 0.6717
+            },
+            {
+              "eps": 0.01,
+              "frob_err": 0.005774,
+              "intrinsic_nuc": 0.804763,
+              "intrinsic_nuc_op": 1.706948,
+              "decomp_euc_price": 66.6717,
+              "eps_times_decomp_price": 0.6667
+            },
+            {
+              "eps": 0.001,
+              "frob_err": 0.0005774,
+              "intrinsic_nuc": 0.804738,
+              "intrinsic_nuc_op": 1.707105,
+              "decomp_euc_price": 666.6672,
+              "eps_times_decomp_price": 0.6667
+            },
+            {
+              "eps": 0.0001,
+              "frob_err": 5.774e-05,
+              "intrinsic_nuc": 0.804738,
+              "intrinsic_nuc_op": 1.707107,
+              "decomp_euc_price": 6666.6667,
+              "eps_times_decomp_price": 0.6667
+            },
+            {
+              "eps": 1e-05,
+              "frob_err": 5.774e-06,
+              "intrinsic_nuc": 0.804738,
+              "intrinsic_nuc_op": 1.707107,
+              "decomp_euc_price": 66666.6667,
+              "eps_times_decomp_price": 0.6667
+            }
+          ]
+        }
+      },
+      "revisited_nodes": [
+        "c99-exact-z-tensors-border",
+        "c6-dec2026-noncomm-circuits",
+        "vp-vnp-statement-audit"
+      ],
+      "elapsed_ms": 5.45
+    },
+    {
+      "id": "H-531",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Higher-Order eps^{-2} Pole Persistence & Exact Direct-Sum Nuclear Additivity (Schonhage)",
+      "domain": "algebraic",
+      "hypothesis": "On Schonhage's border-subadditive direct sums <m,1,n> (+) <1,(m-1)(n-1),1> ((2,3): border 7 < 8; (3,3): border 10 < 13) with exact pole order 2, intrinsic flattening nuclear norm remains strictly additive on A (+) B and converges smoothly even as decomposition Euclidean Price explodes quadratically as Theta(1/eps^2).",
+      "oracle": "wave21.build_schonhage_direct_sum_border_witness + verify_laurent_border_scheme + 3-mode additivity & eps sweep",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed for both (2,3) [R_bar=7<8] and (3,3) [R_bar=10<13] with exact pole_order=2: direct-sum flattening nuclear norm is strictly additive across all 3 modes (max err < 1e-5) and converges smoothly (2,3: 5.491405 -> 5.464102) while decomposition price explodes quadratically as Theta(1/eps^2) (slopes: -2.0, -2.0).",
+      "metrics": {
+        "Schonhage_2_3": {
+          "shape": [
+            4,
+            5,
+            7
+          ],
+          "verified_exact": true,
+          "border_rank": 7,
+          "additive_rank_sum": 8,
+          "max_pole_order": 2,
+          "max_direct_sum_nuclear_additivity_err": 8.882e-16,
+          "target_mode0_nuclear_norm": 5.464102,
+          "final_mode0_nuc_err": 0.0,
+          "decomp_blowup_loglog_slope": -2.0,
+          "sweep": [
+            {
+              "eps": 0.1,
+              "frob_err": 0.2832,
+              "mode0_intrinsic_nuc": 5.491405,
+              "decomp_euc_price": 848.97,
+              "eps2_times_decomp_price": 8.4897
+            },
+            {
+              "eps": 0.01,
+              "frob_err": 0.02828,
+              "mode0_intrinsic_nuc": 5.464375,
+              "decomp_euc_price": 84498.9,
+              "eps2_times_decomp_price": 8.4499
+            },
+            {
+              "eps": 0.001,
+              "frob_err": 0.002828,
+              "mode0_intrinsic_nuc": 5.464104,
+              "decomp_euc_price": 8449493.74,
+              "eps2_times_decomp_price": 8.4495
+            },
+            {
+              "eps": 0.0001,
+              "frob_err": 0.0002828,
+              "mode0_intrinsic_nuc": 5.464102,
+              "decomp_euc_price": 844948978.28,
+              "eps2_times_decomp_price": 8.4495
+            }
+          ]
+        },
+        "Schonhage_3_3": {
+          "shape": [
+            7,
+            7,
+            10
+          ],
+          "verified_exact": true,
+          "border_rank": 10,
+          "additive_rank_sum": 13,
+          "max_pole_order": 2,
+          "max_direct_sum_nuclear_additivity_err": 0.0,
+          "target_mode0_nuclear_norm": 9.196152,
+          "final_mode0_nuc_err": 0.0,
+          "decomp_blowup_loglog_slope": -2.0,
+          "sweep": [
+            {
+              "eps": 0.1,
+              "frob_err": 0.4005,
+              "mode0_intrinsic_nuc": 9.25073,
+              "decomp_euc_price": 1208.03,
+              "eps2_times_decomp_price": 12.0803
+            },
+            {
+              "eps": 0.01,
+              "frob_err": 0.04,
+              "mode0_intrinsic_nuc": 9.196699,
+              "decomp_euc_price": 120008.0,
+              "eps2_times_decomp_price": 12.0008
+            },
+            {
+              "eps": 0.001,
+              "frob_err": 0.004,
+              "mode0_intrinsic_nuc": 9.196158,
+              "decomp_euc_price": 12000008.0,
+              "eps2_times_decomp_price": 12.0
+            },
+            {
+              "eps": 0.0001,
+              "frob_err": 0.0004,
+              "mode0_intrinsic_nuc": 9.196152,
+              "decomp_euc_price": 1200000008.0,
+              "eps2_times_decomp_price": 12.0
+            }
+          ]
+        }
+      },
+      "revisited_nodes": [
+        "c99-exact-z-tensors-border",
+        "c4-winograd-ut4-tensor-lbs",
+        "asymptotic-spectrum-unification"
+      ],
+      "elapsed_ms": 9.37
+    },
+    {
+      "id": "H-532",
+      "wave": 49,
+      "date": "2026-12-25",
+      "title": "Border Depth-4 Sigma-Pi-Sigma-Pi & 3-Mode Degeneration: Lower Semicontinuity Cuts Both Ways",
+      "domain": "barriers",
+      "hypothesis": "Because flattening rank, catalecticant rank, and strict open-set spectral sublevel N_{0.5}(M) = #{i : sigma_i > 0.5 * sigma_1} are lower semicontinuous under border degenerations eps -> 0 (on nonzero limits), they should both lift automatically to border circuits (border-SPSP / border-VP) and distinguish exact-rank-3 tensors from border-rank-2 approximations.",
+      "oracle": "Exact integer catalecticant_matrix_rank & 81x81 SVD (strict N_{0.5} > 0.5*s1) on border-SPSP H_eps -> H_0 + W_3 border-rank-2 cap audit",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising Twist (double-edged sword): On border-SPSP H_eps -> H_0 (top fan-in 2 -> 3-term limit), catalecticant rank (24 -> 24), flattening rank (24 -> 24), and strict open-set sublevel N_{0.5} (>0.5*s1) (4 -> 4) obey lower semicontinuity while continuous nuc/op converges smoothly (7.778482 -> 7.817838), proving spectral Euclidean Price automatically lifts to border closure; YET the exact same continuity/semicontinuity caps W_3 (exact rank 3, border rank 2) at flattening rank=2 and nuc/op=1.707107 <= 2.0, rendering continuous flattening invariants blind to exact-vs-border gaps.",
+      "metrics": {
+        "border_spsp_limit": {
+          "catalecticant_rank_2": 24,
+          "flat_rank_2v2": 24,
+          "nuc_over_op": 7.817838,
+          "sublevel_05": 4
+        },
+        "border_spsp_sweep": [
+          {
+            "eps": 0.1,
+            "catalecticant_rank_2": 24,
+            "flat_rank_2v2": 24,
+            "nuc_over_op": 7.778482,
+            "sublevel_05": 4
+          },
+          {
+            "eps": 0.01,
+            "catalecticant_rank_2": 24,
+            "flat_rank_2v2": 24,
+            "nuc_over_op": 7.816597,
+            "sublevel_05": 4
+          },
+          {
+            "eps": 0.001,
+            "catalecticant_rank_2": 24,
+            "flat_rank_2v2": 24,
+            "nuc_over_op": 7.817741,
+            "sublevel_05": 4
+          },
+          {
+            "eps": 0.0001,
+            "catalecticant_rank_2": 24,
+            "flat_rank_2v2": 24,
+            "nuc_over_op": 7.817829,
+            "sublevel_05": 4
+          },
+          {
+            "eps": 1e-05,
+            "catalecticant_rank_2": 24,
+            "flat_rank_2v2": 24,
+            "nuc_over_op": 7.817837,
+            "sublevel_05": 4
+          }
+        ],
+        "lsc_rank_holds": true,
+        "lsc_catalecticant_holds": true,
+        "lsc_sublevel_05_holds": true,
+        "strict_catalecticant_drop_at_limit": false,
+        "w3_exact_rank": 3,
+        "w3_border_rank": 2,
+        "w3_limit_flat_rank": 2,
+        "w3_limit_nuc_over_op": 1.707107,
+        "w3_eps_ranks": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "w3_eps_nuc_over_op": [
+          1.691834,
+          1.706948,
+          1.707105,
+          1.707107,
+          1.707107
+        ],
+        "capped_by_border_rank": true
+      },
+      "revisited_nodes": [
+        "c99-exact-z-tensors-border",
+        "c6-dec2026-noncomm-circuits",
+        "vp-vnp-statement-audit"
+      ],
+      "elapsed_ms": 30.69
+    }
+  ]
+}

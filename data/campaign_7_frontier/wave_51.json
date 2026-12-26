@@ -1,0 +1,963 @@
+{
+  "wave": 51,
+  "frontier_id": "F4-qac0-vs-qacf0-boundary",
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-543",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Multi-Depth (d=1..4) x Multi-Ancilla (a=0..3) Random QAC^0 Localization vs Haar & Structured 2^{-ceil(n/2^d)} Block-Product Law",
+      "domain": "quantum",
+      "hypothesis": "Across the 4x4 grid (d in {1..4}, a in {0..3}) on n=6 logical qubits, typical random QAC^0 ensembles keep reduced-state antipodal mass strictly below both CAT_6/Nekomata_{6,3} (0.50) and the exact Haar-random baseline 1/(2^6+1) = 1/65 (0.015385), with clean ancillas diluting antipodal mass (a=3 < a=0); meanwhile, structured zero-ancilla CZ_2-only QAC^0 obeys the exact disjoint block-product antipodal law 2^{-ceil(n/2^d)}: a single d=2 component (CAT_4 otimes |00>) stays at 0.0, while optimal disjoint block products achieve 1/64 (d=0) -> 1/8 (d=1) -> 1/4 = 0.25 (d=2, CAT_4 otimes CAT_2) \u2014 strictly capped <= 0.25 < 0.50 for all sub-logarithmic d < ceil(log2 n) since c = ceil(n/2^d) >= 2 \u2014 before snapping to exact CAT_6 (0.50) at d = ceil(log2 6) = 3.",
+      "oracle": "Exact complex128 statevector propagation (192 random circuits + 5 explicit structured zero-ancilla CZ_2-only QAC^0 witnesses with dense 64x64 unitarity_err < 1e-12, disjoint CZ_2 verification, norm_err < 1e-12, marginal_sum_err < 1e-12), exact analytic Haar 1/(2^n+1) baseline, exact 2^{-ceil(6/2^d)} block-product law, ancilla partial trace, and FWHT XOR-spread check.",
+      "status": "confirmed",
+      "outcome_summary": "Exact random-vs-structured dichotomy confirmed: across all 16 random QAC^0 cells, worst-cell mean antipodal mass = 0.01097 stayed below both CAT_6/Nekomata (0.5000, min gap 45.6x) and exact Haar-random 1/65 (0.015385, Haar gap 32.5x), while ancillas diluted mean antipodal mass from 0.00795 (a=0) to 0.00555 (a=3). For structured zero-ancilla CZ_2-only QAC^0, a single d=2 component (CAT_4 otimes |00>) stayed at 0.000000 (spread 4 < 6), while optimal disjoint block products matched 2^(-ceil(6/2^d)) exactly (max_err=1.78e-15, max_u_err=1.78e-14): d=0 H^6 = 0.015625 (1/64), d=1 CAT_2^3 = 0.125000 (1/8), d=2 CAT_4 x CAT_2 = 0.250000 (1/4 <= 0.25 < 0.50 for all sub-log d < ceil(log2 6)), snapping to exact d=3 CAT_6 = 0.500000 (err=8.88e-16).",
+      "metrics": {
+        "n_sys": 6,
+        "circuits_evaluated": 192,
+        "cat6_antipodal_mass": 0.5,
+        "nekomata_antipodal_mass": 0.5,
+        "haar_n6_antipodal_exact": 0.015385,
+        "haar_cat_gap_ratio": 32.5,
+        "worst_cell_mean_antipodal": 0.010969,
+        "min_cat_gap_ratio": 45.58,
+        "mean_antipodal_a0": 0.007947,
+        "mean_antipodal_a3": 0.005551,
+        "structured_d2_single_component_antipodal": 0.0,
+        "structured_d2_block_product_antipodal": 0.25,
+        "structured_d3_cat6_antipodal_mass": 0.5,
+        "structured_d3_cat6_err": 8.882e-16,
+        "structured_block_product_max_err": 1.776e-15,
+        "structured_max_unitarity_err": 1.777e-14,
+        "structured_all_cz2_disjoint_valid": true,
+        "structured_block_product_antipodal_by_depth": {
+          "d0": {
+            "depth": 0,
+            "blocks_c": 6,
+            "label": "H^6",
+            "empirical_antipodal": 0.015625,
+            "analytic_exact": 0.015625,
+            "abs_err": 2.776e-17,
+            "max_hamming_spread": 6.0,
+            "unitarity_err": 9.088e-16,
+            "cz2_disjoint_valid": true
+          },
+          "d1": {
+            "depth": 1,
+            "blocks_c": 3,
+            "label": "CAT_2^3",
+            "empirical_antipodal": 0.125,
+            "analytic_exact": 0.125,
+            "abs_err": 3.608e-16,
+            "max_hamming_spread": 6.0,
+            "unitarity_err": 1.245e-14,
+            "cz2_disjoint_valid": true
+          },
+          "d2": {
+            "depth": 2,
+            "blocks_c": 2,
+            "label": "CAT_4 x CAT_2",
+            "empirical_antipodal": 0.25,
+            "analytic_exact": 0.25,
+            "abs_err": 1.11e-15,
+            "max_hamming_spread": 6.0,
+            "unitarity_err": 1.777e-14,
+            "cz2_disjoint_valid": true
+          },
+          "d3": {
+            "depth": 3,
+            "blocks_c": 1,
+            "label": "CAT_6",
+            "empirical_antipodal": 0.5,
+            "analytic_exact": 0.5,
+            "abs_err": 1.776e-15,
+            "max_hamming_spread": 6.0,
+            "unitarity_err": 1.423e-14,
+            "cz2_disjoint_valid": true
+          }
+        },
+        "max_norm_err": 2.22e-15,
+        "max_marginal_sum_err": 2.22e-15,
+        "grid": {
+          "d1_a0": {
+            "mean_antipodal": 0.00397,
+            "max_antipodal": 0.015364,
+            "mean_far_hamming": 0.366463,
+            "cat_gap_ratio": 125.95
+          },
+          "d1_a1": {
+            "mean_antipodal": 0.002243,
+            "max_antipodal": 0.006508,
+            "mean_far_hamming": 0.34495,
+            "cat_gap_ratio": 222.93
+          },
+          "d1_a2": {
+            "mean_antipodal": 0.004431,
+            "max_antipodal": 0.008589,
+            "mean_far_hamming": 0.423434,
+            "cat_gap_ratio": 112.85
+          },
+          "d1_a3": {
+            "mean_antipodal": 0.003131,
+            "max_antipodal": 0.008977,
+            "mean_far_hamming": 0.391121,
+            "cat_gap_ratio": 159.69
+          },
+          "d2_a0": {
+            "mean_antipodal": 0.006706,
+            "max_antipodal": 0.021381,
+            "mean_far_hamming": 0.446279,
+            "cat_gap_ratio": 74.56
+          },
+          "d2_a1": {
+            "mean_antipodal": 0.008613,
+            "max_antipodal": 0.026878,
+            "mean_far_hamming": 0.482745,
+            "cat_gap_ratio": 58.05
+          },
+          "d2_a2": {
+            "mean_antipodal": 0.004151,
+            "max_antipodal": 0.015037,
+            "mean_far_hamming": 0.402876,
+            "cat_gap_ratio": 120.46
+          },
+          "d2_a3": {
+            "mean_antipodal": 0.004454,
+            "max_antipodal": 0.010445,
+            "mean_far_hamming": 0.434868,
+            "cat_gap_ratio": 112.26
+          },
+          "d3_a0": {
+            "mean_antipodal": 0.010969,
+            "max_antipodal": 0.025842,
+            "mean_far_hamming": 0.518128,
+            "cat_gap_ratio": 45.58
+          },
+          "d3_a1": {
+            "mean_antipodal": 0.008531,
+            "max_antipodal": 0.018557,
+            "mean_far_hamming": 0.523009,
+            "cat_gap_ratio": 58.61
+          },
+          "d3_a2": {
+            "mean_antipodal": 0.005731,
+            "max_antipodal": 0.019148,
+            "mean_far_hamming": 0.421119,
+            "cat_gap_ratio": 87.24
+          },
+          "d3_a3": {
+            "mean_antipodal": 0.007122,
+            "max_antipodal": 0.017039,
+            "mean_far_hamming": 0.496295,
+            "cat_gap_ratio": 70.21
+          },
+          "d4_a0": {
+            "mean_antipodal": 0.010144,
+            "max_antipodal": 0.018338,
+            "mean_far_hamming": 0.542887,
+            "cat_gap_ratio": 49.29
+          },
+          "d4_a1": {
+            "mean_antipodal": 0.009662,
+            "max_antipodal": 0.01637,
+            "mean_far_hamming": 0.543988,
+            "cat_gap_ratio": 51.75
+          },
+          "d4_a2": {
+            "mean_antipodal": 0.010204,
+            "max_antipodal": 0.016087,
+            "mean_far_hamming": 0.528946,
+            "cat_gap_ratio": 49.0
+          },
+          "d4_a3": {
+            "mean_antipodal": 0.007496,
+            "max_antipodal": 0.010983,
+            "mean_far_hamming": 0.523594,
+            "cat_gap_ratio": 66.7
+          }
+        }
+      },
+      "revisited_nodes": [
+        "c6-dec2026-qac0-binary3sat",
+        "c4-pbqp-crypto-lab"
+      ],
+      "elapsed_ms": 425.87
+    },
+    {
+      "id": "H-544",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Exact Random-Ensemble Heisenberg Pauli-Weight Decay, WHT Projection & Choi Spectral Audit",
+      "domain": "quantum",
+      "hypothesis": "Across the 4x3 random-ensemble QAC^0 sweep (n=6, d in {1..4}, a in {0..2}), the exact 4^6-basis Pauli influence of O_tilde = <0^a|U^dagger Z_0 U|0^a> stays strictly below both Haar-random (I_Pauli ~ 4.5) and QAC_f^0 PAR_6 (I_Pauli = 6.0; reversible Choi I(A:B)=2.0, single-qubit X_0 leakage I(X_0:B)=1.0, synergy=1.0) even in the worst un-diluted cell (d=4, a=0), while its diagonal Z-slice matches classical FWHT to < 1e-12 (contrasting with the structured d=3=ceil(log2 6) CZ_2 PAR_6 binary tree which hits I_Pauli=6.0).",
+      "oracle": "Exact O(n 4^n) Fast Pauli Transform (Parseval < 1e-12, Z-slice == FWHT < 1e-12), exact 128x128 output-qubit Choi density matrix (|Tr-1| < 1e-12, ||Tr_out-I/64||_F < 1e-12), and structured d=3 PAR_6 tree cross-check.",
+      "status": "confirmed",
+      "outcome_summary": "Random-ensemble Pauli localization confirmed across all 12 cells: worst random cell d4_a0 had I_Pauli=2.9228 (W<=2=0.4199), diluted by ancillas to 2.2981 (W<=2=0.6662) at d4_a2 \u2014 both far below Haar (4.494, W<=2=0.0377) and PAR_6 / structured d=3 tree (I_Pauli=6.0/6.0). Reversible PAR_6 Choi gives I(A:B)=2.00, max single-input I(X_0:B)=1.00, synergy=1.00 (exceeded by random a=0 scrambling up to 1.3906), confirming Pauli influence rather than raw Choi synergy cleanly separates random QAC^0 from PAR_6. Z-slice/FWHT max diff = 2.22e-16.",
+      "metrics": {
+        "n_in": 6,
+        "pauli_basis_size": 4096,
+        "circuits_evaluated": 96,
+        "qac0_d1_a0_w_le2": 0.89117,
+        "qac0_worst_cell": "d4_a0",
+        "qac0_worst_cell_w_le2": 0.41989,
+        "qac0_worst_cell_pauli_influence": 2.9228,
+        "qac0_d4_a2_w_le2": 0.66622,
+        "qac0_d4_a2_pauli_influence": 2.2981,
+        "qac0_max_choi_synergy": 1.3906,
+        "structured_d3_par6_tree_influence": 6.0,
+        "structured_d3_par6_tree_w6": 1.0,
+        "haar_mean_pauli_influence": 4.4939,
+        "haar_mean_w_le2": 0.03775,
+        "par6_pauli_influence": 6.0,
+        "par6_pauli_w6": 1.0,
+        "par6_choi_mi": 2.0,
+        "par6_max_single_input_mi": 1.0,
+        "par6_choi_synergy": 1.0,
+        "max_pauli_parseval_err": 5.551e-16,
+        "max_z_slice_wht_diff": 2.22e-16,
+        "max_choi_trace_err": 1.332e-15,
+        "max_choi_partial_trace_err": 1.957e-16,
+        "min_choi_eigval": -4.51e-17,
+        "cells": {
+          "d1_a0": {
+            "mean_pauli_w_le2": 0.89117,
+            "mean_pauli_w_ge5": 0.00304,
+            "mean_pauli_influence": 1.4467,
+            "mean_choi_mi": 2.0,
+            "mean_choi_synergy": 0.3721
+          },
+          "d1_a1": {
+            "mean_pauli_w_le2": 0.91226,
+            "mean_pauli_w_ge5": 0.00392,
+            "mean_pauli_influence": 1.3889,
+            "mean_choi_mi": 1.9966,
+            "mean_choi_synergy": 0.6735
+          },
+          "d1_a2": {
+            "mean_pauli_w_le2": 0.95969,
+            "mean_pauli_w_ge5": 0.0,
+            "mean_pauli_influence": 1.2567,
+            "mean_choi_mi": 2.0,
+            "mean_choi_synergy": 0.2718
+          },
+          "d2_a0": {
+            "mean_pauli_w_le2": 0.7943,
+            "mean_pauli_w_ge5": 0.02368,
+            "mean_pauli_influence": 1.8808,
+            "mean_choi_mi": 2.0,
+            "mean_choi_synergy": 1.214
+          },
+          "d2_a1": {
+            "mean_pauli_w_le2": 0.8358,
+            "mean_pauli_w_ge5": 0.00584,
+            "mean_pauli_influence": 1.5747,
+            "mean_choi_mi": 1.9112,
+            "mean_choi_synergy": 0.9558
+          },
+          "d2_a2": {
+            "mean_pauli_w_le2": 0.91143,
+            "mean_pauli_w_ge5": 0.00744,
+            "mean_pauli_influence": 1.4435,
+            "mean_choi_mi": 1.8148,
+            "mean_choi_synergy": 0.5009
+          },
+          "d3_a0": {
+            "mean_pauli_w_le2": 0.65381,
+            "mean_pauli_w_ge5": 0.0614,
+            "mean_pauli_influence": 2.1464,
+            "mean_choi_mi": 2.0,
+            "mean_choi_synergy": 1.2781
+          },
+          "d3_a1": {
+            "mean_pauli_w_le2": 0.71484,
+            "mean_pauli_w_ge5": 0.04707,
+            "mean_pauli_influence": 1.9973,
+            "mean_choi_mi": 1.5217,
+            "mean_choi_synergy": 0.7265
+          },
+          "d3_a2": {
+            "mean_pauli_w_le2": 0.83413,
+            "mean_pauli_w_ge5": 0.01352,
+            "mean_pauli_influence": 1.7867,
+            "mean_choi_mi": 1.7792,
+            "mean_choi_synergy": 0.4719
+          },
+          "d4_a0": {
+            "mean_pauli_w_le2": 0.41989,
+            "mean_pauli_w_ge5": 0.14988,
+            "mean_pauli_influence": 2.9228,
+            "mean_choi_mi": 2.0,
+            "mean_choi_synergy": 1.3906
+          },
+          "d4_a1": {
+            "mean_pauli_w_le2": 0.73752,
+            "mean_pauli_w_ge5": 0.06931,
+            "mean_pauli_influence": 1.8984,
+            "mean_choi_mi": 1.6771,
+            "mean_choi_synergy": 0.7092
+          },
+          "d4_a2": {
+            "mean_pauli_w_le2": 0.66622,
+            "mean_pauli_w_ge5": 0.05543,
+            "mean_pauli_influence": 2.2981,
+            "mean_choi_mi": 1.3639,
+            "mean_choi_synergy": 0.7453
+          }
+        }
+      },
+      "revisited_nodes": [
+        "c6-dec2026-qac0-binary3sat",
+        "c5-geom-spectral-quantum-hodge"
+      ],
+      "elapsed_ms": 431.36
+    },
+    {
+      "id": "H-545",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Four-Regime Parity_8 Tradeoff: Random vs Narrow vs Structured Wide-CZ d<=2 & d=log2(n) Cliff",
+      "domain": "quantum",
+      "hypothesis": "At n=8, naive extrapolation from random Haar QAC^0 (d<=2, corr ~ 0) or pure narrow CZ_2 lightcones (2^d <= 4 < 8, corr = 0) would predict negligible d<=2 Parity_8 correlation everywhere; instead, we test four regimes: (1) random Haar QAC^0 (d<=2, a in {0,1,2}), (2) narrow CZ_2-only d=2 (exact 0.0), (3) structured wide-CZ QAC^0 at d=1 (H_0 CZ_8 H_0 -> 1/64) and d=2 (CNOT^4 + H_0 CZ_4 H_0 -> 0.2500, decaying exponentially as 2^{-(n/2-2)}), and (4) depth d=3=log2(8) zero-ancilla CZ_2 binary tree snapping discontinuously to exact 1.0000.",
+      "oracle": "Genuine apply_multi_cz_batch Frobenius decay check for w=2..10 (< 1e-12 vs 4*2^{-w}), exact 256-input statevector evaluation across all 4 regimes (unitarity < 1e-12), and structured d=2 scaling verification on n in {4, 6, 8, 10}.",
+      "status": "surprising_twist",
+      "outcome_summary": "Double surprising twist confirmed at n=8: (1) Random Haar QAC^0 (d<=2, a<=2) maxed at 0.000031 and narrow CZ_2-only d=2 stayed at exact 0.000000, yet structured wide-CZ QAC^0 boosted Parity_8 correlation to exact 0.015625 (1/64) at d=1 and exact 0.250000 (1/4, 8150x above random) at d=2 via CNOT^4 + CZ_4 (still decaying exponentially 2^-(n/2-2): 1.0->0.5->0.25->0.125 for n=4,6,8,10); (2) bumping depth by 1 to d=3=log2(8) with ZERO ancillas snapped to exact 1.000000 (256/256, max_err=2.22e-15). Genuine apply_multi_cz_batch Frobenius err = 0.00e+00.",
+      "metrics": {
+        "n_bits": 8,
+        "max_d12_random_parity_corr": 3.1e-05,
+        "d12_random_best_corr_grid": {
+          "d1_a0": 0.0,
+          "d1_a1": 0.0,
+          "d1_a2": 0.0,
+          "d2_a0": 3e-06,
+          "d2_a1": 3.1e-05,
+          "d2_a2": 1e-06
+        },
+        "narrow_d2_parity_corr": 0.0,
+        "structured_d1_wide_cz_parity_corr": 0.015625,
+        "structured_d2_wide_cz_parity_corr": 0.25,
+        "structured_d2_boost_over_random": 8150.0,
+        "structured_d2_scaling_n4_6_8_10": {
+          "n4": 1.0,
+          "n6": 0.5,
+          "n8": 0.25,
+          "n10": 0.125
+        },
+        "structured_d2_scaling_law": "2^{-(n/2 - 2)}",
+        "structured_d2_scaling_max_err": 5.521e-14,
+        "depth3_tree_parity_corr": 1.0,
+        "depth3_tree_exact_matches": 256,
+        "depth3_tree_max_err": 2.22e-15,
+        "depth3_tree_unitarity_err": 3.553e-14,
+        "wide_cz_frobenius_decay": {
+          "w2": 1.0,
+          "w3": 0.5,
+          "w4": 0.25,
+          "w5": 0.125,
+          "w6": 0.0625,
+          "w7": 0.03125,
+          "w8": 0.015625,
+          "w9": 0.007812,
+          "w10": 0.003906
+        },
+        "max_cz_analytic_err": 0.0
+      },
+      "revisited_nodes": [
+        "c6-dec2026-qac0-binary3sat",
+        "xor-gf2"
+      ],
+      "elapsed_ms": 1262.39
+    },
+    {
+      "id": "H-546",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Bounded-Fan-Out k-QAC^0 Phase Transition on CAT_9 & Parity_8 (k=1..8)",
+      "domain": "quantum",
+      "hypothesis": "In a single fan-out layer on 9 qubits (1 control + 8 targets), bounded fan-out F_k produces linear CAT spread d_max = k+1, triggers a far-Hamming step (0 -> 0.5) at k = 4, and exhibits an all-or-nothing cliff (0.0 -> 0.5 antipodal mass; 0.0 -> 1.0 Parity_8 correlation) strictly at k = 8.",
+      "oracle": "Exact 9-qubit statevector simulation across k=1..8 plus dense 5-qubit matrix checks for unitarity ||F_k^dagger F_k - I|| < 1e-12 and involution ||F_k^2 - I|| < 1e-12.",
+      "status": "confirmed",
+      "outcome_summary": "Exact phase transition verified: max Hamming spread grew linearly k+1 from 2 to 9; far-Hamming mass stepped from 0.0 (k=3) to 0.5 (k=4); antipodal CAT_9 mass and Parity_8 correlation remained 0.0000 for all k <= 7 and snapped discontinuously to 0.5000 and 1.0000 at k = 8.",
+      "metrics": {
+        "n_targets": 8,
+        "total_q": 9,
+        "far_hamming_threshold_k": 4,
+        "antipodal_parity_cliff_k": 8,
+        "max_unitarity_err": 0.0,
+        "max_involution_err": 0.0,
+        "max_state_norm_err": 2.22e-16,
+        "k_sweep": {
+          "k1": {
+            "cat_max_hamming_spread": 2.0,
+            "cat_far_hamming_mass": 0.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k2": {
+            "cat_max_hamming_spread": 3.0,
+            "cat_far_hamming_mass": 0.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k3": {
+            "cat_max_hamming_spread": 4.0,
+            "cat_far_hamming_mass": 0.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k4": {
+            "cat_max_hamming_spread": 5.0,
+            "cat_far_hamming_mass": 0.5,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k5": {
+            "cat_max_hamming_spread": 6.0,
+            "cat_far_hamming_mass": 0.5,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k6": {
+            "cat_max_hamming_spread": 7.0,
+            "cat_far_hamming_mass": 0.5,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k7": {
+            "cat_max_hamming_spread": 8.0,
+            "cat_far_hamming_mass": 0.5,
+            "cat_antipodal_mass": 0.0,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 0.0
+          },
+          "k8": {
+            "cat_max_hamming_spread": 9.0,
+            "cat_far_hamming_mass": 0.5,
+            "cat_antipodal_mass": 0.5,
+            "parity_k_corr": 1.0,
+            "parity_8_corr": 1.0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "c6-dec2026-qac0-binary3sat",
+        "xor-gf2"
+      ],
+      "elapsed_ms": 65.0
+    },
+    {
+      "id": "H-547",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "MAJ_7 vs MOD_3 Under Bounded Fan-Out k and 1-vs-2 Fan-Out Layers (Hoyer-Spalek)",
+      "domain": "quantum",
+      "hypothesis": "1-layer fan-out phase kickback leaves ancillas entangled and collapses readout purity to 0.50 (accuracy 0.50), whereas 2-layer compute/uncompute fan-out resets ancillas cleanly (reset_err < 1e-12, purity = 1.0) and separates smooth MAJ_7 climb (0.656 -> 1.000) from the sharp MOD_3 cliff (exact 0.75 1-copy gap and 1.000 QFT_3 accuracy only at k=6).",
+      "oracle": "Exact reduced-workspace statevector simulation cross-checked against full coherent 8-qubit (n=4, k=4) evolution (max_diff < 1e-12) plus exact ancilla reset and purity checks.",
+      "status": "confirmed",
+      "outcome_summary": "1-layer fan-out decohered to purity=0.5000 (acc=0.5000); 2-layer fan-out restored purity=1.0000 (anc_reset_err=8.88e-16), yielding smooth MAJ_7 climb (0.65625 -> 1.00000) vs sharp MOD_3 cliff (0.65625 at k=5 -> 1.00000 at k=6; 1-copy gap=0.7500).",
+      "metrics": {
+        "coherent_8q_cross_check_err": 6.939e-18,
+        "max_ancilla_reset_err": 8.882e-16,
+        "maj7_1layer_k7_purity": 0.5,
+        "maj7_1layer_k7_accuracy": 0.5,
+        "maj7_2layer_k1_accuracy": 0.65625,
+        "maj7_2layer_k7_accuracy": 1.0,
+        "mod3_2layer_k5_qft3_acc": 0.65625,
+        "mod3_2layer_k6_one_copy_gap": 0.75,
+        "mod3_2layer_k6_qft3_acc": 1.0,
+        "maj7_1layer_sweep": {
+          "k1": {
+            "accuracy": 0.65625,
+            "mean_purity": 1.0
+          },
+          "k2": {
+            "accuracy": 0.5,
+            "mean_purity": 0.5
+          },
+          "k3": {
+            "accuracy": 0.5,
+            "mean_purity": 0.5
+          },
+          "k4": {
+            "accuracy": 0.5,
+            "mean_purity": 0.5
+          },
+          "k5": {
+            "accuracy": 0.5,
+            "mean_purity": 0.5
+          },
+          "k6": {
+            "accuracy": 0.5,
+            "mean_purity": 0.5
+          },
+          "k7": {
+            "accuracy": 0.5,
+            "mean_purity": 0.5
+          }
+        },
+        "maj7_2layer_sweep": {
+          "k1": {
+            "accuracy": 0.65625,
+            "mean_purity": 1.0,
+            "prob_gap": 0.06097
+          },
+          "k2": {
+            "accuracy": 0.65625,
+            "mean_purity": 1.0,
+            "prob_gap": 0.11959
+          },
+          "k3": {
+            "accuracy": 0.75,
+            "mean_purity": 1.0,
+            "prob_gap": 0.1764
+          },
+          "k4": {
+            "accuracy": 0.75,
+            "mean_purity": 1.0,
+            "prob_gap": 0.23189
+          },
+          "k5": {
+            "accuracy": 0.84375,
+            "mean_purity": 1.0,
+            "prob_gap": 0.28655
+          },
+          "k6": {
+            "accuracy": 0.84375,
+            "mean_purity": 1.0,
+            "prob_gap": 0.34084
+          },
+          "k7": {
+            "accuracy": 1.0,
+            "mean_purity": 1.0,
+            "prob_gap": 0.39525
+          }
+        },
+        "mod3_2layer_sweep": {
+          "k1": {
+            "one_copy_gap": 0.0,
+            "one_copy_acc": 0.5,
+            "qft3_zero_err_acc": 0.5,
+            "mean_purity": 1.0
+          },
+          "k2": {
+            "one_copy_gap": -0.02597,
+            "one_copy_acc": 0.5625,
+            "qft3_zero_err_acc": 0.5625,
+            "mean_purity": 1.0
+          },
+          "k3": {
+            "one_copy_gap": -0.07792,
+            "one_copy_acc": 0.53125,
+            "qft3_zero_err_acc": 0.53125,
+            "mean_purity": 1.0
+          },
+          "k4": {
+            "one_copy_gap": -0.0974,
+            "one_copy_acc": 0.5,
+            "qft3_zero_err_acc": 0.5,
+            "mean_purity": 1.0
+          },
+          "k5": {
+            "one_copy_gap": 0.17857,
+            "one_copy_acc": 0.65625,
+            "qft3_zero_err_acc": 0.65625,
+            "mean_purity": 1.0
+          },
+          "k6": {
+            "one_copy_gap": 0.75,
+            "one_copy_acc": 1.0,
+            "qft3_zero_err_acc": 1.0,
+            "mean_purity": 1.0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "c6-dec2026-qac0-binary3sat",
+        "circuits-gct-spd-threshold"
+      ],
+      "elapsed_ms": 25.17
+    },
+    {
+      "id": "H-548",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Falsifiable Probe: Depth-2 Localization Does NOT Require Linear Fan-Out k = Omega(n)",
+      "domain": "quantum",
+      "hypothesis": "Breaking QAC^0 localization in depth d=2 requires linear bounded fan-out width k >= n/2 (i.e., k >= 4 for n=8).",
+      "oracle": "Exact 9-qubit (n=8) and 10-qubit (n=9) statevector simulation of depth d in {1,2} width k in {1,2,3,4} fan-out trees measuring exact CAT antipodal mass and Parity_n correlation.",
+      "status": "refuted",
+      "outcome_summary": "Naive linear hypothesis REFUTED: at n=8 (9 qubits), sublinear k=2 (< n/2=4) in depth d=2 already reaches (k+1)^d = 9 qubits with exact CAT_9 antipodal mass = 0.5000 and Parity_8 corr = 1.0000. At n=9 (10 qubits > 3^2), k=2 collapses back to 0.0000 while k=3 snaps to 0.5000/1.0000, confirming the exact threshold k >= ceil((n+1)^(1/d)) - 1 = Theta(n^(1/d)).",
+      "metrics": {
+        "n8_d2_k2_cat_antipodal": 0.5,
+        "n8_d2_k2_parity_corr": 1.0,
+        "n9_d2_k2_cat_antipodal": 0.0,
+        "n9_d2_k2_parity_corr": 0.0,
+        "n9_d2_k3_cat_antipodal": 0.5,
+        "n9_d2_k3_parity_corr": 1.0,
+        "exact_reach_law": "R(k, d) = (k + 1)^d",
+        "max_norm_err": 2.22e-16,
+        "grid": {
+          "n8_d1_k1": {
+            "reached_qubits": 2.0,
+            "theoretical_reach": 2.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n8_d1_k2": {
+            "reached_qubits": 3.0,
+            "theoretical_reach": 3.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n8_d1_k3": {
+            "reached_qubits": 4.0,
+            "theoretical_reach": 4.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n8_d1_k4": {
+            "reached_qubits": 5.0,
+            "theoretical_reach": 5.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n8_d2_k1": {
+            "reached_qubits": 4.0,
+            "theoretical_reach": 4.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n8_d2_k2": {
+            "reached_qubits": 9.0,
+            "theoretical_reach": 9.0,
+            "cat_antipodal_mass": 0.5,
+            "parity_n_corr": 1.0
+          },
+          "n8_d2_k3": {
+            "reached_qubits": 9.0,
+            "theoretical_reach": 16.0,
+            "cat_antipodal_mass": 0.5,
+            "parity_n_corr": 1.0
+          },
+          "n8_d2_k4": {
+            "reached_qubits": 9.0,
+            "theoretical_reach": 25.0,
+            "cat_antipodal_mass": 0.5,
+            "parity_n_corr": 1.0
+          },
+          "n9_d1_k1": {
+            "reached_qubits": 2.0,
+            "theoretical_reach": 2.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n9_d1_k2": {
+            "reached_qubits": 3.0,
+            "theoretical_reach": 3.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n9_d1_k3": {
+            "reached_qubits": 4.0,
+            "theoretical_reach": 4.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n9_d1_k4": {
+            "reached_qubits": 5.0,
+            "theoretical_reach": 5.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n9_d2_k1": {
+            "reached_qubits": 4.0,
+            "theoretical_reach": 4.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n9_d2_k2": {
+            "reached_qubits": 9.0,
+            "theoretical_reach": 9.0,
+            "cat_antipodal_mass": 0.0,
+            "parity_n_corr": 0.0
+          },
+          "n9_d2_k3": {
+            "reached_qubits": 10.0,
+            "theoretical_reach": 16.0,
+            "cat_antipodal_mass": 0.5,
+            "parity_n_corr": 1.0
+          },
+          "n9_d2_k4": {
+            "reached_qubits": 10.0,
+            "theoretical_reach": 25.0,
+            "cat_antipodal_mass": 0.5,
+            "parity_n_corr": 1.0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "c6-dec2026-qac0-binary3sat",
+        "pnp-three-barriers"
+      ],
+      "elapsed_ms": 419.57
+    },
+    {
+      "id": "H-549",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Razborov-Rudich Audit of Predicate P1 (Fourier-Tail W^{>2}) Across QAC^0, TC^0 & TC^0-PRFs",
+      "domain": "barriers",
+      "hypothesis": "The high-degree Fourier-tail predicate P1 (W^{>2}(f) >= tau) is Large (>=0.95 on random), Constructive (O(N log N) FWHT), and strongly Useful against depth-2 QAC^0 (adv >= 0.85), yet collapses to <= 0.10 distinguishing advantage against both Naor-Reingold and authentic BPR12 commutative Ring-LWR (F_{251^3}) TC^0-PRFs.",
+      "oracle": "Exact Parseval-verified FWHT (err < 1e-12) across 40 samples/class at n=8 (Random, AC^0, TC^0 LTF/d2, NR-PRF, commutative F_{251^3} BPR12 Ring-LWR PRF with commutativity/invertibility audit) and 30 samples/class at n=6 including depth-2 QAC^0.",
+      "status": "confirmed",
+      "outcome_summary": "P1 largeness = 0.975 (n=8) and 1.000 (n=6); distinguishes depth-2 QAC^0 with advantage 0.967 (soft W^{>2}=0.0697), yet collapses to advantage 0.025 on NR-PRF (W^{>2}=0.8540) and 0.025 on commutative F_{251^3} BPR-LWR PRF (W^{>2}=0.8544, commutator_violations=0, singular_keys=0) vs Random (0.8602).",
+      "metrics": {
+        "n8_threshold": 0.75,
+        "n8_classes": {
+          "random": {
+            "mean_w_gt2": 0.86025,
+            "std_w_gt2": 0.03219,
+            "mean_influence": 4.0098,
+            "p1_accept_rate": 0.975
+          },
+          "ac0_dnf3": {
+            "mean_w_gt2": 0.27708,
+            "std_w_gt2": 0.05024,
+            "mean_influence": 1.9965,
+            "p1_accept_rate": 0.0
+          },
+          "tc0_ltf": {
+            "mean_w_gt2": 0.29629,
+            "std_w_gt2": 0.02039,
+            "mean_influence": 1.9258,
+            "p1_accept_rate": 0.0
+          },
+          "tc0_depth2": {
+            "mean_w_gt2": 0.43762,
+            "std_w_gt2": 0.09068,
+            "mean_influence": 2.4051,
+            "p1_accept_rate": 0.0
+          },
+          "nr_prf": {
+            "mean_w_gt2": 0.85404,
+            "std_w_gt2": 0.02622,
+            "mean_influence": 4.0148,
+            "p1_accept_rate": 1.0
+          },
+          "bpr_lwr_prf": {
+            "mean_w_gt2": 0.85443,
+            "std_w_gt2": 0.02845,
+            "mean_influence": 3.9781,
+            "p1_accept_rate": 1.0
+          }
+        },
+        "n8_adv_nr_prf": 0.025,
+        "n8_adv_lwr_prf": 0.025,
+        "n6_threshold": 0.45,
+        "n6_random_accept": 1.0,
+        "n6_qac0_soft_mean_w_gt2": 0.06967,
+        "n6_qac0_soft_accept": 0.0333,
+        "n6_qac0_hard_mean_w_gt2": 0.11191,
+        "n6_qac0_hard_accept": 0.0333,
+        "n6_nr_accept": 1.0,
+        "n6_lwr_accept": 1.0,
+        "n6_adv_qac0_soft": 0.9667,
+        "bpr_ring_irreducible": true,
+        "commutator_violations": 0,
+        "singular_keys": 0,
+        "max_parseval_err": 1.665e-16
+      },
+      "revisited_nodes": [
+        "pnp-three-barriers",
+        "fpt-natural-proofs-lab",
+        "c5-geom-fingerprint-theta-atlas"
+      ],
+      "elapsed_ms": 319.29
+    },
+    {
+      "id": "H-550",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Razborov-Rudich Audit of Predicate P2 (Quantum Pauli-Weight Tail & Pauli Influence)",
+      "domain": "barriers",
+      "hypothesis": "The quantum Pauli-weight predicate P2 (I_Pauli >= 2.2 and W^{>2}_Pauli >= 0.45) is Large on random phase oracles & Haar unitaries and Useful against depth-2 QAC^0 (adv >= 0.80), yet collapses against TC^0-PRF phase oracles (NR-PRF and commutative F_{251^3} BPR12 Ring-LWR PRF) in QAC_f^0.",
+      "oracle": "Exact 4^6 = 4096 Fast Pauli Transform across 25 samples/class (Parseval err < 1e-12), Ring-LWR commutativity/invertibility audit, plus exact QAC_f^0 PAR_6 check (I_Pauli == 6.0).",
+      "status": "confirmed",
+      "outcome_summary": "P2 separates depth-2 QAC^0 (I_Pauli=1.742, accept=0.00) from Random/Haar (accept=1.00/1.00, adv=1.00), yet collapses to advantage 0.04 (NR-PRF) and 0.00 (commutative F_{251^3} BPR-LWR PRF, commutator_violations=0, singular_keys=0), confirming quantum Pauli-localization hits the exact RR wall at TC^0 <= QAC_f^0.",
+      "metrics": {
+        "n_qubits": 6,
+        "thresh_pauli_influence": 2.2,
+        "thresh_pauli_w_gt2": 0.45,
+        "adv_qac0": 1.0,
+        "adv_nr_prf": 0.04,
+        "adv_lwr_prf": 0.0,
+        "commutator_violations": 0,
+        "singular_keys": 0,
+        "max_pauli_parseval_err": 7.772e-16,
+        "classes": {
+          "qac0_depth2": {
+            "mean_pauli_w_gt2": 0.1576,
+            "mean_pauli_influence": 1.7423,
+            "p2_accept_rate": 0.0
+          },
+          "random_phase_oracle": {
+            "mean_pauli_w_gt2": 0.64875,
+            "mean_pauli_influence": 2.9925,
+            "p2_accept_rate": 1.0
+          },
+          "nr_prf_oracle": {
+            "mean_pauli_w_gt2": 0.63539,
+            "mean_pauli_influence": 2.9225,
+            "p2_accept_rate": 0.96
+          },
+          "bpr_lwr_prf_oracle": {
+            "mean_pauli_w_gt2": 0.68063,
+            "mean_pauli_influence": 3.1,
+            "p2_accept_rate": 1.0
+          },
+          "haar_unitary": {
+            "mean_pauli_w_gt2": 0.96245,
+            "mean_pauli_influence": 4.495,
+            "p2_accept_rate": 1.0
+          },
+          "qacf0_par6": {
+            "mean_pauli_w_gt2": 1.0,
+            "mean_pauli_influence": 6.0,
+            "p2_accept_rate": 1.0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "pnp-three-barriers",
+        "c5-geom-spectral-quantum-hodge",
+        "c6-dec2026-qac0-binary3sat"
+      ],
+      "elapsed_ms": 146.61
+    },
+    {
+      "id": "H-551",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Falsifiable Audit of Predicate P3: Bipartite Entanglement S_A Fails Against QAC^0, Parity & TC^0-PRFs",
+      "domain": "barriers",
+      "hypothesis": "Bipartite von Neumann entanglement entropy S_A on a balanced (4+4) cut provides a useful lower-bound predicate separating QAC^0 from Parity_8 and escaping the Razborov-Rudich Natural Proofs barrier on TC^0-PRFs.",
+      "oracle": "Exact SVD Schmidt decomposition (|sum lambda_i - 1| < 1e-12) on n=8 (4+4 cut) across depth-1 QAC^0 4-Bell state, Parity_8 phase state, and 40 samples/class of Random, NR-PRF, commutative F_{251^3} BPR12 Ring-LWR PRF, TC^0 depth-2, and AC^0 DNF.",
+      "status": "refuted",
+      "outcome_summary": "REFUTED on all 3 counts: (1) depth-1 QAC^0 (4 parallel cross-cut CZ_2 Bell pairs) already hits maximal S_A = 4.0000 bits (rank 16, exceeding Random Page entropy 3.3095); (2) Parity_8 phase state is a product state with S_A = 0.0000 (rank 1); (3) NR-PRF (3.2945) & commutative F_{251^3} BPR-LWR PRF (3.3131, commutator_violations=0, singular_keys=0) match Random (adv=0.000/0.000), succumbing completely to Razborov-Rudich.",
+      "metrics": {
+        "n_qubits": 8,
+        "cut": 4,
+        "p3_threshold_bits": 3.0,
+        "qac0_depth1_bell4_sa_bits": 4.0,
+        "qac0_depth1_bell4_rank": 16,
+        "parity8_phase_sa_bits": 0.0,
+        "parity8_phase_rank": 1,
+        "adv_nr_prf": 0.0,
+        "adv_lwr_prf": 0.0,
+        "commutator_violations": 0,
+        "singular_keys": 0,
+        "max_schmidt_trace_err": 1.11e-15,
+        "phase_classes": {
+          "random_phase": {
+            "mean_sa_bits": 3.30954,
+            "std_sa_bits": 0.06856,
+            "mean_schmidt_rank": 16.0,
+            "p3_accept_rate": 1.0
+          },
+          "nr_prf_phase": {
+            "mean_sa_bits": 3.29448,
+            "std_sa_bits": 0.07868,
+            "mean_schmidt_rank": 15.88,
+            "p3_accept_rate": 1.0
+          },
+          "bpr_lwr_prf_phase": {
+            "mean_sa_bits": 3.31311,
+            "std_sa_bits": 0.07743,
+            "mean_schmidt_rank": 16.0,
+            "p3_accept_rate": 1.0
+          },
+          "tc0_depth2_phase": {
+            "mean_sa_bits": 2.40082,
+            "std_sa_bits": 0.23168,
+            "mean_schmidt_rank": 13.07,
+            "p3_accept_rate": 0.0
+          },
+          "ac0_dnf3_phase": {
+            "mean_sa_bits": 2.06904,
+            "std_sa_bits": 0.22479,
+            "mean_schmidt_rank": 7.08,
+            "p3_accept_rate": 0.0
+          }
+        }
+      },
+      "revisited_nodes": [
+        "pnp-three-barriers",
+        "c5-geom-spectral-quantum-hodge",
+        "fpt-natural-proofs-lab"
+      ],
+      "elapsed_ms": 174.93
+    },
+    {
+      "id": "H-552",
+      "wave": 51,
+      "date": "2026-12-25",
+      "title": "Unified QAC^0 < TC^0 <= QAC_f^0 Natural Proofs Synthesis & Lean 4 Static Audit",
+      "domain": "formal-verification",
+      "hypothesis": "Synthesizing predicates P1-P3 confirms that 0/3 escape the Razborov-Rudich barrier once TC^0 <= QAC_f^0 PRFs enter (while P1-P2 cleanly separate QAC^0), and the constructive Lean 4.14.0 module QacLocalization.lean certifies all 16 c7qac_* theorems with zero TCB violations.",
+      "oracle": "Cross-predicate barrier matrix synthesis (P1-P3 x 5 classes), exact finite-domain TC^0 Parity_{4,6,8} & Majority_{5,7} verification, and static agent_gate.scan_lean_source audit.",
+      "status": "confirmed",
+      "outcome_summary": "Razor edge pinpointed: 2/3 predicates (P1 Fourier tail, P2 Pauli weight) separate QAC^0 (adv >= 0.85), 0/3 survive TC^0 <= QAC_f^0 PRFs (rr_escaping_predicates=0), finite-domain TC^0 Parity/Majority checks 100% exact, and QacLocalization.lean exports 16/16 required c7qac_* theorems with 0 TCB violations.",
+      "metrics": {
+        "rr_escaping_predicates": 0,
+        "predicates_useful_vs_qac0": 2,
+        "tc0_parity_exact_n4_6_8": true,
+        "tc0_majority_self_dual_n5_7": true,
+        "lean_file_exists": true,
+        "lean_tcb_error_count": 0,
+        "lean_public_c7qac_theorem_count": 16,
+        "lean_missing_required_count": 0,
+        "barrier_matrix": {
+          "P1_fourier_tail_W_gt2": {
+            "largeness": 0.975,
+            "constructive": true,
+            "useful_vs_qac0": true,
+            "adv_vs_qac0": 0.9667,
+            "adv_vs_nr_prf": 0.025,
+            "adv_vs_lwr_prf": 0.025,
+            "rr_blocked_at_tc0_qacf0": true
+          },
+          "P2_pauli_weight_influence": {
+            "largeness": 1.0,
+            "constructive": true,
+            "useful_vs_qac0": true,
+            "adv_vs_qac0": 1.0,
+            "adv_vs_nr_prf": 0.04,
+            "adv_vs_lwr_prf": 0.0,
+            "rr_blocked_at_tc0_qacf0": true
+          },
+          "P3_bipartite_entanglement_SA": {
+            "largeness": 1.0,
+            "constructive": true,
+            "useful_vs_qac0": false,
+            "qac0_counterexample_sa": 4.0,
+            "adv_vs_nr_prf": 0.0,
+            "adv_vs_lwr_prf": 0.0,
+            "rr_blocked_at_tc0_qacf0": true
+          }
+        }
+      },
+      "revisited_nodes": [
+        "pnp-three-barriers",
+        "c6-dec2026-qac0-binary3sat",
+        "circuits-gct-spd-threshold"
+      ],
+      "elapsed_ms": 30.76
+    }
+  ]
+}

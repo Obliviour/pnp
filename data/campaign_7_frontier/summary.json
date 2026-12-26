@@ -1,0 +1,46 @@
+{
+  "campaign": 7,
+  "title": "Five High-Priority Complexity Frontiers (H-502 Queue >= 0.7): KW Games, Fine-Grained SETH/k-XOR, Raz Euclidean Price, Bilevel CDCL & QAC^0/QAC_f^0",
+  "date": "2026-12-25",
+  "id_range": "H-503..H-552",
+  "total_experiments": 50,
+  "verdict_counts": {
+    "confirmed": 30,
+    "surprising_twist": 10,
+    "refuted": 9,
+    "partial": 1
+  },
+  "total_elapsed_s": 21.891,
+  "waves": {
+    "47": {
+      "frontier_id": "F1-karchmer-wigderson",
+      "name": "Karchmer-Wigderson Communication Games & Monotone Circuit Depth Separation",
+      "range": "H-503..H-512",
+      "count": 10
+    },
+    "48": {
+      "frontier_id": "F2-fine-grained-seth-ov",
+      "name": "Fine-Grained Complexity (SETH -> Orthogonal Vectors, 3SUM, APSP & Planted k-XOR)",
+      "range": "H-513..H-522",
+      "count": 10
+    },
+    "49": {
+      "frontier_id": "F3-raz-euclidean-price-deep",
+      "name": "Non-Commutative Circuits & Euclidean Price Tensor Sublevels (Raz arXiv:2612.06725)",
+      "range": "H-523..H-532",
+      "count": 10
+    },
+    "50": {
+      "frontier_id": "F5-bilevel-sat-mechanism-evolution",
+      "name": "Bilevel Autoresearch Loop Evolving CDCL/Proof-System Mechanisms Under Held-Out Oracles",
+      "range": "H-533..H-542",
+      "count": 10
+    },
+    "51": {
+      "frontier_id": "F4-qac0-vs-qacf0-boundary",
+      "name": "Shallow Quantum Localization vs Natural Proofs (QAC^0 -> QAC_f^0 / TC^0 Frontier)",
+      "range": "H-543..H-552",
+      "count": 10
+    }
+  }
+}
