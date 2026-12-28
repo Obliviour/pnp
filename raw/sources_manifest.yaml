@@ -762,3 +762,31 @@ sources:
   ingested_on: '2026-12-25'
   status: ingested
   epistemic_tag: unverified_discussion
+- id: arxiv-2612-29936-nw-euclidean-price
+  title: General Arithmetic Circuit Lower Bounds for the Nisan–Wigderson Polynomial (arXiv:2612.29936v1/v2)
+  author: Zetong Zhu, Jiankang Ren
+  kind: external_reference
+  url: https://arxiv.org/abs/2612.29936
+  published: '2026-12-18'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: arxiv-2612-41222-kw-composition
+  title: A Counterexample to a Strong Form of the KRW Conjecture — Karchmer–Wigderson Composition Upper & Lower Bounds (arXiv:2612.41222)
+  author: arXiv:2612.41222 [cs.CC]
+  kind: external_reference
+  url: https://arxiv.org/abs/2612.41222
+  published: '2026-12-24'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: quanta-dec2026-eth-fallout-pnp
+  title: Leading Computer Scientists Reconsider P vs. NP After ETH Refutation
+  author: Quanta Magazine
+  kind: external_reference
+  url: https://www.quantamagazine.org/
+  published: '2026-12-21'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: news_synthesis
+

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v19 (85 Nodes · 157 Questions · 27 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v20 (88 Nodes · 166 Questions · 31 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v19</span>
+          <span>Inquiry Knowledge Graph v20</span>
           <span>•</span>
-          <span>85 Nodes · 157 Questions · 27 Revisited ↺</span>
+          <span>88 Nodes · 166 Questions · 31 Revisited ↺</span>
           <span>•</span>
-          <span>833 Tests · 565 Exported (1,286 Total) Lean 4.14.0 Theorems · 562 Hypotheses</span>
+          <span>837 Tests · 587 Exported (1,312 Total) Lean 4.14.0 Theorems · 592 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -32,7 +32,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button onclick="showRevisited()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--warning)] text-black hover:opacity-90">
-          ↺ Show Revisited (27)
+          ↺ Show Revisited (31)
         </button>
         <button onclick="showOpenFrontiers()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)] bg-[var(--background)] text-[var(--error)] hover:opacity-90">
           Open Frontiers
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (85 nodes)</option>
+          <option value="all">All Areas (88 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -59,13 +59,13 @@
           <option value="cs04-sharp-3sat">CS-04: #3-SAT Tensors, Euclidean Price &amp; FTNMP</option>
           <option value="cs04-sharp-3sat-tensors">CS-04 (Tensors): Exact-Z, Zorn &amp; Winograd</option>
           <option value="cs05-np-hard-beyond-np">CS-05: NP-Hard Beyond NP</option>
-          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (565 Thms) &amp; Audits</option>
+          <option value="cs06-eth-lean-frontier">CS-06: Lean 4 (587 Thms) &amp; Audits</option>
         </select>
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (157)</option>
-          <option value="revisited">↺ Revisited Nodes Only (27)</option>
+          <option value="all">All Questions (166)</option>
+          <option value="revisited">↺ Revisited Nodes Only (31)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
           <option value="open">Open Frontiers Only</option>
@@ -87,7 +87,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">85 nodes · 157 question edges</span>
+          <span id="graph-stats" class="font-mono">88 nodes · 166 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -122,7 +122,7 @@
             <button onclick="focusNode('c99-integer-tensor-lifting')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">C99→ℤ nnz=150</button>
             <button onclick="focusNode('insearch-cdcl-xor-torus')" class="px-2 py-1 rounded border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)]">In-Search CDCL(⊕)</button>
             <button onclick="focusNode('fpt-natural-proofs-lab')" class="px-2 py-1 rounded border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)]">↺ Natural Proofs Lab</button>
-            <button onclick="focusNode('lean-101-campaign-kernel')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Lean 4 Kernel (565 Thms)</button>
+            <button onclick="focusNode('lean-101-campaign-kernel')" class="px-2 py-1 rounded border border-[var(--success)] bg-[var(--background)] text-[var(--success)]">Lean 4 Kernel (587 Thms)</button>
           </div>
         </div>
       </aside>
@@ -1258,7 +1258,9 @@
     "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
     "code_ref": "src/pnp_lab/case_studies/algebraic/wave47_karchmer_wigderson.py",
     "x": 0.44,
-    "y": 0.35
+    "y": 0.35,
+    "revisited_on": "2026-12-28",
+    "revisit_notes": "REVISITED in Campaign 8 Wave 52 (H-568..H-572): arXiv:2612.41222 disproves strong near-additive KRW (D(F o F)/(2D(F)) -> 3/4 via [7,4,3] Hamming table-lookup KW protocols, 8,128/8,128 verified), and PARITY_3 o PARITY_5 collapses to exact depth 8 < 9 (Lean-certified c8_parity15_formula_exact); weak KRW eps <= 1/2 remains open."
   },
   {
     "id": "c7-fine-grained-seth-planted-kx",
@@ -1284,7 +1286,9 @@
     "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
     "code_ref": "src/pnp_lab/case_studies/algebraic/wave49_raz_euclidean_price.py",
     "x": 0.77,
-    "y": 0.56
+    "y": 0.56,
+    "revisited_on": "2026-12-28",
+    "revisit_notes": "REVISITED in Campaign 8 Wave 52 (H-563..H-567): arXiv:2612.29936 v2 extends Euclidean spectral-flat pricing to NW_{q,d} with exponent 1/2 via unique completion & Gaussian-median secret-sharing (2,000/2,000 exact half-positive); multi-cut rank-1 sums jump to rank 15-25 everywhere (H-566) and MDS distance d/2+1 is strictly necessary (H-567)."
   },
   {
     "id": "c7-bilevel-cdcl-mechanism-evol",
@@ -1297,7 +1301,9 @@
     "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
     "code_ref": "src/pnp_lab/case_studies/sat3/wave50_bilevel_cdcl_evolution.py",
     "x": 0.5,
-    "y": 0.59
+    "y": 0.59,
+    "revisited_on": "2026-12-28",
+    "revisit_notes": "REVISITED in Campaign 8 Wave 54 (H-583..H-590): refuted unguided random extension synthesis (1.63x prop bloat on PHP_5, H-586), confirmed autonomous XOR-block parity-chain (0 conflicts, 91x) & Sinz+S_n (1,000x on PHP_6) with tiny-PHP_2 overhead twist (H-589), and certified live CDCL traces in Lean 4 (Campaign8Frontiers.lean, 587 exported theorems)."
   },
   {
     "id": "c7-qac0-qacf0-natural-proofs",
@@ -1310,7 +1316,9 @@
     "wiki_page": "wiki/research/campaign7-five-frontiers-2026.md",
     "code_ref": "src/pnp_lab/case_studies/algebraic/wave51_qac0_qacf0_boundary.py",
     "x": 0.95,
-    "y": 0.86
+    "y": 0.86,
+    "revisited_on": "2026-12-28",
+    "revisit_notes": "REVISITED in Campaign 8 Wave 53 (H-573..H-582): Williams polynomial-method #SAT works on AC^0 & AC^0[2] and its diagonalization witness is genuinely non-natural (density 2^-4048 << 2^-12), yet depth-2 TC^0 triggers a simultaneous F_2/F_3 degree blowup (H-576, H-578) and 1->n real PTF phase cliff (H-577, H-579)."
   },
   {
     "id": "daily-20261225",
@@ -1324,6 +1332,56 @@
     "code_ref": "data/daily_runs/2026-12-25.json",
     "x": 0.37,
     "y": 0.95
+  },
+  {
+    "id": "c8-nw-euclidean-krw",
+    "label": "C8 W52: NW_{q,d} Euclidean Price & Strong-KRW Counterexample (H-563..H-572)",
+    "area": "p-vs-np",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Verified exact bijective unique completion of NW_{q,d} across 4/4 (q,d) regimes & 2,000/2,000 Gaussian-median half-positivity (arXiv:2612.29936 v1->v2 exponent lift 0.11535->1/2); multi-cut rank-15/25 twist (H-566); refuted non-MDS distance d/2 (H-567); structural PARITY_3 o PARITY_5 depth 8 < 9 collapse (H-570); and 8,128/8,128 [7,4,3] Hamming table-lookup KW transcripts + 3/4 strong-KRW counterexample ratio (arXiv:2612.41222, H-571).",
+    "key_takeaway": "Euclidean spectral flats beat multi-cut rank ceilings on NW_{q,d} (exponent 1/2), while arXiv:2612.41222 kills near-additive strong KRW (ratio 3/4) yet leaves weak KRW (0 < eps <= 1/2) open for NC^1 != P.",
+    "wiki_page": "wiki/research/campaign8-williams-nw-escalation-2026.md",
+    "code_ref": "scripts/run_campaign8_frontier.py",
+    "bridges_to": [
+      "hodge-lab",
+      "yang-mills-lab"
+    ],
+    "x": 0.72,
+    "y": 0.93
+  },
+  {
+    "id": "c8-williams-non-natural-tc0",
+    "label": "C8 W53: Williams Non-Natural #SAT & Depth-2 TC^0 Wall (H-573..H-582)",
+    "area": "p-vs-np",
+    "kind": "barrier",
+    "depth": "deep",
+    "summary": "Exact F_2 polynomial-method #SAT on AC^0 & AC^0[2] (n=10..14, 100% oracle match) vs honest refutations on depth-2 TC^0: F_2 degree explodes (MAJ_9=8, MOD3_9=8; MOD_3 err >= 15.6%, H-576) and real PTF degree leaps discontinuously 1 -> n on depth-2 TC^0 PARITY_n (H-577, H-579); verified Williams diagonalization witness density 2^-4048 fails RR largeness (H-580) & audited Quanta Dec 2026 ETH-fallout (H-581).",
+    "key_takeaway": "Williams' paradigm is genuinely non-natural (density 2^-4048), yet stalls precisely at depth-2 TC^0 where F_p approximation fails, PTF degree cliffs 1 -> n, and TC^0-PRFs activate simultaneously.",
+    "wiki_page": "wiki/research/campaign8-williams-nw-escalation-2026.md",
+    "code_ref": "scripts/run_campaign8_frontier.py",
+    "bridges_to": [
+      "yang-mills-lab"
+    ],
+    "x": 0.85,
+    "y": 0.93
+  },
+  {
+    "id": "c8-proof-system-escalation",
+    "label": "C8 W54: Autonomous Proof-System Escalation & CDCL-to-Lean Bridge (H-583..H-592)",
+    "area": "cs06-eth-lean-frontier",
+    "kind": "mechanism",
+    "depth": "deep",
+    "summary": "Verified 20/20 CDCL trace/verifier parity, 12/12 3-way PHP_2..5 Res/ER/CP matrix (1,343 vs 880 vs 124 steps), 50/50 XOR/AND extension parity; honestly refuted unguided random extensions (1.63x prop bloat on PHP_5, H-586); autonomous XOR-block parity-chain collapsed Tseitin to 0 conflicts (91x) & Sinz+S_n gave 1,000x on PHP_6; tiny-PHP_2 1.78x overhead twist (H-589); 22 constructive Lean 4 theorems (587 exported, 0 Classical.choice).",
+    "key_takeaway": "Unguided random extensions bloat CDCL (1.63x), whereas structure-gated parity/counting escalation gives 91x-1,000x collapse with live CDCL-to-Lean kernel-verified UNSAT proofs (587 exported theorems).",
+    "wiki_page": "wiki/research/campaign8-williams-nw-escalation-2026.md",
+    "code_ref": "lean/PnpLab/Campaign8Frontiers.lean",
+    "bridges_to": [
+      "hodge-lab",
+      "yang-mills-lab"
+    ],
+    "x": 0.57,
+    "y": 0.93
   }
 ];
     // END_INITIAL_NODES
@@ -2685,7 +2743,7 @@
     "from": "c7-karchmer-wigderson-msp",
     "to": "pnp-three-barriers",
     "question": "Can non-monotone KRW composition lower bounds (beyond monotone D^+(f o g) = D^+(f) + D^+(g)) separate NC^1 from P without hitting Razborov's non-monotone rank barrier?",
-    "answer_summary": "Open Campaign 8 frontier from Wave 47 (H-504, H-509, H-511, H-512): also pin exact minimum F_2/F_3 MSP size of MAJ_5 in [6..10] and test non-monotone KW depth separation at n >= 6.",
+    "answer_summary": "Partially resolved in Campaign 8 Wave 52 (H-568..H-572): arXiv:2612.41222 disproves strong near-additive KRW (D(F o F) <= 3r + O(log r), ratio 3/4) and PARITY_3 o PARITY_5 collapses to depth 8 < 9; weak KRW (0 < eps <= 1/2) for NC^1 != P remains OPEN.",
     "status": "open",
     "discovered_in": "campaign-7"
   },
@@ -2694,7 +2752,7 @@
     "from": "c7-qac0-qacf0-natural-proofs",
     "to": "pnp-three-barriers",
     "question": "Can a non-natural (or non-large / Williams-style algorithmic) property separate QAC_f^0 or TC^0 from NP despite Naor-Reingold and Ring-LWR PRFs?",
-    "answer_summary": "Open Campaign 8 frontier from Wave 51 (H-549..H-552): all 3 natural spectral/entanglement predicates failed at TC^0 <= QAC_f^0 (0/3 surviving PRFs); next step is probing non-large / circuit-SAT algorithmic lower bounds.",
+    "answer_summary": "Partially resolved in Campaign 8 Wave 53 (H-573..H-582): Williams diagonalization is genuinely non-natural (density 2^-4048, H-580), yet low-degree F_2 and real PTF #SAT both fail at depth-2 TC^0 (H-576, H-577, H-579); non-polynomial depth-2 TC^0-SAT for NEXP not-in TC^0 remains OPEN.",
     "status": "open",
     "discovered_in": "campaign-7"
   },
@@ -2703,8 +2761,8 @@
     "from": "c7-bilevel-cdcl-mechanism-evol",
     "to": "extended-resolution-cook",
     "question": "Can bilevel autoresearch autonomously synthesize new Extended Resolution / algebraic proof-system rules (beyond fixed XOR/symbreak modules) with machine-checkable Lean 4 VeriPB/LRAT certificates?",
-    "answer_summary": "Open Campaign 8 frontier from Wave 50 (H-539..H-542): intra-Resolution evolution hit statistical fragility (p=0.25) while hand-crafted Tier-3 escalation gave 500x/0-conflict breakthroughs; next step is automating Tier-3 rule synthesis under Lean VeriPB/LRAT checking.",
-    "status": "open",
+    "answer_summary": "Answered in Campaign 8 Wave 54 (H-583..H-590): unguided random extension synthesis bloats CDCL (1.63x on PHP_5, refuted), whereas structure-gated autonomous XOR-block parity-chains (0 conflicts, 91x) and Sinz+S_n counting (1,000x on PHP_6) break Resolution walls with live CDCL-to-Lean kernel-certified traces (Campaign8Frontiers.lean, +22 theorems).",
+    "status": "answered",
     "discovered_in": "campaign-7"
   },
   {
@@ -2742,6 +2800,87 @@
     "answer_summary": "Cross-checked via H-553 .. H-562 (ecdlp_crypto, quantum_bqp, geometry_topology); see wiki/research/daily-research-digest.md.",
     "status": "answered",
     "discovered_in": "daily-20261225"
+  },
+  {
+    "id": "q-c7-to-c8-nw-krw",
+    "from": "c7-raz-euclidean-price-deep",
+    "to": "c8-nw-euclidean-krw",
+    "question": "How does Euclidean spectral-flat geometry yield q^((1/2-o(1))sqrt(d)) general arithmetic lower bounds for NW_{q,d} while arXiv:2612.41222 breaks strong KRW?",
+    "answer_summary": "Wave 52 (H-563..H-572) verified NW_{q,d} bijective unique completion & 100% Gaussian-median half-positivity (beating multi-cut rank-15/25 sums, H-566), refuted non-MDS distance d/2 (H-567), certified PARITY_3 o PARITY_5 depth 8 < 9 (H-570), and verified 8,128/8,128 Hamming table-lookup KW protocols achieving the 3/4 strong-KRW counterexample.",
+    "status": "answered",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c7-kw-to-c8-nw-krw",
+    "from": "c7-karchmer-wigderson-msp",
+    "to": "c8-nw-euclidean-krw",
+    "question": "Does non-monotone KRW composition preserve near-additivity D(f o g) >= D(f) + D(g) - o(D(f)+D(g)) on self-composition?",
+    "answer_summary": "NO (arXiv:2612.41222 + H-570..H-572): both finite parity rebalancing (PARITY_3 o PARITY_5 in depth 8 < 9) and asymptotic LDPC table-lookup self-composition (D(F o F)/(2D(F)) -> 3/4) violate near-additivity, constraining KRW to eps <= 1/2.",
+    "status": "answered",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c7-qacf0-to-c8-williams",
+    "from": "c7-qac0-qacf0-natural-proofs",
+    "to": "c8-williams-non-natural-tc0",
+    "question": "Why does Williams' non-natural polynomial-method #SAT engine separate NEXP from AC^0[2]/ACC^0 yet stall sharply at depth-2 TC^0?",
+    "answer_summary": "Wave 53 (H-573..H-582) showed AC^0 and AC^0[2] yield to low-degree F_2 #SAT and diagonalization witnesses violate RR largeness (density 2^-4048), yet depth-2 TC^0 triggers F_2/F_3 degree blowup (MAJ_9=8, MOD3_9=8, H-576/H-578) and a discontinuous 1->n real PTF phase cliff (H-577/H-579).",
+    "status": "answered",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c8-williams-to-barriers",
+    "from": "c8-williams-non-natural-tc0",
+    "to": "pnp-three-barriers",
+    "question": "How does Williams' diagonalization witness bypass Razborov-Rudich Natural Proofs despite TC^0-computable PRFs?",
+    "answer_summary": "H-580 & c8_non_natural_small_support_fails_largeness prove succinct diagonalization witnesses have density 2^(O(n)-2^n) (2^-4048 at n=12), violating RR 2^-n largeness so PRF indistinguishability from random does not apply.",
+    "status": "answered",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c7-cdcl-to-c8-escalation",
+    "from": "c7-bilevel-cdcl-mechanism-evol",
+    "to": "c8-proof-system-escalation",
+    "question": "When do autonomously synthesized Extended Resolution variables break CDCL Resolution walls versus bloat search?",
+    "answer_summary": "Wave 54 (H-583..H-590) refuted naive random XOR extensions (1.63x prop bloat on PHP_5, H-586), confirmed structure-gated parity-chains (0 conflicts, 91x on Tseitin) & Sinz+S_n (1,000x on PHP_6), surfaced tiny-PHP_2 1.78x overhead (H-589), and kernel-certified live CDCL traces + extXor equisatisfiability in Campaign8Frontiers.lean.",
+    "status": "answered",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c8-escalation-to-lean",
+    "from": "c8-proof-system-escalation",
+    "to": "python-lean-cert-bridge",
+    "question": "Can live Python CDCL UNSAT traces and Extended Resolution XOR extensions be certified constructively in Lean 4 with zero Classical.choice?",
+    "answer_summary": "YES: Campaign8Frontiers.lean adds 22 constructive theorems (587 exported / 1,312 total, 0 Classical.choice), proving c8_extXor_equisat, c8_unsat_of_extXor_trace, c8_tseitin_k3_cdcl_unsat, and c8_seeded_3sat_8900_cdcl_unsat.",
+    "status": "answered",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c8-open-weak-krw-disperser",
+    "from": "c8-nw-euclidean-krw",
+    "to": "pnp-three-barriers",
+    "question": "Does weak KRW (D(f o g) >= D(f) + eps*D(g) for some fixed 0 < eps <= 1/2) hold for universal relations or hard inner functions post-arXiv:2612.41222?",
+    "answer_summary": "Open Campaign 9 #1 frontier (H-592 priority 0.94): arXiv:2612.41222 kills strong near-additivity (3/4 ratio) yet leaves eps <= 1/2 open for NC^1 != P.",
+    "status": "open",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c8-open-nonpoly-tc0-sat",
+    "from": "c8-williams-non-natural-tc0",
+    "to": "pnp-three-barriers",
+    "question": "Can non-polynomial-method depth-2 TC^0 Circuit-SAT (e.g., halfspace hashing / ILP splitting) achieve sub-2^n savings past the PTF degree-n cliff?",
+    "answer_summary": "Open Campaign 9 #3 frontier (H-592 priority 0.89): both F_2 and real PTF polynomial methods stalled at depth-2 TC^0 (H-576, H-577, H-579); non-polynomial algorithms are required.",
+    "status": "open",
+    "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-c8-open-euclidean-quantum-fidelity",
+    "from": "c8-nw-euclidean-krw",
+    "to": "c7-qac0-qacf0-natural-proofs",
+    "question": "Can Euclidean tensor-price geometry (arXiv:2612.29936 & arXiv:2612.39574) bound fidelity of post-selected quantum circuits and bridge to yang-mills-lab & hodge-lab?",
+    "answer_summary": "Open Campaign 9 #2/#5 frontier (H-592 priorities 0.91 & 0.82, bridges yang-mills-lab & hodge-lab): formalize spectral-flat diagonal laws without external axioms and probe post-selected circuit fidelity.",
+    "status": "open",
+    "discovered_in": "campaign-8"
   }
 ];
     // END_INITIAL_EDGES

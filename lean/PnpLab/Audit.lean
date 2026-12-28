@@ -41,6 +41,7 @@ import PnpLab.FineGrainedSeth
 import PnpLab.RazEuclideanPrice
 import PnpLab.BilevelCdcl
 import PnpLab.QacLocalization
+import PnpLab.Campaign8Frontiers
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -607,3 +608,26 @@ import PnpLab.QacLocalization
 #print axioms PnpLab.c7qac_lightcone_antipodal_blindness
 #print axioms PnpLab.c7qac_rr_natural_proofs_barrier
 #print axioms PnpLab.c7qac_rr_barrier_class_monotonicity
+#print axioms PnpLab.c8_nw_eval_mod5_injective
+#print axioms PnpLab.c8_nw_eval_mod5_surjective
+#print axioms PnpLab.c8_nw_quad_unique_mod5
+#print axioms PnpLab.c8_nw_eval_mod7_injective
+#print axioms PnpLab.c8_nw_weighted_support_nonzero
+#print axioms PnpLab.c8_dm_neg_eval
+#print axioms PnpLab.c8_dm_neg_depth
+#print axioms PnpLab.c8_dm_compose_eval
+#print axioms PnpLab.c8_dm_compose_depth_le
+#print axioms PnpLab.c8_dm_leaves_le_pow_depth
+#print axioms PnpLab.c8_parity15_depth_eq_8
+#print axioms PnpLab.c8_parity15_formula_exact
+#print axioms PnpLab.c8_kw_table_address_sound
+#print axioms PnpLab.c8_non_natural_small_support_fails_largeness
+#print axioms PnpLab.c8_williams_diag_contradiction
+#print axioms PnpLab.c8_parity3_no_deg1_ptf
+#print axioms PnpLab.c8_extXor_preserves_sat
+#print axioms PnpLab.c8_extXor_equisat
+#print axioms PnpLab.c8_unsat_of_extXor_unsat
+#print axioms PnpLab.c8_unsat_of_extXor_trace
+#print axioms PnpLab.c8_tseitin_k3_cdcl_unsat
+#print axioms PnpLab.c8_seeded_3sat_8900_cdcl_unsat
+

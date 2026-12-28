@@ -1,0 +1,787 @@
+{
+  "wave": 54,
+  "frontier_id": "C8-W54-proof-system-escalation-lean-bridge",
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-583",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Live 1-UIP CDCL Resolution/DRAT Trace Emission & 100% Verifier/Backtracking Parity",
+      "domain": "proof_complexity",
+      "hypothesis": "Our 1-UIP CDCL proof logger emits 100% independently verified binary resolution refutation traces on PHP_2..PHP_4 and agrees 20/20 with backtracking + O(m) verify_solution across randomized 3-SAT (n=6..12).",
+      "oracle": "Independent verify_resolution_trace on every UNSAT trace + O(m) verify_solution & solve_backtracking parity on every SAT instance.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: PHP_2..4 all yield verified UNSAT traces (steps=[10, 53, 240]), and 20/20 random 3-SAT instances (18 SAT, 2 UNSAT) pass 100% parity & trace verification.",
+      "metrics": {
+        "php_traces": [
+          {
+            "instance": "PHP_2",
+            "n_vars": 6,
+            "n_clauses": 9,
+            "conflicts": 2,
+            "trace_steps": 10,
+            "trace_verified": true
+          },
+          {
+            "instance": "PHP_3",
+            "n_vars": 12,
+            "n_clauses": 22,
+            "conflicts": 7,
+            "trace_steps": 53,
+            "trace_verified": true
+          },
+          {
+            "instance": "PHP_4",
+            "n_vars": 20,
+            "n_clauses": 45,
+            "conflicts": 32,
+            "trace_steps": 240,
+            "trace_verified": true
+          }
+        ],
+        "random_3sat_tested": 20,
+        "random_3sat_sat": 18,
+        "random_3sat_unsat": 2,
+        "parity_passed": 20
+      },
+      "elapsed_ms": 26.91,
+      "sources": [
+        "drat-proof-guided-encoding-2026",
+        "extended-resolution-sat26"
+      ],
+      "revisited_nodes": [
+        "cdcl-frontier",
+        "c4-lean-veripb-php20"
+      ]
+    },
+    {
+      "id": "H-584",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "3-Way Verified Proof-System Matrix on PHP_2..PHP_5: Resolution Blowup vs. Extended Resolution & Cutting Planes",
+      "domain": "proof_complexity",
+      "hypothesis": "Across PHP_2..PHP_5, verified CDCL Resolution traces grow super-polynomially while Cook Extended Resolution and Cutting Planes remain low-degree polynomial with 100% independent proof verification.",
+      "oracle": "Three independent proof verifiers: verify_resolution_trace (Res), verify_ext_res_trace (ER), and verify_cp_proof (CP).",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 12/12 verified proofs on PHP_2..5: Resolution steps=[10, 53, 240, 1343] (134.3x blowup), vs Extended Resolution steps=[26, 122, 370, 880] (ext_vars=[4, 16, 40, 80]), vs Cutting Planes steps=[16, 37, 72, 124] (7.75x polynomial growth).",
+      "metrics": {
+        "matrix": [
+          {
+            "n_holes": 2,
+            "res_steps": 10,
+            "res_conflicts": 2,
+            "res_verified": true,
+            "er_steps": 26,
+            "er_ext_defs": 4,
+            "er_verified": true,
+            "cp_steps": 16,
+            "cp_verified": true
+          },
+          {
+            "n_holes": 3,
+            "res_steps": 53,
+            "res_conflicts": 7,
+            "res_verified": true,
+            "er_steps": 122,
+            "er_ext_defs": 16,
+            "er_verified": true,
+            "cp_steps": 37,
+            "cp_verified": true
+          },
+          {
+            "n_holes": 4,
+            "res_steps": 240,
+            "res_conflicts": 32,
+            "res_verified": true,
+            "er_steps": 370,
+            "er_ext_defs": 40,
+            "er_verified": true,
+            "cp_steps": 72,
+            "cp_verified": true
+          },
+          {
+            "n_holes": 5,
+            "res_steps": 1343,
+            "res_conflicts": 152,
+            "res_verified": true,
+            "er_steps": 880,
+            "er_ext_defs": 80,
+            "er_verified": true,
+            "cp_steps": 124,
+            "cp_verified": true
+          }
+        ],
+        "res_blowup_2_to_5": 134.3,
+        "cp_growth_2_to_5": 7.75
+      },
+      "elapsed_ms": 70.69,
+      "sources": [
+        "cook-1976-extended-resolution",
+        "extended-resolution-sat26"
+      ],
+      "revisited_nodes": [
+        "extended-resolution-cook",
+        "php-tseitin-resolution-wall",
+        "c4-lean-veripb-php20"
+      ]
+    },
+    {
+      "id": "H-585",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Equisatisfiability & Projection-Verifier Parity of Synthesized XOR/AND Tseitin Extensions (50 Seeds)",
+      "domain": "proof_complexity",
+      "hypothesis": "Appending synthesized XOR (z <-> x_i XOR x_j) and AND (z <-> x_i AND x_j) Tseitin extension definitions preserves exact satisfiability (SAT <-> SAT) and O(m) verify_solution projection across 50 randomized 3-SAT instances.",
+      "oracle": "Exact SAT/UNSAT parity vs solve_backtracking + O(m) verify_solution on both augmented and projected original CNF across 50 seeds.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 50/50 (100.0%): 40 SAT and 10 UNSAT formulas preserved exact equisatisfiability and O(m) verify_solution projection after injecting 2 XOR + 2 AND fresh Tseitin extension variables.",
+      "metrics": {
+        "seeds_tested": 50,
+        "passed": 50,
+        "sat_instances": 40,
+        "unsat_instances": 10
+      },
+      "elapsed_ms": 36.75,
+      "sources": [
+        "cook-1976-extended-resolution",
+        "extended-resolution-sat26"
+      ],
+      "revisited_nodes": [
+        "extended-resolution-cook",
+        "cdcl-frontier"
+      ]
+    },
+    {
+      "id": "H-586",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Refutation: Naive Unguided Random Extension Variables Bloat CDCL Search Instead of Breaking Resolution Walls",
+      "domain": "proof_complexity",
+      "hypothesis": "Injecting k in {10, 20, 30} unguided random Tseitin XOR extension variables into PHP_5 and critical 3-SAT (n=30, alpha=4.26) reduces CDCL conflicts, decisions, and propagations under a 1,000-conflict budget.",
+      "oracle": "Controlled head-to-head MechanismCDCLSolver comparison on identical PHP_5 and 12 n=30 critical 3-SAT instances with/without random extensions.",
+      "status": "refuted",
+      "outcome_summary": "Honest refutation: on PHP_5, pure CDCL takes 156 conflicts / 182 decisions / 1881 propagations, whereas random XOR extensions (k=10,20,30) bloat mean search to 163.7 conflicts / 203.3 decisions / 3075.3 propagations (1.63x propagation bloat; peak k=30: 194 confl, 4209 props). On 12 n=30 critical 3-SAT seeds, propagations bloat 107.6 -> 127.6 (1.19x).",
+      "metrics": {
+        "php5_base_conflicts": 156,
+        "php5_base_decisions": 182,
+        "php5_base_propagations": 1881,
+        "php5_random_ext": [
+          {
+            "k_ext": 10,
+            "conflicts": 162,
+            "decisions": 204,
+            "propagations": 2530
+          },
+          {
+            "k_ext": 20,
+            "conflicts": 135,
+            "decisions": 159,
+            "propagations": 2487
+          },
+          {
+            "k_ext": 30,
+            "conflicts": 194,
+            "decisions": 247,
+            "propagations": 4209
+          }
+        ],
+        "php5_mean_ext_conflicts": 163.67,
+        "php5_mean_ext_propagations": 3075.33,
+        "rand3sat_n30_mean_base_props": 107.58,
+        "rand3sat_n30_mean_ext_props": 127.58
+      },
+      "elapsed_ms": 152.74,
+      "sources": [
+        "extended-resolution-sat26",
+        "qu-lu-2026-bilevel-autoresearch"
+      ],
+      "revisited_nodes": [
+        "c7-bilevel-cdcl-mechanism-evol",
+        "extended-resolution-cook"
+      ]
+    },
+    {
+      "id": "H-587",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Autonomous XOR-Block Detection & Structured Parity-Chain Synthesis Collapses Tseitin Conflicts to Zero",
+      "domain": "proof_complexity",
+      "hypothesis": "Autonomously detecting 4-clause XOR blocks directly from raw CNF and synthesizing a structured telescoping parity-extension chain collapses Tseitin cycle & 3-regular expander conflicts to 0.",
+      "oracle": "Head-to-head MechanismCDCLSolver under 1,000-conflict cap across Tseitin cycle & 3-regular expanders (v=10..18).",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 4/4 Tseitin benchmarks: pure CDCL conflicts=[2, 25, 82, 91] vs autonomous parity-chain synthesis conflicts=[0, 0, 0, 0] (0 conflicts on 4/4, up to 91x collapse on 3-reg v=18).",
+      "metrics": {
+        "tseitin_results": [
+          {
+            "instance": "Tseitin_cycle_12",
+            "n_vars": 12,
+            "pure_conflicts": 2,
+            "pure_sat_result": false,
+            "detected_xor_blocks": 12,
+            "ext_vars_added": 11,
+            "struct_conflicts": 0,
+            "struct_sat_result": false,
+            "speedup_conflicts": 2.0
+          },
+          {
+            "instance": "Tseitin_3reg_10",
+            "n_vars": 15,
+            "pure_conflicts": 25,
+            "pure_sat_result": false,
+            "detected_xor_blocks": 10,
+            "ext_vars_added": 9,
+            "struct_conflicts": 0,
+            "struct_sat_result": false,
+            "speedup_conflicts": 25.0
+          },
+          {
+            "instance": "Tseitin_3reg_14",
+            "n_vars": 21,
+            "pure_conflicts": 82,
+            "pure_sat_result": false,
+            "detected_xor_blocks": 14,
+            "ext_vars_added": 13,
+            "struct_conflicts": 0,
+            "struct_sat_result": false,
+            "speedup_conflicts": 82.0
+          },
+          {
+            "instance": "Tseitin_3reg_18",
+            "n_vars": 27,
+            "pure_conflicts": 91,
+            "pure_sat_result": false,
+            "detected_xor_blocks": 18,
+            "ext_vars_added": 17,
+            "struct_conflicts": 0,
+            "struct_sat_result": false,
+            "speedup_conflicts": 91.0
+          }
+        ],
+        "budget": 1000
+      },
+      "elapsed_ms": 19.57,
+      "sources": [
+        "cdcl-parity-2026",
+        "extended-resolution-sat26"
+      ],
+      "revisited_nodes": [
+        "c7-bilevel-cdcl-mechanism-evol",
+        "php-tseitin-resolution-wall"
+      ]
+    },
+    {
+      "id": "H-588",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Structured Sinz-Counting + S_n Symmetry Escalation Collapses PHP_4..PHP_6 With Verified Resolution Traces",
+      "domain": "proof_complexity",
+      "hypothesis": "Synthesizing Sinz sequential-counter auxiliary variables + S_n canonical hole-order symmetry breaking reduces PHP_4..PHP_6 conflicts by orders of magnitude while producing 100% independently verified UNSAT resolution traces.",
+      "oracle": "MechanismCDCLSolver (1,000-conflict budget) vs solve_cdcl_with_proof + verify_resolution_trace on PHP_4, PHP_5, PHP_6.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed PHP_4..6: pure CDCL conflicts=[32, 156, 1000] (PHP_6 hits 1000-conflict cap!) vs structured Sinz+S_n conflicts=[1, 1, 1] (1000.0x reduction on PHP_6, verified trace=63 steps).",
+      "metrics": {
+        "php_escalation": [
+          {
+            "instance": "PHP_4",
+            "pure_conflicts": 32,
+            "pure_hit_budget": false,
+            "struct_sinz_sym_conflicts": 1,
+            "struct_verified_trace_steps": 30,
+            "trace_verified": true,
+            "conflict_reduction_x": 32.0
+          },
+          {
+            "instance": "PHP_5",
+            "pure_conflicts": 156,
+            "pure_hit_budget": false,
+            "struct_sinz_sym_conflicts": 1,
+            "struct_verified_trace_steps": 45,
+            "trace_verified": true,
+            "conflict_reduction_x": 156.0
+          },
+          {
+            "instance": "PHP_6",
+            "pure_conflicts": 1000,
+            "pure_hit_budget": true,
+            "struct_sinz_sym_conflicts": 1,
+            "struct_verified_trace_steps": 63,
+            "trace_verified": true,
+            "conflict_reduction_x": 1000.0
+          }
+        ],
+        "budget": 1000
+      },
+      "elapsed_ms": 209.72,
+      "sources": [
+        "drat-proof-guided-encoding-2026",
+        "extended-resolution-sat26"
+      ],
+      "revisited_nodes": [
+        "c7-bilevel-cdcl-mechanism-evol",
+        "php-tseitin-resolution-wall"
+      ]
+    },
+    {
+      "id": "H-589",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Bilevel Selection Twist: Structured Extensions Add Overhead on Tiny PHP_2 Before Dominating Past Crossover",
+      "domain": "proof_complexity",
+      "hypothesis": "Structured Sinz+S_n extensions strictly dominate pure pairwise CDCL across every instance size including PHP_2, making unconditional extension activation optimal.",
+      "oracle": "Exact variable/clause/trace comparison on PHP_2 vs PHP_5 plus structural-detector abstention check on non-XOR 3-SAT.",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising twist! On tiny PHP_2, structured Sinz+S_n inflates the formula 6->10 vars and 9->16 clauses (1.78x overhead; trace 10 vs 9 steps), yet by PHP_5 yields a 156.0x conflict reduction (and on non-XOR 3-SAT the structural detector cleanly abstains with 0 overhead). Bilevel Keep-or-Revert must gate escalation on detected structure & scale.",
+      "metrics": {
+        "php2_pure": {
+          "vars": 6,
+          "clauses": 9,
+          "conflicts": 2,
+          "trace_steps": 10
+        },
+        "php2_struct": {
+          "vars": 10,
+          "clauses": 16,
+          "conflicts": 1,
+          "trace_steps": 9
+        },
+        "php2_clause_overhead_x": 1.78,
+        "php5_conflict_reduction_x": 156.0,
+        "non_xor_3sat_abstention_ok": true
+      },
+      "elapsed_ms": 0.74,
+      "sources": [
+        "qu-lu-2026-bilevel-autoresearch",
+        "drat-proof-guided-encoding-2026"
+      ],
+      "revisited_nodes": [
+        "c7-bilevel-cdcl-mechanism-evol",
+        "c6-bilevel-autoresearch-protocol"
+      ]
+    },
+    {
+      "id": "H-590",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Live CDCL-to-Lean Proof Certification Bridge: Kernel-Ready Traces for Tseitin K_3 & Seeded UNSAT 3-SAT",
+      "domain": "formal_verification",
+      "hypothesis": "Live binary resolution traces emitted by solve_cdcl_with_proof on Tseitin K_3 and a seeded 4-variable UNSAT 3-SAT formula pass independent Python verification and map 1-to-1 into Lean 4 PnpLab.ProofCert.ResStep certificates.",
+      "oracle": "verify_resolution_trace in Python + structural 0-indexed Lean ResStep serialization verified against Campaign8Frontiers.lean.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: Tseitin K_3 (3 vars, 6 clauses) refuted in 5 verified CDCL steps; seeded UNSAT 3-SAT (seed=8900, 4 vars, 26 clauses) refuted in 9 verified CDCL steps \u2014 both exported directly for Lean 4 kernel checking.",
+      "metrics": {
+        "tseitin_k3": {
+          "n_vars": 3,
+          "clauses": [
+            [
+              1,
+              3
+            ],
+            [
+              -1,
+              -3
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              -1,
+              2
+            ],
+            [
+              2,
+              -3
+            ],
+            [
+              -2,
+              3
+            ]
+          ],
+          "trace_steps": 5,
+          "trace": [
+            {
+              "pivot": 2,
+              "idx1": 3,
+              "idx2": 5,
+              "resolvent": [
+                -1,
+                3
+              ]
+            },
+            {
+              "pivot": -3,
+              "idx1": 1,
+              "idx2": 6,
+              "resolvent": [
+                -1
+              ]
+            },
+            {
+              "pivot": -2,
+              "idx1": 2,
+              "idx2": 4,
+              "resolvent": [
+                1,
+                -3
+              ]
+            },
+            {
+              "pivot": 3,
+              "idx1": 0,
+              "idx2": 8,
+              "resolvent": [
+                1
+              ]
+            },
+            {
+              "pivot": -1,
+              "idx1": 7,
+              "idx2": 9,
+              "resolvent": []
+            }
+          ]
+        },
+        "seeded_3sat": {
+          "seed": 8900,
+          "n_vars": 4,
+          "clauses": [
+            [
+              3,
+              1,
+              -2
+            ],
+            [
+              2,
+              3,
+              -4
+            ],
+            [
+              1,
+              -2,
+              -3
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              -4,
+              1,
+              -2
+            ],
+            [
+              2,
+              1,
+              -3
+            ],
+            [
+              -4,
+              -1,
+              2
+            ],
+            [
+              2,
+              -4,
+              3
+            ],
+            [
+              4,
+              2,
+              1
+            ],
+            [
+              -1,
+              4,
+              3
+            ],
+            [
+              4,
+              -1,
+              2
+            ],
+            [
+              -4,
+              -1,
+              3
+            ],
+            [
+              -2,
+              -4,
+              -1
+            ],
+            [
+              4,
+              1,
+              -2
+            ],
+            [
+              -2,
+              -4,
+              -1
+            ],
+            [
+              -2,
+              -4,
+              3
+            ],
+            [
+              -2,
+              1,
+              -4
+            ],
+            [
+              4,
+              -3,
+              1
+            ],
+            [
+              -2,
+              3,
+              1
+            ],
+            [
+              4,
+              1,
+              -2
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              2,
+              -3,
+              -4
+            ],
+            [
+              -3,
+              -1,
+              -2
+            ],
+            [
+              4,
+              -3,
+              2
+            ],
+            [
+              -3,
+              4,
+              2
+            ],
+            [
+              -2,
+              1,
+              3
+            ]
+          ],
+          "trace_steps": 9,
+          "trace": [
+            {
+              "pivot": -3,
+              "idx1": 22,
+              "idx2": 9,
+              "resolvent": [
+                -1,
+                -2,
+                4
+              ]
+            },
+            {
+              "pivot": -4,
+              "idx1": 12,
+              "idx2": 26,
+              "resolvent": [
+                -1,
+                -2
+              ]
+            },
+            {
+              "pivot": 3,
+              "idx1": 0,
+              "idx2": 2,
+              "resolvent": [
+                1,
+                -2
+              ]
+            },
+            {
+              "pivot": -1,
+              "idx1": 27,
+              "idx2": 28,
+              "resolvent": [
+                -2
+              ]
+            },
+            {
+              "pivot": 3,
+              "idx1": 3,
+              "idx2": 5,
+              "resolvent": [
+                1,
+                2
+              ]
+            },
+            {
+              "pivot": -2,
+              "idx1": 29,
+              "idx2": 30,
+              "resolvent": [
+                1
+              ]
+            },
+            {
+              "pivot": -4,
+              "idx1": 6,
+              "idx2": 10,
+              "resolvent": [
+                -1,
+                2
+              ]
+            },
+            {
+              "pivot": 1,
+              "idx1": 31,
+              "idx2": 32,
+              "resolvent": [
+                2
+              ]
+            },
+            {
+              "pivot": -2,
+              "idx1": 29,
+              "idx2": 33,
+              "resolvent": []
+            }
+          ]
+        }
+      },
+      "elapsed_ms": 0.72,
+      "sources": [
+        "drat-proof-guided-encoding-2026",
+        "cdcl-parity-2026"
+      ],
+      "revisited_nodes": [
+        "cdcl-frontier",
+        "python-lean-cert-bridge"
+      ]
+    },
+    {
+      "id": "H-591",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "ScientistOne 4-Check Chain-of-Evidence (CoE) Audit Across Campaign 8 (H-563..H-590)",
+      "domain": "methodology",
+      "hypothesis": "All 28 experimental Campaign 8 hypotheses pass a deterministic 4-check ScientistOne Chain-of-Evidence audit: (1) schema & oracle completeness, (2) genuine epistemic friction (>=4 refuted, >=3 surprising_twist), (3) 100% manifest-grounded sources, and (4) 100% empirical oracle/verifier parity.",
+      "oracle": "Deterministic automated audit across wave52, wave53, wave54 payloads and raw/sources_manifest.yaml.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 4/4 ScientistOne CoE checks: 28/28 hypotheses complete, epistemic friction = 4 refuted + 4 surprising_twist (28.6%), 0 unknown citations (19 manifest sources), 100% oracle parity.",
+      "metrics": {
+        "coe_checks_passed": 4,
+        "coe_checks_total": 4,
+        "check1_completeness": true,
+        "check2_epistemic_friction": true,
+        "check3_manifest_grounded": true,
+        "check4_oracle_parity": true,
+        "unknown_sources": [],
+        "prior_verdict_histogram": {
+          "confirmed": 20,
+          "surprising_twist": 4,
+          "refuted": 4
+        }
+      },
+      "elapsed_ms": 113.75,
+      "sources": [
+        "meng-et-al-2026-scientistone-coe",
+        "qu-lu-2026-bilevel-autoresearch"
+      ],
+      "revisited_nodes": [
+        "c6-bilevel-autoresearch-protocol"
+      ]
+    },
+    {
+      "id": "H-592",
+      "wave": 54,
+      "date": "2026-12-28",
+      "title": "Ranked Campaign 9 Frontier Queue (5 Priority-Scored Open Frontiers with Cross-Lab Bridges)",
+      "domain": "methodology",
+      "hypothesis": "Synthesizing Campaign 8's 4 refutations and 4 surprising twists yields a strictly prioritized 5-frontier Campaign 9 queue (scores 0.82..0.94) bridging complexity theory with yang-mills-lab and hodge-lab.",
+      "oracle": "Deterministic priority ordering & non-empty falsifiable probes + Lean targets across all 5 frontiers.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 5 ranked Campaign 9 frontiers: #1 Weak KRW eps<=1/2 (0.94), #2 NW Euclidean spectral-flat diagonal laws (0.91, bridges hodge-lab/yang-mills-lab), #3 Non-polynomial depth-2 TC^0-SAT (0.89), #4 Autonomous VeriPB/ER synthesizer (0.86), #5 Euclidean tensor quantum fidelity arXiv:2612.39574 (0.82).",
+      "metrics": {
+        "campaign9_frontier_queue": [
+          {
+            "rank": 1,
+            "frontier_id": "F1-weak-krw-disperser-separation",
+            "title": "Weak KRW Composition (0 < eps <= 1/2) & Disperser-Robust KW Games Post-arXiv:2612.41222",
+            "priority_score": 0.94,
+            "bridges_to": [
+              "pnp-lab"
+            ],
+            "falsifiable_probe": "Test whether universal-relation / hard-inner-function KRW avoids the 3/4 self-composition table-lookup shortcut.",
+            "lean_target": "Formalize LDPC-codeword mismatch protocol soundness & weak-KRW depth induction."
+          },
+          {
+            "rank": 2,
+            "frontier_id": "F2-nw-spectral-flat-diagonal-laws",
+            "title": "Pure Lean 4 Formalization of Euclidean Spectral-Flat Diagonal Laws & 3-Part NW_{q,d} Decomposition",
+            "priority_score": 0.91,
+            "bridges_to": [
+              "hodge-lab",
+              "yang-mills-lab"
+            ],
+            "falsifiable_probe": "Verify intersecting submodularity & triangle-semiperimeter inequalities on finite point placements in R^d.",
+            "lean_target": "Constructive rational/integer semiperimeter & submodularity laws without prime_flats axiom."
+          },
+          {
+            "rank": 3,
+            "frontier_id": "F3-williams-nonpoly-tc0-sat",
+            "title": "Beyond Polynomial Method: Non-Polynomial Depth-2 TC^0 Circuit-SAT via Linear-Threshold Hashing & ILP Splitting",
+            "priority_score": 0.89,
+            "bridges_to": [
+              "pnp-lab"
+            ],
+            "falsifiable_probe": "Benchmark meet-in-the-middle halfspace-intersection #SAT on sparse depth-2 TC^0 circuits (n=14..18) past the PTF degree-n cliff.",
+            "lean_target": "Constructive soundness of halfspace-split SAT witness decomposition."
+          },
+          {
+            "rank": 4,
+            "frontier_id": "F4-autonomous-veripb-cegar-synthesizer",
+            "title": "Autonomous Proof-System Rule Synthesizer (CDCL -> DRAT/VeriPB/ER) Under Bilevel Cost-Gating",
+            "priority_score": 0.86,
+            "bridges_to": [
+              "pnp-lab"
+            ],
+            "falsifiable_probe": "Train an autonomous structural detector covering XOR, AMO-counting, and Clique-Coloring gadgets with Lean VeriPB/LRAT verification.",
+            "lean_target": "End-to-end verified CDCL+ExtRes+CuttingPlanes hybrid trace checker."
+          },
+          {
+            "rank": 5,
+            "frontier_id": "F5-euclidean-tensor-quantum-fidelity",
+            "title": "Euclidean Tensor Geometry Bounding Post-Selected Quantum Circuit Fidelity (arXiv:2612.39574)",
+            "priority_score": 0.82,
+            "bridges_to": [
+              "yang-mills-lab",
+              "hodge-lab"
+            ],
+            "falsifiable_probe": "Test whether Euclidean tensor-price upper bounds separate shallow post-selected QAC^0 / Clifford+T circuits from random Haar/Gauge states.",
+            "lean_target": "Exact Cauchy-Schwarz & submultiplicative fidelity bounds on finite tensor contractions."
+          }
+        ]
+      },
+      "elapsed_ms": 0.01,
+      "sources": [
+        "arxiv-2612-29936-nw-euclidean-price",
+        "arxiv-2612-41222-kw-composition",
+        "arxiv-euclidean-tensor-geometry-bounds-fid-20261224"
+      ],
+      "revisited_nodes": [
+        "c6-bilevel-autoresearch-protocol",
+        "pnp-three-barriers"
+      ]
+    }
+  ]
+}

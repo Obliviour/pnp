@@ -1,0 +1,612 @@
+{
+  "wave": 53,
+  "frontier_id": "C8-W53-williams-non-natural-tc0",
+  "count": 10,
+  "hypotheses": [
+    {
+      "id": "H-573",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Williams Polynomial-Method #SAT on AC^0 Circuits (n=10, 12, 14) via Fast Mobius & Split Evaluation",
+      "domain": "complexity",
+      "hypothesis": "Low-degree F_2 polynomial compilation + Fast Mobius / split-variable evaluation counts exact #SAT on depth-3 AC^0 circuits (n=10..14) with 100% agreement against brute-force circuit evaluation and monomial rank << 2^(n/2) at n=14.",
+      "oracle": "Exact element-wise truth-table equality across all 2^n inputs against direct AC^0 circuit evaluation.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 3/3 (n=10,12,14): 100% exact #SAT match (n=14: 7680 satisfying assignments, deg=5, |M|=15 vs naive 15 ops/input, Mobius in 0.309 ms).",
+      "metrics": {
+        "results": [
+          {
+            "n": 10,
+            "poly_degree": 6,
+            "monomials": 27,
+            "sharp_sat_mobius": 432,
+            "sharp_sat_oracle": 432,
+            "exact_match": true,
+            "naive_ops_per_input": 27,
+            "mobius_ops_per_input": 10,
+            "mobius_ms": 0.18,
+            "split_rank_vs_2_half_n": 0.8438
+          },
+          {
+            "n": 12,
+            "poly_degree": 4,
+            "monomials": 9,
+            "sharp_sat_mobius": 1536,
+            "sharp_sat_oracle": 1536,
+            "exact_match": true,
+            "naive_ops_per_input": 9,
+            "mobius_ops_per_input": 12,
+            "mobius_ms": 0.229,
+            "split_rank_vs_2_half_n": 0.1406
+          },
+          {
+            "n": 14,
+            "poly_degree": 5,
+            "monomials": 15,
+            "sharp_sat_mobius": 7680,
+            "sharp_sat_oracle": 7680,
+            "exact_match": true,
+            "naive_ops_per_input": 15,
+            "mobius_ops_per_input": 14,
+            "mobius_ms": 0.309,
+            "split_rank_vs_2_half_n": 0.1172
+          }
+        ],
+        "all_exact_match": true
+      },
+      "elapsed_ms": 2.26,
+      "sources": [
+        "razborov-rudich-1997",
+        "quanta-dec2026-eth-fallout-pnp"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs",
+        "pnp-three-barriers"
+      ]
+    },
+    {
+      "id": "H-574",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "AC^0[2] Polynomial-Method #SAT: PARITY Gates Collapse to Exact Degree 1 Over F_2",
+      "domain": "complexity",
+      "hypothesis": "Adding unbounded fan-in PARITY gates (AC^0[2]) preserves constant F_2 polynomial degree (deg=4 on AND(PARITY_{n/2}, PARITY_{n/2}, OR_2)), enabling exact polynomial-method #SAT and SAT-witness extraction across n=10, 12, 14.",
+      "oracle": "100% truth-table equivalence over all 2^n inputs plus explicit SAT witness verification.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed 3/3 (n=10..14): PARITY_(n/2) stays degree 1 over F_2 regardless of fan-in, keeping full AC^0[2] circuit at exact deg=4 with 121 monomials at n=14 (3072 solutions, 100% oracle match).",
+      "metrics": {
+        "results": [
+          {
+            "n": 10,
+            "exact_f2_degree": 4,
+            "monomials": 57,
+            "sharp_sat": 192,
+            "exact_match": true,
+            "witness_verified": true
+          },
+          {
+            "n": 12,
+            "exact_f2_degree": 4,
+            "monomials": 86,
+            "sharp_sat": 768,
+            "exact_match": true,
+            "witness_verified": true
+          },
+          {
+            "n": 14,
+            "exact_f2_degree": 4,
+            "monomials": 121,
+            "sharp_sat": 3072,
+            "exact_match": true,
+            "witness_verified": true
+          }
+        ],
+        "all_match": true
+      },
+      "elapsed_ms": 1.74,
+      "sources": [
+        "razborov-rudich-1997",
+        "grier-morris-vasconcelos-2026-parity-qac0"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs"
+      ]
+    },
+    {
+      "id": "H-575",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Williams Split-Variable Evaluation Threshold: Degree Ceiling for Sub-2^n Batching Savings",
+      "domain": "complexity",
+      "hypothesis": "Splitting n variables into two n/2 halves compresses the monomial evaluation rank from C(n, <=d) to C(n/2, <=d) (giving >5x work reduction by d=3 at n=14), staying inside the rectangular fast-matmul window only while d stays sublinear in n.",
+      "oracle": "Exact binomial rank comparison C(n, <=d) vs C(n/2, <=d) and Coppersmith-Winograd rectangular window alpha=0.31 check.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed at n=14: at d=3, splitting cuts monomial rank 470 -> 64 (7.34x reduction); past d >= 4 the rank hits 99/128 (77% of 2^(n/2)), showing precisely why polynomial degree must stay << n/2 for Williams' engine.",
+      "metrics": {
+        "n": 14,
+        "threshold_table": [
+          {
+            "degree": 1,
+            "monomials_full": 15,
+            "split_rank_half": 8,
+            "work_reduction_ratio": 1.88,
+            "within_rectangular_cw_window": true
+          },
+          {
+            "degree": 2,
+            "monomials_full": 106,
+            "split_rank_half": 29,
+            "work_reduction_ratio": 3.66,
+            "within_rectangular_cw_window": false
+          },
+          {
+            "degree": 3,
+            "monomials_full": 470,
+            "split_rank_half": 64,
+            "work_reduction_ratio": 7.34,
+            "within_rectangular_cw_window": false
+          },
+          {
+            "degree": 4,
+            "monomials_full": 1471,
+            "split_rank_half": 99,
+            "work_reduction_ratio": 14.86,
+            "within_rectangular_cw_window": false
+          },
+          {
+            "degree": 5,
+            "monomials_full": 3473,
+            "split_rank_half": 120,
+            "work_reduction_ratio": 28.94,
+            "within_rectangular_cw_window": false
+          },
+          {
+            "degree": 6,
+            "monomials_full": 6476,
+            "split_rank_half": 127,
+            "work_reduction_ratio": 50.99,
+            "within_rectangular_cw_window": false
+          },
+          {
+            "degree": 7,
+            "monomials_full": 9908,
+            "split_rank_half": 128,
+            "work_reduction_ratio": 77.41,
+            "within_rectangular_cw_window": false
+          }
+        ]
+      },
+      "elapsed_ms": 0.07,
+      "sources": [
+        "williams-2005-seth-ov",
+        "openai-omega-nine-fourths-2026"
+      ],
+      "revisited_nodes": [
+        "openai-omega-nine-fourths",
+        "c7-fine-grained-seth-planted-kx"
+      ]
+    },
+    {
+      "id": "H-576",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Refutation: Naive Low-Degree F_2 Polynomial-Method #SAT Breaks on Depth-2 TC^0 (MAJ_n & MOD_3)",
+      "domain": "complexity",
+      "hypothesis": "Depth-2 TC^0 primitives (MAJ_n and MOD_3) admit low-degree (<= 2) F_2 polynomials with exact or <10% error across n=5,7,9, allowing direct transfer of Williams' AC^0[2] F_2 polynomial-method #SAT to TC^0.",
+      "oracle": "Exact brute-force minimization over ALL 2^16 degree-<=2 F_2 polynomials at n=5, all degree-<=1 at n=7, plus exact F_2 ANF degree & symmetric deg-<=2 optimum through n=9.",
+      "status": "refuted",
+      "outcome_summary": "Honest refutation: over ALL 65,536 degree-<=2 F_2 polynomials on n=5, MOD_3 (in depth-2 TC^0) cannot beat error 0.15625 (5/32 = 15.6%); at n=7 deg<=1, MAJ_7 error=0.34375 & MOD_3=0.28906; by n=9 exact F_2 ANF degree explodes to MAJ_9=8 and MOD_3=8 (symmetric deg<=2 errors: MAJ_9=0.17578, MOD_3=0.14453), killing sub-2^n F_2 polynomial #SAT.",
+      "metrics": {
+        "f2_wall_table": [
+          {
+            "n": 5,
+            "deg_cap": 2,
+            "maj_exact_f2_deg": 4,
+            "mod3_exact_f2_deg": 5,
+            "maj_best_approx": {
+              "dim": 16,
+              "exact": true,
+              "min_hamming_err": 2,
+              "min_err_rate": 0.0625
+            },
+            "mod3_best_approx": {
+              "dim": 16,
+              "exact": true,
+              "min_hamming_err": 5,
+              "min_err_rate": 0.15625
+            }
+          },
+          {
+            "n": 7,
+            "deg_cap": 1,
+            "maj_exact_f2_deg": 4,
+            "mod3_exact_f2_deg": 7,
+            "maj_best_approx": {
+              "dim": 8,
+              "exact": true,
+              "min_hamming_err": 44,
+              "min_err_rate": 0.34375
+            },
+            "mod3_best_approx": {
+              "dim": 8,
+              "exact": true,
+              "min_hamming_err": 37,
+              "min_err_rate": 0.28906
+            }
+          },
+          {
+            "n": 7,
+            "deg_cap": 2,
+            "maj_exact_f2_deg": 4,
+            "mod3_exact_f2_deg": 7,
+            "maj_best_sym_deg2_err": 0.125,
+            "mod3_best_sym_deg2_err": 0.17969
+          },
+          {
+            "n": 9,
+            "deg_cap": 2,
+            "maj_exact_f2_deg": 8,
+            "mod3_exact_f2_deg": 8,
+            "maj_best_sym_deg2_err": 0.17578,
+            "mod3_best_sym_deg2_err": 0.14453
+          }
+        ]
+      },
+      "elapsed_ms": 91.93,
+      "sources": [
+        "razborov-rudich-1997",
+        "grier-morris-vasconcelos-2026-parity-qac0"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs",
+        "pnp-three-barriers"
+      ]
+    },
+    {
+      "id": "H-577",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Refutation: Real Sign-Representing (PTF) Polynomial Degree Explodes to Full Degree n on Depth-2 TC^0",
+      "domain": "complexity",
+      "hypothesis": "Switching from F_2 polynomials to real Polynomial Threshold Functions (PTFs, sgn(p(x))) compresses depth-2 TC^0 circuits to constant PTF degree O(1), unlocking PTF-based #SAT for TC^0.",
+      "oracle": "Exact Fast Walsh-Hadamard spectral orthogonality check across n=4, 6, 8, 10 for PARITY_n (which lies in depth-2 TC^0 with n+1 threshold gates).",
+      "status": "refuted",
+      "outcome_summary": "Honest refutation: PARITY_n is computed exactly by depth-2 TC^0 (n+1 threshold gates, Lean-certified in c7qac_tc0_depth2_parity_exact), yet FWHT verifies 0.000000000000 Fourier mass on ALL degrees < n across n=4,6,8,10 (100% mass at degree n). Every real polynomial of degree < n has identically zero correlation with PARITY_n, forcing PTF_deg = n and stalling naive PTF #SAT on TC^0.",
+      "metrics": {
+        "ptf_barrier_table": [
+          {
+            "n": 4,
+            "depth2_tc0_gates": 5,
+            "fourier_mass_deg_lt_n": 0.0,
+            "fourier_mass_deg_eq_n": 1.0,
+            "exact_ptf_degree": 4
+          },
+          {
+            "n": 6,
+            "depth2_tc0_gates": 7,
+            "fourier_mass_deg_lt_n": 0.0,
+            "fourier_mass_deg_eq_n": 1.0,
+            "exact_ptf_degree": 6
+          },
+          {
+            "n": 8,
+            "depth2_tc0_gates": 9,
+            "fourier_mass_deg_lt_n": 0.0,
+            "fourier_mass_deg_eq_n": 1.0,
+            "exact_ptf_degree": 8
+          },
+          {
+            "n": 10,
+            "depth2_tc0_gates": 11,
+            "fourier_mass_deg_lt_n": 0.0,
+            "fourier_mass_deg_eq_n": 1.0,
+            "exact_ptf_degree": 10
+          }
+        ],
+        "all_orthogonal_below_n": true
+      },
+      "elapsed_ms": 1.44,
+      "sources": [
+        "hoyer-spalek-2005-quantum-fanout",
+        "razborov-rudich-1997"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs",
+        "pnp-three-barriers"
+      ]
+    },
+    {
+      "id": "H-578",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Algebraic Field Chasm (F_2 vs. F_3 vs. R): Why ACC^0 Yielded to Williams While TC^0 Resists Every Field",
+      "domain": "algebraic",
+      "hypothesis": "Exact multilinear degree tables at n=6 separate modular gates (PARITY collapses to deg 1 in F_2; MOD_3 collapses to deg 2 in F_3) from MAJ_6, which resists BOTH F_2 and F_3 simultaneously.",
+      "oracle": "Exact F_2 Mobius ANF, exact F_3 Mobius inversion, and exact real Walsh-Hadamard 90% L_2 degree at n=6.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed exact algebraic chasm at n=6: PARITY_6 -> (F_2=1, F_3=6, R90=6); MOD3_6 -> (F_2=5, F_3=2, R90=6); MAJ_6 -> (F_2=4, F_3=6, R90=5). Each modular gate has a friendly prime field, whereas MAJ resists every characteristic simultaneously.",
+      "metrics": {
+        "n": 6,
+        "field_chasm": {
+          "OR_6": {
+            "exact_F2_deg": 6,
+            "exact_F3_deg": 6,
+            "real_90pct_L2_deg": 0
+          },
+          "PARITY_6": {
+            "exact_F2_deg": 1,
+            "exact_F3_deg": 6,
+            "real_90pct_L2_deg": 6
+          },
+          "MOD3_6": {
+            "exact_F2_deg": 5,
+            "exact_F3_deg": 2,
+            "real_90pct_L2_deg": 6
+          },
+          "MAJ_6": {
+            "exact_F2_deg": 4,
+            "exact_F3_deg": 6,
+            "real_90pct_L2_deg": 5
+          }
+        }
+      },
+      "elapsed_ms": 1.07,
+      "sources": [
+        "razborov-rudich-1997",
+        "hoyer-spalek-2005-quantum-fanout"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs"
+      ]
+    },
+    {
+      "id": "H-579",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Depth-1 to Depth-2 TC^0 Phase Cliff: Exact PTF Degree Jumps Discontinuously from 1 to n",
+      "domain": "complexity",
+      "hypothesis": "Polynomial threshold degree grows smoothly with threshold-circuit depth d (e.g., O(d) or poly(d)), making depth-2 TC^0 nearly as tractable for Circuit-SAT as depth-1 TC^0.",
+      "oracle": "Exhaustive 2^n verification of depth-1 MAJ_n (PTF deg 1) vs depth-2 TC^0 alternating-threshold PARITY_n (PTF deg n) across n=4, 6, 8, 10.",
+      "status": "surprising_twist",
+      "outcome_summary": "Surprising twist! Depth-1 TC^0 has PTF degree 1 and trivial O(n) SAT, yet adding just ONE threshold layer (depth 1 -> depth 2 with n+1 gates) triggers an immediate maximal phase cliff: PTF degree leaps 1 -> n (10x jump at n=10, 100% verified on all 1,024 inputs). The entire TC^0 algorithmic bottleneck already erupts at depth 2!",
+      "metrics": {
+        "cliff_rows": [
+          {
+            "n": 4,
+            "depth1_tc0_ptf_deg": 1,
+            "depth1_exact_verified": true,
+            "depth2_tc0_gates": 5,
+            "depth2_exact_verified": true,
+            "depth2_ptf_deg": 4,
+            "degree_jump_factor": 4.0
+          },
+          {
+            "n": 6,
+            "depth1_tc0_ptf_deg": 1,
+            "depth1_exact_verified": true,
+            "depth2_tc0_gates": 7,
+            "depth2_exact_verified": true,
+            "depth2_ptf_deg": 6,
+            "degree_jump_factor": 6.0
+          },
+          {
+            "n": 8,
+            "depth1_tc0_ptf_deg": 1,
+            "depth1_exact_verified": true,
+            "depth2_tc0_gates": 9,
+            "depth2_exact_verified": true,
+            "depth2_ptf_deg": 8,
+            "degree_jump_factor": 8.0
+          },
+          {
+            "n": 10,
+            "depth1_tc0_ptf_deg": 1,
+            "depth1_exact_verified": true,
+            "depth2_tc0_gates": 11,
+            "depth2_exact_verified": true,
+            "depth2_ptf_deg": 10,
+            "degree_jump_factor": 10.0
+          }
+        ]
+      },
+      "elapsed_ms": 0.71,
+      "sources": [
+        "hoyer-spalek-2005-quantum-fanout",
+        "razborov-rudich-1997"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs"
+      ]
+    },
+    {
+      "id": "H-580",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Non-Naturalness Verification: Williams Diagonalization Witness Property Violates Razborov-Rudich Largeness",
+      "domain": "complexity",
+      "hypothesis": "Unlike spectral/Fourier/Pauli predicates (which failed TC^0-PRFs in Wave 51), a succinct Williams/diagonalization witness property has doubly-exponentially vanishing density 2^(O(n) - 2^n) << 2^(-n), strictly violating Razborov-Rudich largeness and bypassing PRF barriers.",
+      "oracle": "Exact log2-density comparison against RR 2^(-n) largeness floor for n=4..12 plus exact finite n=3 count (8/256 = 0.03125 < 1/8).",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: succinct diagonalization witness density plunges to 2^-4048 at n=12 (4036 bits below the 2^-12 RR largeness threshold; exact finite n=3 density = 0.03125 < 0.125). Because PRFs are indistinguishable from random (not from sparse diagonalizers), Williams' paradigm is genuinely non-natural.",
+      "metrics": {
+        "exact_n3_density": 0.03125,
+        "density_table": [
+          {
+            "n": 4,
+            "log2_all_functions": 16,
+            "log2_diag_witness_support": 16,
+            "log2_density": 0,
+            "rr_largeness_floor_log2": -4,
+            "fails_rr_largeness": false,
+            "deficit_bits_below_rr": -4
+          },
+          {
+            "n": 6,
+            "log2_all_functions": 64,
+            "log2_diag_witness_support": 24,
+            "log2_density": -40,
+            "rr_largeness_floor_log2": -6,
+            "fails_rr_largeness": true,
+            "deficit_bits_below_rr": 34
+          },
+          {
+            "n": 8,
+            "log2_all_functions": 256,
+            "log2_diag_witness_support": 32,
+            "log2_density": -224,
+            "rr_largeness_floor_log2": -8,
+            "fails_rr_largeness": true,
+            "deficit_bits_below_rr": 216
+          },
+          {
+            "n": 10,
+            "log2_all_functions": 1024,
+            "log2_diag_witness_support": 40,
+            "log2_density": -984,
+            "rr_largeness_floor_log2": -10,
+            "fails_rr_largeness": true,
+            "deficit_bits_below_rr": 974
+          },
+          {
+            "n": 12,
+            "log2_all_functions": 4096,
+            "log2_diag_witness_support": 48,
+            "log2_density": -4048,
+            "rr_largeness_floor_log2": -12,
+            "fails_rr_largeness": true,
+            "deficit_bits_below_rr": 4036
+          }
+        ]
+      },
+      "elapsed_ms": 0.03,
+      "sources": [
+        "razborov-rudich-1997",
+        "naor-reingold-2004-tc0-prf",
+        "banerjee-peikert-rosen-2012-lwr"
+      ],
+      "revisited_nodes": [
+        "fpt-natural-proofs-lab",
+        "c7-qac0-qacf0-natural-proofs",
+        "pnp-three-barriers"
+      ]
+    },
+    {
+      "id": "H-581",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Quanta Dec 2026 ETH-Fallout Audit: Subexponential 2^(o(n)) Breaks ETH/SETH Yet Leaves P != NP Intact & Feeds Williams",
+      "domain": "complexity",
+      "hypothesis": "A 2^(n / log log n) 3-SAT algorithm refutes ETH and SETH, remains vastly superpolynomial (>> n^10 for all n >= 1,000), and would only trigger Williams' NEXP not-in TC^0 bound if extended from 3-CNF to TC^0 circuits without blowing up variable count.",
+      "oracle": "Exact log2 runtime dominance check (n/log2(log2(n)) vs 10*log2(n)) and structural Tseitin-variable blowup accounting.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: at n=10^4, 2^(n/log log n) still costs 2^2679.51 vs n^10 = 2^132.88 (P vs NP untouched!). Moreover, Tseitin-converting a size-s TC^0 circuit into 3-CNF introduces O(s) auxiliary variables, turning 2^(o(s)) into super-2^n unless Circuit-SAT avoids extra variables \u2014 explaining why ETH refutation does not automatically resolve NEXP vs TC^0.",
+      "metrics": {
+        "eth_refuted_implies_seth_refuted": true,
+        "eth_refuted_implies_p_eq_np": false,
+        "tseitin_aux_var_obstruction": "size-s TC^0 -> O(s) CNF vars breaks 2^(o(n)) when s >> n",
+        "scaling_table": [
+          {
+            "n": 100,
+            "log2_subexp_2_n_over_loglogn": 36.6,
+            "log2_poly_n10": 66.44,
+            "still_superpolynomial": false,
+            "williams_required_log2_saving": 66.44
+          },
+          {
+            "n": 1000,
+            "log2_subexp_2_n_over_loglogn": 301.48,
+            "log2_poly_n10": 99.66,
+            "still_superpolynomial": true,
+            "williams_required_log2_saving": 99.66
+          },
+          {
+            "n": 10000,
+            "log2_subexp_2_n_over_loglogn": 2679.51,
+            "log2_poly_n10": 132.88,
+            "still_superpolynomial": true,
+            "williams_required_log2_saving": 132.88
+          },
+          {
+            "n": 100000,
+            "log2_subexp_2_n_over_loglogn": 24667.31,
+            "log2_poly_n10": 166.1,
+            "still_superpolynomial": true,
+            "williams_required_log2_saving": 166.1
+          }
+        ]
+      },
+      "elapsed_ms": 0.03,
+      "sources": [
+        "quanta-dec2026-eth-fallout-pnp",
+        "anthropic-eth-2026",
+        "openai-eth-2026"
+      ],
+      "revisited_nodes": [
+        "eth-2026-claims",
+        "c7-fine-grained-seth-planted-kx",
+        "pnp-three-barriers"
+      ]
+    },
+    {
+      "id": "H-582",
+      "wave": 53,
+      "date": "2026-12-28",
+      "title": "Wave 53 Scorecard: The Exact Depth-2 TC^0 Chasm Between Williams' Engine and Natural Proofs",
+      "domain": "complexity",
+      "hypothesis": "Mapping empirical polynomial-method #SAT against Razborov-Rudich largeness pinpoints depth-2 TC^0 as the exact simultaneous phase boundary where F_p approximation fails, PTF degree jumps 1->n, and cryptographic PRFs activate.",
+      "oracle": "Consistency synthesis across H-573..H-581 verified metrics.",
+      "status": "confirmed",
+      "outcome_summary": "Confirmed: AC^0, AC^0[2], ACC^0, and depth-1 TC^0 all yield to low-degree polynomial/PTF #SAT, whereas depth-2 TC^0 simultaneously triggers (a) F_2/F_3 degree blowup (H-576, H-578), (b) 1->n PTF phase cliff (H-577, H-579), and (c) TC^0-PRF Natural Proofs (Wave 51), leaving non-polynomial-method Circuit-SAT as the sharpest non-natural attack vector (H-580).",
+      "metrics": {
+        "circuit_ladder": [
+          {
+            "class": "AC^0",
+            "poly_method_works": true,
+            "natural_proofs_wall": false,
+            "nexp_lower_bound": "PROVED (H\u00e5stad / Williams)"
+          },
+          {
+            "class": "AC^0[2]",
+            "poly_method_works": true,
+            "natural_proofs_wall": false,
+            "nexp_lower_bound": "PROVED (Razborov / Williams)"
+          },
+          {
+            "class": "ACC^0",
+            "poly_method_works": true,
+            "natural_proofs_wall": false,
+            "nexp_lower_bound": "PROVED (Williams 2011 via Beigel-Tarui)"
+          },
+          {
+            "class": "Depth-1 TC^0",
+            "poly_method_works": true,
+            "natural_proofs_wall": false,
+            "nexp_lower_bound": "TRIVIAL (PTF deg 1, O(n) SAT)"
+          },
+          {
+            "class": "Depth-2 TC^0",
+            "poly_method_works": false,
+            "natural_proofs_wall": true,
+            "nexp_lower_bound": "OPEN (PTF deg jumps 1->n; F_p deg blows up; TC^0-PRFs exist)"
+          },
+          {
+            "class": "QAC_f^0",
+            "poly_method_works": false,
+            "natural_proofs_wall": true,
+            "nexp_lower_bound": "OPEN (TC^0 <= QAC_f^0 inherits both walls)"
+          }
+        ]
+      },
+      "elapsed_ms": 0.0,
+      "sources": [
+        "razborov-rudich-1997",
+        "hoyer-spalek-2005-quantum-fanout",
+        "quanta-dec2026-eth-fallout-pnp"
+      ],
+      "revisited_nodes": [
+        "c7-qac0-qacf0-natural-proofs",
+        "pnp-three-barriers"
+      ]
+    }
+  ]
+}

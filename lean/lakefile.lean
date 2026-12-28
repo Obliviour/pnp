@@ -44,5 +44,6 @@ lean_lib «PnpLab» where
     `PnpLab.RazEuclideanPrice,
     `PnpLab.BilevelCdcl,
     `PnpLab.QacLocalization,
+    `PnpLab.Campaign8Frontiers,
     `PnpLab.Audit
   ]

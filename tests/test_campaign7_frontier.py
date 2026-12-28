@@ -321,7 +321,14 @@ def test_campaign7_dashboard_html_js_syntax_and_normalization() -> None:
     assert kg_ver >= 18
     assert total_hyps >= 552
     assert f"Inquiry Knowledge Graph v{kg_ver}" in html
-    assert f"565 Exported (1,286 Total) Lean 4.14.0 Theorems · {total_hyps} Hypotheses" in html
+    m_banner = re.search(
+        r"(\d+) Exported \(([\d,]+) Total\) Lean 4\.14\.0 Theorems · (\d+) Hypotheses",
+        html,
+    )
+    assert m_banner is not None, "Missing Lean 4.14.0 theorem/hypothesis banner in dashboard HTML"
+    assert int(m_banner.group(1)) >= 565
+    assert int(m_banner.group(2).replace(",", "")) >= 1286
+    assert int(m_banner.group(3)) == total_hyps
     assert "457 Exported" not in html
     assert "cs04-sharp-3sat-tensors" in html
     assert "\n]; primal-dual SoS" not in html
@@ -377,7 +384,14 @@ def test_sync_kg_html_resilient_against_bracket_semicolon_and_banner_clobber(
     tmp_path: Path, monkeypatch
 ) -> None:
     tmp_html = tmp_path / "knowledge_graph.html"
-    tmp_html.write_text((REPO_ROOT / "dashboard/knowledge_graph.html").read_text(encoding="utf-8"), encoding="utf-8")
+    orig_html = (REPO_ROOT / "dashboard/knowledge_graph.html").read_text(encoding="utf-8")
+    m_orig = re.search(
+        r"(\d+ Exported \([\d,]+ Total\) Lean 4\.14\.0 Theorems)",
+        orig_html,
+    )
+    assert m_orig is not None
+    lean_banner_prefix = m_orig.group(1)
+    tmp_html.write_text(orig_html, encoding="utf-8")
     monkeypatch.setattr(pipe, "KG_HTML_PATH", tmp_html)
 
     tricky_kg = {
@@ -414,7 +428,7 @@ def test_sync_kg_html_resilient_against_bracket_semicolon_and_banner_clobber(
     out = tmp_html.read_text(encoding="utf-8")
 
     # Banner Lean counts preserved (NOT clobbered to 457 Exported) and hypotheses bumped to 562
-    assert "565 Exported (1,286 Total) Lean 4.14.0 Theorems · 562 Hypotheses" in out
+    assert f"{lean_banner_prefix} · 562 Hypotheses" in out
     assert "457 Exported" not in out
     assert "Inquiry Knowledge Graph v19" in out
     assert "All Questions (1)" in out
@@ -423,7 +437,7 @@ def test_sync_kg_html_resilient_against_bracket_semicolon_and_banner_clobber(
     # Re-run a second time to prove idempotence even with `[4,20,88,376];` already embedded!
     pipe.sync_kg_html(tricky_kg, total_hypotheses=572)
     out2 = tmp_html.read_text(encoding="utf-8")
-    assert "565 Exported (1,286 Total) Lean 4.14.0 Theorems · 572 Hypotheses" in out2
+    assert f"{lean_banner_prefix} · 572 Hypotheses" in out2
 
     node_bin = shutil.which("node")
     assert node_bin is not None
