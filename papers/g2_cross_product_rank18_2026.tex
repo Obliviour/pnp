@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Oct}{\mathbb{O}}
+
+\title{An Exact Closed-Form Rank-18 Decomposition of the Seven-Dimensional Real $G_2$ Cross Product}
+\author{P vs.\ NP Research Lab (\texttt{Obliviour/pnp})}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\varphi : \R^7 \times \R^7 \to \R^7$, $\varphi(u, v) = \operatorname{Im}(u v)$, be the $G_2$-invariant seven-dimensional cross product on the imaginary octonions $\operatorname{Im}(\Oct)$. Recently, Pullagurla (November 25, 2026) established the first dedicated tensor-rank bounds $15 \le R_{\R}(\varphi) \le 19$ and $13 \le R_{\C}(\varphi) \le 17$, certifying the real rank-$19$ upper bound numerically via Krawczyk interval arithmetic without a closed form.
+
+We strictly improve the real upper bound to
+\[
+15 \le R_{\R}(\varphi) \le 18
+\]
+by constructing an exact, zero-float, closed-form $18$-term bilinear decomposition over the totally real biquadratic number field $K = \Q(\sqrt{65}, \sqrt{1081}) \subset \R$, with $121/378$ exact zero coordinates and $272/378$ purely rational coordinates. We show that standard $343 \times 343$ Krawczyk certification is mathematically impossible at $R=18$ because the continuous symmetry group $G_2 \times (\R^\times)^{36}$ of dimension $50$ forces the Brent-system Jacobian to satisfy $\operatorname{rank}(J) \le 378 - 50 = 328 < 343$. We bypass Krawczyk via canonical $G_2$ frame alignment ($116$ zeros, $\mathrm{DoF}=8$), conic collapse at $u = -1/4$ with $103$-digit LLL algebraic recovery on $15$ terms, and exact linear-algebraic rank-$3$ decomposition of the residual $3 \times 2 \times 2$ tensor pencil over $K$ with zero new radicals.
+
+All defining axioms of $\varphi$ (including all $7^4 = 2{,}401$ polarized Lagrange norm identities $\|\varphi(x,y)\|^2 = \|x\|^2\|y\|^2 - \langle x, y \rangle^2$), all $343$ Brent equations and universal bilinear correctness over $\Z[\sqrt{65}, \sqrt{1081}]$, a companion characteristic-$2$ bound $R_{\F_2}(\varphi) \le 18$ ($\mathrm{nnz}=162$), and an exact Gaussian-integer isomorphism $M_8 \in \mathrm{GL}_8(\Z[\tfrac{1}{2}, i])$ certifying $\Oct \otimes \C \cong \Oct_s \otimes \C$ are formally kernel-verified in Lean~4.14.0 with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
+\end{abstract}
+
+\section{Introduction}
+For a bilinear map $\beta : U \times V \to W$ over a field $K$, its tensor rank $R_K(\beta)$ is the minimum integer $R$ such that $\beta(x, y) = \sum_{r=1}^R u_r(x) v_r(y) w_r$ for linear forms $u_r \in U^*$, $v_r \in V^*$, and vectors $w_r \in W$. In late 2026, Jain~\cite{jain2026} established $18 \le R_{\R}(\Oct) \le 25$ for real octonion multiplication, Pullagurla~\cite{pullagurla2026} proved $15 \le R_{\R}(\varphi) \le 19$ (numerically via Krawczyk, with no closed form), $13 \le R_{\C}(\varphi) \le 17$ (over $\Z[\tfrac{1}{2}, \sqrt{-2}]$), and $R_K(\Oct_s) \le 21$ for $\operatorname{char}(K) \neq 2$, while the \texttt{char2-octonion-rank} project~\cite{char2oct2026} settled the exact characteristic-$2$ split-octonion rank $R_K(\Oct_s) = 19$ and border rank $\underline{R}_K(\Oct_s) = 16$ in Lean~4.
+
+Our main contribution is an exact closed-form improvement on the real $G_2$ cross product $\varphi$:
+
+\begin{theorem}[Exact Real Rank-18 Upper Bound for $\varphi$]\label{thm:main}
+Let $K = \Q(\sqrt{65}, \sqrt{1081}) \subset \R$ and $D = 6{,}870{,}415{,}663{,}555{,}411{,}968{,}000 > 0$. There exist explicit scalars $\lambda_r \in \Z[\sqrt{65}, \sqrt{1081}]$ and factor matrices $U, V, W \in \Z[\sqrt{65}, \sqrt{1081}]^{18 \times 7}$ ($121/378$ exact zeros, $272/378$ purely integer coordinates) such that for all $x, y \in \Z[\sqrt{65}, \sqrt{1081}]^7$ and $k \in \{0, \dots, 6\}$,
+\[
+\sum_{r=0}^{17} \lambda_r \left(\sum_{i=0}^{6} U_{r,i} x_i\right)\left(\sum_{j=0}^{6} V_{r,j} y_j\right) W_{r,k} = D \cdot \varphi(x, y)_k.
+\]
+Hence $15 \le R_{\R}(\varphi) \le 18$. Moreover, over every field $F$ of characteristic $2$, $R_F(\varphi) \le 18$ ($\mathrm{nnz}=162$).
+\end{theorem}
+
+\section{The Sub-Surjective Jacobian Obstruction at $R = 18$}
+The Brent cubic system $F(U, V, W) = \sum_{r=1}^R u_r \otimes v_r \otimes w_r - \varphi = 0$ has $E = 343$ equations and $P = 21R$ unknowns, invariant under the $G_2 \times (\R^\times)^{2R}$ symmetry of dimension $14 + 2R$. At $R=19$, $399 - 52 = 347 \ge 343$, permitting full row rank $343$ and standard Krawczyk certification~\cite{pullagurla2026}. At $R=18$, however,
+\[
+\operatorname{rank}(J) \le 378 - (14 + 36) = 328 < 343,
+\]
+ruling out any invertible $343 \times 343$ sub-Jacobian. Across five independent rank-$18$ zeros discovered by our C99 analytical Gramian Levenberg--Marquardt (\texttt{fLM}) engine, we observed $\operatorname{rank}(J) \in \{320, 321, 322, 324\}$.
+
+\section{Exact Algebraic Pipeline}
+\begin{enumerate}
+\item \textbf{Canonical $G_2$ Frame Alignment:} Polishing in IEEE-754 \texttt{\_\_float128} confirmed quadratic convergence ($1.3\times 10^{-15} \to 3.4\times 10^{-26} \to 2.0\times 10^{-33}$). Rotating into an associative quaternion frame $\R^7 = \operatorname{Im}\mathbb{H} \oplus \mathbb{H}e_4$ via an exact $G_2$ automorphism exposed $116$ exact zeros, $36$ scaling ones, $226$ free parameters, $\operatorname{rank}(J)=218$, and an $8$-dimensional internal moduli space.
+\item \textbf{Conic Collapse and 103-Digit LLL:} Scanning the moduli coordinate $u = U_{10,6}$ located $u = -1/4$, where the first quadratic discriminant $6141$ collapsed to a square ($U_{2,4} = 3/5$, raising rational entries to $234/378$) and the remaining two discriminants reduced to $65$ and $1081$ (with the palindromic quartic discriminant $132594 \pm 490\sqrt{70265} = (35\sqrt{65} \pm 7\sqrt{1081})^2$ splitting inside $K = \Q(\sqrt{65}, \sqrt{1081})$). Polishing to $105$-digit precision ($\|F\|_\infty = 1.9 \times 10^{-103}$) and running LLL recovered $15$ of the $18$ rank-$1$ terms ($r \notin \{1,11,16\}$) exactly in $K$.
+\item \textbf{Exact $3 \times 2 \times 2$ Pencil Decomposition:} Subtracting the $15$ exact $K$-terms from $\varphi$ left a residual $R_3 = A \otimes (e_0 + 4e_6) + B \otimes e_5$ with $\operatorname{rank}(A) = \operatorname{rank}(B) = 2$, a shared $2$-dimensional row space, and a $3$-dimensional column space. Compressing $R_3$ to a $3 \times 2 \times 2$ tensor over $K$, its three $2 \times 2$ slices form a hyperplane annihilated by $\operatorname{tr}(C^T X) = 0$. Choosing three independent vectors $q_r \in K^2$ and setting $z_r \perp C^T q_r$ yields three independent rank-$1$ matrices spanning the hyperplane over $K$ with zero new square roots.
+\end{enumerate}
+
+\section{Formal Verification in Pure-Kernel Lean 4.14.0}
+The module \texttt{lean/PnpLab/WorldRecordTensors.lean} constructively certifies:
+\begin{itemize}
+\item Commutative ring laws of $\mathrm{Bq} \cong \Z[\sqrt{65}, \sqrt{1081}] \subset \R$ and $s_1^2=65$, $s_2^2=1081$, $D > 0$.
+\item All defining axioms of $\varphi$: \texttt{phi7\_matches\_octonion\_im}, \texttt{phi7\_tensor\_antisym}, \texttt{phi7\_tensor\_cyclic}, and all $2{,}401$ polarized Lagrange identities (\texttt{phi7\_lagrange\_tensor\_exact}).
+\item All $343$ Brent equations (\texttt{phi7\_real\_rank18\_basis\_exact}) and universal bilinear correctness for all $x, y : \mathrm{Fin}\; 7 \to \mathrm{Bq}$ (\texttt{phi7\_real\_rank18\_universal}).
+\item Characteristic-$2$ certification \texttt{phi7\_f2\_rank18\_basis\_exact} ($R_{\F_2}(\varphi) \le 18$, $\mathrm{nnz}=162$), Gaussian-integer isomorphism \texttt{octonion\_zorn\_iso\_exact} ($M_8 M_8^* = 2 I_8$, $\Oct \otimes \C \cong \Oct_s \otimes \C$), and sparse binary Zorn witness \texttt{zorn\_os\_f2\_rank21\_basis\_exact} ($R=21$, $\mathrm{nnz}=151$; acknowledging~\cite{char2oct2026} for exact char-$2$ rank $19$).
+\end{itemize}
+All $20$ exported theorems pass \texttt{\#print axioms} with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
+
+\section{Negative Probes and Open Questions}
+Analytical skew-pair Levenberg--Marquardt probes of $\sum_{a=1}^M (p_a \wedge q_a) \otimes w_a$ stall at Frobenius residual $1.079$ ($\varphi_{\R}, M=9$), $0.718$ ($\varphi_s, M=8$), and $0.623$ ($\mathfrak{sl}_3, M=10$), proving optimal low-rank schemes must break pairwise skew-symmetry. Unrestricted real probes stall at $8.7\times 10^{-5}$ ($\varphi_{\R}, R=17$), $5.6\times 10^{-5}$ ($\varphi_s, R=16$), $2.9\times 10^{-3}$ ($\Oct_s, R=20$), $1.17\times 10^{-2}$ ($\mathfrak{sl}_3, R=19$), and $6.44\times 10^{-2}$ ($\Oct, R=24$). Two open problems remain: whether the $8$-dimensional canonical $G_2$ moduli family contains a purely rational point ($R_{\Q}(\varphi) \le 18$), and closing the remaining real interval $15 \le R_{\R}(\varphi) \le 18$.
+
+\begin{thebibliography}{9}
+\bibitem{pullagurla2026} A.~R.~Pullagurla, \emph{Tensor Rank of the Seven-Dimensional Cross Product and of the Split Octonions}, Nov.\ 25, 2026, \url{https://decomposition.ai/assets/papers/g2-cross-product-octonions-paper.pdf}.
+\bibitem{jain2026} H.~Jain, \emph{Bounds on the Real Tensor Rank of Octonion Multiplication}, arXiv:2608.16649, Aug.\ 2026.
+\bibitem{lemley2026} H.~Lemley, \emph{Quasilinear Multiplication in the Cayley--Dickson Tower}, arXiv:2609.11588, Sept.\ 2026.
+\bibitem{char2oct2026} Algebraity (TANUKI-CD), \emph{Certificates and Lean Proofs for the Rank of Split Octonion Multiplication over Any Field of Characteristic 2}, Dec.\ 2026, \url{https://git.tanuki-cd.com/algebraity/char2-octonion-rank}.
+\end{thebibliography}
+
+\end{document}

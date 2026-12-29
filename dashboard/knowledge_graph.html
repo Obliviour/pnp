@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P vs. NP — Inquiry Knowledge Graph v20 (88 Nodes · 166 Questions · 31 Revisited)</title>
+  <title>P vs. NP — Inquiry Knowledge Graph v21 (89 Nodes · 169 Questions · 31 Revisited)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     svg text { user-select: none; }
@@ -19,11 +19,11 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
-          <span>Inquiry Knowledge Graph v20</span>
+          <span>Inquiry Knowledge Graph v21</span>
           <span>•</span>
-          <span>88 Nodes · 166 Questions · 31 Revisited ↺</span>
+          <span>89 Nodes · 169 Questions · 31 Revisited ↺</span>
           <span>•</span>
-          <span>837 Tests · 587 Exported (1,312 Total) Lean 4.14.0 Theorems · 592 Hypotheses</span>
+          <span>837 Tests · 607 Exported (1,361 Total) Lean 4.14.0 Theorems · 598 Hypotheses</span>
         </div>
         <h1 class="text-xl font-bold mt-0.5">P vs. NP Living Research Graph — Hypotheses, Barriers &amp; Revisited Nodes</h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-[var(--muted-foreground)]">Area:</span>
         <select id="filter-area" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Areas (88 nodes)</option>
+          <option value="all">All Areas (89 nodes)</option>
           <option value="p-vs-np">Main: P vs. NP, 3 Barriers, PIT &amp; VP ≠ VNP</option>
           <option value="cs01-3sat">CS-01: 3-SAT, CDCL, PHP/Tseitin, WalkSAT</option>
           <option value="cs02-tractable-twins">CS-02: 2-SAT &amp; 3-XOR-SAT (P)</option>
@@ -64,7 +64,7 @@
 
         <span class="font-semibold text-[var(--muted-foreground)] ml-1">Filter:</span>
         <select id="filter-status" onchange="renderAll()" class="bg-[var(--background)] border border-[var(--border)] rounded-md px-2.5 py-1 text-xs text-[var(--foreground)]">
-          <option value="all">All Questions (166)</option>
+          <option value="all">All Questions (169)</option>
           <option value="revisited">↺ Revisited Nodes Only (31)</option>
           <option value="answered">Answered / Built</option>
           <option value="partial">Partially Explored</option>
@@ -87,7 +87,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
         <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-          <span id="graph-stats" class="font-mono">88 nodes · 166 question edges</span>
+          <span id="graph-stats" class="font-mono">89 nodes · 169 question edges</span>
           <span>Click any node or <span class="font-mono font-bold text-[var(--foreground)]">?</span> edge · Drag nodes to rearrange</span>
         </div>
         <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
@@ -1382,6 +1382,19 @@
     ],
     "x": 0.57,
     "y": 0.93
+  },
+  {
+    "id": "world-record-g2-phi-r18",
+    "label": "WORLD RECORD: Exact Closed-Form Rank-18 7D Real G2 Cross Product (H-593..H-598)",
+    "area": "cs02-algebraic-tensors",
+    "kind": "breakthrough",
+    "depth": "deep",
+    "summary": "Strictly improved Pullagurla (Nov 25, 2026, 15 <= R_R(phi) <= 19, numerical Krawczyk with no closed form) to 15 <= R_R(phi) <= 18 via an exact zero-float decomposition over Q(sqrt(65), sqrt(1081)) subset R (343/343 Brent equations 0 mismatches, 121 zeros, 272 rational coordinates), bypassing the rank(J)<=328<343 Krawczyk impossibility via canonical G2 116-zero alignment + 103-digit LLL + exact 3x2x2 pencil decomposition. Certified constructively in Lean 4.14.0 (WorldRecordTensors.lean, +20 theorems, 0 Classical.choice) alongside all 2,401 Lagrange identities, R_F2(phi)<=18 (nnz=162), O (x) C ~= O_s (x) C over Z[i], and pairwise-skew refutations.",
+    "key_takeaway": "First exact closed-form rank-18 decomposition of the 7D real G2 cross product (15 <= R_R(phi) <= 18), constructively kernel-verified in Lean 4.14.0 with zero floats and zero Classical.choice.",
+    "wiki_page": "wiki/research/world-record-g2-cross-product-rank18-2026.md",
+    "code_ref": "lean/PnpLab/WorldRecordTensors.lean",
+    "x": 0.82,
+    "y": 0.95
   }
 ];
     // END_INITIAL_NODES
@@ -2881,6 +2894,33 @@
     "answer_summary": "Open Campaign 9 #2/#5 frontier (H-592 priorities 0.91 & 0.82, bridges yang-mills-lab & hodge-lab): formalize spectral-flat diagonal laws without external axioms and probe post-selected circuit fidelity.",
     "status": "open",
     "discovered_in": "campaign-8"
+  },
+  {
+    "id": "q-omega-to-world-record-g2-phi18",
+    "from": "omega-nine-fourths",
+    "to": "world-record-g2-phi-r18",
+    "question": "Can exact Lie-symmetry alignment and algebraic pencil recovery shatter late-2026 published real tensor-rank bounds where numerical Krawczyk certification mathematically fails?",
+    "answer_summary": "YES (WORLD RECORD, H-593): At R=18 for the 7D real G2 cross product phi(u,v)=Im(uv), dim(G2 x (R*)^36)=50 bounds rank(J)<=328<343 (ruling out naive Krawczyk). Canonical G2 116-zero alignment + 103-digit LLL + exact 3x2x2 pencil decomposition produced a 100% exact closed-form rank-18 witness over Q(sqrt(65), sqrt(1081)) subset R, strictly beating Pullagurla (Nov 25, 2026, R_R<=19) to 15 <= R_R(phi) <= 18.",
+    "status": "answered",
+    "discovered_in": "world-record-g2-2026"
+  },
+  {
+    "id": "q-world-record-g2-to-lean",
+    "from": "world-record-g2-phi-r18",
+    "to": "python-lean-cert-bridge",
+    "question": "Can an exact biquadratic real rank-18 tensor decomposition and all 2,401 defining Lagrange identities of the 7D G2 cross product be kernel-verified in Lean 4 with zero Classical.choice?",
+    "answer_summary": "YES (H-593..H-596): lean/PnpLab/WorldRecordTensors.lean adds 20 constructive Lean 4.14.0 theorems (607 exported, 0 Classical.choice, 0 sorry, 0 native_decide), certifying phi7_lagrange_tensor_exact, phi7_real_rank18_basis_exact, phi7_real_rank18_universal, phi7_f2_rank18_basis_exact, and octonion_zorn_iso_exact.",
+    "status": "answered",
+    "discovered_in": "world-record-g2-2026"
+  },
+  {
+    "id": "q-world-record-g2-open-rational-r18",
+    "from": "world-record-g2-phi-r18",
+    "to": "vp-vs-vnp",
+    "question": "Does the 8-dimensional canonical G2 moduli family of rank-18 decompositions contain a purely rational point (R_Q(phi) <= 18), and can the remaining real gap 15 <= R_R(phi) <= 18 be closed?",
+    "answer_summary": "Open frontier: collapsing u=-1/4 eliminated the first quadratic (6141 -> 1) and u8=-2/5 eliminated U[4,6]; simultaneous rational points on the remaining two conics (d1=65, d2=1081) could yield R_Q(phi) <= 18, while R=17 fLM stagnates at 8.7e-5.",
+    "status": "open",
+    "discovered_in": "world-record-g2-2026"
   }
 ];
     // END_INITIAL_EDGES

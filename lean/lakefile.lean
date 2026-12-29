@@ -45,5 +45,6 @@ lean_lib «PnpLab» where
     `PnpLab.BilevelCdcl,
     `PnpLab.QacLocalization,
     `PnpLab.Campaign8Frontiers,
+    `PnpLab.WorldRecordTensors,
     `PnpLab.Audit
   ]

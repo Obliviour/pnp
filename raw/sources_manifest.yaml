@@ -789,4 +789,41 @@ sources:
   ingested_on: '2026-12-28'
   status: ingested
   epistemic_tag: news_synthesis
+- id: pullagurla-g2-octonions-nov2026
+  title: Tensor Rank of the Seven-Dimensional Cross Product and of the Split Octonions
+  author: Aditya Reddy Pullagurla
+  kind: external_reference
+  url: https://decomposition.ai/assets/papers/g2-cross-product-octonions-paper.pdf
+  published: '2026-11-25'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: jain-octonions-2608-16649
+  title: Bounds on the Real Tensor Rank of Octonion Multiplication (arXiv:2608.16649)
+  author: Hardik Jain
+  kind: external_reference
+  url: https://arxiv.org/abs/2608.16649
+  published: '2026-08-17'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: lemley-cd-2609-11588
+  title: Quasilinear Multiplication in the Cayley–Dickson Tower (arXiv:2609.11588)
+  author: H. Lemley
+  kind: external_reference
+  url: https://arxiv.org/abs/2609.11588
+  published: '2026-09-15'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: preprint_unreviewed
+- id: algebraity-char2-octonion-rank-dec2026
+  title: Certificates and Lean Proofs for the Rank of Split Octonion Multiplication over Any Field of Characteristic 2 (R=19, border rank=16)
+  author: Algebraity (TANUKI-CD)
+  kind: external_reference
+  url: https://git.tanuki-cd.com/algebraity/char2-octonion-rank
+  published: '2026-12-22'
+  ingested_on: '2026-12-28'
+  status: ingested
+  epistemic_tag: formal_artifact
+
 

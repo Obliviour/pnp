@@ -42,6 +42,7 @@ import PnpLab.RazEuclideanPrice
 import PnpLab.BilevelCdcl
 import PnpLab.QacLocalization
 import PnpLab.Campaign8Frontiers
+import PnpLab.WorldRecordTensors
 
 #print axioms PnpLab.evalLit_eq_true
 #print axioms PnpLab.evalClause_eq_true
@@ -630,4 +631,25 @@ import PnpLab.Campaign8Frontiers
 #print axioms PnpLab.c8_unsat_of_extXor_trace
 #print axioms PnpLab.c8_tseitin_k3_cdcl_unsat
 #print axioms PnpLab.c8_seeded_3sat_8900_cdcl_unsat
+#print axioms PnpLab.Bq.add_comm
+#print axioms PnpLab.Bq.add_assoc
+#print axioms PnpLab.Bq.mul_comm
+#print axioms PnpLab.Bq.mul_assoc
+#print axioms PnpLab.Bq.left_distrib
+#print axioms PnpLab.Bq.right_distrib
+#print axioms PnpLab.Bq.s1_sq
+#print axioms PnpLab.Bq.s2_sq
+#print axioms PnpLab.Bq.s1_mul_s2
+#print axioms PnpLab.phi7_matches_octonion_im
+#print axioms PnpLab.phi7_tensor_antisym
+#print axioms PnpLab.phi7_tensor_cyclic
+#print axioms PnpLab.phi7_lagrange_tensor_exact
+#print axioms PnpLab.phi7_real_D_pos
+#print axioms PnpLab.phi7_real_rank18_basis_exact
+#print axioms PnpLab.phi7_real_rank18_universal
+#print axioms PnpLab.phi7_f2_rank18_basis_exact
+#print axioms PnpLab.zorn_os_f2_rank21_basis_exact
+#print axioms PnpLab.octonion_zorn_iso_invertible
+#print axioms PnpLab.octonion_zorn_iso_exact
+
 

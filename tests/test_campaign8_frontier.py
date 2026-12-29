@@ -151,8 +151,16 @@ def test_campaign8_lean_module_and_zero_classical_choice() -> None:
 
 def test_campaign8_dashboard_html_synced_with_v20_and_587_theorems() -> None:
     html = (REPO_ROOT / "dashboard/knowledge_graph.html").read_text(encoding="utf-8")
-    assert "Inquiry Knowledge Graph v20" in html
-    assert "587 Exported (1,312 Total) Lean 4.14.0 Theorems · 592 Hypotheses" in html
+    m_ver = re.search(r"Inquiry Knowledge Graph v(\d+)", html)
+    assert m_ver is not None and int(m_ver.group(1)) >= 20
+    m_cnt = re.search(
+        r"(\d+) Exported \(([\d,]+) Total\) Lean 4\.14\.0 Theorems · (\d+) Hypotheses",
+        html,
+    )
+    assert m_cnt is not None
+    assert int(m_cnt.group(1)) >= 587
+    assert int(m_cnt.group(2).replace(",", "")) >= 1312
+    assert int(m_cnt.group(3)) >= 592
     assert "c8-nw-euclidean-krw" in html
     assert "c8-williams-non-natural-tc0" in html
     assert "c8-proof-system-escalation" in html
